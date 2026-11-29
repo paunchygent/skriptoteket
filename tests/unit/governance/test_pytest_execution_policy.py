@@ -41,7 +41,7 @@ def test_default_addopts_are_parallel_and_quiet() -> None:
     backend_test = next(producer for producer in producers if producer["name"] == "backend-test")
     assert backend_test["arguments"] == [
         "-m",
-        "not (financial or slow or docker or simulation)",
+        "not (financial or slow or docker or simulation or timing)",
         "--log-level=INFO",
     ]
 
