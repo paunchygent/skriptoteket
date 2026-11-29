@@ -241,6 +241,7 @@ markers = [
     "financial: marks tests that incur real monetary costs via external API calls",
     "slow: marks tests as slow running",
     "simulation: marks expensive statistical scenario suites excluded from the default test run",
+    "timing: asserts an upper wall-clock bound that a loaded host can violate; excluded from pdm run check; run with pdm run test-timing",
     "integration: marks tests requiring external services",
     "docker: marks tests that need docker compose setup",
     "e2e: marks tests as end-to-end pipeline tests",
@@ -344,7 +345,7 @@ name = "backend-test"
 intent = "test"
 project = "."
 command = "pytest"
-arguments = ["-m", "not (financial or slow or docker or simulation)", "--log-level=INFO"]
+arguments = ["-m", "not (financial or slow or docker or simulation or timing)", "--log-level=INFO"]
 
 [[tool.repository-governance.quality.producers]]
 name = "frontend-typecheck"
@@ -511,6 +512,7 @@ shellcheck-all = 'find . -type f \( -name "*.sh" -o -name "*.bash" \) -not -path
 pytest = "python -m scripts.run_pytest_with_native_libs"
 test-serial = "python -m scripts.run_pytest_with_native_libs -n 0 -s -v --log-cli-level=INFO"
 test-simulations = "python -m scripts.run_pytest_with_native_libs -m simulation"
+test-timing = "python -m scripts.run_pytest_with_native_libs -m timing"
 test-docker = "python -m scripts.run_pytest_with_native_libs -m docker tests/integration"
 test-migrations = {shell = "python -m scripts.run_pytest_with_native_libs -m docker tests/integration/test_migration_*.py"}
 
@@ -599,6 +601,6 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 timeout = 300
 testpaths = ["tests"]
-markers = ["financial: marks tests that incur real monetary costs via external API calls", "slow: marks tests as slow running", "simulation: marks expensive statistical scenario suites excluded from the default test run", "integration: marks tests requiring external services", "docker: marks tests that need docker compose setup", "e2e: marks tests as end-to-end pipeline tests", "unit: marks tests as unit tests for isolated component testing", "timeout: marks tests with specific timeout requirements"]
+markers = ["financial: marks tests that incur real monetary costs via external API calls", "slow: marks tests as slow running", "simulation: marks expensive statistical scenario suites excluded from the default test run", "timing: asserts an upper wall-clock bound that a loaded host can violate; excluded from pdm run check; run with pdm run test-timing", "integration: marks tests requiring external services", "docker: marks tests that need docker compose setup", "e2e: marks tests as end-to-end pipeline tests", "unit: marks tests as unit tests for isolated component testing", "timeout: marks tests with specific timeout requirements"]
 pythonpath = ["src", ".", "runner"]
 # repository-governance:tooling-settings:end

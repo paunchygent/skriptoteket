@@ -287,6 +287,7 @@ def test_the_spara_route_is_gone_and_the_position_move_route_exists() -> None:
     ) in routes
 
 
+@pytest.mark.timing
 @pytest.mark.asyncio
 async def test_one_step_store_with_one_hundred_retained_picture_steps_is_fast() -> None:
     env = _Env()
