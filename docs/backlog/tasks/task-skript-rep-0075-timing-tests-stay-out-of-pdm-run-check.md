@@ -7,10 +7,14 @@ owners:
   - kind: service
     id: skriptoteket
 created: '2026-11-29'
-status: in_progress
+status: done
 closeout_review:
   record: inline
-  status: not_started
+  status: approved
+  reviewer: ruthless-reviewer
+  decided_at: '2026-11-29'
+  approval_protocol: agent-overseer:approved-review-closeout
+  approval_evidence: Review 10ccea76 approved ce7adc3c4..920b64838 with no material findings (D0-D2 pass, rendered settings byte-identical, no further elapsed-time assertions); retained under skriptoteket .orchestration/context/sessions/01a2254c-04f1-72aa-85fe-c805df41b6f6/evidence/reviews/task-skript-rep-0075-ruthless-code-review.md.
 task_kind: repository
 acceptance_criteria:
   - The backend test producer that `pdm run check` runs deselects tests marked `timing`; `test_one_step_store_with_one_hundred_retained_picture_steps_is_fast` carries the marker; `pdm run test-timing` runs it.
@@ -30,7 +34,7 @@ seconds and runs in the `backend-test` producer that `pdm run check` uses.
 Outcome (D1): a `timing` marker is registered in `[tool.repository-governance.tooling]` markers (and the generated
 pytest settings). The `backend-test` producer's `-m` expression becomes
 `not (financial or slow or docker or simulation or timing)`. A script `test-timing` runs
-`python -m scripts.run_pytest_with_native_libs -m timing -n 0 {args}`.
+`python -m scripts.run_pytest_with_native_libs -m timing`; pdm appends the caller's targets.
 
 Outcome (D2): every backend test that asserts an upper wall-clock bound carries `@pytest.mark.timing`; today that
 is the test named above. A test that waits for an outcome under a deadline stays unmarked.
@@ -60,3 +64,9 @@ is the test named above. A test that waits for an outcome under a deadline stays
 | D0  | User decision (Olof, 29 Nov 2026): `pdm run check` runs no timing test in any repository.                 |
 | D1  | `timing` marker registered; `backend-test` excludes `timing`; `test-timing` runs timing tests on request. |
 | D2  | Every backend test that asserts an upper wall-clock bound carries `@pytest.mark.timing`.                  |
+
+## Closeout
+
+61399b0dc registers `timing`, adds it to the `backend-test` exclusion, adds `test-timing` and marks the test;
+920b64838 updates the execution-policy test. `test-timing` carries no `-n 0`: tests/conftest.py refuses a serial run
+without `--serial-reason`. `pdm run check` passed at 920b64838.
