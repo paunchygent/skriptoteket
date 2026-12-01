@@ -20,10 +20,10 @@ function onInput(event: Event): void {
   <div class="space-y-1">
     <label
       :class="[
-        'block font-semibold',
+        'block',
         isCompact
-          ? 'text-[10px] uppercase tracking-wide text-navy/60'
-          : 'text-sm text-navy',
+          ? 'text-field-label text-navy/60'
+          : 'text-field-label text-navy',
       ]"
       :for="id"
     >
@@ -36,7 +36,7 @@ function onInput(event: Event): void {
       :class="[
         'w-full bg-panel text-navy placeholder:text-navy/40',
         isCompact
-          ? 'h-[28px] border border-navy/30 px-2.5 text-[11px] shadow-none leading-none'
+          ? 'h-[28px] border border-navy/30 px-2.5 text-control-value shadow-none'
           : 'border border-navy px-3 py-2',
       ]"
       @input="onInput"

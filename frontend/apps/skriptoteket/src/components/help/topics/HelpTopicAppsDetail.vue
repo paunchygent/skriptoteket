@@ -19,7 +19,7 @@ const isAuthenticated = computed(() => auth.isAuthenticated);
     title="App"
     @back="showIndex"
   >
-    <ul class="list-disc pl-5 space-y-2 text-sm text-navy">
+    <ul class="list-disc pl-5 space-y-2 text-supporting text-navy">
       <li>
         Appar är större arbetsytor, som Klassrumskartan, där du jobbar i flera
         steg inuti själva appen.

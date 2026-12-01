@@ -8,12 +8,12 @@ defineProps<{ title: string }>();
   <section class="space-y-3">
     <a
       href="#help-index"
-      class="text-sm font-medium text-action underline underline-offset-2 hover:text-action/80"
+      class="font-[var(--huleedu-link-weight)] text-action underline underline-offset-2 hover:text-action/80"
       @click.prevent="emit('back')"
     >
       ← Till hjälpindex
     </a>
-    <h3 class="text-lg font-semibold text-navy">{{ title }}</h3>
+    <h3 class="text-section-title text-navy">{{ title }}</h3>
     <slot />
     <slot name="footer" />
   </section>

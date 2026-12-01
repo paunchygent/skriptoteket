@@ -64,7 +64,7 @@ function toggle(): void {
     @click="toggle"
   >
     <span
-      class="grid h-3.5 w-3.5 shrink-0 place-items-center rounded-[2px] border"
+      class="grid h-3.5 w-3.5 shrink-0 place-items-center rounded-sm border"
       :class="modelValue ? 'border-action bg-action text-button-primary-text' : 'border-navy/30 bg-[var(--huleedu-surface-content)] text-transparent'"
       aria-hidden="true"
     >

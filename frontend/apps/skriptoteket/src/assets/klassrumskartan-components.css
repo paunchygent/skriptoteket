@@ -1,8 +1,9 @@
 @layer components {
   .planner-shell-title {
     font-family: var(--huleedu-font-serif);
-    font-size: var(--huleedu-text-lg);
-    line-height: 1.2;
+    font-size: var(--huleedu-type-page-title-size);
+    font-weight: var(--huleedu-type-page-title-weight);
+    line-height: var(--huleedu-type-title-leading);
     min-height: 1.2em;
     color: var(--huleedu-navy);
     margin: 0;
@@ -14,7 +15,9 @@
 
   @media (min-width: 768px) {
     .planner-shell-title {
-      font-size: var(--huleedu-text-xl);
+      font-size: var(--huleedu-type-page-title-size);
+      font-weight: var(--huleedu-type-page-title-weight);
+      line-height: var(--huleedu-type-title-leading);
     }
   }
 
@@ -23,7 +26,7 @@
   }
 
   .planner-link-button {
-    @apply font-semibold text-navy underline underline-offset-2 transition-colors hover:text-action;
+    @apply font-[var(--huleedu-link-weight)] text-navy underline underline-offset-2 transition-colors hover:text-action;
   }
 
   .planner-icon-dismiss {
@@ -47,11 +50,12 @@
   }
 
   .planner-grid-node-button {
-    @apply relative aspect-square border border-navy/20 bg-panel text-[9px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] transition-colors hover:border-navy/50;
+    @apply relative aspect-square border border-navy/20 bg-panel transition-colors hover:border-navy/50;
   }
 
   .planner-marker-button {
-    @apply absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center border border-action bg-panel text-[11px] font-semibold text-action;
+    @apply absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center border border-action bg-panel text-action;
+    font-size: var(--huleedu-workbench-icon-size);
   }
 
   .planner-choice-button-active {
@@ -87,7 +91,7 @@
   }
 
   .planner-tool-rail-action {
-    @apply flex h-[34px] w-full items-center gap-1.5 border px-2 text-left text-[12px] font-semibold transition-colors;
+    @apply flex h-[34px] w-full items-center gap-1.5 border px-2 text-left text-workbench-control transition-colors;
     @apply disabled:cursor-not-allowed disabled:border-navy/15 disabled:text-navy/35;
   }
 
@@ -96,7 +100,10 @@
   }
 
   .planner-tool-rail-meta {
-    @apply text-[11px] text-navy/65;
+    @apply text-helper-dense text-navy/65;
+    font-size: var(--huleedu-type-helper-dense-size);
+    font-weight: var(--huleedu-type-helper-dense-weight);
+    line-height: var(--huleedu-type-helper-dense-leading);
   }
 
   .planner-rules-summary-panel {
@@ -117,9 +124,9 @@
 
   .planner-overview-panel,
   .planner-desktop-overview-section {
-    @apply grid border border-navy/20 bg-panel p-3.5;
+    @apply grid border border-navy/20 bg-panel p-4;
     grid-template-rows: minmax(3.5rem, auto) minmax(4.75rem, auto) 15rem auto;
-    gap: 0.625rem;
+    gap: var(--huleedu-space-2-5);
   }
 
   .planner-overview-panel-header {
@@ -127,11 +134,11 @@
   }
 
   .planner-overview-panel-selector {
-    @apply grid content-start gap-2 text-sm text-navy min-h-[4.75rem];
+    @apply grid content-start gap-2 text-control-value text-navy min-h-[4.75rem];
   }
 
   .planner-overview-panel-select {
-    @apply w-full border border-navy/25 bg-panel px-3 py-2 text-sm text-navy;
+    @apply w-full border border-navy/25 bg-panel px-3 py-2 text-control-value text-navy;
   }
 
   .planner-overview-panel-preview {
@@ -139,7 +146,7 @@
   }
 
   .planner-overview-panel-empty {
-    @apply flex h-full items-center justify-center px-4 text-center text-sm text-navy/55;
+    @apply flex h-full items-center justify-center px-4 text-center text-supporting text-navy/55;
   }
 
   .planner-overview-panel-footer {
@@ -147,7 +154,7 @@
   }
 
   .planner-overview-setup-panel {
-    @apply grid gap-0 border border-navy bg-panel p-3.5;
+    @apply grid gap-0 border border-navy bg-panel p-4;
   }
 
   .planner-overview-setup-panel-desktop {
@@ -171,7 +178,7 @@
   }
 
   .planner-overview-setup-select {
-    @apply w-full border border-navy/25 bg-panel px-3 py-2 text-sm text-navy;
+    @apply w-full border border-navy/25 bg-panel px-3 py-2 text-control-value text-navy;
   }
 
   .planner-overview-setup-actions {
@@ -179,7 +186,7 @@
   }
 
   .planner-overview-setup-empty {
-    @apply border border-dashed border-navy/25 bg-panel-muted px-3 py-2 text-xs text-navy/60;
+    @apply border border-dashed border-navy/25 bg-panel-muted px-3 py-2 text-helper text-navy/60;
   }
 
   .planner-share-export-overview-desktop .planner-share-export-inline-panel {
@@ -198,7 +205,7 @@
 
   .planner-share-export-overview-desktop [data-test="planner-share-export-scroll"] > section {
     border-bottom: 0;
-    border-right: 1px solid var(--huleedu-surface-divider);
+    border-right: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
     min-height: 0;
   }
 

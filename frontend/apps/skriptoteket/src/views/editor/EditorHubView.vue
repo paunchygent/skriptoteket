@@ -52,7 +52,7 @@ async function createDraftTool(): Promise<void> {
         <p class="page-description">
           Fortsätt där du slutade.
         </p>
-        <p class="text-xs text-navy/60">
+        <p class="text-navy/60 font-[var(--huleedu-link-weight)]">
           <RouterLink
             to="/my-tools"
             class="text-navy underline underline-offset-4 hover:text-action"
@@ -74,17 +74,17 @@ async function createDraftTool(): Promise<void> {
           ref="searchRef"
           class="relative space-y-[var(--huleedu-space-1)]"
         >
-          <label class="text-[10px] font-semibold uppercase tracking-wide text-navy/60">
+          <label class="uppercase text-navy/60 text-caps-label-dense">
             Sök
           </label>
           <input
             v-model="searchQuery"
             data-testid="editor-hub-search-input"
-            class="w-full h-[28px] border border-[var(--huleedu-panel-border)] bg-canvas px-2.5 text-[11px] text-navy shadow-none leading-none"
+            class="w-full h-[28px] border border-[var(--huleedu-panel-border)] bg-canvas px-2.5 text-navy shadow-none text-control-value-dense"
             placeholder="Sök på titel eller URL-namn…"
             @focus="isSearchOpen = true"
           >
-          <div class="text-[10px] text-navy/50">
+          <div class="text-navy/50 text-helper-dense">
             Söker i alla verktyg du har rätt att redigera.
           </div>
 
@@ -93,7 +93,7 @@ async function createDraftTool(): Promise<void> {
             class="absolute left-0 top-full mt-[var(--huleedu-space-2)] w-[min(520px,92vw)] rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-modal shadow-md z-[var(--huleedu-z-tooltip)]"
           >
             <div class="p-[var(--huleedu-space-3)] space-y-[var(--huleedu-space-2)]">
-              <div class="text-[10px] font-semibold uppercase tracking-wide text-navy/60">
+              <div class="uppercase text-navy/60 text-caps-label-dense">
                 Sökresultat
               </div>
 
@@ -105,7 +105,7 @@ async function createDraftTool(): Promise<void> {
 
               <div
                 v-else-if="isSearchLoading"
-                class="flex items-center gap-2 text-[11px] text-navy/60"
+                class="flex items-center gap-2 text-navy/60 text-helper-dense"
               >
                 <UiDenseSpinner />
                 <span>Laddar…</span>
@@ -113,7 +113,7 @@ async function createDraftTool(): Promise<void> {
 
               <div
                 v-else-if="toolSearch.results.length === 0"
-                class="text-[11px] text-navy/60"
+                class="text-navy/60 text-helper-dense"
               >
                 Inga verktyg matchar sökningen.
               </div>
@@ -130,10 +130,10 @@ async function createDraftTool(): Promise<void> {
                   @click="openTool(tool.id)"
                 >
                   <div class="min-w-0">
-                    <div class="text-[11px] font-semibold text-navy truncate">
+                    <div class="text-navy truncate text-list-item-title-dense">
                       {{ tool.title || "(Namnlöst verktyg)" }}
                     </div>
-                    <div class="text-[10px] text-navy/60 font-mono truncate">
+                    <div class="text-navy/60 font-mono truncate text-helper-dense">
                       {{ tool.slug || tool.id }}
                     </div>
                   </div>
@@ -142,7 +142,7 @@ async function createDraftTool(): Promise<void> {
 
               <div
                 v-if="shouldShowSearchOverflow"
-                class="text-[10px] text-navy/60"
+                class="text-navy/60 text-helper-dense"
               >
                 Visar {{ toolSearch.results.length }} av {{ toolSearch.totalMatches }}.
               </div>
@@ -174,7 +174,7 @@ async function createDraftTool(): Promise<void> {
 
     <div
       v-if="isRedirecting"
-      class="flex items-center gap-[var(--huleedu-space-3)] p-[var(--huleedu-space-4)] rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-sm text-navy/70"
+      class="flex items-center gap-[var(--huleedu-space-3)] p-[var(--huleedu-space-4)] rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-navy/70 text-supporting"
     >
       <UiDenseSpinner :size="16" />
       <span>Öppnar senaste verktyg…</span>
@@ -188,17 +188,17 @@ async function createDraftTool(): Promise<void> {
         class="rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel p-[var(--huleedu-space-4)] space-y-[var(--huleedu-space-4)]"
       >
         <header class="space-y-[var(--huleedu-space-1)]">
-          <h2 class="text-xs font-semibold uppercase tracking-wide text-navy/70">
+          <h2 class="uppercase text-navy/70 text-caps-label">
             Senast öppnade
           </h2>
-          <p class="text-sm text-navy/60 max-w-[40rem]">
+          <p class="text-navy/60 max-w-[40rem] text-supporting">
             Verktyg du nyligen öppnat i kodredigeraren.
           </p>
         </header>
 
         <div
           v-if="recentTools.length === 0"
-          class="p-[var(--huleedu-space-4)] border border-navy/20 bg-canvas text-sm text-navy/70"
+          class="p-[var(--huleedu-space-4)] border border-navy/20 bg-canvas text-navy/70 text-supporting"
         >
           Inga senaste verktyg än.
         </div>
@@ -217,10 +217,10 @@ async function createDraftTool(): Promise<void> {
               class="w-full text-left px-[var(--huleedu-space-3)] py-[var(--huleedu-space-2)] hover:bg-canvas transition-colors"
               @click="openTool(tool.toolId)"
             >
-              <div class="text-sm font-semibold text-navy truncate">
+              <div class="text-navy truncate text-list-item-title">
                 {{ tool.title || "(Namnlöst verktyg)" }}
               </div>
-              <div class="text-[11px] text-navy/60">
+              <div class="text-navy/60 text-helper-dense font-mono">
                 <span class="font-mono">{{ tool.slug || tool.toolId }}</span>
               </div>
             </button>
@@ -232,14 +232,14 @@ async function createDraftTool(): Promise<void> {
         class="rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel p-[var(--huleedu-space-4)] space-y-[var(--huleedu-space-4)]"
       >
         <header class="space-y-[var(--huleedu-space-1)]">
-          <h2 class="text-xs font-semibold uppercase tracking-wide text-navy/70">
+          <h2 class="uppercase text-navy/70 text-caps-label">
             Mina verktyg
           </h2>
-          <p class="text-sm text-navy/60 max-w-[40rem]">
+          <p class="text-navy/60 max-w-[40rem] text-supporting">
             Verktyg du ansvarar för att underhålla.
           </p>
           <template v-if="canCreateTool">
-            <p class="text-xs text-navy/60">
+            <p class="text-navy/60 font-[var(--huleedu-link-weight)]">
               <RouterLink
                 to="/admin/tools"
                 class="text-navy underline underline-offset-4 hover:text-action"
@@ -259,7 +259,7 @@ async function createDraftTool(): Promise<void> {
         <div
           v-if="isLoadingMyTools"
           data-testid="editor-hub-my-tools-loading"
-          class="flex items-center gap-[var(--huleedu-space-3)] p-[var(--huleedu-space-4)] border border-navy/20 bg-canvas text-sm text-navy/70"
+          class="flex items-center gap-[var(--huleedu-space-3)] p-[var(--huleedu-space-4)] border border-navy/20 bg-canvas text-navy/70 text-supporting"
         >
           <UiDenseSpinner :size="16" />
           <span>Laddar…</span>
@@ -268,7 +268,7 @@ async function createDraftTool(): Promise<void> {
         <div
           v-else-if="sortedMyTools.length === 0"
           data-testid="editor-hub-my-tools-empty"
-          class="p-[var(--huleedu-space-4)] border border-navy/20 bg-canvas text-sm text-navy/70"
+          class="p-[var(--huleedu-space-4)] border border-navy/20 bg-canvas text-navy/70 text-supporting"
         >
           Inga verktyg hittades.
         </div>
@@ -287,10 +287,10 @@ async function createDraftTool(): Promise<void> {
               class="w-full text-left px-[var(--huleedu-space-3)] py-[var(--huleedu-space-2)] hover:bg-canvas transition-colors"
               @click="openTool(tool.id)"
             >
-              <div class="text-sm font-semibold text-navy truncate">
+              <div class="text-navy truncate text-list-item-title">
                 {{ tool.title }}
               </div>
-              <div class="text-[11px] text-navy/60">
+              <div class="text-navy/60 text-workbench-control">
                 {{ tool.is_published ? "Publicerad" : "Ej publicerad" }}
               </div>
             </button>

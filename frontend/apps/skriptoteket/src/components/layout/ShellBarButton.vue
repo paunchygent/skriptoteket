@@ -110,14 +110,14 @@ defineEmits<{
   height: 44px;
   min-width: 44px;
   padding: 0 var(--huleedu-space-3);
-  border: 1px solid transparent;
+  border: var(--huleedu-border-width) solid transparent;
   border-radius: var(--huleedu-radius-md);
   background: transparent;
   color: inherit;
   font-family: var(--huleedu-font-sans);
-  font-size: var(--huleedu-text-sm);
-  font-weight: var(--huleedu-font-medium);
-  line-height: 1;
+  font-size: var(--huleedu-type-action-label-size);
+  font-weight: var(--huleedu-type-action-label-weight);
+  line-height: var(--huleedu-type-action-label-leading);
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
@@ -186,8 +186,8 @@ defineEmits<{
 }
 
 .shell-bar-button:focus-visible {
-  outline: 2px solid var(--huleedu-action-40);
-  outline-offset: 2px;
+  outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40);
+  outline-offset: var(--huleedu-space-1);
 }
 
 .shell-bar-button[aria-pressed="true"],

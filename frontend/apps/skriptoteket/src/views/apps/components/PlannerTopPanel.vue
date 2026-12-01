@@ -186,7 +186,7 @@ function modeOptionMetadata(option: UiSegmentedToggleOption): ModeMetadata {
         </h2>
         <p
           v-if="contextLabel"
-          class="planner-top-panel-context text-sm text-navy/70"
+          class="planner-top-panel-context text-supporting text-navy/70"
         >
           {{ contextLabel }}
         </p>
@@ -266,7 +266,7 @@ function modeOptionMetadata(option: UiSegmentedToggleOption): ModeMetadata {
         <div class="flex items-center justify-between gap-3 border-b border-navy/20 pb-3">
           <h2
             id="planner-phone-mode-sheet-title"
-            class="font-sans text-lg text-navy"
+            class="font-sans text-section-title text-navy"
           >
             Byt läge
           </h2>
@@ -310,10 +310,10 @@ function modeOptionMetadata(option: UiSegmentedToggleOption): ModeMetadata {
               class="shrink-0"
             />
             <span class="min-w-0 flex-1">
-              <span class="block text-sm font-semibold leading-tight">
+              <span class="block text-action-label">
                 {{ modeOptionMetadata(option).label }}
               </span>
-              <span class="block text-xs leading-tight text-navy/60">
+              <span class="block text-supporting text-navy/60">
                 {{ option.disabled ? option.title : modeOptionMetadata(option).subtitle }}
               </span>
             </span>
@@ -337,7 +337,7 @@ function modeOptionMetadata(option: UiSegmentedToggleOption): ModeMetadata {
       </section>
     </Teleport>
 
-    <div class="planner-top-panel-status flex min-h-[2rem] flex-wrap items-center gap-2 text-xs text-navy/65">
+    <div class="planner-top-panel-status flex min-h-[2rem] flex-wrap items-center gap-2 text-supporting text-navy/65">
       <template v-if="statusLabel">
         <span class="contents lg:hidden">
           <UiDenseStatusPill
@@ -360,21 +360,21 @@ function modeOptionMetadata(option: UiSegmentedToggleOption): ModeMetadata {
       <span
         v-if="statusMessage"
         data-test="planner-top-panel-status-message"
-        class="planner-top-panel-status-copy text-[11px] text-navy/55"
+        class="planner-top-panel-status-copy text-helper-dense text-navy/55"
       >
         {{ statusMessage }}
       </span>
       <span
         v-if="supportingText"
         data-test="planner-top-panel-supporting-text"
-        class="planner-top-panel-status-copy text-[11px] text-navy/55"
+        class="planner-top-panel-status-copy text-helper-dense text-navy/55"
       >
         {{ supportingText }}
       </span>
       <span
         v-if="compactStatusMessage"
         data-test="planner-top-panel-compact-status-message"
-        class="planner-top-panel-compact-status-message text-[11px] text-navy/55"
+        class="planner-top-panel-compact-status-message text-helper-dense text-navy/55"
       >
         {{ compactStatusMessage }}
       </span>

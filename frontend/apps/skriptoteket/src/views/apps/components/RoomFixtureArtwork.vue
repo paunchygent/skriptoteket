@@ -145,7 +145,7 @@ const benchClass = computed(() => {
       />
       <div
         v-if="fixture.type === 'whiteboard'"
-        class="absolute inset-x-1 bottom-[1px] h-[3px] rounded bg-navy/40"
+        class="absolute inset-x-1 bottom-[1px] h-[3px] rounded-md bg-navy/40"
       />
       <div
         v-if="fixture.type === 'window'"
@@ -159,7 +159,7 @@ const benchClass = computed(() => {
 
     <template v-else-if="fixture.type === 'teacher_desk'">
       <div class="absolute inset-0 rounded-sm border border-navy bg-navy/85" />
-      <div class="absolute inset-x-2 top-2 h-2 rounded bg-panel/25" />
+      <div class="absolute inset-x-2 top-2 h-2 rounded-md bg-panel/25" />
     </template>
 
     <template v-else-if="fixture.type === 'round_table'">

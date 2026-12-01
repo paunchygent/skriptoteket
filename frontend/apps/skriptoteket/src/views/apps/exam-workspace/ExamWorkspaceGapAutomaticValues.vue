@@ -37,21 +37,21 @@ function handleRemove(value: string): void {
     class="grid min-w-0 gap-1.5"
     data-test="exam-workspace-gap-automatic-values"
   >
-    <p class="text-[11px] font-semibold leading-snug text-navy/80">
+    <p class="text-caps-label uppercase text-navy/80">
       Automatiska svar
     </p>
     <ul class="flex flex-wrap gap-1.5">
       <li
         v-for="value in values"
         :key="value"
-        class="inline-flex min-h-7 items-center gap-1.5 border border-navy/35 bg-panel-muted px-2 text-xs text-navy"
+        class="inline-flex min-h-7 items-center gap-1.5 border border-navy/35 bg-panel-muted px-2 text-workbench-control text-navy"
         :data-test="`exam-workspace-gap-automatic-${value}`"
         :data-value="value"
       >
-        <span class="font-semibold">{{ value }}</span>
+        <span class="text-workbench-control">{{ value }}</span>
         <button
           type="button"
-          class="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-navy/35 bg-panel text-navy hover:bg-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action/40 sm:h-7 sm:w-7"
+          class="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-navy/35 bg-panel text-navy hover:bg-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[var(--huleedu-space-1)] focus-visible:outline-action/40 sm:h-7 sm:w-7"
           :disabled="disabled"
           :aria-label="`Ta bort automatisk stavning: ${value}`"
           :title="`Ta bort automatisk stavning: ${value}`"

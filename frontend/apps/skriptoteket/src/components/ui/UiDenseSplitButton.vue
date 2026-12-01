@@ -158,7 +158,7 @@ function selectItem(id: string, disabled?: boolean): void {
           <span>{{ item.label }}</span>
           <span
             v-if="item.metaLabel"
-            class="ml-auto text-[10px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/50"
+            class="ml-auto text-helper uppercase text-navy/50"
           >
             {{ item.metaLabel }}
           </span>

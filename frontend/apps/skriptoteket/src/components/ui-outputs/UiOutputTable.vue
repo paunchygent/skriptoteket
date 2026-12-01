@@ -27,15 +27,15 @@ function formatCell(value: JsonValue | undefined): string {
   <div :class="[isCompact ? 'panel-inset' : 'border border-navy bg-panel']">
     <div
       v-if="props.output.title"
-      :class="[isCompact ? 'px-3 py-2 border-b border-navy/20 font-semibold text-[11px] text-navy' : 'px-4 py-3 border-b border-navy font-semibold text-navy']"
+      :class="[isCompact ? 'px-3 py-2 border-b border-navy/20 text-nested-title text-navy' : 'px-4 py-3 border-b border-navy text-nested-title text-navy']"
     >
       {{ props.output.title }}
     </div>
 
     <div class="overflow-x-auto">
-      <table :class="[isCompact ? 'min-w-full text-[11px]' : 'min-w-full text-sm']">
+      <table class="min-w-full text-supporting">
         <thead>
-          <tr :class="[isCompact ? 'text-left text-navy/70' : 'text-left text-navy/70']">
+          <tr class="text-left text-navy/70">
             <th
               v-for="col in props.output.columns"
               :key="col.key"

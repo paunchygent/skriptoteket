@@ -159,8 +159,8 @@ onUnmounted(() => {
 }
 
 .micro-help-trigger:focus-visible {
-  outline: 2px solid var(--huleedu-action-40);
-  outline-offset: 2px;
+  outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40);
+  outline-offset: var(--huleedu-space-1);
 }
 
 .micro-help-panel {
@@ -176,8 +176,9 @@ onUnmounted(() => {
   background-color: var(--surface-modal);
   border: var(--huleedu-border-width) solid var(--huleedu-panel-border);
   box-shadow: var(--huleedu-shadow-md);
-  font-size: var(--huleedu-text-sm);
-  line-height: var(--huleedu-leading-normal);
+  font-size: var(--huleedu-type-helper-size);
+  font-weight: var(--huleedu-type-helper-weight);
+  line-height: var(--huleedu-type-body-leading);
   color: var(--huleedu-navy-80);
 }
 
@@ -190,7 +191,8 @@ onUnmounted(() => {
 .micro-help-title {
   display: block;
   margin-bottom: var(--huleedu-space-2);
-  font-weight: var(--huleedu-font-semibold);
+  font-size: var(--huleedu-type-helper-size);
+  font-weight: var(--huleedu-type-helper-weight);
   color: var(--huleedu-navy);
 }
 

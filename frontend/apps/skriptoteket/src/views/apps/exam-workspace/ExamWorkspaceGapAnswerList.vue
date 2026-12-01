@@ -267,7 +267,7 @@ defineExpose({ commit, focusFirst });
       class="flex min-w-0 items-center gap-1"
     >
       <input
-        class="min-h-10 min-w-0 flex-1 border border-navy/35 bg-canvas px-3 text-sm font-normal text-navy"
+        class="min-h-10 min-w-0 flex-1 border border-navy/35 bg-canvas px-3 text-control-value text-navy"
         type="text"
         :value="row.text"
         :disabled="disabled"

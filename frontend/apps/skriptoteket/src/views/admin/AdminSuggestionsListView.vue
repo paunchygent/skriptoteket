@@ -83,7 +83,7 @@ onMounted(() => {
 
     <div
       v-if="isLoading"
-      class="p-4 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-sm text-navy/70"
+      class="p-4 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-supporting text-navy/70"
     >
       Laddar...
     </div>
@@ -96,7 +96,7 @@ onMounted(() => {
 
     <div
       v-else-if="suggestions.length === 0"
-      class="p-4 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-sm text-navy/70"
+      class="p-4 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-supporting text-navy/70"
     >
       Inga förslag väntar på granskning.
     </div>
@@ -113,10 +113,10 @@ onMounted(() => {
         actions-class="justify-self-start sm:justify-self-stretch"
       >
         <template #main>
-          <div class="text-base font-semibold text-navy truncate">
+          <div class="text-list-item-title text-navy truncate">
             {{ suggestion.title }}
           </div>
-          <div class="text-xs text-navy/60">
+          <div class="text-helper text-navy/60">
             Inskickat {{ formatDateTime(suggestion.created_at) }}
           </div>
         </template>

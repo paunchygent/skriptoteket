@@ -101,7 +101,7 @@ const optionClass = computed(() => {
     return "h-[34px] px-3 text-[11px] font-semibold normal-case tracking-[var(--huleedu-tracking-label)] leading-none whitespace-nowrap";
   }
   return props.density === "compact"
-    ? "h-[24px] px-2 text-[10px] font-semibold normal-case tracking-[var(--huleedu-tracking-label)] leading-none whitespace-nowrap"
+    ? "h-[24px] px-2 font-control text-[10px] font-semibold normal-case tracking-[var(--huleedu-tracking-label)] leading-none whitespace-nowrap"
     : "h-[28px] px-3 py-1 text-xs font-semibold tracking-wide whitespace-nowrap";
 });
 

@@ -147,7 +147,7 @@ onMounted(async () => {
         <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(18rem,5fr)] lg:gap-16">
           <div class="max-w-[40rem]">
             <h1
-              class="max-w-[14ch] font-serif text-4xl leading-[0.98] font-semibold tracking-[-0.03em] text-navy md:text-6xl lg:text-[4.25rem]"
+              class="max-w-[14ch] font-serif text-display-title-phone md:text-display-title-tablet lg:text-display-title-desktop text-navy"
             >
               Lektionsplanera direkt i webbläsaren.
             </h1>
@@ -155,7 +155,7 @@ onMounted(async () => {
               class="mt-8 h-[2px] w-24 bg-navy"
               aria-hidden="true"
             />
-            <p class="mt-6 max-w-[42ch] text-lg leading-8 text-navy md:text-[1.15rem]">
+            <p class="mt-6 max-w-[42ch] text-supporting text-navy">
               Klassrumskartan är en av Skriptotekets appar. Den är öppen för alla.
               Du behöver inget konto för att komma igång.
             </p>
@@ -174,11 +174,11 @@ onMounted(async () => {
               </RouterLink>
             </div>
 
-            <p class="mt-5 text-sm leading-6 text-navy/70">
+            <p class="mt-5 text-supporting text-navy/70">
               eller
               <a
                 :href="registerUrl"
-                class="font-medium text-navy underline decoration-1 underline-offset-3 transition-colors hover:text-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-2"
+                class="font-[var(--huleedu-link-weight)] text-navy underline decoration-1 underline-offset-3 transition-colors hover:text-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-[var(--huleedu-space-1)]"
               >
                 skapa ett konto
               </a>
@@ -200,7 +200,7 @@ onMounted(async () => {
       <div class="space-y-10">
         <div
           v-if="dashboardError"
-          class="border border-error bg-panel px-4 py-3 text-sm text-error"
+          class="border border-error bg-panel px-4 py-3 text-supporting text-error"
         >
           {{ dashboardError }}
         </div>
@@ -209,7 +209,7 @@ onMounted(async () => {
           <h1 class="page-title">
             Välkommen<template v-if="userName">, {{ userName }}</template>
           </h1>
-          <p class="text-sm leading-6 text-navy/70 md:text-base">
+          <p class="text-supporting text-navy/70">
             Vad vill du göra?
           </p>
         </section>
@@ -226,12 +226,12 @@ onMounted(async () => {
             class="border border-navy/20 bg-panel"
           >
             <header class="border-b border-navy/15 px-5 py-4">
-              <h2 class="text-lg font-semibold text-navy">
+              <h2 class="text-section-title text-navy">
                 {{ section.title }}
               </h2>
               <p
                 v-if="section.description"
-                class="mt-1 text-sm leading-6 text-navy/70"
+                class="mt-1 text-supporting text-navy/70"
               >
                 {{ section.description }}
               </p>
@@ -247,10 +247,10 @@ onMounted(async () => {
                   class="group flex items-start justify-between gap-4 px-5 py-4 no-underline transition-colors hover:bg-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-[-2px]"
                 >
                   <div class="min-w-0">
-                    <p class="text-base font-semibold text-navy">
+                    <p class="text-list-item-title text-navy">
                       {{ entry.title }}
                     </p>
-                    <p class="mt-1 text-sm leading-6 text-navy/70">
+                    <p class="mt-1 text-supporting text-navy/70">
                       {{ entry.description }}
                     </p>
                   </div>

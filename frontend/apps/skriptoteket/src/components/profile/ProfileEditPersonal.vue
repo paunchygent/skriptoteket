@@ -78,8 +78,8 @@ onMounted(() => {
 <template>
   <section class="expand-left-40 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel">
     <div class="border-b border-[var(--huleedu-surface-divider)] px-4 py-3">
-      <h2 class="text-sm font-semibold text-navy">Redigera personlig information</h2>
-      <p class="text-xs text-navy/70">Uppdatera namn och visningsnamn</p>
+      <h2 class="text-navy text-section-title">Redigera personlig information</h2>
+      <p class="text-navy/70 text-helper">Uppdatera namn och visningsnamn</p>
     </div>
 
     <div class="p-4">
@@ -91,14 +91,14 @@ onMounted(() => {
       />
 
       <form
-        class="space-y-4"
+        class="space-y-field-gap"
         @submit.prevent="handleSubmit"
       >
-        <div class="grid gap-4 sm:grid-cols-2">
+        <div class="grid gap-field-gap sm:grid-cols-2">
           <div class="space-y-1">
             <label
               for="edit-first-name"
-              class="block text-xs font-semibold uppercase tracking-wide text-navy/70"
+              class="block uppercase text-navy/70 text-field-label"
             >Förnamn</label>
             <input
               id="edit-first-name"
@@ -112,7 +112,7 @@ onMounted(() => {
           <div class="space-y-1">
             <label
               for="edit-last-name"
-              class="block text-xs font-semibold uppercase tracking-wide text-navy/70"
+              class="block uppercase text-navy/70 text-field-label"
             >Efternamn</label>
             <input
               id="edit-last-name"
@@ -128,7 +128,7 @@ onMounted(() => {
         <div class="space-y-1">
           <label
             for="edit-display-name"
-            class="block text-xs font-semibold uppercase tracking-wide text-navy/70"
+            class="block uppercase text-navy/70 text-field-label"
           >Visningsnamn</label>
           <input
             id="edit-display-name"
@@ -143,7 +143,7 @@ onMounted(() => {
         <div class="space-y-1">
           <label
             for="edit-locale"
-            class="block text-xs font-semibold uppercase tracking-wide text-navy/70"
+            class="block uppercase text-navy/70 text-field-label"
           >Språk</label>
           <select
             id="edit-locale"
@@ -156,7 +156,7 @@ onMounted(() => {
           </select>
         </div>
 
-        <div class="flex gap-2 pt-2">
+        <div class="flex gap-workbench-control-gap pt-2">
           <button
             type="submit"
             class="btn-primary"

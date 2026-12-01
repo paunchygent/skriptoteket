@@ -120,7 +120,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div class="space-y-section-gap">
     <header class="expand-left-40 space-y-1">
       <h1 class="page-title">Föreslå ett nytt verktyg</h1>
       <p class="page-description">Kom med ett förslag på ett nytt verktyg som du skulle vilja skapa själv eller tillsammans med Skriptotekets admins.</p>
@@ -128,7 +128,7 @@ onMounted(() => {
 
     <div
       v-if="isLoading"
-      class="expand-left-40 p-4 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-sm text-navy/70"
+      class="expand-left-40 p-4 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-supporting text-navy/70"
     >
       Laddar formulär...
     </div>
@@ -144,7 +144,7 @@ onMounted(() => {
       />
 
       <form
-        class="expand-left-40 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel p-4 space-y-4"
+        class="expand-left-40 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel p-panel-inset-phone md:p-panel-inset-tablet lg:p-panel-inset-desktop space-y-field-gap"
         @submit.prevent="submit"
       >
         <SystemMessage
@@ -156,7 +156,7 @@ onMounted(() => {
         <div class="expand-left-40 space-y-2">
           <label
             for="title"
-            class="text-sm font-semibold text-navy"
+            class="text-field-label text-navy"
           >Titel</label>
           <input
             id="title"
@@ -172,7 +172,7 @@ onMounted(() => {
           <div class="relative flex items-center gap-1">
             <label
               for="description"
-              class="text-sm font-semibold text-navy"
+              class="text-field-label text-navy"
             >Beskrivning</label>
 
             <MicroHelp
@@ -197,15 +197,15 @@ onMounted(() => {
 
         <div class="expand-left-40 space-y-2">
           <div class="flex items-center justify-between">
-            <label class="text-sm font-semibold text-navy">Yrken</label>
-            <span class="text-xs text-navy/60">Välj minst ett</span>
+            <label class="text-field-label text-navy">Yrken</label>
+            <span class="text-helper text-navy/60">Välj minst ett</span>
           </div>
           <div class="p-4 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel-muted">
             <div class="grid gap-3 sm:grid-cols-2">
               <label
                 v-for="profession in professions"
                 :key="profession.slug"
-                class="flex items-center gap-2 text-sm text-navy cursor-pointer"
+                class="flex items-center gap-2 text-field-label text-navy cursor-pointer"
               >
                 <input
                   :value="profession.slug"
@@ -222,15 +222,15 @@ onMounted(() => {
 
         <div class="expand-left-40 space-y-2">
           <div class="flex items-center justify-between">
-            <label class="text-sm font-semibold text-navy">Kategorier</label>
-            <span class="text-xs text-navy/60">Välj minst en</span>
+            <label class="text-field-label text-navy">Kategorier</label>
+            <span class="text-helper text-navy/60">Välj minst en</span>
           </div>
           <div class="p-4 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel-muted">
             <div class="grid gap-3 sm:grid-cols-2">
               <label
                 v-for="category in categories"
                 :key="category.slug"
-                class="flex items-center gap-2 text-sm text-navy cursor-pointer"
+                class="flex items-center gap-2 text-field-label text-navy cursor-pointer"
               >
                 <input
                   :value="category.slug"
@@ -245,7 +245,7 @@ onMounted(() => {
           </div>
         </div>
 
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-workbench-control-gap">
           <button
             type="submit"
             class="btn-cta"

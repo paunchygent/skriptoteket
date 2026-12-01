@@ -148,7 +148,7 @@ async function save(): Promise<void> {
 
 <template>
   <div
-    class="space-y-4"
+    class="space-y-field-gap"
     data-test="profile-exam-courses"
   >
     <SystemMessage
@@ -164,7 +164,7 @@ async function save(): Promise<void> {
         <label
           v-for="form in EXAM_COURSE_SCHOOL_FORMS"
           :key="form"
-          class="flex cursor-pointer items-center gap-2 text-sm text-navy"
+          class="flex cursor-pointer items-center gap-2 text-navy text-field-label"
           :data-test="`profile-school-form-${form}`"
         >
           <input
@@ -207,7 +207,7 @@ async function save(): Promise<void> {
         :data-test="`profile-course-${row.key}`"
       >
         <span
-          class="min-w-0 truncate text-sm text-navy"
+          class="min-w-0 truncate text-navy text-list-item-title"
           :title="row.detail ? `${row.name} · ${row.detail}` : row.name"
         >
           {{ row.name }}<template v-if="row.detail"> · {{ row.detail }}</template>
@@ -231,7 +231,7 @@ async function save(): Promise<void> {
     </ol>
     <p
       v-else
-      class="text-sm text-navy/60"
+      class="text-navy/60 text-supporting"
     >
       Inga kurser tillagda.
     </p>
@@ -247,8 +247,8 @@ async function save(): Promise<void> {
 }
 
 .courses-legend {
-  font-size: var(--huleedu-text-xs);
-  font-weight: var(--huleedu-font-semibold);
+  font-size: var(--huleedu-type-field-label-size);
+  font-weight: var(--huleedu-type-field-label-weight);
   text-transform: uppercase;
   letter-spacing: var(--huleedu-tracking-label);
   color: var(--huleedu-navy-70);
@@ -265,9 +265,9 @@ async function save(): Promise<void> {
   min-width: 0;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: var(--huleedu-space-3);
   min-height: 2.25rem;
-  border-bottom: 1px solid var(--huleedu-surface-divider);
+  border-bottom: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
 }
 
 .courses-row:last-child {
@@ -277,7 +277,8 @@ async function save(): Promise<void> {
 .courses-status {
   flex-shrink: 0;
   width: 4rem;
-  font-size: var(--huleedu-text-xs);
+  font-size: var(--huleedu-type-helper-size);
+  font-weight: var(--huleedu-type-helper-weight);
   color: var(--huleedu-navy-70);
 }
 </style>

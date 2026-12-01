@@ -65,21 +65,21 @@ function statusLabel(event: LoginEvent): string {
             v-for="event in props.events"
             :key="event.id"
           >
-            <td class="font-mono text-xs">{{ formatDateTime(event.created_at) }}</td>
+            <td class="text-helper font-mono">{{ formatDateTime(event.created_at) }}</td>
             <td>
               <UiDenseStatusPill
                 :label="statusLabel(event)"
                 :tone="event.status === 'success' ? 'success' : 'error'"
               />
             </td>
-            <td class="font-mono text-xs">{{ event.ip_address ?? "—" }}</td>
+            <td class="text-helper font-mono">{{ event.ip_address ?? "—" }}</td>
             <td
-              class="truncate text-xs"
+              class="truncate text-helper"
               :title="event.user_agent ?? ''"
             >
               {{ event.user_agent ?? "—" }}
             </td>
-            <td class="font-mono text-xs">
+            <td class="text-helper font-mono">
               {{ event.failure_code ?? "—" }}
             </td>
           </tr>
@@ -94,7 +94,15 @@ function statusLabel(event: LoginEvent): string {
   border: var(--huleedu-border-width) solid var(--huleedu-panel-border);
   border-radius: var(--huleedu-panel-radius);
   background-color: var(--huleedu-panel);
-  padding: var(--huleedu-space-4);
+  padding: var(--huleedu-panel-inset-phone);
+}
+
+@media (width >= 48rem) {
+  .panel { padding: var(--huleedu-panel-inset-tablet); }
+}
+
+@media (width >= 64rem) {
+  .panel { padding: var(--huleedu-panel-inset-desktop); }
 }
 
 .panel-header {
@@ -106,20 +114,24 @@ function statusLabel(event: LoginEvent): string {
 
 .panel-title {
   font-family: var(--huleedu-font-sans);
-  font-size: var(--huleedu-text-lg);
+  font-size: var(--huleedu-type-section-title-size);
+  font-weight: var(--huleedu-type-section-title-weight);
+  line-height: var(--huleedu-type-title-leading);
   color: var(--huleedu-navy);
   margin: 0;
 }
 
 .panel-subtitle {
-  font-size: var(--huleedu-text-xs);
+  font-size: var(--huleedu-type-helper-size);
+  font-weight: var(--huleedu-type-helper-weight);
   text-transform: uppercase;
   letter-spacing: var(--huleedu-tracking-label);
   color: var(--huleedu-navy-60);
 }
 
 .panel-state {
-  font-size: var(--huleedu-text-sm);
+  font-size: var(--huleedu-type-supporting-size);
+  font-weight: var(--huleedu-type-supporting-weight);
   color: var(--huleedu-navy-70);
 }
 
@@ -130,7 +142,8 @@ function statusLabel(event: LoginEvent): string {
 .panel-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--huleedu-text-sm);
+  font-size: var(--huleedu-type-supporting-size);
+  font-weight: var(--huleedu-type-supporting-weight);
 }
 
 .panel-table th,
@@ -142,9 +155,11 @@ function statusLabel(event: LoginEvent): string {
 }
 
 .panel-table th {
-  text-transform: uppercase;
-  letter-spacing: var(--huleedu-tracking-label);
-  font-size: var(--huleedu-text-xs);
+  text-transform: var(--huleedu-type-caps-label-transform);
+  font-size: var(--huleedu-type-caps-label-size);
+  font-weight: var(--huleedu-type-caps-label-weight);
+  line-height: var(--huleedu-type-caps-label-leading);
+  letter-spacing: var(--huleedu-type-caps-label-tracking);
   color: var(--huleedu-navy-60);
 }
 

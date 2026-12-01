@@ -41,10 +41,10 @@ function updateField(name: string, value: ToolInputFormValue): void {
 </script>
 
 <template>
-  <div :class="[isCompact ? 'space-y-3' : 'space-y-4']">
+  <div class="space-y-field-gap">
     <div
       v-if="fields.length === 0"
-      :class="[isCompact ? 'text-[11px] text-navy/60' : 'text-sm text-navy/60']"
+      class="text-supporting text-navy/60"
     >
       Inga indata krävs.
     </div>
@@ -59,8 +59,8 @@ function updateField(name: string, value: ToolInputFormValue): void {
         :for="`${idBase}-input-${field.name}`"
         :class="[
           isCompact
-            ? 'text-[10px] font-semibold uppercase tracking-wide text-navy/60'
-            : 'text-xs font-semibold uppercase tracking-wide text-navy/70',
+            ? 'text-field-label uppercase text-navy/60'
+            : 'text-field-label uppercase text-navy/70',
         ]"
       >
         {{ field.label }}
@@ -76,8 +76,8 @@ function updateField(name: string, value: ToolInputFormValue): void {
         :class="[
           'w-full bg-panel text-navy',
           isCompact
-            ? 'border border-navy/30 px-2.5 py-1.5 text-[11px] shadow-none leading-snug'
-            : 'border border-navy px-3 py-2 text-sm',
+            ? 'border border-navy/30 px-2.5 py-1.5 shadow-none text-control-value'
+            : 'border border-navy px-3 py-2 text-control-value',
         ]"
         @input="updateField(field.name, ($event.target as HTMLTextAreaElement).value)"
       />
@@ -91,8 +91,8 @@ function updateField(name: string, value: ToolInputFormValue): void {
         :class="[
           'w-full bg-panel text-navy',
           isCompact
-            ? 'h-[28px] border border-navy/30 px-2.5 text-[11px] shadow-none leading-none'
-            : 'border border-navy px-3 py-2 text-sm',
+            ? 'h-[28px] border border-navy/30 px-2.5 shadow-none text-control-value'
+            : 'border border-navy px-3 py-2 text-control-value',
         ]"
         @change="updateField(field.name, ($event.target as HTMLSelectElement).value)"
       >
@@ -113,8 +113,8 @@ function updateField(name: string, value: ToolInputFormValue): void {
         :class="[
           'flex items-center gap-2 bg-panel text-navy',
           isCompact
-            ? 'border border-navy/30 px-2.5 py-1.5 text-[11px] shadow-none'
-            : 'border border-navy px-3 py-2 text-sm',
+            ? 'border border-navy/30 px-2.5 py-1.5 shadow-none text-field-label'
+            : 'border border-navy px-3 py-2 text-field-label',
         ]"
       >
         <input
@@ -129,8 +129,8 @@ function updateField(name: string, value: ToolInputFormValue): void {
         <span
           :class="[
             isCompact
-              ? 'text-[10px] font-semibold uppercase tracking-wide text-navy/60'
-              : 'text-xs font-semibold uppercase tracking-wide text-navy/70',
+              ? 'text-field-label uppercase text-navy/60'
+              : 'text-field-label uppercase text-navy/70',
           ]"
         >
           {{ field.label }}
@@ -148,8 +148,8 @@ function updateField(name: string, value: ToolInputFormValue): void {
         :class="[
           'w-full bg-panel text-navy',
           isCompact
-            ? 'h-[28px] border border-navy/30 px-2.5 text-[11px] shadow-none leading-none'
-            : 'border border-navy px-3 py-2 text-sm',
+            ? 'h-[28px] border border-navy/30 px-2.5 shadow-none text-control-value'
+            : 'border border-navy px-3 py-2 text-control-value',
         ]"
         @input="updateField(field.name, ($event.target as HTMLInputElement).value)"
       >
@@ -157,7 +157,7 @@ function updateField(name: string, value: ToolInputFormValue): void {
       <p
         v-if="errors[field.name]"
         :id="`${idBase}-input-${field.name}-error`"
-        class="text-xs font-semibold text-critical"
+        class="text-helper text-critical"
       >
         {{ errors[field.name] }}
       </p>

@@ -74,7 +74,7 @@ const chatColumnWidth = computed(() => {
             />
           </div>
 
-          <div class="min-w-0 md:col-start-1 md:row-start-2 md:-mt-0.5">
+          <div class="min-w-0 md:col-start-1 md:row-start-2">
             <ScriptEditorHeaderPanel
               section="summary"
               :metadata-title="props.metadataTitle"
@@ -126,7 +126,7 @@ const chatColumnWidth = computed(() => {
           </div>
 
           <div class="flex items-start justify-start md:justify-end md:col-start-2 md:row-start-1">
-            <span class="text-[10px] font-semibold uppercase tracking-wide text-navy/60 md:text-right">
+            <span class="text-caps-label-dense uppercase text-navy/60 md:text-right">
               {{ props.statusLine }}
             </span>
           </div>
@@ -190,7 +190,7 @@ const chatColumnWidth = computed(() => {
                 />
                 <div
                   v-else
-                  class="flex-1 min-h-0 panel-inset p-4 text-sm text-navy/70 flex items-center justify-center"
+                  class="flex-1 min-h-0 panel-inset p-4 text-nested-title text-navy/70 flex items-center justify-center"
                   data-editor-empty="diff"
                 >
                   Ingen diff att visa.
@@ -317,7 +317,7 @@ const chatColumnWidth = computed(() => {
       >
         <section class="panel-inset">
           <div class="border-b border-navy/20 px-3 py-2 flex items-center justify-between gap-3">
-            <span class="text-[10px] font-semibold uppercase tracking-wide text-navy/60">
+            <span class="text-caps-label-dense uppercase text-navy/60">
               Indata & inst&auml;llningar (JSON)
             </span>
             <UiDenseActionButton

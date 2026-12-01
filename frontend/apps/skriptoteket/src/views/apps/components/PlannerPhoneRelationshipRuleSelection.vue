@@ -34,7 +34,7 @@ const emit = defineEmits<{
     @drop="emit('selection-drop', $event)"
   >
     <div class="flex items-center justify-between gap-3">
-      <h3 class="text-sm font-semibold text-navy">
+      <h3 class="text-nested-title text-navy">
         Valda elever ({{ students.length }})
       </h3>
       <button

@@ -71,7 +71,7 @@ watch(
   <div class="space-y-2">
     <div class="relative inline-flex items-center gap-2">
       <label
-        class="text-[10px] font-semibold uppercase tracking-wide text-navy/60"
+        class="uppercase text-navy/60 text-caps-label-dense"
         :for="selectId"
       >
         {{ label }}
@@ -79,17 +79,17 @@ watch(
       <div class="relative group">
         <button
           type="button"
-          class="inline-flex h-3.5 w-3.5 items-center justify-center text-[9px] font-semibold leading-none text-navy/50 hover:text-navy self-center -translate-y-[3px]"
+          class="inline-flex h-3.5 w-3.5 items-center justify-center text-navy/50 hover:text-navy self-center -translate-y-[3px] text-workbench-control"
           aria-label="Visa hjälp"
         >
           ?
         </button>
         <div
           :id="helpId"
-          class="absolute left-0 top-full mt-2 w-[min(260px,calc(100vw-2*var(--huleedu-space-4)))] border border-navy/30 bg-modal shadow-md text-navy px-3 py-2 text-[11px] opacity-0 pointer-events-none transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 z-[var(--huleedu-z-tooltip)]"
+          class="absolute left-0 top-full mt-2 w-[min(260px,calc(100vw-2*var(--huleedu-space-4)))] border border-navy/30 bg-modal shadow-md text-navy px-3 py-2 opacity-0 pointer-events-none transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 z-[var(--huleedu-z-tooltip)] text-helper-dense"
           role="tooltip"
         >
-          <span class="text-[11px] text-navy/80">
+          <span class="text-navy/80 text-helper-dense">
             {{ helpText }}
           </span>
         </div>
@@ -100,7 +100,7 @@ watch(
         :id="selectId"
         :value="selectedOption"
         :aria-describedby="helpId"
-        class="w-full sm:w-44 h-[28px] border border-navy/30 bg-panel px-2.5 text-[11px] text-navy shadow-none leading-none"
+        class="w-full sm:w-44 h-[28px] border border-navy/30 bg-panel px-2.5 text-navy shadow-none text-control-value-dense"
         :disabled="disabled"
         @change="handleSelectChange"
       >
@@ -119,7 +119,7 @@ watch(
         :value="customValue"
         type="text"
         :aria-describedby="helpId"
-        class="w-full flex-1 h-[28px] border border-navy/30 bg-panel px-2.5 text-[11px] text-navy shadow-none leading-none"
+        class="w-full flex-1 h-[28px] border border-navy/30 bg-panel px-2.5 text-navy shadow-none text-control-value-dense"
         :placeholder="placeholder"
         :disabled="disabled"
         @input="handleCustomInput"

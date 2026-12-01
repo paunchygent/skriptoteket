@@ -165,10 +165,10 @@ onBeforeUnmount(() => {
       :class="props.compact ? 'planner-room-canvas-compact-toolbar' : ''"
     >
       <div v-if="!props.compact">
-        <h3 class="font-sans text-lg text-navy">
+        <h3 class="font-sans text-section-title text-navy">
           Sittschema
         </h3>
-        <p class="max-w-[40rem] text-sm leading-relaxed text-navy/70">
+        <p class="max-w-[40rem] text-helper text-navy/70">
           Dra elever till en plats eller byt två elevers placering genom att släppa ovanpå en upptagen stol.
         </p>
       </div>
@@ -189,7 +189,7 @@ onBeforeUnmount(() => {
         </UiDenseActionButton>
         <span
           data-test="seating-zoom-percent"
-          class="border border-navy/20 bg-panel px-2 py-1 text-[11px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/60"
+          class="border border-navy/20 bg-panel px-2 py-1 text-workbench-control uppercase text-navy/60"
         >
           {{ scalePercent }}%
         </span>

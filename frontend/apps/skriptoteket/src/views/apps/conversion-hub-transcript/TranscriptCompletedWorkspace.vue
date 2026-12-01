@@ -115,7 +115,7 @@ function handleSpeakerOverlayInput(label: string, event: Event): void {
       >
         <header class="shrink-0 border-b border-navy/15 px-4 py-4">
           <p
-            class="inline-flex min-h-6 items-center gap-2 text-sm font-semibold leading-tight text-success"
+            class="inline-flex min-h-6 items-center gap-2 text-supporting text-success"
             data-test="transcript-save-state"
             aria-live="polite"
           >
@@ -142,7 +142,7 @@ function handleSpeakerOverlayInput(label: string, event: Event): void {
           />
           <h3
             id="transcript-complete-title"
-            class="mt-3 text-xl font-semibold leading-tight text-navy"
+            class="mt-3 text-nested-title text-navy"
           >
             Transkript
           </h3>
@@ -155,21 +155,21 @@ function handleSpeakerOverlayInput(label: string, event: Event): void {
             class="grid grid-cols-[2rem_minmax(0,1fr)] gap-3 px-4 py-4"
           >
             <span
-              class="grid h-7 w-7 place-items-center bg-action text-xs font-black text-canvas"
+              class="grid h-7 w-7 place-items-center bg-action text-workbench-control text-canvas"
               aria-hidden="true"
             >
               {{ speakerInitial(speakerOverlayEntries, segment.speakerLabel) }}
             </span>
             <span class="min-w-0">
               <span class="mb-2 flex flex-wrap items-baseline gap-2">
-                <span class="text-sm font-black leading-tight text-navy">
+                <span class="text-list-item-title text-navy">
                   {{ speakerDisplayName(speakerOverlayEntries, segment.speakerLabel) }}
                 </span>
-                <span class="text-xs font-semibold leading-tight text-navy/55">
+                <span class="text-helper text-navy/55">
                   {{ formatTimestamp(segment.startSeconds) }}
                 </span>
               </span>
-              <span class="block text-[0.95rem] leading-relaxed text-navy">
+              <span class="block text-reading-phone text-navy md:text-reading">
                 {{ segment.text }}
               </span>
             </span>
@@ -178,11 +178,11 @@ function handleSpeakerOverlayInput(label: string, event: Event): void {
       </section>
 
       <aside
-        class="grid min-h-0 min-w-0 content-start gap-5 border-x border-b border-navy/20 bg-panel-muted px-4 py-4 @min-[56rem]:border-l-0 @min-[56rem]:border-t"
+        class="grid min-h-0 min-w-0 content-start gap-5 border-x border-b border-navy/20 bg-panel-muted p-panel-inset-phone md:p-panel-inset-tablet lg:p-panel-inset-desktop @min-[56rem]:border-l-0 @min-[56rem]:border-t"
         data-test="transcript-inspector"
         aria-label="Talare och export"
       >
-        <h3 class="text-lg font-semibold leading-tight text-navy">
+        <h3 class="text-nested-title text-navy">
           Talare och export
         </h3>
 
@@ -198,13 +198,13 @@ function handleSpeakerOverlayInput(label: string, event: Event): void {
               class="grid grid-cols-[2rem_minmax(0,1fr)] items-center gap-2"
             >
               <span
-                class="grid h-7 w-7 place-items-center bg-action text-xs font-black text-canvas"
+                class="grid h-7 w-7 place-items-center bg-action text-workbench-control text-canvas"
                 aria-hidden="true"
               >
                 {{ speakerInitial(speakerOverlayEntries, label) }}
               </span>
               <input
-                class="h-9 min-w-0 border border-navy/25 bg-panel px-3 text-sm font-medium text-navy outline-none transition focus:border-action"
+                class="h-9 min-w-0 border border-navy/25 bg-panel px-3 text-control-value text-navy outline-none transition focus:border-action"
                 type="text"
                 maxlength="120"
                 :aria-label="`Namn för ${label}`"
@@ -217,7 +217,7 @@ function handleSpeakerOverlayInput(label: string, event: Event): void {
           </div>
           <div class="min-w-0">
             <p
-              class="inline-flex min-h-8 min-w-0 items-center gap-2 text-xs font-medium leading-snug text-navy/65"
+              class="inline-flex min-h-8 min-w-0 items-center gap-2 text-helper text-navy/65"
               data-test="transcript-speaker-overlay-state"
               aria-live="polite"
             >

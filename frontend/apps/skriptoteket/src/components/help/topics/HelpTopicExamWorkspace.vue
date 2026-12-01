@@ -18,7 +18,7 @@ const keys: [string, string][] = [
     title="Provredigering"
     @back="showIndex"
   >
-    <ul class="list-disc pl-5 space-y-2 text-sm text-navy">
+    <ul class="list-disc pl-5 space-y-2 text-supporting text-navy">
       <li>Öppna importerar ett prov från Word (.docx), PDF (.pdf), DigiExam (.dxe) eller QTI (.zip) och öppnar sparade prov.</li>
       <li>
         Ändringar sparas automatiskt som utkast, och Ångra och Gör om går igenom dem. Spara skriver
@@ -30,18 +30,18 @@ const keys: [string, string][] = [
         som stoppar exporten listas först.
       </li>
     </ul>
-    <h4 class="text-sm font-semibold text-navy">
+    <h4 class="text-nested-title text-navy">
       Kortkommandon
     </h4>
     <dl
-      class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm text-navy"
+      class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-supporting text-navy"
       data-test="help-exam-workspace-keys"
     >
       <template
         v-for="[key, action] in keys"
         :key="action"
       >
-        <dt class="justify-self-start rounded border border-navy/15 bg-canvas px-1.5 font-mono text-xs leading-6">
+        <dt class="justify-self-start rounded-md border border-navy/15 bg-canvas px-1.5 font-mono text-helper">
           {{ key }}
         </dt>
         <dd>{{ action }}</dd>

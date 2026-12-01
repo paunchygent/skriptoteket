@@ -99,7 +99,7 @@ function handleCardKeydown(event: KeyboardEvent): void {
       v-if="isCompact"
       class="grid h-full grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_auto_1fr_auto] gap-x-3 gap-y-2"
     >
-      <h3 class="min-w-0 text-sm font-semibold text-navy catalog-title clamp-2 compact-title col-start-1 row-start-1">
+      <h3 class="min-w-0 text-navy catalog-title clamp-2 compact-title col-start-1 row-start-1 text-list-item-title">
         {{ item.title }}
       </h3>
       <div
@@ -116,7 +116,7 @@ function handleCardKeydown(event: KeyboardEvent): void {
       <div class="col-start-1 row-start-2 min-h-5">
         <span
           v-if="isCuratedApp"
-          class="inline-flex items-center self-start h-5 px-2 py-0 text-[10px] uppercase tracking-wide border border-navy/60 bg-canvas text-navy leading-none sm:text-xs"
+          class="inline-flex items-center self-start h-5 px-2 py-0 uppercase border border-navy/60 bg-canvas text-navy text-workbench-control"
         >
           Kurerad app
         </span>
@@ -129,7 +129,7 @@ function handleCardKeydown(event: KeyboardEvent): void {
         :class="[
           'inline-flex items-center justify-center justify-self-end self-start -mt-1 col-start-2 row-start-1',
           'focus-visible:outline focus-visible:outline-2',
-          'focus-visible:outline-action/40 focus-visible:outline-offset-2',
+          'focus-visible:outline-action/40 focus-visible:outline-offset-[var(--huleedu-space-1)]',
           'transition-colors disabled:opacity-50 disabled:cursor-not-allowed',
           item.is_favorite ? 'text-terracotta' : 'text-terracotta/70 hover:text-terracotta',
           'h-6 w-6',
@@ -146,7 +146,7 @@ function handleCardKeydown(event: KeyboardEvent): void {
       <p
         v-if="item.summary"
         :class="[
-          'min-w-0 text-xs text-navy/60 break-words clamp-4 compact-summary row-start-3',
+          'min-w-0 text-navy/60 break-words clamp-4 compact-summary row-start-3 text-supporting',
           compactCardSymbolUrl ? 'col-start-1 pr-2' : 'col-span-2',
         ]"
       >
@@ -175,7 +175,7 @@ function handleCardKeydown(event: KeyboardEvent): void {
         :class="[
           'absolute top-0 inline-flex items-center justify-center',
           'focus-visible:outline focus-visible:outline-2',
-          'focus-visible:outline-action/40 focus-visible:outline-offset-2',
+          'focus-visible:outline-action/40 focus-visible:outline-offset-[var(--huleedu-space-1)]',
           'transition-colors disabled:opacity-50 disabled:cursor-not-allowed',
           item.is_favorite ? 'text-terracotta' : 'text-terracotta/70 hover:text-terracotta',
           'right-3 h-6 w-6 sm:right-4 sm:h-7 sm:w-7',
@@ -189,16 +189,16 @@ function handleCardKeydown(event: KeyboardEvent): void {
           :fill="item.is_favorite ? 'currentColor' : 'none'"
         />
       </button>
-      <div :class="['min-w-0', isList ? 'space-y-0.5 lg:max-w-[40rem]' : 'space-y-1 pr-12 sm:pr-14']">
+      <div :class="['min-w-0', isList ? 'space-y-0.5 lg:max-w-[40rem]' : 'space-y-1 pr-12 sm:pr-16']">
         <div class="flex flex-wrap items-center gap-2">
-          <h3 :class="['font-semibold text-navy catalog-title', isList ? 'text-sm' : 'text-base']">
+          <h3 :class="['text-navy catalog-title text-list-item-title']">
             {{ item.title }}
           </h3>
           <span
             v-if="isCuratedApp"
             :class="[
-              'inline-flex items-center self-center px-2 py-0 uppercase tracking-wide border border-navy/60 bg-canvas text-navy leading-none',
-              isList ? 'h-4 text-[9px]' : 'h-5 text-[10px] sm:text-xs',
+              'inline-flex items-center self-center px-2 py-0 uppercase border border-navy/60 bg-canvas text-navy text-workbench-control',
+              isList ? 'h-4 text-workbench-control' : 'h-5 text-workbench-control',
             ]"
           >
             Kurerad app
@@ -206,7 +206,7 @@ function handleCardKeydown(event: KeyboardEvent): void {
         </div>
         <p
           v-if="item.summary"
-          :class="['text-navy/60 break-words', isList ? 'text-xs line-clamp-1' : 'text-sm']"
+          :class="['text-navy/60 break-words text-supporting', isList ? 'line-clamp-1' : '']"
         >
           {{ item.summary }}
         </p>
@@ -215,7 +215,7 @@ function handleCardKeydown(event: KeyboardEvent): void {
       <div
         :class="[
           'flex shrink-0 items-center gap-3',
-          isList ? '' : 'flex-col gap-2 items-end sm:self-stretch sm:justify-end pt-6 sm:pt-7',
+          isList ? '' : 'flex-col gap-2 items-end sm:self-stretch sm:justify-end pt-6 sm:pt-8',
         ]"
       >
         <button
@@ -227,7 +227,7 @@ function handleCardKeydown(event: KeyboardEvent): void {
           :class="[
             'inline-flex items-center justify-center h-5 w-5',
             'focus-visible:outline focus-visible:outline-2',
-            'focus-visible:outline-action/40 focus-visible:outline-offset-2',
+            'focus-visible:outline-action/40 focus-visible:outline-offset-[var(--huleedu-space-1)]',
             'transition-colors disabled:opacity-50 disabled:cursor-not-allowed',
             item.is_favorite ? 'text-terracotta' : 'text-terracotta/70 hover:text-terracotta',
           ]"
@@ -281,8 +281,8 @@ function handleCardKeydown(event: KeyboardEvent): void {
 }
 
 .catalog-card-interactive:focus-visible {
-  outline: 2px solid var(--huleedu-action-40);
-  outline-offset: 2px;
+  outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40);
+  outline-offset: var(--huleedu-space-1);
 }
 
 @media (hover: hover) and (pointer: fine) {

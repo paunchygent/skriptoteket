@@ -35,32 +35,39 @@ export interface ThemePreferenceStore {
   store: (choice: ThemeChoice) => void;
 }
 
+type SelectorLanguage = "sv" | "en";
+
 type ThemeOption = {
   value: ThemeChoice;
-  label: string;
+  label: Record<SelectorLanguage, string>;
   glyph: UiGlyphMeaning;
   swatchClass?: string;
 };
 
-const props = defineProps<{
+interface Props {
   themePreference: ThemePreferenceStore;
-}>();
+  language?: SelectorLanguage;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  language: "sv",
+});
 
 const THEME_OPTIONS: readonly ThemeOption[] = [
-  { value: "light", label: "Ljust", glyph: "theme-light" },
+  { value: "light", label: { sv: "Ljust", en: "Light" }, glyph: "theme-light" },
   {
     value: "midnight",
-    label: "Midnatt",
+    label: { sv: "Midnatt", en: "Midnight" },
     glyph: "theme-dark",
     swatchClass: "bg-[var(--huleedu-theme-swatch-midnight)]",
   },
   {
     value: "dark",
-    label: "Bläck",
+    label: { sv: "Bläck", en: "Ink" },
     glyph: "theme-dark",
     swatchClass: "bg-[var(--huleedu-theme-swatch-dark)]",
   },
-  { value: "system", label: "Följ enheten", glyph: "theme-system" },
+  { value: "system", label: { sv: "Följ enheten", en: "Follow device" }, glyph: "theme-system" },
 ];
 
 const MENU_ITEM_SELECTOR = '[role="menuitemradio"]';
@@ -86,9 +93,10 @@ watch(
 );
 
 const currentLabel = computed(
-  () => THEME_OPTIONS.find((option) => option.value === currentChoice.value)?.label ?? "",
+  () => THEME_OPTIONS.find((option) => option.value === currentChoice.value)?.label[props.language] ?? "",
 );
-const buttonLabel = computed(() => `Färgtema: ${currentLabel.value}`);
+const menuLabel = computed(() => (props.language === "en" ? "Color theme" : "Färgtema"));
+const buttonLabel = computed(() => `${menuLabel.value}: ${currentLabel.value}`);
 const buttonGlyph = computed<UiGlyphMeaning>(() => {
   if (currentChoice.value === "light") {
     return "theme-light";
@@ -261,7 +269,7 @@ onBeforeUnmount(() => {
       ref="menuRef"
       :class="MENU_PANEL_CLASS"
       role="menu"
-      aria-label="Färgtema"
+      :aria-label="menuLabel"
       @keydown="onMenuKeydown"
     >
       <button
@@ -283,7 +291,7 @@ onBeforeUnmount(() => {
             aria-hidden="true"
           ></span>
         </span>
-        <span class="whitespace-nowrap">{{ option.label }}</span>
+        <span class="whitespace-nowrap">{{ option.label[props.language] }}</span>
         <span
           class="huleedu-theme-selector-glyph inline-flex w-[var(--huleedu-workbench-icon-size)] items-center justify-center text-action"
         >

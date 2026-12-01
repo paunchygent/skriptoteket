@@ -87,7 +87,7 @@ function toggleCategory(value: string): void {
     >
       <span
         id="metadata-drawer-title"
-        class="text-[10px] font-semibold uppercase tracking-wide text-navy/60"
+        class="text-caps-label-dense uppercase text-navy/60"
       >
         Verktygsinfo
       </span>
@@ -105,11 +105,11 @@ function toggleCategory(value: string): void {
       <div>
         <h2
           id="metadata-drawer-title"
-          class="text-lg font-semibold text-navy"
+          class="text-section-title text-navy"
         >
           Redigera metadata
         </h2>
-        <p class="text-sm text-navy/70">
+        <p class="text-supporting text-navy/70">
           Uppdatera titel, sammanfattning och kategorisering.
         </p>
       </div>
@@ -135,13 +135,13 @@ function toggleCategory(value: string): void {
       <!-- Title and Summary -->
       <div class="space-y-3">
         <div class="space-y-1">
-          <label class="block text-[10px] font-semibold uppercase tracking-wide text-navy/60">
+          <label class="block text-caps-label-dense uppercase text-navy/60">
             Titel
           </label>
           <input
             :value="metadataTitle"
             type="text"
-            class="w-full h-[28px] border border-navy/30 bg-panel px-2.5 text-[11px] text-navy shadow-none"
+            class="w-full h-[28px] border border-navy/30 bg-panel px-2.5 text-control-value-dense text-navy shadow-none"
             placeholder="Verktygets titel"
             :disabled="isSaving"
             @input="emit('update:metadataTitle', ($event.target as HTMLInputElement).value)"
@@ -150,7 +150,7 @@ function toggleCategory(value: string): void {
 
         <div class="space-y-2">
           <div class="flex items-center justify-between gap-3">
-            <label class="block text-[10px] font-semibold uppercase tracking-wide text-navy/60">
+            <label class="block text-caps-label-dense uppercase text-navy/60">
               URL-namn
             </label>
             <UiDenseActionButton
@@ -163,13 +163,13 @@ function toggleCategory(value: string): void {
           <input
             :value="metadataSlug"
             type="text"
-            class="w-full h-[28px] border border-navy/30 bg-panel px-2.5 text-[11px] font-mono text-navy shadow-none"
+            class="w-full h-[28px] border border-navy/30 bg-panel px-2.5 text-control-value-dense font-mono text-navy shadow-none"
             placeholder="t.ex. mattest"
             :disabled="isSaving || !canEditSlug"
             @input="emit('update:metadataSlug', ($event.target as HTMLInputElement).value)"
           >
 
-          <p class="text-[11px] text-navy/60">
+          <p class="text-helper-dense text-navy/60">
             Anv&auml;nds i l&auml;nken <span class="font-mono">/tools/&lt;url-namn&gt;/run</span>.
             <span v-if="!canEditSlug">URL-namn &auml;r l&aring;st efter publicering.</span>
           </p>
@@ -183,13 +183,13 @@ function toggleCategory(value: string): void {
         </div>
 
         <div class="space-y-1">
-          <label class="block text-[10px] font-semibold uppercase tracking-wide text-navy/60">
+          <label class="block text-caps-label-dense uppercase text-navy/60">
             Sammanfattning
           </label>
           <textarea
             :value="metadataSummary"
             rows="3"
-            class="w-full border border-navy/30 bg-panel px-2.5 py-1.5 text-[11px] text-navy shadow-none leading-snug"
+            class="w-full border border-navy/30 bg-panel px-2.5 py-1.5 text-control-value-dense text-navy shadow-none"
             placeholder="Kort beskrivning av verktyget"
             :disabled="isSaving"
             @input="emit('update:metadataSummary', ($event.target as HTMLTextAreaElement).value)"
@@ -200,10 +200,10 @@ function toggleCategory(value: string): void {
       <!-- Taxonomy section -->
       <div class="border-t border-navy/20 pt-3 space-y-3">
         <div class="flex items-center justify-between">
-          <span class="text-[10px] font-semibold uppercase tracking-wide text-navy/60">S&ouml;kord</span>
+          <span class="text-caps-label-dense uppercase text-navy/60">S&ouml;kord</span>
           <span
             v-if="isLoading"
-            class="text-[10px] text-navy/60"
+            class="text-helper-dense text-navy/60"
           >
             Laddar...
           </span>
@@ -223,14 +223,14 @@ function toggleCategory(value: string): void {
         >
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-[10px] font-semibold uppercase tracking-wide text-navy/60">Yrken</span>
-              <span class="text-[10px] text-navy/60">Välj minst ett</span>
+              <span class="text-caps-label-dense uppercase text-navy/60">Yrken</span>
+              <span class="text-helper-dense text-navy/60">Välj minst ett</span>
             </div>
             <div class="grid gap-1.5">
               <label
                 v-for="profession in professions"
                 :key="profession.id"
-                class="flex items-center gap-2 border border-navy/30 bg-panel px-2.5 py-1.5 shadow-none text-[11px] text-navy hover:bg-canvas/40"
+                class="flex items-center gap-2 border border-navy/30 bg-panel px-2.5 py-1.5 shadow-none text-helper-dense text-navy hover:bg-canvas/40"
               >
                 <input
                   :value="profession.id"
@@ -247,14 +247,14 @@ function toggleCategory(value: string): void {
 
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-[10px] font-semibold uppercase tracking-wide text-navy/60">Kategorier</span>
-              <span class="text-[10px] text-navy/60">Välj minst en</span>
+              <span class="text-caps-label-dense uppercase text-navy/60">Kategorier</span>
+              <span class="text-helper-dense text-navy/60">Välj minst en</span>
             </div>
             <div class="grid gap-1.5">
               <label
                 v-for="category in categories"
                 :key="category.id"
-                class="flex items-center gap-2 border border-navy/30 bg-panel px-2.5 py-1.5 shadow-none text-[11px] text-navy hover:bg-canvas/40"
+                class="flex items-center gap-2 border border-navy/30 bg-panel px-2.5 py-1.5 shadow-none text-helper-dense text-navy hover:bg-canvas/40"
               >
                 <input
                   :value="category.id"

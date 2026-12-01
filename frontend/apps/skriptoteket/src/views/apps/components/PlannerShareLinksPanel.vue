@@ -163,7 +163,7 @@ onUnmounted(() => {
 
     <section
       v-if="isOpen"
-      class="fixed inset-x-0 bottom-0 z-[40] flex max-h-[85vh] flex-col overflow-hidden rounded-t-xl border-t border-navy/20 bg-modal shadow-md pb-[env(safe-area-inset-bottom)] md:absolute md:inset-x-auto md:bottom-auto md:right-0 md:top-[calc(100%+0.375rem)] md:z-[50] md:max-h-[min(70vh,34rem)] md:w-[32rem] md:rounded-none md:border md:border-navy md:pb-0 md:shadow-md"
+      class="fixed inset-x-0 bottom-0 z-[40] flex max-h-[85vh] flex-col overflow-hidden rounded-t-panel border-t border-navy/20 bg-modal shadow-md pb-[env(safe-area-inset-bottom)] md:absolute md:inset-x-auto md:bottom-auto md:right-0 md:top-[calc(100%+0.375rem)] md:z-[50] md:max-h-[min(70vh,34rem)] md:w-[32rem] md:rounded-none md:border md:border-navy md:pb-0 md:shadow-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby="planner-share-links-title"
@@ -176,15 +176,15 @@ onUnmounted(() => {
         <span class="h-1 w-9 rounded-full bg-navy/20" />
       </div>
 
-      <header class="flex items-start justify-between gap-3 border-b border-navy/15 px-3.5 pb-3 pt-2 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:px-4 md:pt-3.5">
+      <header class="flex items-start justify-between gap-3 border-b border-navy/15 px-4 pb-3 pt-2 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:px-4 md:pt-4">
         <div>
           <h2
             id="planner-share-links-title"
-            class="text-sm font-semibold leading-tight text-navy"
+            class="text-section-title text-navy"
           >
             Delade länkar
           </h2>
-          <p class="mt-1 text-[11px] leading-snug text-navy/60">
+          <p class="mt-1 text-helper-dense text-navy/60">
             Aktiva länkar visas här. Återkallade länkar tas bort från listan.
           </p>
         </div>
@@ -223,7 +223,7 @@ onUnmounted(() => {
         </UiDenseIconButton>
       </header>
 
-      <div class="border-b border-navy/10 px-3.5 py-2 md:hidden">
+      <div class="border-b border-navy/10 px-4 py-2 md:hidden">
         <button
           type="button"
           class="btn-primary w-full"
@@ -253,14 +253,14 @@ onUnmounted(() => {
       >
         <p
           v-if="statusLabel"
-          class="border-b border-navy/10 px-3.5 py-2 text-[11px] font-semibold text-navy/65"
+          class="border-b border-navy/10 px-4 py-2 text-helper-dense text-navy/65"
           data-test="planner-share-status"
         >
           {{ statusLabel }}
         </p>
         <p
           v-if="errorMessage"
-          class="border-b border-critical/20 bg-critical/5 px-3.5 py-2 text-[11px] font-semibold text-critical"
+          class="border-b border-critical/20 bg-critical/5 px-4 py-2 text-helper-dense text-critical"
           data-test="planner-share-error"
         >
           {{ errorMessage }}
@@ -268,13 +268,13 @@ onUnmounted(() => {
 
         <p
           v-if="loading && activeShareCount === 0"
-          class="px-3.5 py-4 text-sm font-semibold text-navy/65"
+          class="px-4 py-4 text-supporting text-navy/65"
         >
           Hämtar länkar…
         </p>
         <p
           v-else-if="activeShareCount === 0"
-          class="px-3.5 py-4 text-sm text-navy/65"
+          class="px-4 py-4 text-supporting text-navy/65"
           data-test="planner-share-links-empty"
         >
           Inga aktiva delade länkar för det här utkastet.
@@ -287,21 +287,21 @@ onUnmounted(() => {
           <li
             v-for="share in activeShares"
             :key="share.id"
-            class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-3.5 py-3"
+            class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3"
             :data-test="`planner-share-link-${share.id}`"
           >
             <div class="min-w-0">
-              <p class="truncate text-sm font-semibold leading-tight text-navy">
+              <p class="truncate text-list-item-title text-navy">
                 {{ share.title }}
               </p>
-              <p class="mt-0.5 truncate font-mono text-[10px] text-navy/50">
+              <p class="mt-0.5 truncate font-mono text-helper-dense text-navy/50">
                 {{ formatActiveMeta(share) }}
               </p>
             </div>
             <div class="flex min-w-max items-center justify-end gap-1.5">
               <button
                 type="button"
-                class="inline-flex h-8 w-8 items-center justify-center rounded-[4px] border border-navy/20 bg-canvas/40 text-navy transition-colors hover:border-action/45 hover:bg-action/5 disabled:cursor-not-allowed disabled:opacity-40 md:h-[26px] md:w-auto md:gap-1 md:px-2 md:text-[10px] md:font-semibold md:uppercase md:tracking-[var(--huleedu-tracking-label)]"
+                class="inline-flex h-8 w-8 items-center justify-center rounded-workbench-control border border-navy/20 bg-canvas/40 text-navy text-caps-label-dense uppercase transition-colors hover:border-action/45 hover:bg-action/5 disabled:cursor-not-allowed disabled:opacity-40 md:h-[26px] md:w-auto md:gap-1 md:px-2 md:uppercase"
                 :disabled="!share.public_url"
                 :data-test="`planner-share-copy-${share.id}`"
                 title="Kopiera länk till urklipp"
@@ -317,7 +317,7 @@ onUnmounted(() => {
               <button
                 v-if="showRevokeAction"
                 type="button"
-                class="inline-flex h-8 w-8 items-center justify-center rounded-[4px] border border-transparent bg-transparent text-critical md:border-critical/30 md:bg-canvas/40 transition-colors hover:bg-critical/5 disabled:cursor-not-allowed disabled:opacity-40 md:h-[26px] md:w-auto md:gap-1 md:px-2 md:text-[10px] md:font-semibold md:uppercase md:tracking-[var(--huleedu-tracking-label)]"
+                class="inline-flex h-8 w-8 items-center justify-center rounded-workbench-control border border-transparent bg-transparent text-critical text-caps-label-dense uppercase md:border-critical/30 md:bg-canvas/40 transition-colors hover:bg-critical/5 disabled:cursor-not-allowed disabled:opacity-40 md:h-[26px] md:w-auto md:gap-1 md:px-2 md:uppercase"
                 :disabled="revokingShareId === share.id"
                 :data-test="`planner-share-revoke-${share.id}`"
                 title="Återkalla länken"

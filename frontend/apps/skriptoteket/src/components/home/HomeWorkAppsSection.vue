@@ -67,17 +67,17 @@ defineProps<{
 
         <div class="home-work-app__body">
           <div class="space-y-2">
-            <h3 class="text-xl font-semibold text-navy">
+            <h3 class="text-navy text-nested-title">
               {{ app.title }}
             </h3>
-            <p class="text-sm leading-6 text-navy/70">
+            <p class="text-navy/70 text-supporting">
               {{ app.description }}
             </p>
           </div>
 
           <p
             v-if="availabilityLabel(app.availability)"
-            class="text-xs font-semibold"
+            class="text-helper"
             :class="isUnavailable(app.availability) ? 'text-navy/55' : 'text-action'"
           >
             {{ availabilityLabel(app.availability) }}
@@ -104,8 +104,8 @@ defineProps<{
 .home-work-app__body {
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
-  gap: 1rem;
-  padding: 1rem;
+  gap: var(--huleedu-space-4);
+  padding: var(--huleedu-space-4);
 }
 
 .home-work-app__graphic {
@@ -113,7 +113,7 @@ defineProps<{
   display: grid;
   place-items: center;
   overflow: hidden;
-  border-bottom: 1px solid color-mix(in srgb, var(--color-navy) 18%, transparent);
+  border-bottom: var(--huleedu-border-width) solid color-mix(in srgb, var(--color-navy) 18%, transparent);
   background: color-mix(in srgb, var(--color-canvas) 88%, var(--color-panel));
 }
 

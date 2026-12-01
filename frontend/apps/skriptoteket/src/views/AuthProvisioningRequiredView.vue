@@ -16,13 +16,13 @@
 <template>
   <div class="flex min-h-[60vh] items-center justify-center px-4 py-10">
     <section class="w-full max-w-lg space-y-5 text-center">
-      <p class="text-xs font-semibold tracking-[var(--huleedu-tracking-label)] text-navy/60 uppercase">
+      <p class="text-caps-label uppercase text-navy/60">
         Skriptoteket
       </p>
       <h1 class="page-title">
         Åtkomsten behöver aktiveras
       </h1>
-      <p class="text-sm leading-6 text-navy/70">
+      <p class="text-supporting text-navy/70">
         Du är inloggad, men ditt Skriptoteket-konto är ännu inte aktiverat.
         Kontakta administratören för Skriptoteket så hjälper vi dig vidare.
       </p>

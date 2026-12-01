@@ -196,7 +196,7 @@ onBeforeUnmount(() => {
           <header class="flex items-center justify-between gap-3 border-b border-navy/20 px-5 py-3">
             <h2
               :id="titleId"
-              class="min-w-0 truncate text-lg font-semibold text-navy"
+              class="min-w-0 truncate text-section-title text-navy"
               :title="currentClip.title"
               data-test="tutorial-clip-dialog-title"
             >
@@ -278,14 +278,14 @@ onBeforeUnmount(() => {
                 @click="selectClip(clip.id)"
               >
                 <span class="min-w-0 truncate">{{ clip.title }}</span>
-                <span class="shrink-0 font-mono text-xs text-navy/60">
+                <span class="shrink-0 font-mono text-helper text-navy/60">
                   {{ formatClipDuration(clip.duration_seconds) }}
                 </span>
               </button>
             </li>
           </ul>
 
-          <p class="px-5 py-3 text-sm text-navy/60">
+          <p class="px-5 py-3 text-helper text-navy/60">
             {{ TUTORIAL_COPY.findAgain }}
           </p>
         </section>
@@ -321,8 +321,8 @@ onBeforeUnmount(() => {
   width: 5rem;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--huleedu-navy);
-  border-radius: 9999px;
+  border: var(--huleedu-border-width) solid var(--huleedu-navy);
+  border-radius: var(--huleedu-radius-full);
   background: var(--huleedu-canvas);
   transition: background-color var(--huleedu-duration-fast) var(--huleedu-ease-default),
     color var(--huleedu-duration-fast) var(--huleedu-ease-default);
@@ -334,23 +334,27 @@ onBeforeUnmount(() => {
   min-height: 2.75rem;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.5rem 1.25rem;
+  gap: var(--huleedu-space-3);
+  padding: var(--huleedu-space-2) var(--huleedu-space-5);
   text-align: left;
-  font-size: var(--huleedu-text-sm);
+  font-size: var(--huleedu-type-list-item-title-size);
+  font-weight: var(--huleedu-type-list-item-title-weight);
+  line-height: var(--huleedu-type-list-item-title-leading);
   color: var(--huleedu-navy);
   transition: background-color var(--huleedu-duration-fast) var(--huleedu-ease-default);
 }
 
 .tutorial-clip-list-item[aria-current="true"] {
-  font-weight: var(--huleedu-font-semibold);
+  font-size: var(--huleedu-type-list-item-title-size);
+  font-weight: var(--huleedu-type-list-item-title-weight);
+  line-height: var(--huleedu-type-list-item-title-leading);
   background: var(--huleedu-canvas);
 }
 
 .tutorial-clip-play:focus-visible .tutorial-clip-play-disc,
 .tutorial-clip-list-item:focus-visible {
-  outline: 2px solid var(--huleedu-action-40);
-  outline-offset: 2px;
+  outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40);
+  outline-offset: var(--huleedu-space-1);
 }
 
 @media (hover: hover) and (pointer: fine) {

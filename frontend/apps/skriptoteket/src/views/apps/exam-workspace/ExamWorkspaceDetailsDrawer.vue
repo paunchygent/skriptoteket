@@ -423,18 +423,18 @@ function cites(entryId: string): string | null {
 <style scoped>
 .sect h3 {
   display: flex; align-items: center; gap: var(--huleedu-space-2); min-height: 28px; margin: 0 0 var(--huleedu-space-2-5);
-  font-size: var(--huleedu-text-sm); font-weight: var(--huleedu-font-semibold);
+  font-size: var(--huleedu-type-field-label-size); font-weight: var(--huleedu-type-field-label-weight);
 }
 .sect__row { display: flex; gap: var(--huleedu-space-2); }
 .sect__row .xw-input { flex: 1; min-width: 0; }
 .coursefoot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--huleedu-space-3); margin-top: var(--huleedu-space-1-5); }
-.checklist { border: 1px solid var(--huleedu-panel-border); border-radius: var(--huleedu-radius-lg); background: var(--huleedu-surface-content); }
+.checklist { border: var(--huleedu-border-width) solid var(--huleedu-panel-border); border-radius: var(--huleedu-panel-radius); background: var(--huleedu-surface-content); }
 .checklist--busy { opacity: 0.5; }
 .cl {
   display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: var(--huleedu-space-3); cursor: pointer;
-  padding: var(--huleedu-space-2-5) var(--huleedu-space-3); border-top: 1px solid var(--huleedu-surface-divider); font-size: var(--huleedu-text-sm);
+  padding: var(--huleedu-space-2-5) var(--huleedu-space-3); border-top: var(--huleedu-border-width) solid var(--huleedu-surface-divider); font-size: var(--huleedu-type-list-item-title-size); font-weight: var(--huleedu-type-list-item-title-weight); line-height: var(--huleedu-type-list-item-title-leading);
 }
 .cl:first-child { border-top: 0; }
-.cl__box { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--huleedu-action); }
-.cl__cites { display: flex; align-items: center; gap: var(--huleedu-space-1-5); margin-top: 2px; font-size: var(--huleedu-text-xs); color: var(--huleedu-navy-60); }
+.cl__box { width: 18px; height: 18px; margin: var(--huleedu-space-0-5) 0 0; accent-color: var(--huleedu-action); }
+.cl__cites { display: flex; align-items: center; gap: var(--huleedu-space-1-5); margin-top: var(--huleedu-space-0-5); font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); color: var(--huleedu-navy-60); }
 </style>

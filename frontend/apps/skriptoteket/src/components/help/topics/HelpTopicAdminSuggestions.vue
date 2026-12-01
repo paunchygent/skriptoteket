@@ -10,7 +10,7 @@ const { showIndex } = useHelp();
     title="Förslag (admin)"
     @back="showIndex"
   >
-    <ul class="list-disc pl-5 space-y-2 text-sm text-navy">
+    <ul class="list-disc pl-5 space-y-2 text-supporting text-navy">
       <li>
         Här hanterar du inkomna förslag. Öppna ett förslag för att läsa det i
         sin helhet och sätta ett beslut.

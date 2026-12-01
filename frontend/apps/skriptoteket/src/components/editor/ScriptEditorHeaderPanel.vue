@@ -36,8 +36,8 @@ const emit = defineEmits<{
         <InlineEditableText
           :model-value="props.metadataTitle"
           tag="h1"
-          display-class="text-base font-semibold text-navy"
-          input-class="text-base font-semibold"
+          display-class="text-navy text-nested-title"
+          input-class="text-nested-title"
           placeholder="Verktygets titel"
           :saving="props.isTitleSaving"
           @update:model-value="emit('update:metadataTitle', $event)"
@@ -50,22 +50,22 @@ const emit = defineEmits<{
       v-if="showSummary"
       class="flex flex-wrap items-center gap-3"
     >
-      <div class="flex-1 min-w-[220px] space-y-1">
+      <div class="flex-1 min-w-[220px] space-y-2">
         <InlineEditableText
           :model-value="props.metadataSummary"
           tag="p"
-          display-class="text-xs text-navy/70"
-          input-class="text-xs"
+          display-class="text-navy/70 text-supporting"
+          input-class="text-supporting"
           placeholder="Kort sammanfattning..."
           :saving="props.isSummarySaving"
           @update:model-value="emit('update:metadataSummary', $event)"
           @commit="emit('commitSummary')"
         />
-        <div class="flex flex-wrap items-center gap-2 text-xs text-navy/70">
-          <span class="text-[10px] font-semibold uppercase tracking-wide text-navy/60">
+        <div class="flex flex-wrap items-baseline gap-2">
+          <span class="text-navy/60 text-helper">
             URL-namn
           </span>
-          <span class="text-xs font-mono text-navy">
+          <span class="text-navy text-helper">
             {{ props.toolSlug }}
           </span>
         </div>

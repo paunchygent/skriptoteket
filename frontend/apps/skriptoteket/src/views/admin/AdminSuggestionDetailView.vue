@@ -184,7 +184,7 @@ const showDecisionFields = computed(() => decision.value === "accept");
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div class="space-y-section-gap">
     <div class="flex items-center justify-between">
       <div class="space-y-1">
         <h1 class="page-title">Granska förslag</h1>
@@ -201,7 +201,7 @@ const showDecisionFields = computed(() => decision.value === "accept");
 
     <div
       v-if="isLoading"
-      class="p-4 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-sm text-navy/70"
+      class="p-4 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-supporting text-navy/70"
     >
       Laddar...
     </div>
@@ -215,79 +215,79 @@ const showDecisionFields = computed(() => decision.value === "accept");
 
     <div
       v-else-if="!suggestion"
-      class="p-4 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-sm text-navy"
+      class="p-4 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-supporting text-navy"
     >
       Förslaget hittades inte.
     </div>
 
     <div
       v-else
-      class="space-y-6"
+      class="space-y-section-gap"
     >
-      <div class="rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel p-4 space-y-2">
+      <div class="rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel p-panel-inset-phone md:p-panel-inset-tablet lg:p-panel-inset-desktop space-y-2">
         <div class="flex items-center justify-between gap-3">
-          <h2 class="text-xl font-semibold text-navy">{{ suggestion.title }}</h2>
+          <h2 class="text-section-title text-navy">{{ suggestion.title }}</h2>
           <UiDenseStatusPill
             :label="statusLabel(suggestion.status)"
             :tone="suggestion.status === 'pending_review' ? 'warning' : suggestion.status === 'accepted' ? 'success' : 'neutral'"
           />
         </div>
 
-        <p class="text-sm text-navy/80 whitespace-pre-line">{{ suggestion.description }}</p>
+        <p class="text-supporting text-navy/80 whitespace-pre-line">{{ suggestion.description }}</p>
 
-        <div class="grid gap-2 sm:grid-cols-2 text-sm text-navy/70">
+        <div class="grid gap-2 sm:grid-cols-2 text-supporting text-navy/70">
           <div>
-            <span class="font-semibold text-navy">Inskickat:</span>
+            <span class="text-field-label text-navy">Inskickat:</span>
             {{ formatDateTime(suggestion.created_at) }}
           </div>
           <div>
-            <span class="font-semibold text-navy">Av:</span>
+            <span class="text-field-label text-navy">Av:</span>
             <span class="font-mono">{{ suggestion.submitted_by_user_id }}</span>
           </div>
           <div>
-            <span class="font-semibold text-navy">Yrken:</span>
+            <span class="text-field-label text-navy">Yrken:</span>
             {{ suggestion.profession_slugs.join(", ") }}
           </div>
           <div>
-            <span class="font-semibold text-navy">Kategorier:</span>
+            <span class="text-field-label text-navy">Kategorier:</span>
             {{ suggestion.category_slugs.join(", ") }}
           </div>
           <div>
-            <span class="font-semibold text-navy">Granskad:</span>
+            <span class="text-field-label text-navy">Granskad:</span>
             {{ formatDateTime(suggestion.reviewed_at) }}
           </div>
           <div>
-            <span class="font-semibold text-navy">Granskare:</span>
+            <span class="text-field-label text-navy">Granskare:</span>
             <span class="font-mono">{{ suggestion.reviewed_by_user_id ?? "—" }}</span>
           </div>
         </div>
 
         <div
           v-if="suggestion.review_rationale"
-          class="text-sm text-navy/80"
+          class="text-supporting text-navy/80"
         >
-          <span class="font-semibold text-navy">Motivering:</span>
+          <span class="text-field-label text-navy">Motivering:</span>
           {{ suggestion.review_rationale }}
         </div>
 
         <div
           v-if="suggestion.draft_tool_id"
-          class="text-sm text-navy/80"
+          class="text-helper text-navy/80"
         >
-          <span class="font-semibold text-navy">Utkast-tool:</span>
+          <span class="text-field-label text-navy">Utkast-tool:</span>
           <span class="font-mono">{{ suggestion.draft_tool_id }}</span>
         </div>
       </div>
 
-      <div class="rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel p-4 space-y-3">
+      <div class="rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel p-panel-inset-phone md:p-panel-inset-tablet lg:p-panel-inset-desktop space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="text-lg font-semibold text-navy">Historik</h3>
-          <span class="text-xs text-navy/60">Senaste först</span>
+          <h3 class="text-section-title text-navy">Historik</h3>
+          <span class="text-helper text-navy/60">Senaste först</span>
         </div>
 
         <div
           v-if="decisions.length === 0"
-          class="text-sm text-navy/70"
+          class="text-supporting text-navy/70"
         >
           Inga beslut ännu.
         </div>
@@ -301,18 +301,18 @@ const showDecisionFields = computed(() => decision.value === "accept");
             :key="decisionItem.id"
             class="rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-canvas px-3 py-2 space-y-1"
           >
-            <div class="flex flex-wrap items-center gap-2 text-sm text-navy/80">
-              <span class="font-semibold text-navy">{{ decisionLabel(decisionItem.decision) }}</span>
-              <span class="text-xs text-navy/60">{{ formatDateTime(decisionItem.decided_at) }}</span>
-              <span class="text-xs font-mono">{{ decisionItem.decided_by_user_id }}</span>
+            <div class="flex flex-wrap items-center gap-2 text-supporting text-navy/80">
+              <span class="text-list-item-title text-navy">{{ decisionLabel(decisionItem.decision) }}</span>
+              <span class="text-helper text-navy/60">{{ formatDateTime(decisionItem.decided_at) }}</span>
+              <span class="text-helper font-mono">{{ decisionItem.decided_by_user_id }}</span>
             </div>
-            <div class="text-sm text-navy/80">Motivering: {{ decisionItem.rationale }}</div>
-            <div class="text-sm text-navy/70">Titel: {{ decisionItem.title }}</div>
-            <div class="text-sm text-navy/70">Yrken: {{ decisionItem.profession_slugs.join(", ") }}</div>
-            <div class="text-sm text-navy/70">Kategorier: {{ decisionItem.category_slugs.join(", ") }}</div>
+            <div class="text-supporting text-navy/80">Motivering: {{ decisionItem.rationale }}</div>
+            <div class="text-helper text-navy/70">Titel: {{ decisionItem.title }}</div>
+            <div class="text-helper text-navy/70">Yrken: {{ decisionItem.profession_slugs.join(", ") }}</div>
+            <div class="text-helper text-navy/70">Kategorier: {{ decisionItem.category_slugs.join(", ") }}</div>
             <div
               v-if="decisionItem.created_tool_id"
-              class="text-sm text-navy/70"
+              class="text-helper text-navy/70"
             >
               Utkast-tool: <span class="font-mono">{{ decisionItem.created_tool_id }}</span>
             </div>
@@ -322,15 +322,15 @@ const showDecisionFields = computed(() => decision.value === "accept");
 
       <div
         v-if="canDecide"
-        class="rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel p-4 space-y-4"
+        class="rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel p-panel-inset-phone md:p-panel-inset-tablet lg:p-panel-inset-desktop space-y-4"
       >
         <div class="flex items-center justify-between">
-          <h3 class="text-lg font-semibold text-navy">Beslut</h3>
-          <span class="text-xs text-navy/60">Obligatoriskt: motivering</span>
+          <h3 class="text-section-title text-navy">Beslut</h3>
+          <span class="text-helper text-navy/60">Obligatoriskt: motivering</span>
         </div>
 
         <div class="flex flex-wrap gap-4">
-          <label class="inline-flex items-center gap-2 text-sm text-navy cursor-pointer">
+          <label class="inline-flex items-center gap-2 text-field-label text-navy cursor-pointer">
             <input
               v-model="decision"
               type="radio"
@@ -339,7 +339,7 @@ const showDecisionFields = computed(() => decision.value === "accept");
             >
             <span>Acceptera</span>
           </label>
-          <label class="inline-flex items-center gap-2 text-sm text-navy cursor-pointer">
+          <label class="inline-flex items-center gap-2 text-field-label text-navy cursor-pointer">
             <input
               v-model="decision"
               type="radio"
@@ -352,7 +352,7 @@ const showDecisionFields = computed(() => decision.value === "accept");
 
         <div class="space-y-2">
           <label
-            class="text-sm font-semibold text-navy"
+            class="text-field-label text-navy"
             for="rationale"
           >Motivering</label>
           <textarea
@@ -366,11 +366,11 @@ const showDecisionFields = computed(() => decision.value === "accept");
 
         <div
           v-if="showDecisionFields"
-          class="space-y-4"
+          class="space-y-field-gap"
         >
           <div class="space-y-2">
             <label
-              class="text-sm font-semibold text-navy"
+              class="text-field-label text-navy"
               for="title"
             >Titel</label>
             <input
@@ -383,7 +383,7 @@ const showDecisionFields = computed(() => decision.value === "accept");
 
           <div class="space-y-2">
             <label
-              class="text-sm font-semibold text-navy"
+              class="text-field-label text-navy"
               for="description"
             >Beskrivning</label>
             <textarea
@@ -396,14 +396,14 @@ const showDecisionFields = computed(() => decision.value === "accept");
 
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <label class="text-sm font-semibold text-navy">Yrken</label>
-              <span class="text-xs text-navy/60">Justera vid behov</span>
+              <label class="text-field-label text-navy">Yrken</label>
+              <span class="text-helper text-navy/60">Justera vid behov</span>
             </div>
             <div class="grid gap-2 sm:grid-cols-2">
               <label
                 v-for="profession in professions"
                 :key="profession.slug"
-                class="flex items-center gap-2 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel px-3 py-2 text-sm text-navy"
+                class="flex items-center gap-2 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel px-3 py-2 text-field-label text-navy"
               >
                 <input
                   :value="profession.slug"
@@ -419,14 +419,14 @@ const showDecisionFields = computed(() => decision.value === "accept");
 
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <label class="text-sm font-semibold text-navy">Kategorier</label>
-              <span class="text-xs text-navy/60">Justera vid behov</span>
+              <label class="text-field-label text-navy">Kategorier</label>
+              <span class="text-helper text-navy/60">Justera vid behov</span>
             </div>
             <div class="grid gap-2 sm:grid-cols-2">
               <label
                 v-for="category in categories"
                 :key="category.slug"
-                class="flex items-center gap-2 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel px-3 py-2 text-sm text-navy"
+                class="flex items-center gap-2 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel px-3 py-2 text-field-label text-navy"
               >
                 <input
                   :value="category.slug"
@@ -441,7 +441,7 @@ const showDecisionFields = computed(() => decision.value === "accept");
           </div>
         </div>
 
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-workbench-control-gap">
           <button
             type="button"
             class="btn-cta"
@@ -470,7 +470,7 @@ const showDecisionFields = computed(() => decision.value === "accept");
 
       <div
         v-else
-        class="p-3 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-sm text-navy/70"
+        class="p-3 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-supporting text-navy/70"
       >
         Förslaget är redan granskat.
       </div>

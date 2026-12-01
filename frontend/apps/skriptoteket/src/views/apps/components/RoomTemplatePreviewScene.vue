@@ -20,10 +20,10 @@ defineProps<{
 <template>
   <details class="border border-navy bg-panel p-4">
     <summary class="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3">
-      <h3 class="text-sm font-semibold uppercase tracking-wide text-navy/70">
+      <h3 class="text-section-title uppercase text-navy/70">
         Förhandsvisning
       </h3>
-      <span class="text-[11px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/60">
+      <span class="text-caps-label-dense uppercase text-navy/60">
         {{ seats.length }} sittplatser
       </span>
     </summary>

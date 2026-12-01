@@ -19,7 +19,7 @@ const isCompact = computed(() => props.density === "compact");
       'border-warning text-warning',
     ]"
   >
-    <p :class="[isCompact ? 'text-[11px]' : 'text-sm']">
+    <p class="text-supporting">
       Vega-Lite stöds inte ännu i klienten.
     </p>
   </div>

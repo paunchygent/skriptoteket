@@ -10,7 +10,7 @@ const { showIndex } = useHelp();
     title="Föreslå ett nytt verktyg"
     @back="showIndex"
   >
-    <ul class="list-disc pl-5 space-y-2 text-sm text-navy">
+    <ul class="list-disc pl-5 space-y-2 text-supporting text-navy">
       <li>Saknar du ett verktyg? Beskriv det här så tar vi en titt.</li>
       <li>
         Var konkret om vad du vill kunna göra och i vilket sammanhang -- det gör

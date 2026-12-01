@@ -122,7 +122,7 @@ watch(activeId, () => {
           :disabled="disabled"
           autocomplete="off"
           placeholder="Sök kurs eller kurskod"
-          class="min-w-0 flex-1 bg-transparent px-3 py-2 text-sm text-navy outline-none disabled:opacity-60"
+          class="min-w-0 flex-1 bg-transparent px-3 py-2 text-control-value text-navy outline-none disabled:opacity-60"
           @focus="open"
           @click="open"
           @input="handleInput"
@@ -160,7 +160,7 @@ watch(activeId, () => {
           role="option"
           :aria-selected="course.key === modelValue"
           :data-active="index === activeIndex"
-          class="cursor-pointer px-3 py-2 text-sm text-navy hover:bg-canvas"
+          class="cursor-pointer px-3 py-2 text-control-value text-navy hover:bg-canvas"
           :class="index === activeIndex ? 'bg-canvas outline outline-1 -outline-offset-1 outline-action' : undefined"
           @pointerdown.prevent
           @click="choose(course)"
@@ -169,14 +169,14 @@ watch(activeId, () => {
         </li>
         <li
           v-if="options.length === 0"
-          class="px-3 py-2 text-xs text-navy/65"
+          class="px-3 py-2 text-supporting text-navy/65"
           role="status"
         >
           Inga kurser hittades.
         </li>
         <li
           v-if="matches.length > 50"
-          class="px-3 py-2 text-xs text-navy/65"
+          class="px-3 py-2 text-helper text-navy/65"
           role="status"
         >
           Skriv mer för att begränsa.
@@ -186,7 +186,7 @@ watch(activeId, () => {
     <p
       v-if="hint && modelValue === null"
       :id="hintId"
-      class="text-xs text-navy/65"
+      class="text-helper text-navy/65"
     >
       Kursrad i dokumentet: {{ hint }}
     </p>

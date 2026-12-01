@@ -294,7 +294,7 @@ onUnmounted(() => {
       </span>
       <span
         v-if="triggerMeta !== ''"
-        class="text-xs text-navy/55"
+        class="text-supporting text-navy/55"
       >
         {{ triggerMeta ?? "Länk + filer" }}
       </span>
@@ -331,7 +331,7 @@ onUnmounted(() => {
       :class="[
         isInline
           ? 'planner-share-export-inline-panel flex w-full flex-col overflow-hidden border border-navy bg-canvas'
-          : 'fixed inset-x-0 bottom-0 z-[40] flex max-h-[85dvh] flex-col overflow-hidden rounded-t-xl border-t border-navy/20 bg-modal shadow-md pb-[env(safe-area-inset-bottom)] md:absolute md:inset-x-auto md:bottom-auto md:right-0 md:top-[calc(100%+0.375rem)] md:z-[50] md:max-h-[min(70vh,42rem)] md:w-[34rem] md:rounded-none md:border md:border-navy md:pb-0 md:shadow-md',
+          : 'fixed inset-x-0 bottom-0 z-[40] flex max-h-[85dvh] flex-col overflow-hidden rounded-t-panel border-t border-navy/20 bg-modal shadow-md pb-[env(safe-area-inset-bottom)] md:absolute md:inset-x-auto md:bottom-auto md:right-0 md:top-[calc(100%+0.375rem)] md:z-[50] md:max-h-[min(70vh,42rem)] md:w-[34rem] md:rounded-none md:border md:border-navy md:pb-0 md:shadow-md',
       ]"
       :role="isInline ? undefined : 'dialog'"
       :aria-modal="isInline ? undefined : 'true'"
@@ -351,19 +351,19 @@ onUnmounted(() => {
       <header
         :class="[
           'flex items-start justify-between gap-3 border-b border-navy/15',
-          isInline ? 'px-3 py-3' : 'px-3.5 pb-3 pt-2 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:px-4 md:pt-3.5',
+          isInline ? 'px-3 py-3' : 'px-4 pb-3 pt-2 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:px-4 md:pt-4',
         ]"
       >
         <div>
           <h2
             id="planner-share-export-title"
-            class="text-sm font-semibold leading-tight text-navy"
+            class="text-section-title text-navy"
           >
             Dela och exportera
           </h2>
           <p
             v-if="!isInline"
-            class="mt-1 text-[11px] leading-snug text-navy/60"
+            class="mt-1 text-helper-dense text-navy/60"
           >
             Skapa länk eller spara en fil från det aktuella utkastet.
           </p>

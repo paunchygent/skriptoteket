@@ -62,7 +62,7 @@ async function handleFavoriteToggled(payload: { id: string; isFavorite: boolean 
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div class="space-y-section-gap">
     <header class="space-y-4 max-w-[40rem]">
       <div>
         <h2 class="page-title">Katalog</h2>
@@ -81,14 +81,14 @@ async function handleFavoriteToggled(payload: { id: string; isFavorite: boolean 
     </header>
 
     <div class="grid gap-6 lg:grid-cols-[260px_1fr]">
-      <aside class="space-y-4 lg:sticky lg:top-8 lg:h-fit">
-        <h3 class="text-xs font-semibold uppercase tracking-wide text-navy/70">
+      <aside class="space-y-section-gap lg:sticky lg:top-8 lg:h-fit">
+        <h3 class="text-caps-label uppercase text-navy/70">
           Filter
         </h3>
         <div class="border border-navy/20 bg-panel divide-y divide-navy/20">
           <!-- Snabbfilter -->
           <div class="p-4 space-y-3">
-            <label class="flex items-center gap-3 text-sm text-navy cursor-pointer">
+            <label class="flex items-center gap-3 text-field-label text-navy cursor-pointer">
               <input
                 type="checkbox"
                 class="h-4 w-4 accent-action"
@@ -98,7 +98,7 @@ async function handleFavoriteToggled(payload: { id: string; isFavorite: boolean 
               <span>Enbart kurerade appar</span>
             </label>
 
-            <label class="flex items-center gap-3 text-sm text-navy cursor-pointer">
+            <label class="flex items-center gap-3 text-field-label text-navy cursor-pointer">
               <input
                 type="checkbox"
                 class="h-4 w-4 accent-action"
@@ -111,12 +111,12 @@ async function handleFavoriteToggled(payload: { id: string; isFavorite: boolean 
 
           <!-- Yrkesgrupper -->
           <div class="p-4 space-y-3">
-            <h4 class="text-xs font-semibold uppercase tracking-wide text-navy/70">
+            <h4 class="text-caps-label uppercase text-navy/70">
               Yrkesgrupper
             </h4>
             <div
               v-if="professions.length === 0 && isLoading"
-              class="flex items-center gap-2 text-sm text-navy/60"
+              class="flex items-center gap-2 text-supporting text-navy/60"
             >
               <UiDenseSpinner />
               <span>Laddar...</span>
@@ -128,7 +128,7 @@ async function handleFavoriteToggled(payload: { id: string; isFavorite: boolean 
               <label
                 v-for="profession in professions"
                 :key="profession.id"
-                class="flex items-center gap-2 text-sm text-navy cursor-pointer"
+                class="flex items-center gap-2 text-field-label text-navy cursor-pointer"
               >
                 <input
                   :value="profession.slug"
@@ -144,12 +144,12 @@ async function handleFavoriteToggled(payload: { id: string; isFavorite: boolean 
 
           <!-- Kategorier -->
           <div class="p-4 space-y-3">
-            <h4 class="text-xs font-semibold uppercase tracking-wide text-navy/70">
+            <h4 class="text-caps-label uppercase text-navy/70">
               Kategorier
             </h4>
             <div
               v-if="categories.length === 0 && isLoading"
-              class="flex items-center gap-2 text-sm text-navy/60"
+              class="flex items-center gap-2 text-supporting text-navy/60"
             >
               <UiDenseSpinner />
               <span>Laddar...</span>
@@ -161,7 +161,7 @@ async function handleFavoriteToggled(payload: { id: string; isFavorite: boolean 
               <label
                 v-for="category in categories"
                 :key="category.id"
-                class="flex items-center gap-2 text-sm text-navy cursor-pointer"
+                class="flex items-center gap-2 text-field-label text-navy cursor-pointer"
               >
                 <input
                   :value="category.slug"
@@ -214,7 +214,7 @@ async function handleFavoriteToggled(payload: { id: string; isFavorite: boolean 
           v-else
           class="space-y-4"
         >
-          <div class="text-xs uppercase tracking-wide text-navy/60">
+          <div class="text-helper uppercase text-navy/60">
             Visar {{ items.length }} objekt
           </div>
           <ul class="border border-navy/20 bg-panel divide-y divide-navy/20">

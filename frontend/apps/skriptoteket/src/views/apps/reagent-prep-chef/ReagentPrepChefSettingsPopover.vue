@@ -91,7 +91,7 @@ onUnmounted(() => {
         v-if="showSettings"
         id="rpc-settings-popover"
         ref="settingsPopoverRef"
-        class="absolute right-0 mt-2 z-50 w-[min(22rem,calc(100vw-2rem))] rounded-[var(--huleedu-panel-radius)] border border-navy/20 bg-modal shadow-md p-4 pr-10 text-sm text-navy/80"
+        class="absolute right-0 mt-2 z-50 w-[min(22rem,calc(100vw-2rem))] rounded-[var(--huleedu-panel-radius)] border border-navy/20 bg-modal shadow-md p-4 pr-10 text-supporting text-navy/80"
         role="dialog"
         aria-modal="false"
         aria-label="Inställningar"
@@ -108,13 +108,13 @@ onUnmounted(() => {
           />
         </UiDenseIconButton>
 
-        <p class="font-semibold text-navy mb-2">Inställningar</p>
+        <p class="text-section-title text-navy mb-2">Inställningar</p>
 
         <div class="space-y-2">
-          <p class="text-xs text-navy/60">
+          <p class="text-helper text-navy/60">
             Standardinställningar sparas per användare. Du kan alltid ändra dem senare.
           </p>
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="flex flex-wrap items-center gap-workbench-control-gap">
             <button
               type="button"
               class="btn-primary"
@@ -143,10 +143,10 @@ onUnmounted(() => {
         </div>
 
         <div class="border-t border-navy/20 pt-3 mt-3 space-y-2">
-          <p class="text-xs text-navy/60">
+          <p class="text-helper text-navy/60">
             Du kan också spara och ladda standardinställningar som en fil i Mina filer.
           </p>
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="flex flex-wrap items-center gap-workbench-control-gap">
             <button
               type="button"
               class="btn-ghost"
@@ -166,7 +166,7 @@ onUnmounted(() => {
           </div>
           <p
             v-if="props.lastSavedDefaultsVaultRef"
-            class="text-[11px] text-navy/60"
+            class="text-helper text-navy/60"
           >
             Senast sparad: <span class="font-mono">{{ props.lastSavedDefaultsVaultRef }}</span>
           </p>

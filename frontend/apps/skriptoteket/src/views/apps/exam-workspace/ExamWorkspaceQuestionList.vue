@@ -362,7 +362,7 @@ async function expandFromGlyph(): Promise<void> {
 </template>
 
 <style scoped>
-.list { display: flex; flex-direction: column; min-height: 0; position: relative; border-right: 1px solid var(--huleedu-surface-divider); }
+.list { display: flex; flex-direction: column; min-height: 0; position: relative; border-right: var(--huleedu-border-width) solid var(--huleedu-surface-divider); }
 .list__frame { display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; position: relative; }
 /* The collapsed desktop list is a 44px rail with one expand glyph and the draggable edge. */
 .list__rail { display: flex; justify-content: center; padding: var(--huleedu-space-2) 0; }
@@ -379,7 +379,7 @@ async function expandFromGlyph(): Promise<void> {
   display: flex; align-items: center; gap: var(--huleedu-space-2); flex: none;
   height: calc(var(--xw-ctl-compact, 28px) + 2 * var(--huleedu-space-2));
   padding: 0 var(--huleedu-space-4) 0 var(--huleedu-space-6);
-  border-bottom: 1px solid var(--huleedu-surface-divider);
+  border-bottom: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
 }
 .list__scroll { flex: 1; min-height: 0; overflow-y: auto; }
 /* The fixed one-row end room: one note line's height at the end of the scroll
@@ -388,31 +388,31 @@ async function expandFromGlyph(): Promise<void> {
 .list__end-room { flex: none; height: var(--xw-note-line); }
 .list__intro {
   padding: var(--huleedu-space-1-5) var(--huleedu-space-4) var(--huleedu-space-1-5) var(--huleedu-space-6);
-  border-bottom: 1px solid var(--huleedu-surface-divider);
+  border-bottom: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
 }
-.list__intro--selected { background: var(--huleedu-action-10); box-shadow: inset 4px 0 0 var(--huleedu-action); }
+.list__intro--selected { background: var(--huleedu-action-10); box-shadow: inset var(--huleedu-selected-marker-width) 0 0 var(--huleedu-action); }
 .list__instructions {
   all: unset; box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0;
   padding: var(--huleedu-space-1) 0; cursor: pointer;
 }
-.list__instructions:focus-visible { outline: 2px solid var(--huleedu-action-40); outline-offset: 2px; }
-.list__instructions-title { font-size: var(--huleedu-text-sm); font-weight: var(--huleedu-font-medium); }
+.list__instructions:focus-visible { outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); outline-offset: var(--huleedu-space-1); }
+.list__instructions-title { font-size: var(--huleedu-type-list-item-title-size); font-weight: var(--huleedu-type-list-item-title-weight); line-height: var(--huleedu-type-list-item-title-leading); }
 .list__instructions-preview {
   display: -webkit-box; -webkit-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
-  font-size: var(--huleedu-text-xs); color: var(--huleedu-navy-60);
+  font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight); color: var(--huleedu-navy-60);
 }
 .list__foot {
   display: flex; flex-direction: column; justify-content: center; flex: none;
   height: var(--xw-list-foot);
-  padding: 0 var(--huleedu-space-6); border-top: 1px solid var(--huleedu-surface-divider);
-  font-size: var(--huleedu-text-sm); color: var(--huleedu-navy);
+  padding: 0 var(--huleedu-space-6); border-top: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
+  font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight); color: var(--huleedu-navy);
 }
 /* The total line keeps its height whether the mismatch lines show or not. */
 .list__total {
-  flex: none; height: 20px; line-height: 20px; min-width: 0;
+  flex: none; height: 20px; line-height: var(--huleedu-type-body-leading); font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight); min-width: 0;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.list__sum { font-weight: var(--huleedu-font-semibold); }
+.list__sum { font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight); }
 /* The floating mismatch lines: absolutely positioned over the bottom edge of
    the scrolling list directly above the footer, so adding or removing a line
    never changes the size of the scroll viewport or the footer. With two or

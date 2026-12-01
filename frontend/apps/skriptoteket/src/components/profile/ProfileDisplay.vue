@@ -121,11 +121,11 @@ watch(() => props.profile, () => {
         {{ initials }}
       </div>
       <div class="min-w-0 space-y-0.5">
-        <h2 class="truncate text-lg font-semibold text-navy">{{ displayName }}</h2>
-        <p class="truncate text-sm text-navy/70">{{ email }}</p>
+        <h2 class="truncate text-navy text-nested-title">{{ displayName }}</h2>
+        <p class="truncate text-navy/70 text-supporting">{{ email }}</p>
         <p
           v-if="memberSince"
-          class="text-xs text-navy/50"
+          class="text-navy/50 text-helper"
         >
           Medlem sedan {{ memberSince }}
         </p>
@@ -188,7 +188,7 @@ watch(() => props.profile, () => {
             id="edit-first-name"
             v-model="personalForm.first_name"
             type="text"
-            class="w-full max-w-xs border border-[var(--huleedu-panel-border)] bg-canvas px-3 py-2 text-sm text-navy transition-colors placeholder:text-navy/40 focus:border-navy focus:outline-none disabled:opacity-60"
+            class="w-full max-w-xs border border-[var(--huleedu-panel-border)] bg-canvas px-3 py-2 text-navy transition-colors placeholder:text-navy/40 focus:border-navy focus:outline-none disabled:opacity-60 text-control-value"
             :disabled="isSaving"
           >
         </div>
@@ -201,7 +201,7 @@ watch(() => props.profile, () => {
             id="edit-last-name"
             v-model="personalForm.last_name"
             type="text"
-            class="w-full max-w-xs border border-[var(--huleedu-panel-border)] bg-canvas px-3 py-2 text-sm text-navy transition-colors placeholder:text-navy/40 focus:border-navy focus:outline-none disabled:opacity-60"
+            class="w-full max-w-xs border border-[var(--huleedu-panel-border)] bg-canvas px-3 py-2 text-navy transition-colors placeholder:text-navy/40 focus:border-navy focus:outline-none disabled:opacity-60 text-control-value"
             :disabled="isSaving"
           >
         </div>
@@ -214,7 +214,7 @@ watch(() => props.profile, () => {
             id="edit-display-name"
             v-model="personalForm.display_name"
             type="text"
-            class="w-full max-w-xs border border-[var(--huleedu-panel-border)] bg-canvas px-3 py-2 text-sm text-navy transition-colors placeholder:text-navy/40 focus:border-navy focus:outline-none disabled:opacity-60"
+            class="w-full max-w-xs border border-[var(--huleedu-panel-border)] bg-canvas px-3 py-2 text-navy transition-colors placeholder:text-navy/40 focus:border-navy focus:outline-none disabled:opacity-60 text-control-value"
             placeholder="Valfritt"
             :disabled="isSaving"
           >
@@ -227,7 +227,7 @@ watch(() => props.profile, () => {
           <select
             id="edit-locale"
             v-model="personalForm.locale"
-            class="w-full max-w-xs border border-[var(--huleedu-panel-border)] bg-canvas px-3 py-2 text-sm text-navy transition-colors placeholder:text-navy/40 focus:border-navy focus:outline-none disabled:opacity-60"
+            class="w-full max-w-xs border border-[var(--huleedu-panel-border)] bg-canvas px-3 py-2 text-navy transition-colors placeholder:text-navy/40 focus:border-navy focus:outline-none disabled:opacity-60 text-control-value"
             :disabled="isSaving"
           >
             <option
@@ -299,29 +299,30 @@ watch(() => props.profile, () => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.625rem 1rem;
+  padding: var(--huleedu-space-2-5) var(--huleedu-space-4);
   background: var(--huleedu-canvas-50);
 }
 
 .section-title {
-  font-size: var(--huleedu-text-xs);
-  font-weight: var(--huleedu-font-semibold);
-  text-transform: uppercase;
-  letter-spacing: var(--huleedu-tracking-label);
+  font-size: var(--huleedu-type-caps-label-size);
+  font-weight: var(--huleedu-type-caps-label-weight);
+  line-height: var(--huleedu-type-caps-label-leading);
+  letter-spacing: var(--huleedu-type-caps-label-tracking);
+  text-transform: var(--huleedu-type-caps-label-transform);
   color: var(--huleedu-navy-70);
 }
 
 /* Read-only fields list */
 .section-fields {
-  padding: 0 1rem;
+  padding: 0 var(--huleedu-space-4);
 }
 
 .field-row {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.25rem;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--huleedu-surface-divider);
+  gap: var(--huleedu-space-1);
+  padding: var(--huleedu-space-2) 0;
+  border-bottom: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
 }
 
 .field-row:last-child {
@@ -331,21 +332,22 @@ watch(() => props.profile, () => {
 @media (min-width: 640px) {
   .field-row {
     grid-template-columns: 11rem 1fr auto;
-    gap: 1rem;
+    gap: var(--huleedu-space-4);
     align-items: center;
   }
 }
 
 .field-label {
-  font-size: var(--huleedu-text-xs);
-  font-weight: var(--huleedu-font-semibold);
+  font-size: var(--huleedu-type-field-label-size);
+  font-weight: var(--huleedu-type-field-label-weight);
   text-transform: uppercase;
   letter-spacing: var(--huleedu-tracking-label);
   color: var(--huleedu-navy-70);
 }
 
 .field-value {
-  font-size: var(--huleedu-text-sm);
+  font-size: var(--huleedu-type-supporting-size);
+  font-weight: var(--huleedu-type-supporting-weight);
   color: var(--huleedu-navy);
 }
 
@@ -356,29 +358,29 @@ watch(() => props.profile, () => {
 @media (max-width: 639px) {
   .field-action {
     justify-self: start;
-    margin-top: 0.25rem;
+    margin-top: var(--huleedu-space-1);
   }
 }
 
 /* Edit form within section */
 .section-edit-form {
-  padding: 1rem;
+  padding: var(--huleedu-space-4);
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--huleedu-space-3);
 }
 
 .edit-field {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--huleedu-space-1);
 }
 
 @media (min-width: 640px) {
   .edit-field {
     flex-direction: row;
     align-items: center;
-    gap: 1rem;
+    gap: var(--huleedu-space-4);
   }
 
   .edit-field-label {
@@ -388,8 +390,8 @@ watch(() => props.profile, () => {
 }
 
 .edit-field-label {
-  font-size: var(--huleedu-text-xs);
-  font-weight: var(--huleedu-font-semibold);
+  font-size: var(--huleedu-type-field-label-size);
+  font-weight: var(--huleedu-type-field-label-weight);
   text-transform: uppercase;
   letter-spacing: var(--huleedu-tracking-label);
   color: var(--huleedu-navy-60);
@@ -398,10 +400,10 @@ watch(() => props.profile, () => {
 .section-actions {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-top: 0.5rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--huleedu-surface-divider);
+  gap: var(--huleedu-space-3);
+  margin-top: var(--huleedu-space-2);
+  padding-top: var(--huleedu-space-3);
+  border-top: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
 }
 
 @media (min-width: 640px) {

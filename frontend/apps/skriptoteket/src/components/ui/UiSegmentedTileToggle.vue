@@ -101,8 +101,8 @@ function optionIcon(option: UiSegmentedTileToggleOption): Component | null {
 <style scoped>
 .ui-segmented-tile-toggle {
   display: grid;
-  border: 1px solid color-mix(in srgb, var(--color-navy) 40%, transparent);
-  border-radius: 4px;
+  border: var(--huleedu-border-width) solid color-mix(in srgb, var(--color-navy) 40%, transparent);
+  border-radius: var(--huleedu-radius-md);
   overflow: hidden;
 }
 
@@ -111,16 +111,16 @@ function optionIcon(option: UiSegmentedTileToggleOption): Component | null {
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: 0.6rem;
-  padding: 0 0.75rem;
+  gap: var(--huleedu-space-2-5);
+  padding: 0 var(--huleedu-space-3);
   border: 0;
-  border-right: 1px solid color-mix(in srgb, var(--color-navy) 30%, transparent);
+  border-right: var(--huleedu-border-width) solid color-mix(in srgb, var(--color-navy) 30%, transparent);
   border-radius: 0;
   background: var(--color-panel);
   color: var(--color-navy);
-  font-size: 0.8rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: var(--huleedu-type-action-label-size);
+  font-weight: var(--huleedu-type-action-label-weight);
+  line-height: var(--huleedu-type-action-label-leading);
   text-align: center;
 }
 
@@ -130,6 +130,6 @@ function optionIcon(option: UiSegmentedTileToggleOption): Component | null {
 
 .ui-segmented-tile-toggle__option--active {
   background: color-mix(in srgb, var(--color-action) 5%, transparent);
-  box-shadow: inset 0 0 0 2px var(--color-action);
+  box-shadow: inset 0 0 0 var(--huleedu-border-width-2) var(--color-action);
 }
 </style>

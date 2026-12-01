@@ -56,11 +56,11 @@ const openClipId = ref<string | null>(null);
               decoding="async"
               class="absolute inset-0 h-full w-full object-cover"
             >
-            <span class="absolute bottom-1 right-1 bg-navy px-1.5 py-0.5 font-mono text-[length:var(--huleedu-type-helper-size)] text-canvas">
+            <span class="absolute bottom-1 right-1 bg-navy px-1.5 py-0.5 font-mono text-canvas text-helper">
               {{ formatClipDuration(clip.duration_seconds) }}
             </span>
           </span>
-          <span class="mt-1 block truncate text-left text-sm font-semibold text-navy">
+          <span class="mt-1 block truncate text-left text-list-item-title text-navy">
             {{ clip.title }}
           </span>
         </button>
@@ -84,8 +84,8 @@ const openClipId = ref<string | null>(null);
 }
 
 .tutorial-clip-thumbnail:focus-visible {
-  outline: 2px solid var(--huleedu-action-40);
-  outline-offset: 2px;
+  outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40);
+  outline-offset: var(--huleedu-space-1);
 }
 
 @media (hover: hover) and (pointer: fine) {

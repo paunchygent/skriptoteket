@@ -46,26 +46,26 @@ function handleDropdownSelect(actionId: string): void {
         />
         <div
           v-if="hasSubmitReviewTooltip"
-          class="absolute left-0 top-full mt-2 w-[min(260px,calc(100vw-2*var(--huleedu-space-4)))] border border-navy/20 bg-modal shadow-md text-navy px-3 py-2 text-xs opacity-0 pointer-events-none transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 z-[var(--huleedu-z-tooltip)]"
+          class="absolute left-0 top-full mt-2 w-[min(260px,calc(100vw-2*var(--huleedu-space-4)))] border border-navy/20 bg-modal shadow-md text-navy px-3 py-2 text-helper opacity-0 pointer-events-none transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 z-[var(--huleedu-z-tooltip)]"
           role="tooltip"
         >
-          <div class="text-[0.65rem] font-semibold uppercase tracking-wide text-navy/70">
+          <div class="text-caps-label-dense uppercase text-navy/70">
             {{ submitReviewTooltip?.title }}
           </div>
           <p
             v-if="submitReviewTooltip?.description"
-            class="mt-2 text-xs text-navy/70"
+            class="mt-2 text-helper text-navy/70"
           >
             {{ submitReviewTooltip?.description }}
           </p>
           <ul
             v-else-if="submitReviewTooltip?.items?.length"
-            class="mt-2 space-y-1 text-xs text-navy/70"
+            class="mt-2 space-y-1 text-helper text-navy/70"
           >
             <li
               v-for="item in submitReviewTooltip?.items"
               :key="item"
-              class="leading-snug"
+              class="text-helper"
             >
               - {{ item }}
             </li>

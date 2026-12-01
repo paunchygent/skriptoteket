@@ -22,8 +22,7 @@ function onChange(event: Event): void {
   >
     <legend
       :class="[
-        'font-semibold',
-        isCompact ? 'text-[10px] uppercase tracking-wide text-navy/60' : 'text-sm text-navy',
+        isCompact ? 'text-field-label text-navy/60' : 'text-field-label text-navy',
       ]"
     >
       {{ field.label }}
@@ -51,7 +50,7 @@ function onChange(event: Event): void {
         >
         <label
           :for="`${idBase}-opt-${index}`"
-          :class="[isCompact ? 'text-[11px] text-navy' : 'text-sm text-navy']"
+          class="text-field-label text-navy"
         >
           {{ opt.label }}
         </label>

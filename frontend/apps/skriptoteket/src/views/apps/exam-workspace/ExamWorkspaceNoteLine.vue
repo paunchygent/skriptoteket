@@ -73,12 +73,12 @@ defineEmits<{
 .note-line__text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .note-line__button {
   flex: none; display: inline-flex; align-items: center; justify-content: center;
-  width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%;
+  width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--huleedu-radius-full);
   background: transparent; color: var(--huleedu-navy); cursor: pointer;
 }
 .note-line__button:disabled { cursor: not-allowed; opacity: 0.5; }
 .note-line__button:focus-visible {
-  outline: 2px solid var(--huleedu-action-40); outline-offset: 2px;
+  outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); outline-offset: var(--huleedu-space-1);
 }
 @media (hover: hover) {
   .note-line__button:not(:disabled):hover {

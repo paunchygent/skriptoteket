@@ -123,22 +123,22 @@ useDialogFocus(frame, {
 <style scoped>
 .drawer {
   display: flex; flex-direction: column; min-height: 0; outline: none; position: relative;
-  border-left: 1px solid var(--huleedu-surface-divider); background: var(--huleedu-canvas);
+  border-left: var(--huleedu-border-width) solid var(--huleedu-surface-divider); background: var(--huleedu-canvas);
 }
 .drawer__head {
   display: flex; align-items: center; gap: var(--huleedu-space-3); flex: none; height: 52px;
-  padding: 0 var(--huleedu-space-3) 0 var(--huleedu-space-5); border-bottom: 1px solid var(--huleedu-surface-divider);
+  padding: 0 var(--huleedu-space-3) 0 var(--huleedu-space-5); border-bottom: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
 }
-.drawer__title { flex: 1; margin: 0; font-size: var(--huleedu-text-base); font-weight: var(--huleedu-font-semibold); }
+.drawer__title { flex: 1; margin: 0; font-size: var(--huleedu-type-section-title-size); font-weight: var(--huleedu-type-section-title-weight); line-height: var(--huleedu-type-title-leading); }
 .drawer__frame { display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; }
 .drawer__body {
-  display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--huleedu-space-6); flex: 1; min-height: 0; overflow-y: auto;
-  padding: var(--huleedu-space-5);
+  display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--huleedu-section-gap); flex: 1; min-height: 0; overflow-y: auto;
+  padding: var(--huleedu-panel-inset-desktop);
 }
 .drawer--tablet {
   position: absolute; top: 12px; right: 12px; bottom: 12px; z-index: 12; overflow: hidden;
   width: min(var(--xw-float), calc(100% - 24px));
-  border: 1px solid var(--huleedu-panel-border); border-radius: var(--huleedu-radius-xl);
+  border: var(--huleedu-border-width) solid var(--huleedu-panel-border); border-radius: var(--huleedu-panel-radius);
   background: var(--huleedu-modal); box-shadow: var(--huleedu-shadow-md);
 }
 @media (min-width: 1280px) {
@@ -148,5 +148,5 @@ useDialogFocus(frame, {
 }
 .drawer--phone { position: fixed; inset: 0; z-index: 26; border: 0; background: var(--huleedu-canvas); }
 .drawer--phone .drawer__head { height: 56px; padding: 0 var(--huleedu-space-4); }
-.drawer--phone .drawer__body { padding: var(--huleedu-space-4); }
+.drawer--phone .drawer__body { padding: var(--huleedu-panel-inset-phone); }
 </style>

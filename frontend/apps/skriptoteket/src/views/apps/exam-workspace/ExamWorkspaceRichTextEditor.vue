@@ -445,7 +445,7 @@ watch(
 const wrapperClass = computed(() =>
   props.variant === "compact"
     ? [
-        "xw-richtext--compact border bg-panel px-2 py-1.5 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-action/40",
+        "xw-richtext--compact border bg-panel px-2 py-1.5 focus-within:outline focus-within:outline-2 focus-within:outline-offset-[var(--huleedu-space-1)] focus-within:outline-action/40",
         props.invalid ? "border-error" : props.borderClass,
       ]
     : [],
@@ -481,7 +481,7 @@ defineExpose({
 
 <style>
 /* Full exam editor paragraph space (TASK-SKRIPT-40-04-20 D4): consecutive blocks sit 1rem apart. */
-.xw-richtext:not(.xw-richtext--compact) .xw-richtext__surface > * + * { margin-top: 1rem; }
+.xw-richtext:not(.xw-richtext--compact) .xw-richtext__surface > * + * { margin-top: var(--huleedu-space-4); }
 /* A word that keeps hidden gap answers, while the gap tool is on: the gap
    chip's navy tone as a faint dotted underline. */
 .xw-kept-gap {

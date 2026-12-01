@@ -90,16 +90,16 @@ async function saveToVault(artifact: RunArtifact | ArtifactEntry): Promise<void>
       v-if="isCompact"
       class="border-b border-navy/20 px-3 py-2 flex items-center justify-between gap-3"
     >
-      <span class="text-[10px] font-semibold uppercase tracking-wide text-navy/60">
+      <span class="text-caps-label uppercase text-navy/60">
         Filer
       </span>
-      <span class="text-[10px] text-navy/60">
+      <span class="text-workbench-control text-navy/60">
         {{ artifacts.length }}
       </span>
     </div>
     <div
       v-else
-      class="text-xs font-semibold uppercase tracking-wide text-navy/70"
+      class="text-caps-label uppercase text-navy/70"
     >
       Filer
     </div>
@@ -108,7 +108,7 @@ async function saveToVault(artifact: RunArtifact | ArtifactEntry): Promise<void>
       <li
         v-for="artifact in artifacts"
         :key="artifact.artifact_id"
-        :class="[isCompact ? 'flex items-center gap-3 text-[11px]' : 'flex items-center gap-3 text-sm']"
+        class="flex items-center gap-3 text-list-item-title"
       >
         <a
           :href="resolveProtectedApiUrl(artifact.download_url)"
@@ -117,7 +117,7 @@ async function saveToVault(artifact: RunArtifact | ArtifactEntry): Promise<void>
         >
           {{ artifact.path }}
         </a>
-        <span class="text-navy/50 text-xs">
+        <span class="text-helper text-navy/50">
           {{ formatBytes(artifact.bytes) }}
         </span>
         <button

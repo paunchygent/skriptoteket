@@ -195,7 +195,7 @@ watch(mapView, (nextValue) => {
   <div class="space-y-3">
     <div
       v-if="plannerState.smartRuleHydrationStatus === 'error'"
-      class="border border-warning/50 bg-warning/10 px-4 py-3 text-sm text-navy"
+      class="border border-warning/50 bg-warning/10 px-4 py-3 text-supporting text-navy"
       data-test="rules-smart-hydration-error"
     >
       <div class="flex flex-wrap items-center justify-between gap-3">
@@ -247,9 +247,9 @@ watch(mapView, (nextValue) => {
             class="shrink-0"
           />
           <span class="min-w-0 flex-1">
-            <span class="block text-sm font-semibold">{{ tool.label }}</span>
+            <span class="block text-list-item-title">{{ tool.label }}</span>
             <span
-              class="block text-xs"
+              class="block text-supporting"
               :class="plannerState.activeSeatingSmartTool === tool.id ? 'text-button-primary-text/75' : 'text-navy/60'"
             >
               {{ tool.subtitle }}
@@ -316,7 +316,7 @@ watch(mapView, (nextValue) => {
         @click="togglePhoneStudentList"
       >
         <span>Elever</span>
-        <span class="flex shrink-0 items-center gap-2 text-xs text-navy/60">
+        <span class="flex shrink-0 items-center gap-2 text-supporting text-navy/60">
           {{ phoneStudentCountLabel }}
           <UiGlyph
             :meaning="phoneStudentListOpen ? 'collapse' : 'expand'"

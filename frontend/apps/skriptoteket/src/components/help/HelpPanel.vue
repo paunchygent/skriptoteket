@@ -128,7 +128,7 @@ watch(
         <header class="flex items-center justify-between gap-3 p-4 border-b border-navy/20">
           <h2
             id="help-panel-title"
-            class="text-lg font-semibold text-navy"
+            class="text-section-title text-navy"
           >
             Hjälp
           </h2>
@@ -144,7 +144,7 @@ watch(
           </UiDenseIconButton>
         </header>
 
-        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+        <div class="flex-1 overflow-y-auto p-panel-inset-phone md:p-panel-inset-tablet lg:p-panel-inset-desktop space-y-section-gap">
           <HelpIndex v-if="!activeTopic" />
           <component
             :is="activeTopicComponent"
@@ -169,8 +169,8 @@ watch(
 }
 
 .help-panel:focus-visible {
-  outline: 2px solid var(--huleedu-action-40);
-  outline-offset: 2px;
+  outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40);
+  outline-offset: var(--huleedu-space-1);
 }
 
 @media (max-width: 767px) {

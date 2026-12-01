@@ -17,7 +17,7 @@ const canSeeAdmin = computed(() => auth.hasAtLeastRole("admin"));
     title="Start"
     @back="showIndex"
   >
-    <ul class="list-disc pl-5 space-y-2 text-sm text-navy">
+    <ul class="list-disc pl-5 space-y-2 text-supporting text-navy">
       <li>
         Start samlar arbetsappar, filer, katalog och de bidrags- eller
         adminvyer du har behörighet till.

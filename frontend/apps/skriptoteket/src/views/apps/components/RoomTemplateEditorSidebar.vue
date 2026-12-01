@@ -90,7 +90,7 @@ defineExpose({
     >
       <label
         for="room-template-name-input"
-        class="text-xs font-semibold uppercase tracking-wide text-navy/70"
+        class="text-field-label uppercase text-navy/70"
       >
         Klassrummets namn
       </label>
@@ -101,7 +101,7 @@ defineExpose({
         type="text"
         placeholder="Till exempel Sal 304"
         data-test="room-template-name-input"
-        class="w-full border border-navy bg-panel px-3 py-2 text-sm text-navy"
+        class="w-full border border-navy bg-panel px-3 py-2 text-control-value text-navy"
         :aria-invalid="nameError ? 'true' : undefined"
         :aria-describedby="nameError ? 'room-template-name-error' : undefined"
         @input="updateNameFromEvent"
@@ -109,7 +109,7 @@ defineExpose({
       <p
         v-if="nameError"
         id="room-template-name-error"
-        class="mt-2 text-xs font-semibold text-critical"
+        class="mt-2 text-helper text-critical"
         data-test="room-template-name-error"
       >
         {{ nameError }}
@@ -118,17 +118,17 @@ defineExpose({
 
     <div class="border border-navy bg-panel p-4">
       <div class="mb-3 flex items-end justify-between gap-3">
-        <h3 class="text-sm font-semibold uppercase tracking-wide text-navy/70">
+        <h3 class="text-nested-title uppercase text-navy/70">
           Storlek
         </h3>
-        <span class="text-[11px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/60">
+        <span class="text-caps-label-dense uppercase text-navy/60">
           {{ roomGrid.cols }} × {{ roomGrid.rows }}
         </span>
       </div>
 
       <div class="grid gap-3">
         <div class="flex items-center justify-between gap-3">
-          <span class="text-sm text-navy/70">Bredd</span>
+          <span class="text-field-label text-navy/70">Bredd</span>
           <div class="flex items-center gap-2">
             <UiDenseActionButton
               icon-only
@@ -154,7 +154,7 @@ defineExpose({
           </div>
         </div>
         <div class="flex items-center justify-between gap-3">
-          <span class="text-sm text-navy/70">Höjd</span>
+          <span class="text-field-label text-navy/70">Höjd</span>
           <div class="flex items-center gap-2">
             <UiDenseActionButton
               icon-only
@@ -184,10 +184,10 @@ defineExpose({
 
     <div class="border border-navy bg-panel p-4">
       <div class="mb-3 flex items-end justify-between gap-3">
-        <h3 class="text-sm font-semibold uppercase tracking-wide text-navy/70">
+        <h3 class="text-nested-title uppercase text-navy/70">
           Verktyg
         </h3>
-        <span class="text-[11px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/60">
+        <span class="text-caps-label-dense uppercase text-navy/60">
           {{ seatCount }} sittplatser
         </span>
       </div>
@@ -218,7 +218,7 @@ defineExpose({
           Aktivt verktyg · {{ selectedToolEntry.label }}
         </p>
         <p
-          class="mt-2 text-xs leading-relaxed text-navy/70"
+          class="mt-2 text-helper text-navy/70"
           data-test="room-template-selected-tool-help"
         >
           {{ selectedToolEntry.helpText }}
@@ -235,10 +235,10 @@ defineExpose({
     </div>
 
     <div class="border border-navy bg-canvas p-4">
-      <h3 class="text-sm font-semibold uppercase tracking-wide text-navy/70">
+      <h3 class="text-nested-title uppercase text-navy/70">
         Så här gör du
       </h3>
-      <p class="mt-2 text-sm leading-relaxed text-navy/70">
+      <p class="mt-2 text-helper text-navy/70">
         Välj ett verktyg och för pekaren över rutnätet för att se hur objektet hamnar innan du klickar. Möbler och andra objekt kan inte överlappa sittplatser eller varandra.
       </p>
     </div>

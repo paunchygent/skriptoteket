@@ -113,19 +113,19 @@ const emit = defineEmits<{ previous: []; next: []; openList: [] }>();
 <style scoped>
 .strip {
   display: flex; align-items: center; gap: var(--huleedu-space-2); flex: none;
-  padding: var(--huleedu-space-2) var(--huleedu-space-4); border-bottom: 1px solid var(--huleedu-surface-divider);
+  padding: var(--huleedu-space-2) var(--huleedu-space-4); border-bottom: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
 }
 .strip__nav {
   flex: 1; min-width: 0; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; height: 44px;
-  border: 1px solid var(--huleedu-panel-border); border-radius: var(--huleedu-radius-md); background: var(--huleedu-surface-content);
+  border: var(--huleedu-border-width) solid var(--huleedu-panel-border); border-radius: var(--huleedu-radius-md); background: var(--huleedu-surface-content);
 }
 .strip__nav > button {
   all: unset; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: var(--huleedu-space-2);
-  min-width: 0; overflow: hidden; white-space: nowrap; cursor: pointer; font-size: var(--huleedu-text-sm);
+  min-width: 0; overflow: hidden; white-space: nowrap; cursor: pointer; font-size: var(--huleedu-type-action-label-size); font-weight: var(--huleedu-type-action-label-weight); line-height: var(--huleedu-type-action-label-leading);
 }
 .strip__nav > button:disabled { cursor: default; color: var(--huleedu-navy-30); }
-.strip__nav > button:focus-visible { outline: 2px solid var(--huleedu-action-40); outline-offset: -2px; }
-.strip__nav > * + * { border-left: 1px solid var(--huleedu-panel-border); }
+.strip__nav > button:focus-visible { outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); outline-offset: calc(var(--huleedu-space-0-5) * -1); }
+.strip__nav > * + * { border-left: var(--huleedu-border-width) solid var(--huleedu-panel-border); }
 .strip__label { overflow: hidden; text-overflow: ellipsis; }
 .strip__chevron { flex: none; color: var(--huleedu-navy-60); }
 .strip__tools { display: flex; gap: var(--huleedu-space-2); flex: none; }

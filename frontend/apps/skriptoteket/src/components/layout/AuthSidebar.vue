@@ -253,14 +253,14 @@ watch(
   min-height: 0;
   padding: var(--huleedu-space-3);
   overflow-y: auto;
-  border-right: 1px solid var(--huleedu-surface-divider);
+  border-right: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
   background: var(--huleedu-canvas);
 }
 
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--huleedu-space-0-5);
 }
 
 .sidebar-nav-item {
@@ -276,8 +276,9 @@ watch(
   background: transparent;
   color: var(--huleedu-navy-70);
   font-family: var(--huleedu-font-sans);
-  font-size: var(--huleedu-text-sm);
-  font-weight: var(--huleedu-font-medium);
+  font-size: var(--huleedu-type-action-label-size);
+  font-weight: var(--huleedu-type-action-label-weight);
+  line-height: var(--huleedu-type-action-label-leading);
   text-align: left;
   text-decoration: none;
   white-space: nowrap;
@@ -286,13 +287,13 @@ watch(
 
 .sidebar-nav-item:focus-visible,
 .sidebar-close:focus-visible {
-  outline: 2px solid var(--huleedu-action-40);
-  outline-offset: -2px;
+  outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40);
+  outline-offset: calc(var(--huleedu-space-0-5) * -1);
 }
 
 .sidebar-nav-item[aria-current="page"] {
   background: var(--huleedu-action-10);
-  box-shadow: inset 3px 0 0 var(--huleedu-action);
+  box-shadow: inset var(--huleedu-selected-marker-width) 0 0 var(--huleedu-action);
   color: var(--huleedu-navy);
 }
 
@@ -320,8 +321,11 @@ watch(
   height: 16px;
   margin: var(--huleedu-space-4) var(--huleedu-space-3) var(--huleedu-space-1);
   color: var(--huleedu-navy-60);
-  font-size: var(--huleedu-text-xs);
-  font-weight: var(--huleedu-font-semibold);
+  font-size: var(--huleedu-type-caps-label-size);
+  font-weight: var(--huleedu-type-caps-label-weight);
+  line-height: var(--huleedu-type-caps-label-leading);
+  letter-spacing: var(--huleedu-type-caps-label-tracking);
+  text-transform: var(--huleedu-type-caps-label-transform);
   white-space: nowrap;
 }
 
@@ -384,7 +388,7 @@ watch(
     width: min(300px, 86vw);
     padding: var(--huleedu-space-3);
     border-right: 0;
-    border-left: 1px solid var(--huleedu-panel-border);
+    border-left: var(--huleedu-border-width) solid var(--huleedu-panel-border);
     box-shadow: var(--huleedu-shadow-md);
     transform: translateX(100%);
     visibility: hidden;
@@ -427,10 +431,10 @@ watch(
   .sidebar-footer {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--huleedu-space-0-5);
     margin-top: auto;
     padding-top: var(--huleedu-space-3);
-    border-top: 1px solid var(--huleedu-surface-divider);
+    border-top: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
   }
 
   .sidebar-user {
@@ -438,7 +442,8 @@ watch(
     overflow-wrap: anywhere;
     color: var(--huleedu-navy-60);
     font-family: var(--huleedu-font-mono);
-    font-size: var(--huleedu-text-xs);
+    font-size: var(--huleedu-type-helper-size);
+    font-weight: var(--huleedu-type-helper-weight);
   }
 }
 

@@ -144,7 +144,7 @@ watch(
       :aria-controls="contentId"
       @click="toggle"
     >
-      <span class="text-xs font-semibold uppercase tracking-wide text-navy">
+      <span class="text-nested-title uppercase text-navy">
         Så här gör du
       </span>
       <span

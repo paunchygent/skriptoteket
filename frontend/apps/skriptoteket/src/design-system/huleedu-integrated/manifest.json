@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "huleedu-integrated-frontend-design-system",
-  "version": "0.1.48",
+  "version": "0.1.58",
   "compatibility": {
     "tailwind": ">=4.0.0",
     "vue": ">=3.5.0",
@@ -16,13 +16,13 @@
       "id": "tokens",
       "kind": "css.tokens",
       "path": "src/css/huleedu-design-tokens.css",
-      "sha256": "66ab7c6e01ea67040e87ab147b08c72cd4441345b5de2a69ad9d4cbf32b640f3"
+      "sha256": "ae89e8cc0baa482cd9359090c690ba518ec0ecde19269d662958165bccd022e1"
     },
     {
       "id": "tailwind-theme",
       "kind": "css.tailwind-theme",
       "path": "src/css/tailwind-theme.css",
-      "sha256": "57a10bded9cc32d12f7b60fd63f0371facf83fb804c4521a2bf62b38e51b3568"
+      "sha256": "3343f89b2d1e0d31e93f95e23ec0b6bee57db2d531406a15016c73a72e99ef4c"
     },
     {
       "id": "brand",
@@ -34,13 +34,13 @@
       "id": "action-buttons",
       "kind": "css.component",
       "path": "src/css/action-buttons.css",
-      "sha256": "c969dcbf6e16ab7b31327acce245e380aad614a3ab72454d16bfd0ef393e9619"
+      "sha256": "86b32d7b8916e0b508f6fc864f4fe5bdf658e62ba46cdbe3627f366836927e6e"
     },
     {
       "id": "auth-lifecycle",
       "kind": "css.component",
       "path": "src/css/auth-lifecycle.css",
-      "sha256": "910df4190495cfe4fdf859dff377491a4efe5f0b0f4e3e652b7a997d2df87e96"
+      "sha256": "4ca9cbac767ced723e30253661e461f84883193169b4adcd3baf3c8d6fbb351b"
     },
     {
       "id": "skriptoteket-logo-horizontal",
@@ -52,13 +52,13 @@
       "id": "dense-tool-primitives",
       "kind": "typescript.primitive",
       "path": "src/vue/denseToolPrimitives.ts",
-      "sha256": "964b1fb6fdb6de630ea11f8bd95962f7fdd52ac75d68cb3aab08fae9f56ca752"
+      "sha256": "af0eb310340cf64051e3742803d60bacbc67dd371666de3a6d4f58715419da67"
     },
     {
       "id": "ui-glyphs",
       "kind": "typescript.primitive",
       "path": "src/vue/uiGlyphs.ts",
-      "sha256": "a4e5955b11fb60fc277eebd307d5d024803c1a9cc52a0447f31e9822e02a464d"
+      "sha256": "f490dffcbf71a6160780b9fe366d2af80b268e8833218e37a40575c511ff37ef"
     },
     {
       "id": "ui-dense-action-button",
@@ -88,7 +88,7 @@
       "id": "ui-segmented-toggle",
       "kind": "vue.component",
       "path": "src/vue/components/UiSegmentedToggle.vue",
-      "sha256": "6965c482e358979fcdaeaa816cd6322d3478c6a1d7ee51f35971c3c2fa0df5bc"
+      "sha256": "0e197d42ef3ce0247f2807b4ef617484dab94d3eb0a7bab013c2b38211786ad0"
     },
     {
       "id": "ui-glyph",
@@ -106,13 +106,13 @@
       "id": "ui-theme-selector",
       "kind": "vue.component",
       "path": "src/vue/components/UiThemeSelector.vue",
-      "sha256": "b92776b99418be4e307b6ce8b79f031434ae465cd8619ef1220d385095d751db"
+      "sha256": "1e6baa157f31a8d0107675b27c22b4250f068feec75d60e6e7c25aa022d9ae07"
     },
     {
       "id": "ui-theme-sample-page",
       "kind": "vue.component",
       "path": "src/vue/components/ThemeSamplePage.vue",
-      "sha256": "7669550c6565e43c6bf7a199ed96fbafb3f8b492ae4ccc7b40ca5f7386015c7d"
+      "sha256": "50f43284c95146838ae083d0b4779aecc9d149ba72549eb9760268caaaeccbdf"
     },
     {
       "id": "ui-theme-sample-top-bars",

@@ -59,7 +59,7 @@ const showPreview = ref(false);
     >
       <span
         id="instructions-drawer-title"
-        class="text-[10px] font-semibold uppercase tracking-wide text-navy/60"
+        class="text-caps-label-dense uppercase text-navy/60"
       >
         Instruktioner
       </span>
@@ -91,11 +91,11 @@ const showPreview = ref(false);
       <div>
         <h2
           id="instructions-drawer-title"
-          class="text-lg font-semibold text-navy"
+          class="text-section-title text-navy"
         >
           Instruktioner
         </h2>
-        <p class="text-sm text-navy/70">
+        <p class="text-helper text-navy/70">
           Skriv instruktioner i Markdown-format.
         </p>
       </div>
@@ -123,7 +123,7 @@ const showPreview = ref(false);
         v-if="!isPanel"
         class="flex items-center justify-between"
       >
-        <span class="text-xs font-semibold uppercase tracking-wide text-navy/70">
+        <span class="text-caps-label uppercase text-navy/70">
           {{ showPreview ? "F&ouml;rhandsgranska" : "Redigera" }}
         </span>
         <button
@@ -147,7 +147,7 @@ const showPreview = ref(false);
       >
         <label
           for="usage-instructions-textarea"
-          class="block text-[10px] font-semibold uppercase tracking-wide text-navy/60"
+          class="block text-caps-label-dense uppercase text-navy/60"
         >
           Markdown
         </label>
@@ -155,7 +155,7 @@ const showPreview = ref(false);
           id="usage-instructions-textarea"
           :value="usageInstructions"
           rows="16"
-          class="w-full border border-navy/30 bg-panel px-2.5 py-1.5 text-[11px] font-mono text-navy shadow-none leading-snug"
+          class="w-full border border-navy/30 bg-panel px-2.5 py-1.5 text-control-value-dense font-mono text-navy shadow-none"
           placeholder="## Sa har gor du&#10;&#10;1. Ladda upp en fil&#10;2. Klicka pa Kor&#10;3. Ladda ner resultatet"
           :disabled="isSaving || isReadOnly"
           @input="emit('update:usageInstructions', ($event.target as HTMLTextAreaElement).value)"
@@ -172,7 +172,7 @@ const showPreview = ref(false);
             <UiMarkdown :markdown="usageInstructions" />
           </template>
           <template #fallback>
-            <div class="flex items-center gap-3 text-sm text-navy/70">
+            <div class="flex items-center gap-3 text-supporting text-navy/70">
               <UiDenseSpinner :size="16" />
               <span>Laddar förhandsgranskning...</span>
             </div>
@@ -180,7 +180,7 @@ const showPreview = ref(false);
         </Suspense>
         <p
           v-else
-          class="text-sm text-navy/50 italic"
+          class="text-nested-title text-navy/50 italic"
         >
           Inga instruktioner &auml;nnu.
         </p>

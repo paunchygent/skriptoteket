@@ -115,7 +115,7 @@ onMounted(() => {
               :key="user.id"
               @click="navigateToUser(user.id)"
             >
-              <td class="font-mono text-xs">{{ user.email }}</td>
+              <td class="text-helper font-mono">{{ user.email }}</td>
               <td>{{ user.role }}</td>
               <td>
                 <UiDenseStatusPill
@@ -123,9 +123,9 @@ onMounted(() => {
                   :tone="statusTone(user)"
                 />
               </td>
-              <td class="text-xs">{{ formatDateTime(user.last_login_at) }}</td>
-              <td class="text-xs">{{ user.failed_login_attempts }}</td>
-              <td class="text-xs">{{ formatDateTime(user.locked_until) }}</td>
+              <td class="text-helper">{{ formatDateTime(user.last_login_at) }}</td>
+              <td class="text-supporting">{{ user.failed_login_attempts }}</td>
+              <td class="text-helper">{{ formatDateTime(user.locked_until) }}</td>
             </tr>
           </tbody>
         </table>
@@ -149,16 +149,19 @@ onMounted(() => {
 }
 
 .page-kicker {
-  text-transform: uppercase;
-  font-size: var(--huleedu-text-xs);
-  letter-spacing: var(--huleedu-tracking-label);
+  text-transform: var(--huleedu-type-caps-label-transform);
+  font-size: var(--huleedu-type-caps-label-size);
+  font-weight: var(--huleedu-type-caps-label-weight);
+  line-height: var(--huleedu-type-caps-label-leading);
+  letter-spacing: var(--huleedu-type-caps-label-tracking);
   color: var(--huleedu-navy-60);
   margin: 0 0 var(--huleedu-space-2);
 }
 
 
 .page-meta {
-  font-size: var(--huleedu-text-sm);
+  font-size: var(--huleedu-type-helper-size);
+  font-weight: var(--huleedu-type-helper-weight);
   color: var(--huleedu-navy-70);
 }
 
@@ -170,7 +173,8 @@ onMounted(() => {
 }
 
 .panel-state {
-  font-size: var(--huleedu-text-sm);
+  font-size: var(--huleedu-type-supporting-size);
+  font-weight: var(--huleedu-type-supporting-weight);
   color: var(--huleedu-navy-70);
 }
 
@@ -181,7 +185,8 @@ onMounted(() => {
 .panel-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--huleedu-text-sm);
+  font-size: var(--huleedu-type-supporting-size);
+  font-weight: var(--huleedu-type-supporting-weight);
 }
 
 .panel-table th,
@@ -193,9 +198,11 @@ onMounted(() => {
 }
 
 .panel-table th {
-  text-transform: uppercase;
-  letter-spacing: var(--huleedu-tracking-label);
-  font-size: var(--huleedu-text-xs);
+  text-transform: var(--huleedu-type-caps-label-transform);
+  font-size: var(--huleedu-type-caps-label-size);
+  font-weight: var(--huleedu-type-caps-label-weight);
+  line-height: var(--huleedu-type-caps-label-leading);
+  letter-spacing: var(--huleedu-type-caps-label-tracking);
   color: var(--huleedu-navy-60);
 }
 

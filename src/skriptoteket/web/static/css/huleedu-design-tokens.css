@@ -8,7 +8,7 @@
  *   1. Import this file: @import url('huleedu-design-tokens.css');
  *   2. Or link directly: <link rel="stylesheet" href="huleedu-design-tokens.css">
  *   3. Add Google Fonts in your HTML head:
- *      <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Serif:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+ *      <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Serif:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
  */
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -154,6 +154,7 @@
   --huleedu-font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
   --huleedu-font-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   --huleedu-font-mono: "IBM Plex Mono", ui-monospace, "Courier New", monospace;
+  --huleedu-font-control: "IBM Plex Sans Condensed", var(--huleedu-font-sans); /* Compact control labels */
 
   /* Font sizes */
   --huleedu-text-xs: 0.75rem;       /* 12px - labels, meta */
@@ -179,6 +180,7 @@
   --huleedu-tracking-tight: -0.01em;     /* Subheadings */
   --huleedu-tracking-normal: 0;
   --huleedu-tracking-label: 0.08em;      /* Uppercase labels */
+  --huleedu-tracking-dense: 0.025em;     /* Dense uppercase labels */
   --huleedu-tracking-wide: 0.1em;
 
   /* Line heights */
@@ -198,7 +200,18 @@
      control-value: selected option and entered field text.
      supporting: supporting body text or summary value.
      helper: helper text or metadata.
-     title-leading / body-leading: line height for title and body roles. */
+     title-leading / body-leading: line height for title and body roles.
+     display-title: hero or display heading, per breakpoint size.
+     list-item-title: list row title.
+     action-label: shared action button text (14px/500).
+     reading: long-form reading text, phone size override.
+     metric-value: large metric figure, tabular figures.
+     caps-label: uppercase eyebrow label.
+     wordmark-suffix: wordmark suffix text.
+     helper-dense: dense helper text or metadata (11px).
+     caps-label-dense: dense uppercase eyebrow label (10px).
+     control-value-dense: dense entered field text (11px).
+     list-item-title-dense: dense list row title (11px). */
   --huleedu-type-page-title-size: var(--huleedu-text-xl);
   --huleedu-type-page-title-weight: var(--huleedu-font-semibold);
   --huleedu-type-section-title-size: var(--huleedu-text-lg);
@@ -215,6 +228,49 @@
   --huleedu-type-helper-weight: var(--huleedu-font-normal);
   --huleedu-type-title-leading: var(--huleedu-leading-snug);
   --huleedu-type-body-leading: var(--huleedu-leading-normal);
+  --huleedu-type-display-title-size-phone: var(--huleedu-text-4xl);
+  --huleedu-type-display-title-size-tablet: var(--huleedu-text-5xl);
+  --huleedu-type-display-title-size-desktop: var(--huleedu-text-6xl);
+  --huleedu-type-display-title-weight: var(--huleedu-font-semibold);
+  --huleedu-type-display-title-leading: var(--huleedu-leading-tight);
+  --huleedu-type-display-title-family: var(--huleedu-font-page-title);
+  --huleedu-type-list-item-title-size: var(--huleedu-text-sm);
+  --huleedu-type-list-item-title-weight: var(--huleedu-font-medium);
+  --huleedu-type-list-item-title-leading: var(--huleedu-leading-snug);
+  --huleedu-type-action-label-size: var(--huleedu-text-sm);
+  --huleedu-type-action-label-weight: var(--huleedu-font-medium);
+  --huleedu-type-action-label-leading: var(--huleedu-leading-none);
+  --huleedu-type-reading-size: var(--huleedu-text-sm);
+  --huleedu-type-reading-size-phone: var(--huleedu-text-base);
+  --huleedu-type-reading-weight: var(--huleedu-font-normal);
+  --huleedu-type-reading-leading: var(--huleedu-leading-relaxed);
+  --huleedu-type-metric-value-size: var(--huleedu-text-2xl);
+  --huleedu-type-metric-value-weight: var(--huleedu-font-semibold);
+  --huleedu-type-metric-value-leading: var(--huleedu-leading-none);
+  --huleedu-type-metric-value-numeric: tabular-nums;
+  --huleedu-type-caps-label-size: var(--huleedu-text-xs);
+  --huleedu-type-caps-label-weight: var(--huleedu-font-medium);
+  --huleedu-type-caps-label-leading: var(--huleedu-leading-snug);
+  --huleedu-type-caps-label-tracking: var(--huleedu-tracking-label);
+  --huleedu-type-caps-label-transform: uppercase;
+  --huleedu-type-wordmark-suffix-size: var(--huleedu-text-xs);
+  --huleedu-type-wordmark-suffix-weight: var(--huleedu-font-bold);
+  --huleedu-type-wordmark-suffix-leading: var(--huleedu-leading-none);
+  --huleedu-type-wordmark-suffix-family: var(--huleedu-font-sans);
+  --huleedu-type-helper-dense-size: 0.6875rem; /* 11px */
+  --huleedu-type-helper-dense-weight: var(--huleedu-font-normal);
+  --huleedu-type-helper-dense-leading: var(--huleedu-leading-normal);
+  --huleedu-type-list-item-title-dense-size: 0.6875rem; /* 11px */
+  --huleedu-type-list-item-title-dense-weight: var(--huleedu-font-medium);
+  --huleedu-type-list-item-title-dense-leading: var(--huleedu-leading-snug);
+  --huleedu-type-caps-label-dense-size: 0.625rem; /* 10px */
+  --huleedu-type-caps-label-dense-weight: var(--huleedu-font-semibold);
+  --huleedu-type-caps-label-dense-leading: var(--huleedu-leading-snug);
+  --huleedu-type-caps-label-dense-tracking: var(--huleedu-tracking-dense);
+  --huleedu-type-caps-label-dense-transform: uppercase;
+  --huleedu-type-control-value-dense-size: 0.6875rem; /* 11px */
+  --huleedu-type-control-value-dense-weight: var(--huleedu-font-normal);
+  --huleedu-type-control-value-dense-leading: var(--huleedu-leading-normal);
 
   /* ─────────────────────────────────────────────────────────────────────────
      SPACING (4px base scale)
@@ -255,6 +311,11 @@
   --huleedu-toolbar-separator-height: 1.125rem; /* 18px */
   --huleedu-toolbar-separator-color: var(--huleedu-navy-20);
   --huleedu-toolbar-separator-margin: var(--huleedu-space-1); /* 4px either side */
+  --huleedu-panel-inset-phone: var(--huleedu-space-4); /* 16px */
+  --huleedu-panel-inset-tablet: var(--huleedu-space-5); /* 20px */
+  --huleedu-panel-inset-desktop: var(--huleedu-space-6); /* 24px */
+  --huleedu-section-gap: var(--huleedu-space-6); /* 24px */
+  --huleedu-field-gap: var(--huleedu-space-4); /* 16px */
   --huleedu-navigation-icon-size: var(--huleedu-space-5);
   --huleedu-font-page-title: var(--huleedu-font-serif);
   --huleedu-font-interface: var(--huleedu-font-sans);
@@ -275,6 +336,7 @@
      ───────────────────────────────────────────────────────────────────────── */
   --huleedu-border-width: 1px;
   --huleedu-border-width-2: 2px;
+  --huleedu-selected-marker-width: 0.25rem; /* 4px left-edge bar of a selected row */
   --huleedu-border-color: var(--huleedu-navy);
   --huleedu-border-color-subtle: var(--huleedu-navy-30);
 

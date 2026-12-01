@@ -79,7 +79,7 @@ onUnmounted(() => {
         <div class="min-w-0">
           <h3
             id="seating-settings-title"
-            class="font-sans text-xl text-navy"
+            class="font-sans text-section-title text-navy"
           >
             Avancerade inställningar
           </h3>
@@ -105,7 +105,7 @@ onUnmounted(() => {
             :disabled="state.isWorkspaceBusy"
             @update:model-value="setSmartEnabled"
           />
-          <p class="text-sm leading-relaxed text-navy/65">
+          <p class="text-helper text-navy/65">
             Tar hänsyn till dina regler när du skapar en ny placering, till exempel fasta platser eller elever som inte bör sitta nära varandra.
           </p>
         </section>
@@ -121,17 +121,17 @@ onUnmounted(() => {
             :disabled="state.isWorkspaceBusy"
             @update:model-value="state.setDraftUseHistoryEnabled($event)"
           />
-          <p class="text-sm leading-relaxed text-navy/65">
+          <p class="text-helper text-navy/65">
             Försöker undvika att elever får samma plats eller samma bordsgrannar som tidigare. Stäng av om du vill börja utan historik.
           </p>
         </section>
 
         <section class="space-y-3 border border-navy/20 bg-canvas p-4">
           <div class="space-y-1">
-            <h4 class="text-sm font-semibold text-navy">
+            <h4 class="text-section-title text-navy">
               Regler
             </h4>
-            <p class="text-sm leading-relaxed text-navy/65">
+            <p class="text-helper text-navy/65">
               Lägg till och ändra regler för placeringar.
             </p>
           </div>

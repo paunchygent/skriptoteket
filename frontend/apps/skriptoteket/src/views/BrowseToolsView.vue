@@ -94,7 +94,7 @@ const hasContent = computed(() => tools.value.length > 0 || curatedApps.value.le
 
 <template>
   <div class="max-w-2xl">
-    <nav class="flex items-center flex-wrap gap-2 mb-4 text-xs uppercase tracking-wide text-navy/60">
+    <nav class="flex items-center flex-wrap gap-2 mb-4 text-caps-label uppercase text-navy/60">
       <RouterLink
         to="/browse/professions"
         class="text-navy/70 border-b border-navy/40 pb-0.5 hover:text-action hover:border-action transition-colors"
@@ -115,12 +115,12 @@ const hasContent = computed(() => tools.value.length > 0 || curatedApps.value.le
       <span v-else>...</span>
     </nav>
 
-    <h2 class="text-2xl font-semibold text-navy mb-2">
+    <h2 class="text-page-title text-navy mb-2">
       {{ category?.label ?? "Laddar..." }}
     </h2>
     <p
       v-if="profession"
-      class="text-sm text-navy/60 mb-6"
+      class="text-supporting text-navy/60 mb-6"
     >
       Verktyg för {{ profession.label.toLowerCase() }}
     </p>
@@ -160,15 +160,15 @@ const hasContent = computed(() => tools.value.length > 0 || curatedApps.value.le
           >
             <RouterLink
               :to="{ name: 'tool-run', params: { slug: tool.slug } }"
-              class="group flex items-start justify-between gap-4 p-4 no-underline text-inherit hover:bg-canvas transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-2"
+              class="group flex items-start justify-between gap-4 p-4 no-underline text-inherit hover:bg-canvas transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-[var(--huleedu-space-1)]"
             >
               <div class="flex flex-col gap-1 min-w-0">
-                <span class="font-medium text-navy group-hover:text-action transition-colors">
+                <span class="text-list-item-title text-navy group-hover:text-action transition-colors">
                   {{ tool.title }}
                 </span>
                 <span
                   v-if="tool.summary"
-                  class="text-sm text-navy/60 break-words"
+                  class="text-supporting text-navy/60 break-words"
                 >{{ tool.summary }}</span>
               </div>
               <span class="text-navy/40 group-hover:text-action transition-colors">
@@ -192,15 +192,15 @@ const hasContent = computed(() => tools.value.length > 0 || curatedApps.value.le
           >
             <RouterLink
               :to="curatedAppTarget(app.app_id)"
-              class="group flex items-start justify-between gap-4 p-4 no-underline text-inherit hover:bg-canvas transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-2"
+              class="group flex items-start justify-between gap-4 p-4 no-underline text-inherit hover:bg-canvas transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-[var(--huleedu-space-1)]"
             >
               <div class="flex flex-col gap-1 min-w-0">
-                <span class="font-medium text-navy group-hover:text-action transition-colors">
+                <span class="text-list-item-title text-navy group-hover:text-action transition-colors">
                   {{ app.title }}
                 </span>
                 <span
                   v-if="app.summary"
-                  class="text-sm text-navy/60 break-words"
+                  class="text-supporting text-navy/60 break-words"
                 >{{ app.summary }}</span>
               </div>
               <span class="text-navy/40 group-hover:text-action transition-colors">

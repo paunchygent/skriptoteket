@@ -86,30 +86,30 @@ const countLabel = computed(() => {
     data-test="overview-roster-panel"
   >
     <div class="planner-overview-panel-header">
-      <p class="text-[0.7rem] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/55">
+      <p class="text-caps-label uppercase text-navy/55">
         Klasslista
       </p>
       <div class="flex flex-wrap items-baseline gap-2">
-        <p class="text-xl font-semibold text-navy">
+        <p class="text-section-title text-navy">
           {{ title }}
         </p>
         <span
           v-if="countLabel"
-          class="text-[0.8rem] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/55"
+          class="text-helper uppercase text-navy/55"
         >
           {{ countLabel }}
         </span>
       </div>
       <p
         v-if="description"
-        class="text-sm text-navy/70"
+        class="text-supporting text-navy/70"
       >
         {{ description }}
       </p>
     </div>
 
     <label class="planner-overview-panel-selector">
-      <span class="font-semibold">Byt klass</span>
+      <span class="text-field-label">Byt klass</span>
       <select
         class="planner-overview-panel-select"
         :disabled="isLoadingWorkspace"
@@ -139,7 +139,7 @@ const countLabel = computed(() => {
     >
       <div
         v-if="selectedRoster && selectedRosterPreviewNames.length > 0"
-        class="grid grid-cols-3 content-start gap-x-3 gap-y-1 p-3 text-[0.8rem] leading-5 text-navy/72"
+        class="grid grid-cols-3 content-start gap-x-3 gap-y-1 p-3 text-list-item-title text-navy/72"
       >
         <span
           v-for="name in selectedRosterPreviewNames"

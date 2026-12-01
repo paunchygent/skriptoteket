@@ -308,32 +308,32 @@ function handleSuggestAll(): void {
 <style scoped>
 .ws-head {
   display: flex; align-items: center; gap: var(--huleedu-space-4); flex: none;
-  height: 60px; padding: 0 var(--huleedu-space-6); border-bottom: 1px solid var(--huleedu-surface-divider);
+  height: 60px; padding: 0 var(--huleedu-space-6); border-bottom: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
 }
-.ws-title { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+.ws-title { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--huleedu-space-0-5); }
 .ws-title__row { display: flex; align-items: center; gap: var(--huleedu-space-1); max-width: 100%; min-width: 0; }
 .ws-title__button {
   all: unset; box-sizing: border-box; min-width: 0; cursor: pointer; border-radius: var(--huleedu-radius-md);
-  font-size: var(--huleedu-text-base); font-weight: var(--huleedu-font-semibold); color: var(--huleedu-navy);
+  font-size: var(--huleedu-type-page-title-size); font-weight: var(--huleedu-type-page-title-weight); line-height: var(--huleedu-type-title-leading); color: var(--huleedu-navy);
 }
 .ws-title__button:disabled { cursor: default; color: var(--huleedu-navy-60); }
 .ws-title__text { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ws-title__button:focus-visible { outline: 2px solid var(--huleedu-action-40); }
+.ws-title__button:focus-visible { outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); }
 .ws-title__input {
-  box-sizing: border-box; width: min(28em, 100%); font: inherit; font-size: var(--huleedu-text-base);
-  font-weight: var(--huleedu-font-semibold); color: var(--huleedu-navy); padding: 0 var(--huleedu-space-1-5);
-  border: 1px solid var(--huleedu-action); border-radius: var(--huleedu-radius-md); background: var(--huleedu-surface-content);
+  box-sizing: border-box; width: min(28em, 100%); font: inherit; font-size: var(--huleedu-type-page-title-size);
+  font-weight: var(--huleedu-type-page-title-weight); line-height: var(--huleedu-type-title-leading); color: var(--huleedu-navy); padding: 0 var(--huleedu-space-1-5);
+  border: var(--huleedu-border-width) solid var(--huleedu-action); border-radius: var(--huleedu-radius-md); background: var(--huleedu-surface-content);
 }
-.ws-title__input:focus-visible { outline: 2px solid var(--huleedu-action-40); outline-offset: 0; }
+.ws-title__input:focus-visible { outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); outline-offset: 0; }
 .ws-meta {
   margin: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  font-size: var(--huleedu-text-xs); color: var(--huleedu-navy-70);
+  font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); color: var(--huleedu-navy-70);
 }
 .ws-tools { display: flex; align-items: center; gap: var(--huleedu-space-2); flex: none; }
 /* Sized for its widest state ("Sparat 14:05"), so no state moves a neighbouring control. */
 .ws-status-slot { display: flex; align-items: center; flex: none; width: 8.5rem; margin-left: var(--huleedu-space-2); }
 .ws-status {
-  display: inline-flex; align-items: center; gap: var(--huleedu-space-1-5); min-width: 0; font-size: var(--huleedu-type-control-value-size); color: var(--huleedu-navy-70);
+  display: inline-flex; align-items: center; gap: var(--huleedu-space-1-5); min-width: 0; font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight); color: var(--huleedu-navy-70);
   white-space: nowrap;
 }
 .ws-status svg { flex: none; }
@@ -341,8 +341,8 @@ function handleSuggestAll(): void {
 /* The daily-limit note sits next to the suggest-all button for the page
    session; two lines at most so the toolbar keeps its height. */
 .ws-limit {
-  max-width: 16rem; font-size: var(--huleedu-text-xs); color: var(--huleedu-navy-70);
-  line-height: 1.35;
+  max-width: 16rem; font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight); color: var(--huleedu-navy-70);
+  line-height: var(--huleedu-type-body-leading);
 }
 
 @media (max-width: 1279px) {

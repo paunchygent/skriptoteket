@@ -40,16 +40,16 @@ const emit = defineEmits<{
         aria-labelledby="planner-confirmation-title"
       >
         <div class="space-y-2">
-          <p class="text-[11px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-critical">
+          <p class="text-caps-label-dense uppercase text-critical">
             {{ eyebrow }}
           </p>
           <h2
             id="planner-confirmation-title"
-            class="font-sans text-2xl text-navy"
+            class="font-sans text-section-title text-navy"
           >
             {{ title }}
           </h2>
-          <p class="text-sm leading-relaxed text-navy/70">
+          <p class="text-supporting text-navy/70">
             {{ message }}
           </p>
         </div>

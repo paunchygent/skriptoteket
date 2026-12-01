@@ -189,7 +189,6 @@ watch(
   text-decoration: underline;
   text-underline-offset: var(--huleedu-link-underline-offset);
   font-weight: var(--huleedu-link-weight);
-  font-size: var(--huleedu-text-sm);
 }
 
 .back-link:hover {
@@ -197,9 +196,11 @@ watch(
 }
 
 .page-kicker {
-  text-transform: uppercase;
-  font-size: var(--huleedu-text-xs);
-  letter-spacing: var(--huleedu-tracking-label);
+  text-transform: var(--huleedu-type-caps-label-transform);
+  font-size: var(--huleedu-type-caps-label-size);
+  font-weight: var(--huleedu-type-caps-label-weight);
+  line-height: var(--huleedu-type-caps-label-leading);
+  letter-spacing: var(--huleedu-type-caps-label-tracking);
   color: var(--huleedu-navy-60);
   margin: 0;
 }
@@ -212,7 +213,8 @@ watch(
 }
 
 .panel-state {
-  font-size: var(--huleedu-text-sm);
+  font-size: var(--huleedu-type-supporting-size);
+  font-weight: var(--huleedu-type-supporting-weight);
   color: var(--huleedu-navy-70);
 }
 
@@ -229,15 +231,18 @@ watch(
 }
 
 .label {
-  text-transform: uppercase;
-  font-size: var(--huleedu-text-xs);
-  letter-spacing: var(--huleedu-tracking-label);
+  text-transform: var(--huleedu-type-caps-label-transform);
+  font-size: var(--huleedu-type-caps-label-size);
+  font-weight: var(--huleedu-type-caps-label-weight);
+  line-height: var(--huleedu-type-caps-label-leading);
+  letter-spacing: var(--huleedu-type-caps-label-tracking);
   color: var(--huleedu-navy-60);
   margin: 0 0 var(--huleedu-space-1);
 }
 
 .value {
-  font-size: var(--huleedu-text-sm);
+  font-size: var(--huleedu-type-supporting-size);
+  font-weight: var(--huleedu-type-supporting-weight);
   margin: 0;
   word-break: break-word;
 }

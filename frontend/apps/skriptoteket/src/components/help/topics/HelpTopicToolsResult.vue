@@ -10,7 +10,7 @@ const { showIndex } = useHelp();
     title="Resultat"
     @back="showIndex"
   >
-    <ul class="list-disc pl-5 space-y-2 text-sm text-navy">
+    <ul class="list-disc pl-5 space-y-2 text-supporting text-navy">
       <li>
         Här ser du vad verktyget gjorde och det som blev resultatet. Filer kan
         laddas ner direkt eller sparas i Mina filer.

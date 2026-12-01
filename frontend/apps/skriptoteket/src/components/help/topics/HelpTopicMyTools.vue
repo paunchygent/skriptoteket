@@ -10,7 +10,7 @@ const { showIndex } = useHelp();
     title="Mina verktyg"
     @back="showIndex"
   >
-    <ul class="list-disc pl-5 space-y-2 text-sm text-navy">
+    <ul class="list-disc pl-5 space-y-2 text-supporting text-navy">
       <li>
         Här ligger de verktyg du ansvarar för som bidragsgivare. Klicka på ett
         verktyg för att se versioner, beskrivning och metadata.

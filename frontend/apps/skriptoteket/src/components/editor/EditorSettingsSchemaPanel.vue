@@ -75,7 +75,7 @@ function handleInsertSettingsExample(): void {
     <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
       <div class="relative group min-w-0">
         <span
-          class="block truncate text-xs font-semibold uppercase tracking-wide text-navy/70"
+          class="block truncate text-nested-title uppercase text-navy/70"
           tabindex="0"
           :aria-describedby="settingsSchemaHelpTooltipId"
         >
@@ -83,10 +83,10 @@ function handleInsertSettingsExample(): void {
         </span>
         <div
           :id="settingsSchemaHelpTooltipId"
-          class="absolute left-0 top-full mt-2 w-[min(260px,calc(100vw-2*var(--huleedu-space-4)))] border border-navy/30 bg-modal shadow-md text-navy px-3 py-2 text-[11px] opacity-0 pointer-events-none transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 z-[var(--huleedu-z-tooltip)]"
+          class="absolute left-0 top-full mt-2 w-[min(260px,calc(100vw-2*var(--huleedu-space-4)))] border border-navy/30 bg-modal shadow-md text-navy px-3 py-2 text-helper-dense opacity-0 pointer-events-none transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 z-[var(--huleedu-z-tooltip)]"
           role="tooltip"
         >
-          <p class="text-[11px] text-navy/80">
+          <p class="text-helper-dense text-navy/80">
             Valfritt. Ange en JSON-array av f&auml;lt (samma typer som UI Actions: string, text,
             integer, number, boolean, enum, multi_enum).
           </p>
@@ -134,7 +134,7 @@ function handleInsertSettingsExample(): void {
             />
           </template>
           <template #fallback>
-            <div class="h-full w-full flex items-center justify-center gap-3 text-sm text-navy/70">
+            <div class="h-full w-full flex items-center justify-center gap-3 text-supporting text-navy/70">
               <UiDenseSpinner :size="16" />
               <span>Laddar JSON-redigerare...</span>
             </div>
@@ -144,7 +144,7 @@ function handleInsertSettingsExample(): void {
 
       <p
         v-if="props.settingsSchemaError"
-        class="text-xs font-semibold text-critical"
+        class="text-helper text-critical"
       >
         {{ props.settingsSchemaError }}
       </p>

@@ -62,7 +62,7 @@ function onConfirm(): void {
         :aria-labelledby="titleId"
         @click.self="emit('close')"
       >
-        <div class="relative w-full max-w-3xl mx-4 p-6 rounded-[var(--huleedu-panel-radius)] bg-modal border border-[var(--huleedu-panel-border)] shadow-md">
+        <div class="relative w-full max-w-3xl mx-4 p-panel-inset-phone md:p-panel-inset-tablet lg:p-panel-inset-desktop rounded-[var(--huleedu-panel-radius)] bg-modal border border-[var(--huleedu-panel-border)] shadow-md">
           <UiDenseIconButton
             label="Stäng"
             class="absolute top-3 right-3"
@@ -78,11 +78,11 @@ function onConfirm(): void {
             <div>
               <h2
                 :id="titleId"
-                class="text-xl font-semibold text-navy"
+                class="text-section-title text-navy"
               >
                 {{ title }}
               </h2>
-              <p class="mt-1 text-sm text-navy/70">
+              <p class="mt-1 text-supporting text-navy/70">
                 {{ selectionLabel }}
               </p>
             </div>
@@ -98,7 +98,7 @@ function onConfirm(): void {
             />
           </div>
 
-          <div class="mt-5 flex flex-wrap gap-3 justify-end">
+          <div class="mt-5 flex flex-wrap gap-workbench-control-gap justify-end">
             <button
               type="button"
               class="btn-ghost"

@@ -142,7 +142,7 @@ async function copyDebugText(): Promise<void> {
     <!-- Running state -->
     <div
       v-if="isRunning && (runResult?.status === 'running' || runResult?.status === 'queued')"
-      class="flex items-center gap-2 text-sm text-navy/70"
+      class="flex items-center gap-2 text-navy/70 text-helper"
     >
       <UiDenseSpinner :size="16" />
       <span>{{ runResult?.status === "queued" ? "Köar skriptet..." : "Kör skriptet..." }}</span>
@@ -172,13 +172,13 @@ async function copyDebugText(): Promise<void> {
       <!-- Status row (uses displayedRun for viewing past steps) -->
       <div
         v-if="displayedRun"
-        class="flex items-center gap-2 text-[11px]"
+        class="flex items-center gap-2 text-workbench-control"
       >
         <UiDenseStatusPill
           :label="statusLabel(displayedRun.status)"
           :tone="displayedRun.status === 'succeeded' ? 'success' : displayedRun.status === 'failed' ? 'error' : displayedRun.status === 'timed_out' ? 'warning' : 'neutral'"
         />
-        <span class="font-mono text-xs text-navy/50">
+        <span class="font-mono text-navy/50 text-helper">
           {{ displayedRun.run_id.slice(0, 8) }}
         </span>
       </div>
@@ -186,10 +186,10 @@ async function copyDebugText(): Promise<void> {
       <!-- Error summary -->
       <div
         v-if="displayedRun?.error_summary"
-        class="text-[11px] text-critical"
+        class="text-critical text-helper-dense"
       >
-        <p class="font-semibold">Ett fel uppstod</p>
-        <pre class="mt-1 whitespace-pre-wrap font-mono text-[11px]">{{ displayedRun.error_summary }}</pre>
+        <p class="text-nested-title">Ett fel uppstod</p>
+        <pre class="mt-1 whitespace-pre-wrap font-mono text-helper-dense">{{ displayedRun.error_summary }}</pre>
       </div>
 
       <!-- Debug panel -->
@@ -198,7 +198,7 @@ async function copyDebugText(): Promise<void> {
         class="panel-inset"
       >
         <div class="flex flex-wrap items-center justify-between gap-3 px-3 py-2 border-b border-navy/20">
-          <span class="text-[10px] font-semibold uppercase tracking-wide text-navy/60">
+          <span class="uppercase text-navy/60 text-caps-label-dense">
             Debug
           </span>
 
@@ -225,13 +225,13 @@ async function copyDebugText(): Promise<void> {
         >
           <p
             v-if="debugState.hasMissingDetails"
-            class="text-[11px] text-navy/70"
+            class="text-navy/70 text-helper-dense"
           >
             Debug-detaljer saknas för den här körningen.
           </p>
           <p
             v-else-if="debugState.hasNoOutput"
-            class="text-[11px] text-navy/70 italic"
+            class="text-navy/70 italic text-helper-dense"
           >
             Ingen stdout/stderr för den här körningen.
           </p>
@@ -241,12 +241,12 @@ async function copyDebugText(): Promise<void> {
           >
             <section class="space-y-1">
               <div class="flex flex-wrap items-center gap-2">
-                <h3 class="text-[10px] font-semibold uppercase tracking-wide text-navy/60">
+                <h3 class="uppercase text-navy/60 text-caps-label-dense">
                   Stdout
                 </h3>
                 <span
                   v-if="stdoutMeta"
-                  class="text-xs font-mono text-navy/60"
+                  class="font-mono text-navy/60 text-helper"
                 >
                   {{ stdoutMeta }}
                 </span>
@@ -257,19 +257,19 @@ async function copyDebugText(): Promise<void> {
                 />
               </div>
               <pre
-                class="border border-navy/30 bg-panel p-2 text-[11px] font-mono whitespace-pre-wrap break-words"
+                class="border border-navy/30 bg-panel p-2 font-mono whitespace-pre-wrap break-words text-helper-dense"
                 v-text="stdoutValue"
               />
             </section>
 
             <section class="space-y-1">
               <div class="flex flex-wrap items-center gap-2">
-                <h3 class="text-[10px] font-semibold uppercase tracking-wide text-navy/60">
+                <h3 class="uppercase text-navy/60 text-caps-label-dense">
                   Stderr
                 </h3>
                 <span
                   v-if="stderrMeta"
-                  class="text-xs font-mono text-navy/60"
+                  class="font-mono text-navy/60 text-helper"
                 >
                   {{ stderrMeta }}
                 </span>
@@ -280,7 +280,7 @@ async function copyDebugText(): Promise<void> {
                 />
               </div>
               <pre
-                class="border border-navy/30 bg-panel p-2 text-[11px] font-mono whitespace-pre-wrap break-words"
+                class="border border-navy/30 bg-panel p-2 font-mono whitespace-pre-wrap break-words text-helper-dense"
                 v-text="stderrValue"
               />
             </section>

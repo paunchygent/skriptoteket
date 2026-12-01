@@ -47,7 +47,7 @@ useDialogFocus(dialog, {
         :aria-describedby="error ? 'create-tool-dialog-error' : undefined"
         @click.self="emit('close')"
       >
-        <div class="relative w-full max-w-lg mx-4 p-6 bg-modal rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] shadow-md">
+        <div class="relative w-full max-w-lg mx-4 p-panel-inset-phone md:p-panel-inset-tablet lg:p-panel-inset-desktop bg-modal rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] shadow-md">
           <UiDenseIconButton
             label="Stäng"
             class="absolute top-3 right-3"
@@ -59,24 +59,24 @@ useDialogFocus(dialog, {
 
           <h2
             id="create-tool-dialog-title"
-            class="text-xl font-semibold text-navy"
+            class="text-section-title text-navy"
           >
             Skapa nytt verktyg
           </h2>
-          <p class="mt-2 text-sm text-navy/70">
+          <p class="mt-2 text-supporting text-navy/70">
             Skapa ett utkast. Du kan lägga till kod och publicera senare.
           </p>
 
-          <div class="mt-5 space-y-4">
+          <div class="mt-5 space-y-field-gap">
             <div class="space-y-1">
-              <label class="block text-xs font-semibold uppercase tracking-wide text-navy/70">
+              <label class="block text-field-label uppercase text-navy/70">
                 Titel
               </label>
               <input
                 ref="titleInputRef"
                 :value="title"
                 type="text"
-                class="w-full border border-navy/20 bg-panel px-3 py-2 text-sm text-navy"
+                class="w-full border border-navy/20 bg-panel px-3 py-2 text-control-value text-navy"
                 placeholder="T.ex. Matteprovsgenerator"
                 :disabled="isSubmitting"
                 @input="emit('update:title', ($event.target as HTMLInputElement).value)"
@@ -84,13 +84,13 @@ useDialogFocus(dialog, {
             </div>
 
             <div class="space-y-1">
-              <label class="block text-xs font-semibold uppercase tracking-wide text-navy/70">
+              <label class="block text-field-label uppercase text-navy/70">
                 Sammanfattning (valfritt)
               </label>
               <textarea
                 :value="summary"
                 rows="3"
-                class="w-full border border-navy/20 bg-panel px-3 py-2 text-sm text-navy"
+                class="w-full border border-navy/20 bg-panel px-3 py-2 text-control-value text-navy"
                 placeholder="Kort beskrivning..."
                 :disabled="isSubmitting"
                 @input="emit('update:summary', ($event.target as HTMLTextAreaElement).value)"
@@ -106,7 +106,7 @@ useDialogFocus(dialog, {
             />
           </div>
 
-          <div class="mt-6 flex flex-wrap justify-end gap-3">
+          <div class="mt-6 flex flex-wrap justify-end gap-workbench-control-gap">
             <button
               type="button"
               class="btn-ghost"

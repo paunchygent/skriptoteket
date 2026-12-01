@@ -124,7 +124,7 @@ const loginUrl = computed(() => {
   min-width: 0;
   height: 56px;
   padding: 0 var(--huleedu-space-2) 0 var(--huleedu-space-4);
-  border-bottom: 1px solid var(--huleedu-surface-divider);
+  border-bottom: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
   background: var(--huleedu-canvas);
   color: var(--huleedu-navy);
 }

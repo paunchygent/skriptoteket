@@ -63,7 +63,7 @@ watch(
     class="panel-inset"
   >
     <div class="flex items-center justify-between gap-3 px-3 py-2 border-b border-navy/20">
-      <span class="text-[10px] font-semibold uppercase tracking-wide text-navy/60">
+      <span class="uppercase text-navy/60 text-caps-label-dense">
         Inställningar
       </span>
 
@@ -77,7 +77,7 @@ watch(
 
     <p
       v-if="props.settingsSchemaError"
-      class="px-3 py-2 text-xs font-semibold text-critical"
+      class="px-3 py-2 text-critical text-helper"
     >
       {{ props.settingsSchemaError }}
     </p>

@@ -104,7 +104,7 @@ function handleDrop(event: DragEvent): void {
     <header class="px-4 py-4">
       <h2
         id="transcript-workspace-title"
-        class="text-lg font-semibold leading-tight text-navy"
+        class="text-section-title text-navy"
       >
         <template v-if="runtimeStatus === 'succeeded'">Transkriptet är klart</template>
         <template v-else-if="runtimeStatus === 'running'">Transkribering pågår</template>
@@ -112,7 +112,7 @@ function handleDrop(event: DragEvent): void {
         <template v-else-if="selectedTranscriptFile">Inspelningen är vald</template>
         <template v-else>Välj inspelning för att börja</template>
       </h2>
-      <p class="mt-1 text-sm leading-snug text-navy/70">
+      <p class="mt-1 text-supporting text-navy/70">
         <template v-if="runtimeStatus === 'succeeded'">
           Transkriptet sparas automatiskt och kan användas direkt.
         </template>
@@ -141,7 +141,7 @@ function handleDrop(event: DragEvent): void {
         class="grid min-h-0 w-full flex-1 place-items-center border border-dashed border-error/45 bg-error/5 px-6 py-6 text-center"
         data-test="transcript-failed-surface"
       >
-        <p class="text-sm font-medium leading-snug text-navy">
+        <p class="text-supporting text-navy">
           {{ errorMessage ?? "Det gick inte att skapa transkriptet. Försök igen." }}
         </p>
       </div>
@@ -151,7 +151,7 @@ function handleDrop(event: DragEvent): void {
         class="grid min-h-0 w-full flex-1 place-items-center border border-dashed border-navy/35 bg-canvas px-6 py-6 text-center"
         data-test="transcript-canceled-surface"
       >
-        <p class="text-sm font-medium leading-snug text-navy">
+        <p class="text-supporting text-navy">
           {{ abortState.message ?? "Transkriberingen är avbruten." }}
         </p>
       </div>
@@ -211,24 +211,24 @@ function handleDrop(event: DragEvent): void {
             />
           </span>
           <div class="min-w-0">
-            <p class="text-base font-medium leading-tight text-navy">
+            <p class="text-nested-title text-navy">
               {{ selectedTranscriptFile?.name ?? "Välj inspelning" }}
             </p>
             <p
               v-if="selectedTranscriptFile"
-              class="mt-2 text-sm leading-snug text-navy/70"
+              class="mt-2 text-helper text-navy/70"
             >
               {{ selectedTranscriptFile.sizeLabel }}
             </p>
             <p
               v-else-if="transcriptFileError"
-              class="mt-2 text-sm leading-snug text-error"
+              class="mt-2 text-helper text-error"
             >
               {{ transcriptFileError }}
             </p>
             <p
               v-else
-              class="mt-2 text-sm leading-snug text-navy/70"
+              class="mt-2 text-helper text-navy/70"
             >
               Ljud eller video med ljud kan dras hit.
             </p>

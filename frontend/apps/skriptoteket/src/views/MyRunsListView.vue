@@ -156,7 +156,7 @@ onMounted(() => {
               :key="run.run_id"
             >
               <td>
-                <div class="font-semibold text-navy">
+                <div class="text-list-item-title text-navy">
                   {{ run.tool_title }}
                 </div>
               </td>
@@ -169,12 +169,12 @@ onMounted(() => {
                 </span>
               </td>
               <td class="hidden md:table-cell">
-                <div class="text-xs text-navy/70">
+                <div class="text-helper text-navy/70">
                   {{ formatDateTime(run.started_at ?? run.requested_at) }}
                 </div>
                 <div
                   v-if="formatDuration(run.started_at, run.finished_at)"
-                  class="text-xs text-navy/50"
+                  class="text-helper text-navy/50"
                 >
                   ({{ formatDuration(run.started_at, run.finished_at) }})
                 </div>
@@ -184,12 +184,12 @@ onMounted(() => {
                   <span class="text-navy/40">—</span>
                 </template>
                 <template v-else-if="run.input_files.length === 1">
-                  <span class="text-xs text-navy/70 truncate max-w-32 block">
+                  <span class="text-list-item-title text-navy/70 truncate max-w-32 block">
                     {{ run.input_files[0].filename }}
                   </span>
                 </template>
                 <template v-else>
-                  <span class="text-xs text-navy/70">
+                  <span class="text-supporting text-navy/70">
                     {{ run.input_files.length }} filer
                   </span>
                 </template>
@@ -249,7 +249,8 @@ onMounted(() => {
 
 .panel-state {
   padding: var(--huleedu-space-4);
-  font-size: var(--huleedu-text-sm);
+  font-size: var(--huleedu-type-supporting-size);
+  font-weight: var(--huleedu-type-supporting-weight);
 }
 
 .table-wrapper {
@@ -259,7 +260,8 @@ onMounted(() => {
 .panel-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--huleedu-text-sm);
+  font-size: var(--huleedu-type-supporting-size);
+  font-weight: var(--huleedu-type-supporting-weight);
 }
 
 .panel-table th,
@@ -271,15 +273,17 @@ onMounted(() => {
 }
 
 .panel-table th {
-  text-transform: uppercase;
-  letter-spacing: var(--huleedu-tracking-label);
-  font-size: var(--huleedu-text-xs);
+  text-transform: var(--huleedu-type-caps-label-transform);
+  letter-spacing: var(--huleedu-type-caps-label-tracking);
+  font-size: var(--huleedu-type-caps-label-size);
+  font-weight: var(--huleedu-type-caps-label-weight);
+  line-height: var(--huleedu-type-caps-label-leading);
   color: var(--huleedu-navy-60);
 }
 
 .download-link {
   display: inline-block;
-  font-size: var(--huleedu-text-xs);
+  font-weight: var(--huleedu-link-weight);
   color: var(--huleedu-navy);
   text-decoration: underline;
   transition: color var(--huleedu-duration-default) var(--huleedu-ease-default);
@@ -290,7 +294,7 @@ onMounted(() => {
 }
 
 .action-link {
-  font-size: var(--huleedu-text-xs);
+  font-weight: var(--huleedu-link-weight);
   color: var(--huleedu-navy);
   text-decoration: none;
   transition: color var(--huleedu-duration-default) var(--huleedu-ease-default);

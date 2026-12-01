@@ -45,7 +45,7 @@ useDialogFocus(dialog, {
       >
         <div
           ref="dialog"
-          class="relative w-full max-w-4xl mx-4 p-6 rounded-[var(--huleedu-panel-radius)] bg-modal border border-navy/20 shadow-md"
+          class="relative w-full max-w-4xl mx-4 p-panel-inset-phone md:p-panel-inset-tablet lg:p-panel-inset-desktop rounded-[var(--huleedu-panel-radius)] bg-modal border border-navy/20 shadow-md"
           role="dialog"
           tabindex="-1"
           aria-modal="true"
@@ -67,11 +67,11 @@ useDialogFocus(dialog, {
             <div class="space-y-1">
               <h2
                 :id="titleId"
-                class="text-xl font-semibold text-navy"
+                class="text-section-title text-navy"
               >
                 {{ props.title }}
               </h2>
-              <p class="text-xs text-navy/70">
+              <p class="text-helper text-navy/70">
                 Leverantör: {{ props.provider || "—" }} · Revision: {{ props.revision || "—" }}
               </p>
             </div>

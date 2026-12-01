@@ -272,7 +272,7 @@ watch(
 
 <template>
   <form
-    class="p-4 border border-navy bg-panel space-y-4"
+    class="p-panel-inset-phone md:p-panel-inset-tablet lg:p-panel-inset-desktop border border-navy bg-panel space-y-field-gap"
     @submit.prevent="onSubmit"
   >
     <SystemMessage

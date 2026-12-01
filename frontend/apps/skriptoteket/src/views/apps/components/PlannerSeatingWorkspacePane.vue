@@ -114,7 +114,7 @@ function setVisibleSeatingCanvasViewportSize(size: RoomViewportSize): void {
   <div class="flex min-h-0 flex-1 flex-col gap-3">
     <div
       v-if="plannerState.smartRuleHydrationStatus === 'error'"
-      class="border border-warning/50 bg-warning/10 px-4 py-3 text-sm text-navy"
+      class="border border-warning/50 bg-warning/10 px-4 py-3 text-supporting text-navy"
       data-test="seating-smart-hydration-error"
     >
       <div class="flex flex-wrap items-center justify-between gap-3">
@@ -150,7 +150,7 @@ function setVisibleSeatingCanvasViewportSize(size: RoomViewportSize): void {
           />
           <span class="truncate">Elever</span>
         </span>
-        <span class="flex shrink-0 items-center gap-2 text-xs text-navy/60">
+        <span class="flex shrink-0 items-center gap-2 text-supporting text-navy/60">
           {{ phoneStudentCountLabel }}
           <UiGlyph
             :meaning="phoneStudentSheetOpen ? 'collapse' : 'expand'"
@@ -195,7 +195,7 @@ function setVisibleSeatingCanvasViewportSize(size: RoomViewportSize): void {
       />
       <div
         v-else
-        class="border border-dashed border-navy/30 bg-canvas px-4 py-6 text-center text-sm leading-relaxed text-navy/70"
+        class="border border-dashed border-navy/30 bg-canvas px-4 py-6 text-center text-supporting text-navy/70"
       >
         Välj ett klassrum ovan för att börja placera sittplatser.
       </div>
@@ -243,7 +243,7 @@ function setVisibleSeatingCanvasViewportSize(size: RoomViewportSize): void {
         />
         <div
           v-else
-          class="border border-dashed border-navy/30 bg-canvas px-6 py-8 text-center text-sm leading-relaxed text-navy/70"
+          class="border border-dashed border-navy/30 bg-canvas px-6 py-8 text-center text-supporting text-navy/70"
         >
           Välj ett klassrum ovan för att börja placera sittplatser. Du kan byta klassrum här senare utan att lämna sittschemat.
         </div>

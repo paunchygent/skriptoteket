@@ -64,7 +64,7 @@ const onlyStep = computed(() => props.item.choices.length <= 1);
     class="ord"
     data-test="exam-workspace-ordering-field"
   >
-    <legend class="mb-1 text-xs font-semibold text-navy/80">
+    <legend class="mb-1 text-field-label text-navy/80">
       Steg i rätt ordning
     </legend>
     <p
@@ -163,7 +163,7 @@ const onlyStep = computed(() => props.item.choices.length <= 1);
 
     <div class="ord__print">
       <div class="ord__print-head">
-        <span class="text-xs font-semibold text-navy/80">Utskriftsordning</span>
+        <span class="text-caps-label uppercase text-navy/80">Utskriftsordning</span>
         <button
           type="button"
           class="xw-btn xw-btn--compact"
@@ -201,12 +201,12 @@ const onlyStep = computed(() => props.item.choices.length <= 1);
 .ord { display: grid; gap: var(--huleedu-space-2); min-width: 0; border: 0; padding: 0; margin: 0; }
 .ord__hint { margin: 0 0 var(--huleedu-space-1); }
 .ord__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: var(--huleedu-space-2); }
-.ord__num { margin-top: var(--huleedu-space-2); width: 20px; text-align: center; font-size: var(--huleedu-text-sm); font-weight: var(--huleedu-font-medium); color: var(--huleedu-navy-70); }
+.ord__num { margin-top: var(--huleedu-space-2); width: 20px; text-align: center; font-size: var(--huleedu-type-list-item-title-size); font-weight: var(--huleedu-type-list-item-title-weight); line-height: var(--huleedu-type-list-item-title-leading); color: var(--huleedu-navy-70); }
 .ord__actions { display: flex; gap: var(--huleedu-space-1); }
-.ord__warn { margin: 0; padding-left: var(--huleedu-space-2); border-left: 4px solid var(--huleedu-warning); font-size: var(--huleedu-text-sm); }
-.ord__print { margin-top: var(--huleedu-space-3); padding: var(--huleedu-space-3); border: 1px solid var(--huleedu-panel-border); border-radius: var(--huleedu-radius-lg); background: var(--huleedu-navy-02); }
+.ord__warn { margin: 0; padding-left: var(--huleedu-space-2); border-left: 4px solid var(--huleedu-warning); font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight); }
+.ord__print { margin-top: var(--huleedu-space-3); padding: var(--huleedu-space-3); border: var(--huleedu-border-width) solid var(--huleedu-panel-border); border-radius: var(--huleedu-panel-radius); background: var(--huleedu-navy-02); }
 .ord__print-head { display: flex; align-items: center; justify-content: space-between; gap: var(--huleedu-space-2); margin-bottom: var(--huleedu-space-2); }
-.ord__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--huleedu-space-2); font-family: var(--huleedu-font-serif); font-size: var(--huleedu-text-sm); }
+.ord__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--huleedu-space-2); font-family: var(--huleedu-font-serif); font-size: var(--huleedu-type-reading-size); font-weight: var(--huleedu-type-reading-weight); line-height: var(--huleedu-type-reading-leading); }
 .ord__printed { display: flex; align-items: baseline; gap: var(--huleedu-space-2); }
-.ord__box { flex: none; width: 22px; height: 22px; border: 1px solid var(--huleedu-navy-60); background: var(--huleedu-surface-content); }
+.ord__box { flex: none; width: 22px; height: 22px; border: var(--huleedu-border-width) solid var(--huleedu-navy-60); background: var(--huleedu-surface-content); }
 </style>

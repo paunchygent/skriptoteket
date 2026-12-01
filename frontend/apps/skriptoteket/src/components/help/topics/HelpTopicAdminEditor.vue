@@ -10,7 +10,7 @@ const { showIndex } = useHelp();
     title="Skripteditorn"
     @back="showIndex"
   >
-    <ul class="list-disc pl-5 space-y-2 text-sm text-navy">
+    <ul class="list-disc pl-5 space-y-2 text-supporting text-navy">
       <li>Här bygger du verktyget: beskrivning, fält, filtyper och själva skriptet som körs.</li>
       <li>
         Testa alltid i <strong>Testkörning</strong> innan du publicerar. Då ser

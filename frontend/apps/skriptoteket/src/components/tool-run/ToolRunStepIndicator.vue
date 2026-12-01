@@ -32,7 +32,7 @@ function connectorClass(step: StepResult): string {
     v-if="steps.length > 0"
     class="flex items-center gap-2"
   >
-    <span class="text-xs font-semibold uppercase tracking-wide text-navy/70">
+    <span class="text-caps-label uppercase text-navy/70">
       Steg
     </span>
 
@@ -49,7 +49,7 @@ function connectorClass(step: StepResult): string {
 
         <button
           type="button"
-          class="flex items-center justify-center w-6 h-6 text-xs font-bold border-2 rounded-full transition-colors"
+          class="flex items-center justify-center w-6 h-6 text-workbench-control border-2 rounded-full transition-colors"
           :class="[
             stepStatusClass(step),
             step.status === 'completed' ? 'cursor-pointer hover:ring-2 hover:ring-action/30' : 'cursor-default',
@@ -77,7 +77,7 @@ function connectorClass(step: StepResult): string {
           class="h-0.5 w-4 sm:w-6 bg-navy/20"
         />
         <div
-          class="flex items-center justify-center w-6 h-6 text-xs font-bold border-2 rounded-full bg-action text-button-primary-text border-action"
+          class="flex items-center justify-center w-6 h-6 text-workbench-control border-2 rounded-full bg-action text-button-primary-text border-action"
         >
           {{ currentStepNumber }}
         </div>

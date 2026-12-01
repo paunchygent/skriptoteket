@@ -52,13 +52,13 @@ watch(
   >
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="min-w-0 space-y-0.5">
-        <p class="text-[11px] text-navy/70">
-          <span class="font-semibold text-navy">Lokalt arbetsexemplar hittades.</span>
+        <p class="text-helper-dense text-navy/70">
+          <span class="text-supporting text-navy">Lokalt arbetsexemplar hittades.</span>
           Osparade &auml;ndringar finns sparade lokalt.
         </p>
         <p
           v-if="updatedAtLabel"
-          class="text-[10px] text-navy/60"
+          class="text-helper-dense text-navy/60"
         >
           Senast sparat: {{ updatedAtLabel }}
         </p>

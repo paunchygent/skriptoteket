@@ -69,11 +69,11 @@ function handleStudentClick(studentId: string): void {
       :data-test="rootTestId ? `${rootTestId}-header` : undefined"
     >
       <div>
-        <h3 class="font-sans text-lg text-navy">
+        <h3 class="font-sans text-section-title text-navy">
           {{ title }}
         </h3>
       </div>
-      <span class="border border-navy bg-canvas px-2 py-1 text-[10px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/70">
+      <span class="border border-navy bg-canvas px-2 py-1 text-workbench-control uppercase text-navy/70">
         {{ students.length }}
       </span>
     </div>
@@ -95,7 +95,7 @@ function handleStudentClick(studentId: string): void {
         @dragstart="emit('student-dragstart', { event: $event, studentId: student.id })"
       >
         <div class="min-w-0">
-          <div class="truncate text-sm font-semibold">
+          <div class="truncate text-list-item-title">
             {{ student.display_name }}
           </div>
         </div>
@@ -108,7 +108,7 @@ function handleStudentClick(studentId: string): void {
 
       <div
         v-if="students.length === 0"
-        class="flex flex-1 items-center justify-center border border-dashed border-navy/30 bg-canvas px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/40"
+        class="flex flex-1 items-center justify-center border border-dashed border-navy/30 bg-canvas px-4 py-4 text-center text-caps-label-dense uppercase text-navy/40"
         :data-test="emptyTestId"
       >
         {{ emptyLabel }}

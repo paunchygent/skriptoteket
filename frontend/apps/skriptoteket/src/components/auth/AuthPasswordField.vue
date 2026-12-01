@@ -51,7 +51,7 @@ function onInput(event: Event): void {
   <div class="space-y-2">
     <label
       :for="id"
-      class="text-[length:var(--huleedu-type-field-label-size)] font-[var(--huleedu-type-field-label-weight)] text-navy"
+      class="text-navy text-field-label"
     >{{ label }}</label>
 
     <div class="relative">
@@ -64,7 +64,7 @@ function onInput(event: Event): void {
         :disabled="disabled"
         :aria-invalid="error ? 'true' : 'false'"
         :aria-describedby="hint || error ? descriptionId : undefined"
-        class="w-full rounded-[var(--huleedu-panel-radius)] border bg-panel px-3 py-2 pr-11 text-navy"
+        class="w-full rounded-[var(--huleedu-panel-radius)] border bg-panel px-3 py-2 pr-12 text-navy"
         :class="error ? 'border-critical' : 'border-[var(--huleedu-panel-border)]'"
         @input="onInput"
       >
@@ -86,7 +86,7 @@ function onInput(event: Event): void {
     <p
       v-if="hint || error"
       :id="descriptionId"
-      class="text-xs"
+      class="text-helper"
       :class="error ? 'text-critical' : 'text-navy/60'"
     >
       {{ error ?? hint }}

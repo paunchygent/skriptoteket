@@ -219,15 +219,15 @@ function checklistHeading(entry: ExamWorkspaceExportChecklistEntry): string {
 <style scoped>
 .sect h3, .sect legend {
   display: flex; align-items: center; gap: var(--huleedu-space-2); min-height: 28px; margin: 0 0 var(--huleedu-space-2-5);
-  font-size: var(--huleedu-text-sm); font-weight: var(--huleedu-font-semibold);
+  font-size: var(--huleedu-type-nested-title-size); font-weight: var(--huleedu-type-nested-title-weight); line-height: var(--huleedu-type-title-leading);
 }
 .sect fieldset { border: 0; margin: 0; padding: 0; }
-.choice { display: flex; align-items: flex-start; gap: var(--huleedu-space-3); padding: var(--huleedu-space-1-5) 0; font-size: var(--huleedu-text-sm); cursor: pointer; }
-.choice small { display: block; color: var(--huleedu-navy-60); font-size: var(--huleedu-text-xs); }
-.choice input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--huleedu-action); }
-.checklist { margin: 0; padding: 0; list-style: none; border: 1px solid var(--huleedu-panel-border); border-radius: var(--huleedu-radius-lg); background: var(--huleedu-surface-content); }
-.xl { display: grid; gap: 2px; padding: var(--huleedu-space-2-5) var(--huleedu-space-3); border-top: 1px solid var(--huleedu-surface-divider); font-size: var(--huleedu-text-sm); }
+.choice { display: flex; align-items: flex-start; gap: var(--huleedu-space-3); padding: var(--huleedu-space-1-5) 0; font-size: var(--huleedu-type-field-label-size); font-weight: var(--huleedu-type-field-label-weight); cursor: pointer; }
+.choice small { display: block; color: var(--huleedu-navy-60); font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); }
+.choice input { flex: none; width: 18px; height: 18px; margin: var(--huleedu-space-0-5) 0 0; accent-color: var(--huleedu-action); }
+.checklist { margin: 0; padding: 0; list-style: none; border: var(--huleedu-border-width) solid var(--huleedu-panel-border); border-radius: var(--huleedu-panel-radius); background: var(--huleedu-surface-content); }
+.xl { display: grid; gap: var(--huleedu-space-0-5); padding: var(--huleedu-space-2-5) var(--huleedu-space-3); border-top: var(--huleedu-border-width) solid var(--huleedu-surface-divider); font-size: var(--huleedu-type-list-item-title-size); font-weight: var(--huleedu-type-list-item-title-weight); line-height: var(--huleedu-type-list-item-title-leading); }
 .xl:first-child { border-top: 0; }
-.xl b { font-weight: var(--huleedu-font-semibold); }
-.xl span { font-size: var(--huleedu-text-xs); color: var(--huleedu-navy-70); }
+.xl b { font-size: var(--huleedu-type-list-item-title-size); font-weight: var(--huleedu-type-list-item-title-weight); line-height: var(--huleedu-type-list-item-title-leading); }
+.xl span { font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight); color: var(--huleedu-navy-70); }
 </style>

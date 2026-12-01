@@ -269,14 +269,14 @@ onMounted(() => {
 
 <template>
   <div class="max-w-[52rem] space-y-6">
-    <div class="flex items-center gap-3 text-sm text-navy/70">
+    <div class="flex items-center gap-3 text-supporting text-navy/70">
       <RouterLink
         to="/browse"
         class="underline hover:text-action"
       >
         ← Tillbaka till katalog
       </RouterLink>
-      <span class="px-2 py-1 rounded-[var(--huleedu-radius-sm)] border border-navy/20 bg-panel uppercase tracking-wide font-semibold">
+      <span class="px-2 py-1 rounded-[var(--huleedu-radius-sm)] border border-navy/20 bg-panel uppercase text-workbench-control">
         Kurerad app
       </span>
 
@@ -319,13 +319,13 @@ onMounted(() => {
 
     <template v-else>
       <SystemMessage class="space-y-2">
-        <p class="font-semibold">Säkerhet</p>
+        <p class="text-nested-title">Säkerhet</p>
         <p>
           Den här appen ger endast råd för ämnen i listan. Om ämnet saknas: konsultera alltid SDS och lokala rutiner.
         </p>
       </SystemMessage>
 
-      <nav class="flex flex-wrap gap-2 text-xs">
+      <nav class="flex flex-wrap gap-2 text-supporting">
         <UiDenseActionButton
           label="1. Ämne"
           :active="step === 'reagent'"

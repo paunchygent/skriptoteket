@@ -222,7 +222,7 @@ function formatDateTime(value: string | number): string {
                 <div :class="DENSE_MENU_SECTION_LABEL_CLASS">
                   Blockerar sparning
                 </div>
-                <ul class="space-y-0.5 text-[10px] text-navy/60">
+                <ul class="space-y-0.5 text-navy/60 text-helper-dense">
                   <li
                     v-for="(blocker, idx) in saveBlockers"
                     :key="idx"
@@ -356,8 +356,8 @@ function formatDateTime(value: string | number): string {
               <div :class="DENSE_MENU_SECTION_LABEL_CLASS">
                 AI-ändring
               </div>
-              <div class="text-[11px] text-navy/70">
-                <span class="font-semibold">
+              <div class="text-navy/70 text-helper-dense">
+                <span class="text-supporting">
                   {{ props.aiStatus === "applied" ? "Tillämpad" : "Återställd" }}
                 </span>
                 <span
@@ -371,12 +371,12 @@ function formatDateTime(value: string | number): string {
 
             <div
               v-if="props.aiError"
-              class="border border-error/30 bg-error/10 px-2 py-1 text-[11px] text-error"
+              class="border border-error/30 bg-error/10 px-2 py-1 text-error text-helper-dense"
             >
               {{ props.aiError }}
             </div>
 
-            <p class="text-[11px] text-navy/60">
+            <p class="text-navy/60 text-helper-dense">
               Återställningspunkt finns i “Öppna sparade”.
             </p>
           </div>

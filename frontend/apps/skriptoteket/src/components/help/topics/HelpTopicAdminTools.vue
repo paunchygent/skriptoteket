@@ -10,7 +10,7 @@ const { showIndex } = useHelp();
     title="Hantera verktyg"
     @back="showIndex"
   >
-    <ul class="list-disc pl-5 space-y-2 text-sm text-navy">
+    <ul class="list-disc pl-5 space-y-2 text-supporting text-navy">
       <li>
         Listan visar alla verktyg i Skriptoteket. Härifrån publicerar,
         avpublicerar och redigerar du dem.

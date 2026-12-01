@@ -134,7 +134,7 @@ watch(
         <h1 class="page-title">
           Logga in
         </h1>
-        <p class="text-sm leading-6 text-navy/70">
+        <p class="text-supporting text-navy/70">
           {{ redirectCopy }}
         </p>
       </header>

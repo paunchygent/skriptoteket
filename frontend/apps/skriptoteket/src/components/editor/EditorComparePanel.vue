@@ -104,17 +104,17 @@ const diffItems = computed<EditorFileDiffItem[]>(() => {
   <div class="flex flex-col min-h-0 gap-3 h-full">
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div class="min-w-0">
-        <p class="text-sm text-navy/70">
+        <p class="text-supporting text-navy/70">
           {{ compareLabel }} → {{ baseLabel }}
         </p>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <label class="text-[10px] font-semibold uppercase tracking-wide text-navy/60">
+        <label class="text-caps-label-dense uppercase text-navy/60">
           Diff mot
         </label>
         <select
-          class="h-[28px] border border-navy/30 bg-panel px-2.5 text-[11px] text-navy shadow-none leading-none"
+          class="h-[28px] border border-navy/30 bg-panel px-2.5 text-control-value-dense text-navy shadow-none"
           :value="compareTargetValue"
           @change="emit('updateCompareTargetValue', ($event.target as HTMLSelectElement).value)"
         >
@@ -144,7 +144,7 @@ const diffItems = computed<EditorFileDiffItem[]>(() => {
     <div class="flex-1 min-h-0">
       <div
         v-if="isLoading"
-        class="h-full w-full flex items-center justify-center gap-3 p-4 panel-inset text-sm text-navy/70"
+        class="h-full w-full flex items-center justify-center gap-3 p-4 panel-inset text-supporting text-navy/70"
         data-editor-state="diff-loading"
       >
         <UiDenseSpinner :size="16" />
@@ -153,7 +153,7 @@ const diffItems = computed<EditorFileDiffItem[]>(() => {
 
       <div
         v-else-if="errorMessage"
-        class="h-full w-full flex items-center justify-center p-4 panel-inset text-sm text-critical"
+        class="h-full w-full flex items-center justify-center p-4 panel-inset text-supporting text-critical"
         data-editor-state="diff-error"
       >
         {{ errorMessage }}

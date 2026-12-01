@@ -75,11 +75,11 @@ function entryBorderClass(body: NativeExamBodyParagraph[]): string {
     class="grid gap-2"
     data-test="exam-workspace-kategorisera-grid"
   >
-    <legend class="mb-2 text-xs font-semibold text-navy/80">
+    <legend class="mb-2 text-caps-label uppercase text-navy/80">
       Kategorisera
     </legend>
     <div class="overflow-x-auto">
-      <table class="border-collapse text-sm text-navy">
+      <table class="border-collapse text-supporting text-navy">
         <thead>
           <tr>
             <th
@@ -103,7 +103,7 @@ function entryBorderClass(body: NativeExamBodyParagraph[]): string {
                 :invalid="isEmptyBody(right.body)"
                 :label="`Text för kategori ${rightIndex + 1}`"
                 :test-id="`exam-workspace-match-right-text-${right.right_id}`"
-                class="font-semibold"
+                class="text-control-value"
                 @update-body="(body, structural) => emit('updateEntryBody', 'right', right.right_id, body, structural)"
               />
             </th>
@@ -117,7 +117,7 @@ function entryBorderClass(body: NativeExamBodyParagraph[]): string {
           >
             <th
               scope="row"
-              class="min-w-48 p-1 font-normal"
+              class="min-w-48 p-1 text-control-value"
             >
               <ExamWorkspaceRichTextEntry
                 :key="`${item.item_id}-${left.left_id}`"
@@ -154,7 +154,7 @@ function entryBorderClass(body: NativeExamBodyParagraph[]): string {
     <p
       v-if="hasEmptyMatchText(item)"
       :id="textHintId"
-      class="border-l-4 border-warning pl-2 text-sm leading-snug text-navy"
+      class="border-l-4 border-warning pl-2 text-supporting text-navy"
       data-test="exam-workspace-match-hint"
     >
       {{ EMPTY_MATCH_TEXT_GUIDANCE }}
@@ -162,7 +162,7 @@ function entryBorderClass(body: NativeExamBodyParagraph[]): string {
     <p
       v-if="isIncompleteMatchingItem(item)"
       :id="keyHintId"
-      class="border-l-4 border-warning pl-2 text-sm leading-snug text-navy"
+      class="border-l-4 border-warning pl-2 text-supporting text-navy"
       data-test="exam-workspace-match-key-hint"
     >
       {{ INCOMPLETE_MATCH_KEY_GUIDANCE }}

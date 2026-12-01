@@ -318,7 +318,7 @@ function handleStudentSelection(studentId: string): void {
       <div class="flex flex-wrap items-center gap-2">
         <span
           data-test="rules-zoom-percent"
-          class="border border-navy/20 bg-panel px-2 py-1 text-[11px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/60"
+          class="border border-navy/20 bg-panel px-2 py-1 text-workbench-control uppercase text-navy/60"
         >
           {{ scalePercent }}%
         </span>
@@ -362,7 +362,7 @@ function handleStudentSelection(studentId: string): void {
         >
           <div
             v-if="isNoClassroomState"
-            class="mt-3 border border-dashed border-navy/30 bg-canvas px-5 py-6 text-center text-sm leading-relaxed text-navy/70"
+            class="mt-3 border border-dashed border-navy/30 bg-canvas px-5 py-6 text-center text-supporting text-navy/70"
             data-test="rules-map-empty-state"
           >
             Välj ett klassrum i arbetsytan Sittplatser och placera ut eleverna om du vill arbeta

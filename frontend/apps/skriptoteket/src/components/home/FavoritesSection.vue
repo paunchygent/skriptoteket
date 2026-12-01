@@ -37,7 +37,7 @@ function handleFavoriteToggled(payload: { id: string; isFavorite: boolean }): vo
       <template #action>
         <RouterLink
           to="/browse?favorites=true"
-          class="text-xs font-semibold uppercase tracking-wide text-navy/70 hover:text-action"
+          class="uppercase text-navy/70 hover:text-action font-[var(--huleedu-link-weight)]"
         >
           Visa alla →
         </RouterLink>

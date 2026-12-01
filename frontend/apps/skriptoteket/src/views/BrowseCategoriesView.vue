@@ -60,7 +60,7 @@ watch(professionSlug, () => {
 
 <template>
   <div class="max-w-2xl">
-    <nav class="flex items-center flex-wrap gap-2 mb-4 text-xs uppercase tracking-wide text-navy/60">
+    <nav class="flex items-center flex-wrap gap-2 mb-4 text-caps-label uppercase text-navy/60">
       <RouterLink
         to="/browse/professions"
         class="text-navy/70 border-b border-navy/40 pb-0.5 hover:text-action hover:border-action transition-colors"
@@ -72,10 +72,10 @@ watch(professionSlug, () => {
       <span v-else>...</span>
     </nav>
 
-    <h2 class="text-2xl font-semibold text-navy mb-2">
+    <h2 class="text-page-title text-navy mb-2">
       {{ profession?.label ?? "Laddar..." }}
     </h2>
-    <p class="text-sm text-navy/60 mb-6">Välj en kategori för att se verktyg.</p>
+    <p class="text-supporting text-navy/60 mb-6">Välj en kategori för att se verktyg.</p>
 
     <div
       v-if="isLoading"
@@ -111,7 +111,7 @@ watch(professionSlug, () => {
           :to="`/browse/professions/${professionSlug}/${category.slug}`"
           class="group flex justify-between items-center p-4 no-underline text-inherit hover:bg-canvas transition-colors"
         >
-          <span class="font-medium">{{ category.label }}</span>
+          <span class="text-list-item-title">{{ category.label }}</span>
           <span class="text-navy/40 group-hover:text-action transition-colors">→</span>
         </RouterLink>
       </li>
