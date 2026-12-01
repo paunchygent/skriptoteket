@@ -7,7 +7,7 @@ owners:
   - kind: service
     id: skriptoteket
 created: '2026-12-01'
-status: proposed
+status: in_progress
 closeout_review:
   record: inline
   status: not_started
@@ -30,7 +30,7 @@ Adopt the released shared progress bar and disabled icon button from the shared 
 
 ## Core Vertical And Performance
 
-Conversion progress renders through the shared components with unchanged status semantics; no behavior change.
+The Exam workspace and transcript conversion render their existing determinate progress through the shared bar. Existing consumers of the shared icon button receive its disabled presentation from the same package release. Conversion status, labels, range and controls keep their current behavior.
 
 ## Validation
 
@@ -48,4 +48,4 @@ Conversion progress renders through the shared components with unchanged status 
 | --- | --------------------------------------------------------------------------------------------------------------------------------- |
 | T1  | Green fill uses the existing pine/teal progress token; the task adds no colour.                                                   |
 | T2  | Adoption runs only through `design-system sync` from the released package version; no hand copies and no status-semantics change. |
-| T3  | This scaffold decides no implementation; the implementing task records versions, files, and walks.                                |
+| T3  | The Exam workspace keeps its received/total range; transcript upload keeps its percent. The shared bar changes neither status.    |
