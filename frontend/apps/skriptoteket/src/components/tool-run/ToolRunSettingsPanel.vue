@@ -142,7 +142,7 @@ function onSave(): void {
 
     <div
       v-if="isLoading"
-      :class="[isCompact ? 'flex items-center gap-2 text-helper-dense text-navy/70' : 'flex items-center gap-2 text-supporting text-navy/70']"
+      :class="[isCompact ? 'flex items-center gap-2 text-supporting text-navy/70' : 'flex items-center gap-2 text-supporting text-navy/70']"
     >
       <UiDenseSpinner :size="16" />
       <span>Laddar inställningar...</span>

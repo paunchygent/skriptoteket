@@ -108,7 +108,7 @@ async function saveToVault(artifact: RunArtifact | ArtifactEntry): Promise<void>
       <li
         v-for="artifact in artifacts"
         :key="artifact.artifact_id"
-        :class="[isCompact ? 'flex items-center gap-3 text-list-item-title-dense' : 'flex items-center gap-3 text-list-item-title']"
+        :class="[isCompact ? 'flex items-center gap-3 text-list-item-title' : 'flex items-center gap-3 text-list-item-title']"
       >
         <a
           :href="resolveProtectedApiUrl(artifact.download_url)"

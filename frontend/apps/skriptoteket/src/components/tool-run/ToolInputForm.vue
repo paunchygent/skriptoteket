@@ -44,7 +44,7 @@ function updateField(name: string, value: ToolInputFormValue): void {
   <div :class="[isCompact ? 'space-y-3' : 'space-y-4']">
     <div
       v-if="fields.length === 0"
-      :class="[isCompact ? 'text-helper-dense text-navy/60' : 'text-supporting text-navy/60']"
+      :class="[isCompact ? 'text-supporting text-navy/60' : 'text-supporting text-navy/60']"
     >
       Inga indata krävs.
     </div>
@@ -59,7 +59,7 @@ function updateField(name: string, value: ToolInputFormValue): void {
         :for="`${idBase}-input-${field.name}`"
         :class="[
           isCompact
-            ? 'text-caps-label-dense uppercase text-navy/60'
+            ? 'text-field-label uppercase text-navy/60'
             : 'text-field-label uppercase text-navy/70',
         ]"
       >
@@ -76,7 +76,7 @@ function updateField(name: string, value: ToolInputFormValue): void {
         :class="[
           'w-full bg-panel text-navy',
           isCompact
-            ? 'border border-navy/30 px-2.5 py-1.5 shadow-none text-control-value-dense'
+            ? 'border border-navy/30 px-2.5 py-1.5 shadow-none text-control-value'
             : 'border border-navy px-3 py-2 text-control-value',
         ]"
         @input="updateField(field.name, ($event.target as HTMLTextAreaElement).value)"
@@ -91,7 +91,7 @@ function updateField(name: string, value: ToolInputFormValue): void {
         :class="[
           'w-full bg-panel text-navy',
           isCompact
-            ? 'h-[28px] border border-navy/30 px-2.5 shadow-none text-control-value-dense'
+            ? 'h-[28px] border border-navy/30 px-2.5 shadow-none text-control-value'
             : 'border border-navy px-3 py-2 text-control-value',
         ]"
         @change="updateField(field.name, ($event.target as HTMLSelectElement).value)"
@@ -113,7 +113,7 @@ function updateField(name: string, value: ToolInputFormValue): void {
         :class="[
           'flex items-center gap-2 bg-panel text-navy',
           isCompact
-            ? 'border border-navy/30 px-2.5 py-1.5 shadow-none text-helper-dense'
+            ? 'border border-navy/30 px-2.5 py-1.5 shadow-none text-field-label'
             : 'border border-navy px-3 py-2 text-field-label',
         ]"
       >
@@ -129,7 +129,7 @@ function updateField(name: string, value: ToolInputFormValue): void {
         <span
           :class="[
             isCompact
-              ? 'text-caps-label-dense uppercase text-navy/60'
+              ? 'text-field-label uppercase text-navy/60'
               : 'text-field-label uppercase text-navy/70',
           ]"
         >
@@ -148,7 +148,7 @@ function updateField(name: string, value: ToolInputFormValue): void {
         :class="[
           'w-full bg-panel text-navy',
           isCompact
-            ? 'h-[28px] border border-navy/30 px-2.5 shadow-none text-control-value-dense'
+            ? 'h-[28px] border border-navy/30 px-2.5 shadow-none text-control-value'
             : 'border border-navy px-3 py-2 text-control-value',
         ]"
         @input="updateField(field.name, ($event.target as HTMLInputElement).value)"

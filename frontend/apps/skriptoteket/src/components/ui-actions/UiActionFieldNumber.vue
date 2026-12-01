@@ -22,7 +22,7 @@ function onInput(event: Event): void {
       :class="[
         'block',
         isCompact
-          ? 'text-caps-label-dense uppercase text-navy/60'
+          ? 'text-field-label text-navy/60'
           : 'text-field-label text-navy',
       ]"
       :for="id"

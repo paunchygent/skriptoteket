@@ -28,6 +28,6 @@ const pretty = computed(() => {
     >
       {{ output.title }}
     </div>
-    <pre :class="[isCompact ? 'p-3 whitespace-pre-wrap font-mono text-helper-dense text-navy' : 'p-4 whitespace-pre-wrap font-mono text-helper text-navy']">{{ pretty }}</pre>
+    <pre :class="[isCompact ? 'p-3 whitespace-pre-wrap font-mono text-helper text-navy' : 'p-4 whitespace-pre-wrap font-mono text-helper text-navy']">{{ pretty }}</pre>
   </div>
 </template>

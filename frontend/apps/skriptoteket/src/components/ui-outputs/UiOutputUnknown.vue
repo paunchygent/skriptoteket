@@ -18,9 +18,9 @@ const details = computed(() => {
 
 <template>
   <div :class="[isCompact ? 'p-3 border border-warning bg-panel' : 'p-4 border border-warning bg-panel']">
-    <p :class="[isCompact ? 'text-helper-dense text-warning' : 'text-nested-title text-warning']">
+    <p :class="[isCompact ? 'text-nested-title text-warning' : 'text-nested-title text-warning']">
       Okänt output-format
     </p>
-    <pre :class="[isCompact ? 'mt-2 whitespace-pre-wrap font-mono text-helper-dense text-navy/80' : 'mt-2 whitespace-pre-wrap font-mono text-helper text-navy/80']">{{ details }}</pre>
+    <pre :class="[isCompact ? 'mt-2 whitespace-pre-wrap font-mono text-helper text-navy/80' : 'mt-2 whitespace-pre-wrap font-mono text-helper text-navy/80']">{{ details }}</pre>
   </div>
 </template>
