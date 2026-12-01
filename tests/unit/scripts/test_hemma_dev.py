@@ -310,3 +310,29 @@ def test_service_health_accepts_json_array_output() -> None:
     output = json.dumps([{"Service": "db", "State": "running", "Health": "healthy"}])
 
     assert hemma_dev.service_health(output) == {"db": "healthy"}
+
+
+def is_runner_inspect(command: Command) -> bool:
+    return tuple(command) == hemma_dev.RUNNER_IMAGE_INSPECT
+
+
+def is_runner_build(command: Command) -> bool:
+    return tuple(command) == hemma_dev.BUILD_RUNNER_IMAGE
+
+
+def test_start_builds_missing_runner_image_before_db_up() -> None:
+    fake = FakeHost(fail=is_runner_inspect)
+
+    assert hemma_dev.main(["start"], host=fake.host) == 0
+
+    assert fake.ran(is_runner_build)
+    assert fake.index(is_runner_build) < fake.index(is_db_up)
+
+
+def test_start_skips_runner_build_when_image_is_present() -> None:
+    fake = FakeHost()
+
+    assert hemma_dev.main(["start"], host=fake.host) == 0
+
+    assert fake.ran(is_runner_inspect)
+    assert not fake.ran(is_runner_build)
