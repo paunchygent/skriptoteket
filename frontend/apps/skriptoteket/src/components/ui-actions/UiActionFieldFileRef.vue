@@ -179,14 +179,14 @@ function sourceLabel(ref: FileRefInfo): string {
         </div>
         <p
           v-else
-          :class="[isCompact ? 'text-supporting text-navy/60' : 'text-supporting text-navy/60']"
+          class="text-supporting text-navy/60"
         >
           Inga valda filer från Mina filer.
         </p>
 
         <p
           v-if="remainingVaultSlots === 0"
-          :class="[isCompact ? 'text-helper text-navy/50' : 'text-helper text-navy/50']"
+          class="text-helper text-navy/50"
         >
           Avmarkera en sessionfil för att välja bland Mina filer.
         </p>
@@ -209,7 +209,7 @@ function sourceLabel(ref: FileRefInfo): string {
             :key="sessionRef.ref"
             :class="[
               'flex items-start gap-2 border border-navy/20 bg-panel px-2.5 py-2',
-              isCompact ? 'text-list-item-title' : 'text-list-item-title',
+              'text-list-item-title',
             ]"
           >
             <input
@@ -224,7 +224,7 @@ function sourceLabel(ref: FileRefInfo): string {
               <span
                 :class="[
                   'block text-navy/50',
-                  isCompact ? 'text-helper' : 'text-helper',
+                  'text-helper',
                 ]"
               >
                 {{ formatBytes(sessionRef.bytes) }} · {{ sourceLabel(sessionRef) }}
@@ -236,7 +236,7 @@ function sourceLabel(ref: FileRefInfo): string {
 
         <p
           v-else
-          :class="[isCompact ? 'text-supporting text-navy/60' : 'text-supporting text-navy/60']"
+          class="text-supporting text-navy/60"
         >
           Inga sessionfiler tillgängliga.
         </p>
@@ -245,7 +245,7 @@ function sourceLabel(ref: FileRefInfo): string {
 
     <p
       v-if="errorMessage"
-      :class="[isCompact ? 'text-helper text-critical' : 'text-helper text-critical']"
+      class="text-helper text-critical"
     >
       {{ errorMessage }}
     </p>

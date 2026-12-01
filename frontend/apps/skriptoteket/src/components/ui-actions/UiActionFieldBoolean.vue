@@ -31,7 +31,7 @@ function onChange(event: Event): void {
     <label
       :for="id"
       :class="[
-        isCompact ? 'text-field-label text-navy' : 'text-field-label text-navy',
+        'text-field-label text-navy',
       ]"
     >
       {{ field.label }}

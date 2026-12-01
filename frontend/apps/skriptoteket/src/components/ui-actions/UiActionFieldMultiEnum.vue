@@ -62,7 +62,7 @@ function onChange(event: Event): void {
         >
         <label
           :for="`${idBase}-opt-${index}`"
-          :class="[isCompact ? 'text-field-label text-navy' : 'text-field-label text-navy']"
+          class="text-field-label text-navy"
         >
           {{ opt.label }}
         </label>

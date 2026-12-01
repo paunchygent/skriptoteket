@@ -251,7 +251,7 @@ function modeSurfaceKey(field: ToolFileFieldSpec): string {
                   >
                     Välj filer
                   </span>
-                  <span :class="[isCompact ? 'text-supporting text-navy/60 truncate' : 'text-supporting text-navy/60 truncate']">
+                  <span class="text-supporting text-navy/60 truncate">
                     {{
                       selectionFor(field).uploads.length > 0
                         ? `${selectionFor(field).uploads.length} fil(er) valda`
@@ -310,7 +310,7 @@ function modeSurfaceKey(field: ToolFileFieldSpec): string {
                       :key="sessionRef.ref"
                       :class="[
                         'flex items-start gap-2 border border-navy/20 bg-panel px-2.5 py-2',
-                        isCompact ? 'text-list-item-title' : 'text-list-item-title',
+                        'text-list-item-title',
                         isReadOnly ? 'opacity-60 pointer-events-none' : '',
                       ]"
                     >
@@ -328,7 +328,7 @@ function modeSurfaceKey(field: ToolFileFieldSpec): string {
                         <span
                           :class="[
                             'block text-navy/50',
-                            isCompact ? 'text-helper' : 'text-helper',
+                            'text-helper',
                           ]"
                         >
                           {{ formatBytes(sessionRef.bytes) }} · {{ sourceLabel(sessionRef) }}
@@ -377,14 +377,14 @@ function modeSurfaceKey(field: ToolFileFieldSpec): string {
                     </div>
                     <p
                       v-else
-                      :class="[isCompact ? 'text-supporting text-navy/60' : 'text-supporting text-navy/60']"
+                      class="text-supporting text-navy/60"
                     >
                       Inga valda filer från Mina filer.
                     </p>
 
                     <p
                       v-if="remainingVaultSlots(field) === 0"
-                      :class="[isCompact ? 'text-helper text-navy/50' : 'text-helper text-navy/50']"
+                      class="text-helper text-navy/50"
                     >
                       Avmarkera en sessionfil för att välja bland Mina filer.
                     </p>
@@ -398,7 +398,7 @@ function modeSurfaceKey(field: ToolFileFieldSpec): string {
         <p
           v-if="errors[field.name]"
           :id="errorId(field)"
-          :class="[isCompact ? 'text-helper text-critical' : 'text-helper text-critical']"
+          class="text-helper text-critical"
         >
           {{ errors[field.name] }}
         </p>

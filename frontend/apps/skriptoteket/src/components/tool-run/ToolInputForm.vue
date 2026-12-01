@@ -44,7 +44,7 @@ function updateField(name: string, value: ToolInputFormValue): void {
   <div :class="[isCompact ? 'space-y-3' : 'space-y-4']">
     <div
       v-if="fields.length === 0"
-      :class="[isCompact ? 'text-supporting text-navy/60' : 'text-supporting text-navy/60']"
+      class="text-supporting text-navy/60"
     >
       Inga indata krävs.
     </div>

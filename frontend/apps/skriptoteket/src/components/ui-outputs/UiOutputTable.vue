@@ -33,9 +33,9 @@ function formatCell(value: JsonValue | undefined): string {
     </div>
 
     <div class="overflow-x-auto">
-      <table :class="[isCompact ? 'min-w-full text-supporting' : 'min-w-full text-supporting']">
+      <table class="min-w-full text-supporting">
         <thead>
-          <tr :class="[isCompact ? 'text-left text-navy/70' : 'text-left text-navy/70']">
+          <tr class="text-left text-navy/70">
             <th
               v-for="col in props.output.columns"
               :key="col.key"
