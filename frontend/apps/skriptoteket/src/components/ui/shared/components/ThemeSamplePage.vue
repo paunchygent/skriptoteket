@@ -77,7 +77,7 @@ const TYPE_ROLES: readonly TypeRoleSpecimen[] = [
   { role: "helper", utility: "text-helper", extra: "", sample: "Hjälptext", approved: "12px / 400 / 1.5" },
   { role: "helper-dense", utility: "text-helper-dense", extra: "", sample: "Tät hjälptext", approved: "11px / 400 / 1.5" },
   { role: "list-item-title-dense", utility: "text-list-item-title-dense", extra: "", sample: "Tät listpost", approved: "11px / 500 / 1.25" },
-  { role: "caps-label-dense", utility: "text-caps-label-dense", extra: "uppercase", sample: "Tät etikett", approved: "11px / 500 / 1.25 / 0.08em" },
+  { role: "caps-label-dense", utility: "text-caps-label-dense", extra: "uppercase", sample: "Tät etikett", approved: "10px / 600 / 1.25 / 0.025em" },
   { role: "control-value-dense", utility: "text-control-value-dense", extra: "", sample: "Tätt värde", approved: "11px / 400 / 1.5" },
   { role: "product-identity", utility: "text-product-identity", extra: "", sample: "HuleEdu", approved: "14px / 500 / 1.25" },
   { role: "wordmark-suffix", utility: "text-wordmark-suffix", extra: "", sample: "Skriptoteket", approved: "12px / 700 / 1" },

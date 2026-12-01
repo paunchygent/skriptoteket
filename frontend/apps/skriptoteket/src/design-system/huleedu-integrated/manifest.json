@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "huleedu-integrated-frontend-design-system",
-  "version": "0.1.56",
+  "version": "0.1.57",
   "compatibility": {
     "tailwind": ">=4.0.0",
     "vue": ">=3.5.0",
@@ -16,7 +16,7 @@
       "id": "tokens",
       "kind": "css.tokens",
       "path": "src/css/huleedu-design-tokens.css",
-      "sha256": "c5bba126131d533184ce3e5e1ff7b6b892690ed0171dd286c539c2d451ba9ecd"
+      "sha256": "f42abcade17affc7d5c6d6c5cb9be162e79b53c70bd170bb1739981084d1493e"
     },
     {
       "id": "tailwind-theme",
@@ -112,7 +112,7 @@
       "id": "ui-theme-sample-page",
       "kind": "vue.component",
       "path": "src/vue/components/ThemeSamplePage.vue",
-      "sha256": "b78d91047022abb67a452f92a0f2085cb69f2d5a72311963487a08cd6bff10ca"
+      "sha256": "98a42592bcc9f26ae4b59a01a2957f4fc0b19e1dad81ec023391b8622505fada"
     },
     {
       "id": "ui-theme-sample-top-bars",
