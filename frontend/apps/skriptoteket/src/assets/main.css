@@ -114,7 +114,7 @@ body::before {
     @apply w-8 h-8 flex items-center justify-center;
     @apply bg-transparent border-0 p-0;
     @apply opacity-80;
-    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-current focus-visible:outline-offset-2;
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-current focus-visible:outline-offset-[var(--huleedu-space-1)];
     font-size: var(--huleedu-workbench-icon-size);
     line-height: var(--huleedu-leading-none);
   }

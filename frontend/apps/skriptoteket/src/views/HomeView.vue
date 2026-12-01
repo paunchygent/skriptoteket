@@ -178,7 +178,7 @@ onMounted(async () => {
               eller
               <a
                 :href="registerUrl"
-                class="font-[var(--huleedu-link-weight)] text-navy underline decoration-1 underline-offset-3 transition-colors hover:text-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-2"
+                class="font-[var(--huleedu-link-weight)] text-navy underline decoration-1 underline-offset-3 transition-colors hover:text-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-[var(--huleedu-space-1)]"
               >
                 skapa ett konto
               </a>

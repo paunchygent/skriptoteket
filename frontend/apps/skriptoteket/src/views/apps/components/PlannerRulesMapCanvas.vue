@@ -318,7 +318,7 @@ function handleStudentSelection(studentId: string): void {
       <div class="flex flex-wrap items-center gap-2">
         <span
           data-test="rules-zoom-percent"
-          class="border border-navy/20 bg-panel px-2 py-1 text-caps-label-dense uppercase text-navy/60"
+          class="border border-navy/20 bg-panel px-2 py-1 text-workbench-control uppercase text-navy/60"
         >
           {{ scalePercent }}%
         </span>

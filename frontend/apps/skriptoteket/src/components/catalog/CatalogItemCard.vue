@@ -129,7 +129,7 @@ function handleCardKeydown(event: KeyboardEvent): void {
         :class="[
           'inline-flex items-center justify-center justify-self-end self-start -mt-1 col-start-2 row-start-1',
           'focus-visible:outline focus-visible:outline-2',
-          'focus-visible:outline-action/40 focus-visible:outline-offset-2',
+          'focus-visible:outline-action/40 focus-visible:outline-offset-[var(--huleedu-space-1)]',
           'transition-colors disabled:opacity-50 disabled:cursor-not-allowed',
           item.is_favorite ? 'text-terracotta' : 'text-terracotta/70 hover:text-terracotta',
           'h-6 w-6',
@@ -175,7 +175,7 @@ function handleCardKeydown(event: KeyboardEvent): void {
         :class="[
           'absolute top-0 inline-flex items-center justify-center',
           'focus-visible:outline focus-visible:outline-2',
-          'focus-visible:outline-action/40 focus-visible:outline-offset-2',
+          'focus-visible:outline-action/40 focus-visible:outline-offset-[var(--huleedu-space-1)]',
           'transition-colors disabled:opacity-50 disabled:cursor-not-allowed',
           item.is_favorite ? 'text-terracotta' : 'text-terracotta/70 hover:text-terracotta',
           'right-3 h-6 w-6 sm:right-4 sm:h-7 sm:w-7',
@@ -227,7 +227,7 @@ function handleCardKeydown(event: KeyboardEvent): void {
           :class="[
             'inline-flex items-center justify-center h-5 w-5',
             'focus-visible:outline focus-visible:outline-2',
-            'focus-visible:outline-action/40 focus-visible:outline-offset-2',
+            'focus-visible:outline-action/40 focus-visible:outline-offset-[var(--huleedu-space-1)]',
             'transition-colors disabled:opacity-50 disabled:cursor-not-allowed',
             item.is_favorite ? 'text-terracotta' : 'text-terracotta/70 hover:text-terracotta',
           ]"

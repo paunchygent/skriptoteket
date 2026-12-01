@@ -385,9 +385,13 @@ Relationships:
 /* Exam rich-text editor: one TipTap surface per stored body (ExamWorkspaceRichTextEditor) */
 .xw-richtext__surface {
   min-height: 1.75rem; outline: none; white-space: pre-wrap; overflow-wrap: anywhere;
-  line-height: var(--huleedu-type-reading-leading); font-size: var(--huleedu-type-reading-size); font-weight: var(--huleedu-type-reading-weight); color: var(--huleedu-navy);
+  line-height: var(--huleedu-type-reading-leading); font-weight: var(--huleedu-type-reading-weight); color: var(--huleedu-navy);
 }
-.xw-richtext--compact .xw-richtext__surface { min-height: 2.5rem; font-size: var(--huleedu-type-reading-size); font-weight: var(--huleedu-type-reading-weight); line-height: var(--huleedu-type-reading-leading); }
+.xw-richtext--compact .xw-richtext__surface { min-height: 2.5rem; }
+/* This rule outranks main.css's 16 px touch field rule, so it applies to non-touch pointers only. */
+@media (hover: hover) and (pointer: fine) {
+  .xw-richtext__surface { font-size: var(--huleedu-type-reading-size); }
+}
 .xw-richtext__surface p { margin: 0; min-height: 1.75rem; }
 .xw-richtext--compact .xw-richtext__surface p { min-height: 0; }
 .xw-richtext__surface h1, .xw-richtext__surface h2, .xw-richtext__surface h3 { margin: 0; font-size: var(--huleedu-type-nested-title-size); font-weight: var(--huleedu-type-nested-title-weight); line-height: var(--huleedu-type-title-leading); }

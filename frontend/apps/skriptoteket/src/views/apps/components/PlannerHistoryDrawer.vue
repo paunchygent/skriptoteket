@@ -123,7 +123,7 @@ function confirmDelete(draftId: string): void {
               <p class="text-list-item-title text-navy">
                 {{ props.activeSummary.template_name ?? "Utan klassrum" }}
               </p>
-              <span class="border border-navy/20 bg-canvas px-2 py-1 text-caps-label-dense uppercase text-navy/60">
+              <span class="border border-navy/20 bg-canvas px-2 py-1 text-workbench-control uppercase text-navy/60">
                 Aktivt nu
               </span>
             </div>

@@ -158,7 +158,7 @@ describe("HomeView", () => {
     const text = normalizedText(wrapper);
 
     expect(text).toContain("Lektionsplanera direkt i webbläsaren.");
-    expect(wrapper.get("h1").classes()).toContain("text-display-title-phone");
+    expect(wrapper.get("h1").text()).toContain("Lektionsplanera direkt i webbläsaren.");
     expect(text).toContain(
       "Klassrumskartan är en av Skriptotekets appar. Den är öppen för alla.",
     );

@@ -445,7 +445,7 @@ watch(
 const wrapperClass = computed(() =>
   props.variant === "compact"
     ? [
-        "xw-richtext--compact border bg-panel px-2 py-1.5 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-action/40",
+        "xw-richtext--compact border bg-panel px-2 py-1.5 focus-within:outline focus-within:outline-2 focus-within:outline-offset-[var(--huleedu-space-1)] focus-within:outline-action/40",
         props.invalid ? "border-error" : props.borderClass,
       ]
     : [],

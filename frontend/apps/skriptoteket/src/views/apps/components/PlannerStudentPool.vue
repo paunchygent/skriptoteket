@@ -73,7 +73,7 @@ function handleStudentClick(studentId: string): void {
           {{ title }}
         </h3>
       </div>
-      <span class="border border-navy bg-canvas px-2 py-1 text-caps-label-dense uppercase text-navy/70">
+      <span class="border border-navy bg-canvas px-2 py-1 text-workbench-control uppercase text-navy/70">
         {{ students.length }}
       </span>
     </div>

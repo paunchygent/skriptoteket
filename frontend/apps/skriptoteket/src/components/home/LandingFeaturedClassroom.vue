@@ -38,7 +38,7 @@ const steps = [
         </p>
         <RouterLink
           :to="publicClassroomPlannerPath"
-          class="mt-6 inline-flex items-center gap-2 text-navy underline decoration-1 underline-offset-3 transition-colors hover:text-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-2 font-[var(--huleedu-link-weight)]"
+          class="mt-6 inline-flex items-center gap-2 text-navy underline decoration-1 underline-offset-3 transition-colors hover:text-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-[var(--huleedu-space-1)] font-[var(--huleedu-link-weight)]"
         >
           Öppna appen
           <span aria-hidden="true">→</span>

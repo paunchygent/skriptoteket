@@ -191,7 +191,7 @@ async function copyText(text: string): Promise<void> {
       </div>
       <div
         v-else
-        class="p-3 panel-inset-canvas text-supporting text-navy/70"
+        class="p-3 panel-inset-canvas text-nested-title text-navy/70"
       >
         Ingen diff att visa.
       </div>

@@ -121,14 +121,14 @@ const panels = [
     <p class="mt-8 text-navy/70 text-supporting">
       <a
         :href="loginUrl"
-        class="text-navy underline decoration-1 underline-offset-3 transition-colors hover:text-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-2 font-[var(--huleedu-link-weight)]"
+        class="text-navy underline decoration-1 underline-offset-3 transition-colors hover:text-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-[var(--huleedu-space-1)] font-[var(--huleedu-link-weight)]"
       >
         Logga in
       </a>
       ·
       <a
         :href="registerUrl"
-        class="text-navy underline decoration-1 underline-offset-3 transition-colors hover:text-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-2 font-[var(--huleedu-link-weight)]"
+        class="text-navy underline decoration-1 underline-offset-3 transition-colors hover:text-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-[var(--huleedu-space-1)] font-[var(--huleedu-link-weight)]"
       >
         Skapa konto
       </a>

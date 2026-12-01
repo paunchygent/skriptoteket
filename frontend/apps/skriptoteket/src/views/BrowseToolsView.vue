@@ -160,7 +160,7 @@ const hasContent = computed(() => tools.value.length > 0 || curatedApps.value.le
           >
             <RouterLink
               :to="{ name: 'tool-run', params: { slug: tool.slug } }"
-              class="group flex items-start justify-between gap-4 p-4 no-underline text-inherit hover:bg-canvas transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-2"
+              class="group flex items-start justify-between gap-4 p-4 no-underline text-inherit hover:bg-canvas transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-[var(--huleedu-space-1)]"
             >
               <div class="flex flex-col gap-1 min-w-0">
                 <span class="text-list-item-title text-navy group-hover:text-action transition-colors">
@@ -192,7 +192,7 @@ const hasContent = computed(() => tools.value.length > 0 || curatedApps.value.le
           >
             <RouterLink
               :to="curatedAppTarget(app.app_id)"
-              class="group flex items-start justify-between gap-4 p-4 no-underline text-inherit hover:bg-canvas transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-2"
+              class="group flex items-start justify-between gap-4 p-4 no-underline text-inherit hover:bg-canvas transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-[var(--huleedu-space-1)]"
             >
               <div class="flex flex-col gap-1 min-w-0">
                 <span class="text-list-item-title text-navy group-hover:text-action transition-colors">

@@ -51,7 +51,7 @@ function handleRemove(value: string): void {
         <span class="text-workbench-control">{{ value }}</span>
         <button
           type="button"
-          class="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-navy/35 bg-panel text-navy hover:bg-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action/40 sm:h-7 sm:w-7"
+          class="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-navy/35 bg-panel text-navy hover:bg-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[var(--huleedu-space-1)] focus-visible:outline-action/40 sm:h-7 sm:w-7"
           :disabled="disabled"
           :aria-label="`Ta bort automatisk stavning: ${value}`"
           :title="`Ta bort automatisk stavning: ${value}`"
