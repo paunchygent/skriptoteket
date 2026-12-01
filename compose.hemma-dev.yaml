@@ -151,6 +151,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.runner
+      labels:
+        huleedu.staging-cleanup.keep: "on-demand"
     image: skriptoteket-dev-runner:latest
     profiles:
       - build-only
