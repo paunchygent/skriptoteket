@@ -31,8 +31,7 @@ body {
   [contenteditable=""],
   [contenteditable="true"],
   .cm-content {
-    font-size: var(--huleedu-type-control-value-size);
-    font-weight: var(--huleedu-type-control-value-weight);
+    font-size: 16px;
   }
 }
 
@@ -61,6 +60,7 @@ body::before {
     font-family: var(--huleedu-font-serif);
     font-size: var(--huleedu-type-page-title-size);
     font-weight: var(--huleedu-type-page-title-weight);
+    line-height: var(--huleedu-type-title-leading);
     color: var(--huleedu-navy);
     margin: 0;
   }

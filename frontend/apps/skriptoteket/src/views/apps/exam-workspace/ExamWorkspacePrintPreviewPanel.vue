@@ -155,7 +155,7 @@ watch(
   display: flex; align-items: center; gap: var(--huleedu-space-3); flex: none; height: 52px;
   padding: 0 var(--huleedu-space-3) 0 var(--huleedu-space-5); border-bottom: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
 }
-.pp__title { flex: 1; margin: 0; font-size: var(--huleedu-type-section-title-size); font-weight: var(--huleedu-type-section-title-weight); }
+.pp__title { flex: 1; margin: 0; font-size: var(--huleedu-type-section-title-size); font-weight: var(--huleedu-type-section-title-weight); line-height: var(--huleedu-type-title-leading); }
 .pp__frame { display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; }
 .pp__body {
   display: grid; align-content: start; gap: var(--huleedu-space-4); flex: 1; min-height: 0; overflow-y: auto;

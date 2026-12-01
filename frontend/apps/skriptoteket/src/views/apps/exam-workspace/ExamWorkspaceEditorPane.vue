@@ -255,7 +255,7 @@ const currentParentId = computed(() => props.itemEntry?.parentId ?? null);
   height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--huleedu-space-2);
   padding: var(--huleedu-space-8); text-align: center; color: var(--huleedu-navy-70);
 }
-.ws__empty h2 { margin: 0; font-size: var(--huleedu-type-nested-title-size); font-weight: var(--huleedu-type-nested-title-weight); color: var(--huleedu-navy); }
+.ws__empty h2 { margin: 0; font-size: var(--huleedu-type-nested-title-size); font-weight: var(--huleedu-type-nested-title-weight); line-height: var(--huleedu-type-title-leading); color: var(--huleedu-navy); }
 .ws__empty p { max-width: 360px; margin: 0 0 var(--huleedu-space-4); font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight); }
 @media (max-width: 1279px) {
   .ws__in { padding: var(--huleedu-space-4) var(--huleedu-space-5) var(--huleedu-space-12); }

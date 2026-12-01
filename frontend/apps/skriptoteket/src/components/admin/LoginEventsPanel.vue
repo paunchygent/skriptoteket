@@ -108,6 +108,7 @@ function statusLabel(event: LoginEvent): string {
   font-family: var(--huleedu-font-sans);
   font-size: var(--huleedu-type-section-title-size);
   font-weight: var(--huleedu-type-section-title-weight);
+  line-height: var(--huleedu-type-title-leading);
   color: var(--huleedu-navy);
   margin: 0;
 }

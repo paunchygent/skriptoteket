@@ -120,6 +120,6 @@ const {
 
 <style scoped>
 .eie { display: flex; flex-direction: column; min-width: 0; }
-.eie__title { margin: 0; font-size: var(--huleedu-type-page-title-size); font-weight: var(--huleedu-type-page-title-weight); }
+.eie__title { margin: 0; font-size: var(--huleedu-type-page-title-size); font-weight: var(--huleedu-type-page-title-weight); line-height: var(--huleedu-type-title-leading); }
 .eie__hint { margin: var(--huleedu-space-1) 0 var(--huleedu-space-4); font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); color: var(--huleedu-navy-70); }
 </style>

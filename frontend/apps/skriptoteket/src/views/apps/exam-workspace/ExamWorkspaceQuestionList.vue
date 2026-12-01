@@ -395,7 +395,7 @@ async function expandFromGlyph(): Promise<void> {
   all: unset; box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0;
   padding: var(--huleedu-space-1) 0; cursor: pointer;
 }
-.list__instructions:focus-visible { outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); outline-offset: 2px; }
+.list__instructions:focus-visible { outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); outline-offset: var(--huleedu-space-1); }
 .list__instructions-title { font-size: var(--huleedu-text-sm); font-weight: var(--huleedu-font-medium); }
 .list__instructions-preview {
   display: -webkit-box; -webkit-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;

@@ -287,7 +287,7 @@ watch(
 .sidebar-nav-item:focus-visible,
 .sidebar-close:focus-visible {
   outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40);
-  outline-offset: -2px;
+  outline-offset: calc(var(--huleedu-space-0-5) * -1);
 }
 
 .sidebar-nav-item[aria-current="page"] {

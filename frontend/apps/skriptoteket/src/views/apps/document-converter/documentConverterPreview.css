@@ -39,6 +39,7 @@
   font-family: var(--huleedu-font-sans);
   font-size: var(--huleedu-type-section-title-size);
   font-weight: var(--huleedu-type-section-title-weight);
+  line-height: var(--huleedu-type-title-leading);
   letter-spacing: 0;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -168,6 +169,7 @@
   font-family: var(--huleedu-font-sans);
   font-size: var(--huleedu-type-nested-title-size);
   font-weight: var(--huleedu-type-nested-title-weight);
+  line-height: var(--huleedu-type-title-leading);
 }
 
 .dc-feedback {
@@ -215,6 +217,7 @@
 .dc-result-actions__status-copy strong {
   font-size: var(--huleedu-type-nested-title-size);
   font-weight: var(--huleedu-type-nested-title-weight);
+  line-height: var(--huleedu-type-title-leading);
 }
 
 .dc-result-actions__buttons {
@@ -252,7 +255,7 @@
 
 .dc-filename-field input:focus {
   outline: var(--huleedu-border-width-2) solid color-mix(in srgb, var(--color-action) 40%, transparent);
-  outline-offset: 1px;
+  outline-offset: var(--huleedu-space-1);
 }
 
 .dc-filename-field strong {

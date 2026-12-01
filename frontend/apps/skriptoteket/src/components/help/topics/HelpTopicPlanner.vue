@@ -37,12 +37,14 @@ const html = computed(() => plannerHelpSections[props.section] ?? "");
 .help-planner-content :deep(h3) {
   font-size: var(--huleedu-type-nested-title-size);
   font-weight: var(--huleedu-type-nested-title-weight);
+  line-height: var(--huleedu-type-title-leading);
   margin-top: var(--huleedu-space-4);
 }
 
 .help-planner-content :deep(h4) {
   font-size: var(--huleedu-type-nested-title-size);
   font-weight: var(--huleedu-type-nested-title-weight);
+  line-height: var(--huleedu-type-title-leading);
   margin-top: var(--huleedu-space-3);
 }
 

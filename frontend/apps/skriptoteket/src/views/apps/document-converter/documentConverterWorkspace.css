@@ -376,11 +376,17 @@
   background: var(--color-canvas);
   color: var(--color-navy);
   font-family: var(--huleedu-font-sans);
-  font-size: var(--huleedu-type-control-value-size);
-  font-weight: var(--huleedu-type-control-value-weight);
   letter-spacing: 0;
   padding: 0 var(--huleedu-space-3);
   width: 100%;
+}
+
+/* This rule outranks main.css's 16 px touch field rule, so it applies to non-touch pointers only. */
+@media (hover: hover) and (pointer: fine) {
+  .dc-field select {
+    font-size: var(--huleedu-type-control-value-size);
+    font-weight: var(--huleedu-type-control-value-weight);
+  }
 }
 
 @media (max-width: 72rem) {
@@ -426,6 +432,7 @@
     overflow: hidden;
     font-size: var(--huleedu-type-nested-title-size);
     font-weight: var(--huleedu-type-nested-title-weight);
+    line-height: var(--huleedu-type-title-leading);
     text-overflow: ellipsis;
     white-space: nowrap;
   }

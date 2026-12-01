@@ -17,6 +17,7 @@
     .planner-shell-title {
       font-size: var(--huleedu-type-page-title-size);
       font-weight: var(--huleedu-type-page-title-weight);
+      line-height: var(--huleedu-type-title-leading);
     }
   }
 

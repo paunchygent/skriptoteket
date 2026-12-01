@@ -147,7 +147,7 @@ defineExpose({ focusCollapse });
 /* The title is never truncated. */
 .list__title {
   flex: none; margin: 0; white-space: nowrap;
-  font-size: var(--huleedu-type-section-title-size); font-weight: var(--huleedu-type-section-title-weight);
+  font-size: var(--huleedu-type-section-title-size); font-weight: var(--huleedu-type-section-title-weight); line-height: var(--huleedu-type-title-leading);
 }
 .list__spacer { flex: 1; min-width: 0; }
 /* On a coarse pointer the tools grow to 44 px, so the row keeps the same inset around them. */

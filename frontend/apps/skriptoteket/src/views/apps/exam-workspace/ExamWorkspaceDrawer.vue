@@ -129,7 +129,7 @@ useDialogFocus(frame, {
   display: flex; align-items: center; gap: var(--huleedu-space-3); flex: none; height: 52px;
   padding: 0 var(--huleedu-space-3) 0 var(--huleedu-space-5); border-bottom: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
 }
-.drawer__title { flex: 1; margin: 0; font-size: var(--huleedu-type-section-title-size); font-weight: var(--huleedu-type-section-title-weight); }
+.drawer__title { flex: 1; margin: 0; font-size: var(--huleedu-type-section-title-size); font-weight: var(--huleedu-type-section-title-weight); line-height: var(--huleedu-type-title-leading); }
 .drawer__frame { display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; }
 .drawer__body {
   display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--huleedu-space-6); flex: 1; min-height: 0; overflow-y: auto;

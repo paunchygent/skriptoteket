@@ -342,6 +342,6 @@ async function onDblclick(): Promise<void> {
 }
 .xw-column-handle:focus-visible {
   outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40);
-  outline-offset: -2px;
+  outline-offset: calc(var(--huleedu-space-0-5) * -1);
 }
 </style>

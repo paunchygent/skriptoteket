@@ -86,7 +86,7 @@ useDialogFocus(frame, {
   border: var(--huleedu-border-width) solid var(--huleedu-panel-border); border-radius: var(--huleedu-panel-radius);
   background: var(--huleedu-modal); box-shadow: var(--huleedu-shadow-md);
 }
-.dialog h2 { margin: 0 0 var(--huleedu-space-2); font-size: var(--huleedu-type-section-title-size); font-weight: var(--huleedu-type-section-title-weight); }
+.dialog h2 { margin: 0 0 var(--huleedu-space-2); font-size: var(--huleedu-type-section-title-size); font-weight: var(--huleedu-type-section-title-weight); line-height: var(--huleedu-type-title-leading); }
 .dialog__body { margin: var(--huleedu-space-3) 0 0; font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight); }
 .dialog__actions { display: flex; justify-content: flex-end; gap: var(--huleedu-space-2); margin-top: var(--huleedu-space-6); }
 @media (max-width: 767px) { .dialog { top: 12vh; } }

@@ -282,7 +282,7 @@ function handleCardKeydown(event: KeyboardEvent): void {
 
 .catalog-card-interactive:focus-visible {
   outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40);
-  outline-offset: 2px;
+  outline-offset: var(--huleedu-space-1);
 }
 
 @media (hover: hover) and (pointer: fine) {

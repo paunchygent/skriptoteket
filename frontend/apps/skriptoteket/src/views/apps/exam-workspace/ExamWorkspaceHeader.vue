@@ -314,14 +314,14 @@ function handleSuggestAll(): void {
 .ws-title__row { display: flex; align-items: center; gap: var(--huleedu-space-1); max-width: 100%; min-width: 0; }
 .ws-title__button {
   all: unset; box-sizing: border-box; min-width: 0; cursor: pointer; border-radius: var(--huleedu-radius-md);
-  font-size: var(--huleedu-type-page-title-size); font-weight: var(--huleedu-type-page-title-weight); color: var(--huleedu-navy);
+  font-size: var(--huleedu-type-page-title-size); font-weight: var(--huleedu-type-page-title-weight); line-height: var(--huleedu-type-title-leading); color: var(--huleedu-navy);
 }
 .ws-title__button:disabled { cursor: default; color: var(--huleedu-navy-60); }
 .ws-title__text { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ws-title__button:focus-visible { outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); }
 .ws-title__input {
   box-sizing: border-box; width: min(28em, 100%); font: inherit; font-size: var(--huleedu-type-page-title-size);
-  font-weight: var(--huleedu-type-page-title-weight); color: var(--huleedu-navy); padding: 0 var(--huleedu-space-1-5);
+  font-weight: var(--huleedu-type-page-title-weight); line-height: var(--huleedu-type-title-leading); color: var(--huleedu-navy); padding: 0 var(--huleedu-space-1-5);
   border: var(--huleedu-border-width) solid var(--huleedu-action); border-radius: var(--huleedu-radius-md); background: var(--huleedu-surface-content);
 }
 .ws-title__input:focus-visible { outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); outline-offset: 0; }

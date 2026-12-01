@@ -170,7 +170,7 @@ watch(
 
 .help-panel:focus-visible {
   outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40);
-  outline-offset: 2px;
+  outline-offset: var(--huleedu-space-1);
 }
 
 @media (max-width: 767px) {

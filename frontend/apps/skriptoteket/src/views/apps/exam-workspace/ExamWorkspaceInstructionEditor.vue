@@ -304,7 +304,7 @@ function chooseDelete(mode: ExamParentDeleteMode): void {
 <style scoped>
 .ied { display: flex; flex-direction: column; min-width: 0; }
 .ied__head { display: flex; align-items: center; gap: var(--huleedu-space-2); padding-bottom: var(--huleedu-space-4); }
-.ied__number { margin: 0; font-size: var(--huleedu-type-page-title-size); font-weight: var(--huleedu-type-page-title-weight); white-space: nowrap; }
+.ied__number { margin: 0; font-size: var(--huleedu-type-page-title-size); font-weight: var(--huleedu-type-page-title-weight); line-height: var(--huleedu-type-title-leading); white-space: nowrap; }
 .ied__type { padding: 0 var(--huleedu-space-2); font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight); color: var(--huleedu-navy-70); }
 .ied__more { margin-left: auto; }
 .ied .ied__first { margin-top: 0; }

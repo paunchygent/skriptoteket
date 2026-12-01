@@ -397,7 +397,7 @@ function openEntry(entry: ExamWorkspaceDocumentSummary): void {
 <style scoped>
 .sect h3 {
   display: flex; align-items: center; gap: var(--huleedu-space-2); min-height: 28px; margin: 0 0 var(--huleedu-space-2-5);
-  font-size: var(--huleedu-type-section-title-size); font-weight: var(--huleedu-type-section-title-weight);
+  font-size: var(--huleedu-type-section-title-size); font-weight: var(--huleedu-type-section-title-weight); line-height: var(--huleedu-type-title-leading);
 }
 .sect .sect__first { margin-top: 0; }
 .sect > * + .prog, .sect > * + .drop { margin-top: var(--huleedu-space-3); }
@@ -409,7 +409,7 @@ function openEntry(entry: ExamWorkspaceDocumentSummary): void {
 .drop--over { border-color: var(--huleedu-action); background: var(--huleedu-action-05); }
 .drop--off { opacity: 0.55; }
 .drop__glyph { color: var(--huleedu-navy-40); }
-.drop__title { font-size: var(--huleedu-type-nested-title-size); font-weight: var(--huleedu-type-nested-title-weight); }
+.drop__title { font-size: var(--huleedu-type-nested-title-size); font-weight: var(--huleedu-type-nested-title-weight); line-height: var(--huleedu-type-title-leading); }
 .drop__formats { display: flex; flex-wrap: nowrap; gap: var(--huleedu-space-2); }
 .drop__format { font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); font-family: var(--huleedu-font-mono); color: var(--huleedu-navy-70); white-space: nowrap; }
 .drop__input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
@@ -426,7 +426,7 @@ function openEntry(entry: ExamWorkspaceDocumentSummary): void {
   padding: var(--huleedu-space-2-5) var(--huleedu-space-3); border-top: var(--huleedu-border-width) solid var(--huleedu-surface-divider); cursor: pointer;
 }
 .file:first-child { border-top: 0; }
-.file:focus-visible { outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); outline-offset: -2px; }
+.file:focus-visible { outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); outline-offset: calc(var(--huleedu-space-0-5) * -1); }
 .file > svg { margin-top: var(--huleedu-space-0-5); color: var(--huleedu-navy-60); }
 .file--current { background: var(--huleedu-action-05); box-shadow: inset 3px 0 0 var(--huleedu-action); cursor: default; }
 .file[aria-disabled="true"] { cursor: not-allowed; }

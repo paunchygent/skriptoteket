@@ -189,7 +189,7 @@ const aiTitle = computed(() =>
   padding: var(--huleedu-space-2-5) var(--huleedu-space-4) var(--huleedu-space-2-5) var(--huleedu-space-6);
   border-bottom: var(--huleedu-border-width) solid var(--huleedu-surface-divider); cursor: pointer; position: relative;
 }
-.row:focus-visible { outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); outline-offset: -2px; }
+.row:focus-visible { outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); outline-offset: calc(var(--huleedu-space-0-5) * -1); }
 .row--selected { background: var(--huleedu-action-10); box-shadow: inset 4px 0 0 var(--huleedu-action); }
 .row__n { font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); font-family: var(--huleedu-font-mono); color: var(--huleedu-navy-70); }
 /* The mark cell keeps its grid track in both states; only its content is hidden when not marking. */
@@ -215,7 +215,7 @@ const aiTitle = computed(() =>
   color: var(--huleedu-navy-60);
 }
 .row--parent .row__text { font-weight: var(--huleedu-font-normal); }
-.row--child { padding-left: calc(var(--huleedu-space-6) + 24px); }
+.row--child { padding-left: calc(var(--huleedu-space-6) + var(--huleedu-space-6)); }
 .row--child::before {
   content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--huleedu-space-6) + 8px);
   border-left: var(--huleedu-border-width-2) solid var(--huleedu-navy-20);
@@ -228,7 +228,7 @@ const aiTitle = computed(() =>
 }
 @media (max-width: 1279px) {
   .row { padding-left: var(--huleedu-space-4); padding-right: var(--huleedu-space-3); }
-  .row--child { padding-left: calc(var(--huleedu-space-4) + 20px); }
+  .row--child { padding-left: calc(var(--huleedu-space-4) + var(--huleedu-space-5)); }
   .row--child::before { left: calc(var(--huleedu-space-4) + 6px); }
 }
 </style>

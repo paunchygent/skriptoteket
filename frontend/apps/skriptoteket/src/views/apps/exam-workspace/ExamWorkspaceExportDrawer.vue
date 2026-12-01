@@ -219,7 +219,7 @@ function checklistHeading(entry: ExamWorkspaceExportChecklistEntry): string {
 <style scoped>
 .sect h3, .sect legend {
   display: flex; align-items: center; gap: var(--huleedu-space-2); min-height: 28px; margin: 0 0 var(--huleedu-space-2-5);
-  font-size: var(--huleedu-type-nested-title-size); font-weight: var(--huleedu-type-nested-title-weight);
+  font-size: var(--huleedu-type-nested-title-size); font-weight: var(--huleedu-type-nested-title-weight); line-height: var(--huleedu-type-title-leading);
 }
 .sect fieldset { border: 0; margin: 0; padding: 0; }
 .choice { display: flex; align-items: flex-start; gap: var(--huleedu-space-3); padding: var(--huleedu-space-1-5) 0; font-size: var(--huleedu-type-field-label-size); font-weight: var(--huleedu-type-field-label-weight); cursor: pointer; }

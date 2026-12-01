@@ -438,10 +438,10 @@ const keyLine = computed<{ ai: boolean; aiLead: boolean; lead: string; facit: st
 }
 .pref__head {
   all: unset; box-sizing: border-box; display: flex; align-items: center; gap: var(--huleedu-space-2); width: 100%;
-  min-height: 40px; padding: 0 var(--huleedu-space-3); cursor: pointer; font-size: var(--huleedu-type-nested-title-size); font-weight: var(--huleedu-type-nested-title-weight);
+  min-height: 40px; padding: 0 var(--huleedu-space-3); cursor: pointer; font-size: var(--huleedu-type-nested-title-size); font-weight: var(--huleedu-type-nested-title-weight); line-height: var(--huleedu-type-title-leading);
 }
 .pref__head:focus-visible { outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); }
-.pref__title { font-size: var(--huleedu-type-nested-title-size); font-weight: var(--huleedu-type-nested-title-weight); white-space: nowrap; }
+.pref__title { font-size: var(--huleedu-type-nested-title-size); font-weight: var(--huleedu-type-nested-title-weight); line-height: var(--huleedu-type-title-leading); white-space: nowrap; }
 .pref__excerpt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--huleedu-navy-60); }
 .pref__head[aria-expanded="true"] .pref__chevron { transform: rotate(180deg); }
 .pref__head[aria-expanded="true"] .pref__excerpt { visibility: hidden; }

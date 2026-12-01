@@ -161,9 +161,15 @@
   border: var(--huleedu-border-width) solid var(--huleedu-workbench-control-border);
   background-color: var(--surface-panel);
   padding: var(--huleedu-space-2) var(--huleedu-space-3);
-  font-size: var(--huleedu-type-control-value-size);
-  font-weight: var(--huleedu-type-control-value-weight);
   color: var(--huleedu-navy);
+}
+
+/* This rule outranks main.css's 16 px touch field rule, so it applies to non-touch pointers only. */
+@media (hover: hover) and (pointer: fine) {
+  .planner-phone-select {
+    font-size: var(--huleedu-type-control-value-size);
+    font-weight: var(--huleedu-type-control-value-weight);
+  }
 }
 
 .planner-phone-select:disabled {
@@ -308,6 +314,7 @@
   text-align: center;
   font-size: var(--huleedu-type-nested-title-size);
   font-weight: var(--huleedu-type-nested-title-weight);
+  line-height: var(--huleedu-type-title-leading);
   color: var(--huleedu-navy-70);
 }
 

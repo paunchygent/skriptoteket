@@ -177,7 +177,7 @@ defineExpose({ menuButtonElement });
 
 .topbar-back-link:focus-visible {
   outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40);
-  outline-offset: 2px;
+  outline-offset: var(--huleedu-space-1);
   border-radius: var(--huleedu-radius-md);
 }
 

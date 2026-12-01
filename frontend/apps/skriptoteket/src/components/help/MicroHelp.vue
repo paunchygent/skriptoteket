@@ -160,7 +160,7 @@ onUnmounted(() => {
 
 .micro-help-trigger:focus-visible {
   outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40);
-  outline-offset: 2px;
+  outline-offset: var(--huleedu-space-1);
 }
 
 .micro-help-panel {
