@@ -39,7 +39,10 @@
       "frontend/apps/skriptoteket/src/views/apps/FlunkOutFrenzyView.vue",
       "frontend/apps/skriptoteket/src/views/apps/styles/fof-shell-layout.css",
       "frontend/apps/skriptoteket/src/views/apps/styles/fof-shell-panels.css",
-      "frontend/apps/skriptoteket/src/assets/klassrumskartan-phone-seat-map.css"
+      "frontend/apps/skriptoteket/src/assets/klassrumskartan-phone-seat-map.css",
+      "frontend/apps/skriptoteket/src/views/apps/components/FofSettingsPanel.vue",
+      "frontend/apps/skriptoteket/src/views/apps/components/FofServiceCluster.vue",
+      "frontend/apps/skriptoteket/src/views/apps/components/FofStatusCluster.vue"
     ],
     "one_offs": [
       {
