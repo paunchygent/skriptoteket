@@ -51,7 +51,7 @@ Relationships:
   height: var(--huleedu-action-control-height); padding: 0 var(--huleedu-space-4); flex: none; position: relative;
   border: var(--huleedu-border-width) solid var(--huleedu-panel-border); border-radius: var(--huleedu-radius-md);
   background: var(--huleedu-surface-content); color: var(--huleedu-navy);
-  font: inherit; font-size: var(--huleedu-text-sm); font-weight: var(--huleedu-font-medium);
+  font: inherit; font-size: var(--huleedu-type-action-label-size); font-weight: var(--huleedu-type-action-label-weight); line-height: var(--huleedu-type-action-label-leading);
   white-space: nowrap; cursor: pointer;
   transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
@@ -103,7 +103,7 @@ Relationships:
 @media (hover: hover) { .xw-rm:not(:disabled):hover { color: var(--huleedu-error); background: var(--huleedu-error-10); } }
 .xw-linkbtn {
   all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: var(--huleedu-space-1-5); min-height: 28px;
-  font-size: var(--huleedu-text-sm); font-weight: var(--huleedu-font-medium); color: var(--huleedu-action);
+  font-size: var(--huleedu-type-action-label-size); font-weight: var(--huleedu-type-action-label-weight); line-height: var(--huleedu-type-action-label-leading); color: var(--huleedu-action);
   text-decoration: underline; text-underline-offset: 3px;
 }
 .xw-linkbtn:focus-visible { outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); }
@@ -113,7 +113,7 @@ Relationships:
   all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: var(--huleedu-space-1-5); flex: none;
   height: var(--huleedu-header-command-height); padding: 0 var(--huleedu-space-2);
   border-radius: var(--huleedu-radius-md); color: var(--huleedu-navy); cursor: pointer;
-  font-size: var(--huleedu-type-control-value-size); font-weight: var(--huleedu-font-medium); white-space: nowrap;
+  font-size: var(--huleedu-type-action-label-size); font-weight: var(--huleedu-type-action-label-weight); line-height: var(--huleedu-type-action-label-leading); white-space: nowrap;
 }
 .xw-cmd svg { width: var(--huleedu-navigation-icon-size); height: var(--huleedu-navigation-icon-size); flex: none; }
 .xw-cmd[aria-pressed="true"], .xw-cmd[aria-expanded="true"] { background: var(--huleedu-action-10); color: var(--huleedu-action); }
@@ -128,7 +128,7 @@ Relationships:
 .xw-tool svg { width: var(--huleedu-workbench-icon-size); height: var(--huleedu-workbench-icon-size); flex: none; }
 .xw-tool--word {
   gap: var(--huleedu-space-1-5); padding: 0 var(--huleedu-workbench-control-padding-inline);
-  font-size: var(--huleedu-type-control-value-size); font-weight: var(--huleedu-font-medium); white-space: nowrap;
+  font-size: var(--huleedu-type-action-label-size); font-weight: var(--huleedu-type-action-label-weight); line-height: var(--huleedu-type-action-label-leading); white-space: nowrap;
 }
 .xw-tool[aria-pressed="true"], .xw-tool[aria-expanded="true"] {
   background: var(--huleedu-action-10); border-color: var(--huleedu-action); color: var(--huleedu-action);
@@ -290,7 +290,7 @@ Relationships:
 
 /* Choice marks */
 .xw-radio, .xw-check { width: 18px; height: 18px; flex: none; border: var(--huleedu-border-width-2) solid var(--huleedu-navy-50); }
-.xw-radio { border-radius: 50%; }
+.xw-radio { border-radius: var(--huleedu-radius-full); }
 .xw-check { border-radius: var(--huleedu-radius-sm); }
 .xw-radio--on { border-color: var(--huleedu-action); background: var(--huleedu-action); box-shadow: inset 0 0 0 3px var(--huleedu-surface-content); }
 .xw-check--on {
@@ -306,9 +306,9 @@ Relationships:
 }
 .xw-mi {
   all: unset; box-sizing: border-box; width: 100%; min-height: 40px; display: flex; align-items: center; gap: var(--huleedu-space-3);
-  padding: 0 var(--huleedu-space-2) 0 var(--huleedu-space-4); font-size: var(--huleedu-text-sm); cursor: pointer;
+  padding: 0 var(--huleedu-space-2) 0 var(--huleedu-space-4); font-size: var(--huleedu-type-action-label-size); font-weight: var(--huleedu-type-action-label-weight); line-height: var(--huleedu-type-action-label-leading); cursor: pointer;
 }
-.xw-mi .xw-grow { font-weight: var(--huleedu-font-medium); }
+.xw-mi .xw-grow { font-size: var(--huleedu-type-action-label-size); font-weight: var(--huleedu-type-action-label-weight); line-height: var(--huleedu-type-action-label-leading); }
 .xw-mi[aria-checked="true"] { color: var(--huleedu-action); }
 .xw-mi[aria-disabled="true"] { color: var(--huleedu-navy-40); cursor: not-allowed; }
 .xw-mi:focus-visible { background: var(--huleedu-action-05); }
@@ -320,7 +320,7 @@ Relationships:
 .xw-mi__stack small { display: flex; align-items: center; gap: var(--huleedu-space-1); font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); color: var(--huleedu-navy-60); }
 .xw-mhead {
   padding: var(--huleedu-space-1-5) var(--huleedu-space-4) var(--huleedu-space-1);
-  font-size: var(--huleedu-text-xs); font-weight: var(--huleedu-font-semibold); color: var(--huleedu-navy-60);
+  font-size: var(--huleedu-type-caps-label-size); font-weight: var(--huleedu-type-caps-label-weight); line-height: var(--huleedu-type-caps-label-leading); letter-spacing: var(--huleedu-type-caps-label-tracking); text-transform: var(--huleedu-type-caps-label-transform); color: var(--huleedu-navy-60);
 }
 .xw-mdiv { height: 1px; margin: var(--huleedu-space-1-5) 0; background: var(--huleedu-surface-divider); }
 .xw-mblock {
@@ -385,9 +385,9 @@ Relationships:
 /* Exam rich-text editor: one TipTap surface per stored body (ExamWorkspaceRichTextEditor) */
 .xw-richtext__surface {
   min-height: 1.75rem; outline: none; white-space: pre-wrap; overflow-wrap: anywhere;
-  line-height: 2; color: var(--huleedu-navy);
+  line-height: var(--huleedu-type-reading-leading); font-size: var(--huleedu-type-reading-size); font-weight: var(--huleedu-type-reading-weight); color: var(--huleedu-navy);
 }
-.xw-richtext--compact .xw-richtext__surface { min-height: 2.5rem; line-height: 1.5; }
+.xw-richtext--compact .xw-richtext__surface { min-height: 2.5rem; font-size: var(--huleedu-type-reading-size); font-weight: var(--huleedu-type-reading-weight); line-height: var(--huleedu-type-reading-leading); }
 .xw-richtext__surface p { margin: 0; min-height: 1.75rem; }
 .xw-richtext--compact .xw-richtext__surface p { min-height: 0; }
 .xw-richtext__surface h1, .xw-richtext__surface h2, .xw-richtext__surface h3 { margin: 0; font-size: var(--huleedu-type-nested-title-size); font-weight: var(--huleedu-type-nested-title-weight); line-height: var(--huleedu-type-title-leading); }

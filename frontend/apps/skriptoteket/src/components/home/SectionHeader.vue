@@ -8,7 +8,7 @@ defineProps<Props>();
 
 <template>
   <div class="flex items-center justify-between gap-4">
-    <h2 class="text-xs font-semibold uppercase tracking-wide text-navy/70">
+    <h2 class="uppercase text-navy/70 text-caps-label">
       {{ title }}
     </h2>
     <div v-if="$slots.action">

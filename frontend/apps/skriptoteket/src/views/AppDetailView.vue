@@ -248,14 +248,14 @@ onUnmounted(() => {
 
 <template>
   <div class="max-w-3xl space-y-6">
-    <div class="flex items-center gap-3 text-sm text-navy/70">
+    <div class="flex items-center gap-3 text-supporting text-navy/70">
       <RouterLink
         to="/browse"
         class="underline hover:text-action"
       >
         ← Tillbaka till katalog
       </RouterLink>
-      <span class="px-2 py-1 border border-navy bg-panel uppercase tracking-wide font-semibold">
+      <span class="px-2 py-1 border border-navy bg-panel uppercase text-workbench-control">
         Kurerad app
       </span>
     </div>
@@ -272,7 +272,7 @@ onUnmounted(() => {
 
     <div
       v-if="isLoading"
-      class="p-4 border border-navy bg-panel text-navy/70 text-sm"
+      class="p-4 border border-navy bg-panel text-navy/70 text-supporting"
     >
       Laddar...
     </div>
@@ -288,7 +288,7 @@ onUnmounted(() => {
         v-if="!hasRun"
         class="space-y-3"
       >
-        <p class="text-navy/70 text-sm">
+        <p class="text-navy/70 text-supporting">
           Starta appen för att se resultat och fortsatta åtgärder.
         </p>
         <button
@@ -302,7 +302,7 @@ onUnmounted(() => {
         </button>
         <p
           v-if="actionErrorMessage"
-          class="text-error text-sm"
+          class="text-error text-supporting"
         >
           {{ actionErrorMessage }}
         </p>
@@ -315,9 +315,9 @@ onUnmounted(() => {
       >
         <div class="p-4 space-y-4">
           <!-- Status row -->
-          <div class="flex items-center gap-2 text-sm">
+          <div class="flex items-center gap-2 text-supporting">
             <UiDenseStatusPill :label="statusLabel(run.status)" />
-            <span class="font-mono text-xs text-navy/50">
+            <span class="font-mono text-helper text-navy/50">
               {{ run.run_id.slice(0, 8) }}
             </span>
           </div>
@@ -325,16 +325,16 @@ onUnmounted(() => {
           <!-- Error summary -->
           <div
             v-if="run.error_summary"
-            class="text-sm text-error"
+            class="text-supporting text-error"
           >
-            <p class="font-semibold">Ett fel uppstod</p>
-            <pre class="mt-1 whitespace-pre-wrap font-mono text-xs">{{ run.error_summary }}</pre>
+            <p class="text-supporting">Ett fel uppstod</p>
+            <pre class="mt-1 whitespace-pre-wrap font-mono text-supporting">{{ run.error_summary }}</pre>
           </div>
 
           <!-- Running state -->
           <div
             v-if="run.status === 'running' || run.status === 'queued'"
-            class="flex items-center gap-2 text-navy/70 text-sm"
+            class="flex items-center gap-2 text-navy/70 text-supporting"
           >
             <UiDenseSpinner :size="16" />
             <span>{{ run.status === "queued" ? "Köar..." : "Kör..." }}</span>

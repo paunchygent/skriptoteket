@@ -196,7 +196,7 @@ onBeforeUnmount(() => {
           <header class="flex items-center justify-between gap-3 border-b border-navy/20 px-5 py-3">
             <h2
               :id="titleId"
-              class="min-w-0 truncate text-lg font-semibold text-navy"
+              class="min-w-0 truncate text-section-title text-navy"
               :title="currentClip.title"
               data-test="tutorial-clip-dialog-title"
             >
@@ -278,14 +278,14 @@ onBeforeUnmount(() => {
                 @click="selectClip(clip.id)"
               >
                 <span class="min-w-0 truncate">{{ clip.title }}</span>
-                <span class="shrink-0 font-mono text-xs text-navy/60">
+                <span class="shrink-0 font-mono text-helper text-navy/60">
                   {{ formatClipDuration(clip.duration_seconds) }}
                 </span>
               </button>
             </li>
           </ul>
 
-          <p class="px-5 py-3 text-sm text-navy/60">
+          <p class="px-5 py-3 text-helper text-navy/60">
             {{ TUTORIAL_COPY.findAgain }}
           </p>
         </section>
@@ -337,13 +337,17 @@ onBeforeUnmount(() => {
   gap: var(--huleedu-space-3);
   padding: var(--huleedu-space-2) var(--huleedu-space-5);
   text-align: left;
-  font-size: var(--huleedu-text-sm);
+  font-size: var(--huleedu-type-list-item-title-size);
+  font-weight: var(--huleedu-type-list-item-title-weight);
+  line-height: var(--huleedu-type-list-item-title-leading);
   color: var(--huleedu-navy);
   transition: background-color var(--huleedu-duration-fast) var(--huleedu-ease-default);
 }
 
 .tutorial-clip-list-item[aria-current="true"] {
-  font-weight: var(--huleedu-font-semibold);
+  font-size: var(--huleedu-type-list-item-title-size);
+  font-weight: var(--huleedu-type-list-item-title-weight);
+  line-height: var(--huleedu-type-list-item-title-leading);
   background: var(--huleedu-canvas);
 }
 

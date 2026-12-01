@@ -97,7 +97,7 @@ function removalBlockedReason(maintainer: MaintainerSummary): string | null {
     >
       <span
         id="maintainers-drawer-title"
-        class="text-[10px] font-semibold uppercase tracking-wide text-navy/60"
+        class="uppercase text-navy/60 text-caps-label-dense"
       >
         Beh&ouml;righeter
       </span>
@@ -110,11 +110,11 @@ function removalBlockedReason(maintainer: MaintainerSummary): string | null {
       <div>
         <h2
           id="maintainers-drawer-title"
-          class="text-lg font-semibold text-navy"
+          class="text-navy text-section-title"
         >
           Ändra redigeringsbehörigheter
         </h2>
-        <p class="text-sm text-navy/70">
+        <p class="text-navy/70 text-supporting">
           Lägg till eller ta bort användare som får redigera verktyget.
         </p>
       </div>
@@ -147,7 +147,7 @@ function removalBlockedReason(maintainer: MaintainerSummary): string | null {
 
       <div
         v-if="isLoading"
-        class="flex items-center gap-3 text-[11px] text-navy/60"
+        class="flex items-center gap-3 text-navy/60 text-helper-dense"
       >
         <UiDenseSpinner :size="16" />
         <span>Laddar...</span>
@@ -161,7 +161,7 @@ function removalBlockedReason(maintainer: MaintainerSummary): string | null {
           >
             <label
               for="maintainer-email"
-              class="block text-[10px] font-semibold uppercase tracking-wide text-navy/60"
+              class="block uppercase text-navy/60 text-caps-label-dense"
             >
               L&auml;gg till redigerare
             </label>
@@ -172,7 +172,7 @@ function removalBlockedReason(maintainer: MaintainerSummary): string | null {
                 type="email"
                 autocomplete="email"
                 placeholder="e-post@example.com"
-                class="min-w-0 flex-1 h-[28px] border border-navy/30 bg-panel px-2.5 text-[11px] text-navy shadow-none"
+                class="min-w-0 flex-1 h-[28px] border border-navy/30 bg-panel px-2.5 text-navy shadow-none text-control-value-dense"
                 :disabled="isSaving"
               >
               <UiDenseActionButton
@@ -186,7 +186,7 @@ function removalBlockedReason(maintainer: MaintainerSummary): string | null {
 
         <p
           v-if="maintainers.length === 0"
-          class="text-[11px] text-navy/60"
+          class="text-navy/60 text-helper-dense"
         >
           Inga redigerare tilldelade.
         </p>
@@ -202,7 +202,7 @@ function removalBlockedReason(maintainer: MaintainerSummary): string | null {
           >
             <div class="flex items-center justify-between gap-3 px-2.5 py-2">
               <div class="min-w-0">
-                <div class="text-[11px] font-medium text-navy break-words">
+                <div class="text-navy break-words text-list-item-title-dense">
                   {{ maintainer.email }}
                 </div>
                 <div class="mt-1">

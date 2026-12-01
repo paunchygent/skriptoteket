@@ -166,7 +166,7 @@ const fixedSeatActionLabel = computed(() => {
 
           <div
             v-if="feedbackMessage"
-            class="mt-2 border border-warning/30 bg-warning/10 px-2.5 py-2 text-xs font-semibold text-warning"
+            class="mt-2 border border-warning/30 bg-warning/10 px-2.5 py-2 text-supporting text-warning"
             data-test="rules-feedback"
           >
             {{ feedbackMessage }}
@@ -183,13 +183,13 @@ const fixedSeatActionLabel = computed(() => {
               <div
                 v-for="student in pendingStudents"
                 :key="student.id"
-                class="inline-flex h-[26px] items-center gap-1 border border-navy/20 bg-panel pl-2 pr-1 text-[11px] font-semibold text-navy"
+                class="inline-flex h-[26px] items-center gap-1 border border-navy/20 bg-panel pl-2 pr-1 text-workbench-control text-navy"
                 data-test="rules-pending-student-chip"
               >
                 <span class="min-w-0 truncate">{{ student.name }}</span>
                 <button
                   type="button"
-                  class="planner-row-remove-button inline-flex h-5 w-5 items-center justify-center rounded-[4px] border border-transparent hover:border-critical/20 hover:bg-critical/5"
+                  class="planner-row-remove-button inline-flex h-5 w-5 items-center justify-center rounded-workbench-control border border-transparent hover:border-critical/20 hover:bg-critical/5"
                   :aria-label="`Ta bort ${student.name} från regeln`"
                   @click.stop="emit('remove-pending-student', student.id)"
                 >
@@ -203,7 +203,7 @@ const fixedSeatActionLabel = computed(() => {
             </div>
             <p
               v-else
-              class="text-xs leading-relaxed text-navy/70"
+              class="text-helper text-navy/70"
             >
               {{ pendingHelpText }}
             </p>
@@ -219,7 +219,7 @@ const fixedSeatActionLabel = computed(() => {
 
           <div
             v-if="feedbackMessage"
-            class="mt-2 border border-warning/30 bg-warning/10 px-2.5 py-2 text-xs font-semibold text-warning"
+            class="mt-2 border border-warning/30 bg-warning/10 px-2.5 py-2 text-supporting text-warning"
             data-test="rules-feedback"
           >
             {{ feedbackMessage }}
@@ -235,7 +235,7 @@ const fixedSeatActionLabel = computed(() => {
               data-test="rules-fixed-seat-pending-binding"
             >
               <span
-                class="inline-flex min-h-[28px] w-full items-center border border-navy/20 bg-panel px-2 text-[11px] font-semibold text-navy"
+                class="inline-flex min-h-[28px] w-full items-center border border-navy/20 bg-panel px-2 text-workbench-control text-navy"
                 data-test="rules-fixed-seat-pending-student"
               >
                 <span class="min-w-0 truncate">
@@ -251,7 +251,7 @@ const fixedSeatActionLabel = computed(() => {
               </span>
 
               <span
-                class="inline-flex min-h-[28px] w-full items-center border border-navy/20 bg-panel px-2 text-[11px] font-semibold text-navy"
+                class="inline-flex min-h-[28px] w-full items-center border border-navy/20 bg-panel px-2 text-workbench-control text-navy"
                 data-test="rules-fixed-seat-pending-seat"
               >
                 <span class="min-w-0 truncate">
@@ -261,7 +261,7 @@ const fixedSeatActionLabel = computed(() => {
             </div>
 
             <p
-              class="text-xs leading-relaxed text-navy/70"
+              class="text-helper text-navy/70"
               data-test="rules-fixed-seat-help"
             >
               {{ fixedSeatHelpText }}

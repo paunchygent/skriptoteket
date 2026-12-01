@@ -417,7 +417,7 @@ function openEntry(entry: ExamWorkspaceDocumentSummary): void {
 .egroup + .egroup { margin-top: var(--huleedu-space-4); }
 .egroup h4 {
   display: flex; gap: var(--huleedu-space-2); margin: 0 0 var(--huleedu-space-1-5);
-  font-size: var(--huleedu-text-xs); font-weight: var(--huleedu-font-semibold); color: var(--huleedu-navy-70);
+  font-size: var(--huleedu-type-caps-label-size); font-weight: var(--huleedu-type-caps-label-weight); line-height: var(--huleedu-type-caps-label-leading); letter-spacing: var(--huleedu-type-caps-label-tracking); text-transform: var(--huleedu-type-caps-label-transform); color: var(--huleedu-navy-70);
 }
 .egroup__code { font-family: var(--huleedu-font-mono); font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); color: var(--huleedu-navy-60); }
 .files { overflow: hidden; border: var(--huleedu-border-width) solid var(--huleedu-panel-border); border-radius: var(--huleedu-panel-radius); background: var(--huleedu-surface-content); }
@@ -428,11 +428,11 @@ function openEntry(entry: ExamWorkspaceDocumentSummary): void {
 .file:first-child { border-top: 0; }
 .file:focus-visible { outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); outline-offset: calc(var(--huleedu-space-0-5) * -1); }
 .file > svg { margin-top: var(--huleedu-space-0-5); color: var(--huleedu-navy-60); }
-.file--current { background: var(--huleedu-action-05); box-shadow: inset 3px 0 0 var(--huleedu-action); cursor: default; }
+.file--current { background: var(--huleedu-action-05); box-shadow: inset var(--huleedu-selected-marker-width) 0 0 var(--huleedu-action); cursor: default; }
 .file[aria-disabled="true"] { cursor: not-allowed; }
 .file[aria-disabled="true"] .file__title { color: var(--huleedu-navy-50); }
 .file__body { min-width: 0; }
-.file__title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--huleedu-text-sm); font-weight: var(--huleedu-font-medium); }
+.file__title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--huleedu-type-list-item-title-size); font-weight: var(--huleedu-type-list-item-title-weight); line-height: var(--huleedu-type-list-item-title-leading); }
 .file__meta {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--huleedu-space-1-5); margin-top: var(--huleedu-space-1);
   font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); color: var(--huleedu-navy-60);

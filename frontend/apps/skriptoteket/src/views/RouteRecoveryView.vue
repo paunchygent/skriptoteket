@@ -105,10 +105,11 @@ const primaryRecoveryPath = computed(() => {
 }
 
 .route-recovery__eyebrow {
-  font-size: var(--huleedu-text-xs);
-  font-weight: var(--huleedu-font-semibold);
-  letter-spacing: var(--huleedu-tracking-label);
-  text-transform: uppercase;
+  font-size: var(--huleedu-type-caps-label-size);
+  font-weight: var(--huleedu-type-caps-label-weight);
+  line-height: var(--huleedu-type-caps-label-leading);
+  letter-spacing: var(--huleedu-type-caps-label-tracking);
+  text-transform: var(--huleedu-type-caps-label-transform);
   color: var(--huleedu-terracotta);
 }
 

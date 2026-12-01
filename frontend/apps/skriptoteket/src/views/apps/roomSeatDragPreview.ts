@@ -38,7 +38,7 @@ function createSeatDragPreview(studentName: string): HTMLDivElement {
   content.className = "flex h-full w-full items-center justify-center px-2";
 
   const name = document.createElement("span");
-  name.className = "line-clamp-2 text-xs font-semibold leading-tight";
+  name.className = "line-clamp-2 text-list-item-title";
   name.textContent = studentName;
 
   content.appendChild(name);

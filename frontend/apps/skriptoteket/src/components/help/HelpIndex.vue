@@ -55,10 +55,10 @@ const authenticatedIndexSections = computed(() =>
     class="space-y-6"
   >
     <div class="space-y-3">
-      <h3 class="text-lg font-semibold text-navy">Hjälpindex</h3>
+      <h3 class="text-section-title text-navy">Hjälpindex</h3>
       <p
         v-if="!isAuthenticated"
-        class="text-sm text-navy/60"
+        class="text-supporting text-navy/60"
       >
         Välj ett ämne för att komma igång.
       </p>
@@ -73,7 +73,7 @@ const authenticatedIndexSections = computed(() =>
         :key="section.key"
         class="space-y-3"
       >
-        <h4 class="text-xs font-semibold uppercase tracking-wide text-navy/70">
+        <h4 class="text-caps-label uppercase text-navy/70">
           {{ section.title }}
         </h4>
         <ul
@@ -90,8 +90,8 @@ const authenticatedIndexSections = computed(() =>
               @click="showTopic(item.topic)"
             >
               <span class="flex flex-col gap-1">
-                <span class="text-sm font-semibold text-navy">{{ item.title }}</span>
-                <span class="text-xs text-navy/60">{{ item.description }}</span>
+                <span class="text-list-item-title text-navy">{{ item.title }}</span>
+                <span class="text-supporting text-navy/60">{{ item.description }}</span>
               </span>
               <span class="text-navy/40">→</span>
             </button>
@@ -117,7 +117,7 @@ const authenticatedIndexSections = computed(() =>
             class="w-full text-left flex items-center justify-between gap-4 px-4 py-3 hover:bg-navy/5 transition-colors"
             @click="showTopic(item.topic)"
           >
-            <span class="text-sm font-semibold text-navy">{{ item.title }}</span>
+            <span class="text-list-item-title text-navy">{{ item.title }}</span>
             <span class="text-navy/40">→</span>
           </button>
         </li>

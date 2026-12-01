@@ -10,7 +10,7 @@ const { showIndex } = useHelp();
     title="Katalog: välj kategori"
     @back="showIndex"
   >
-    <ul class="list-disc pl-5 space-y-2 text-sm text-navy">
+    <ul class="list-disc pl-5 space-y-2 text-supporting text-navy">
       <li>
         Kategorierna grupperar verktyg efter vad de gör -- till exempel
         planering, bedömning eller elevkommunikation.

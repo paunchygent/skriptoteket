@@ -108,7 +108,7 @@ const assistantActivity = computed(() => {
         <div class="p-3 pr-10 border-b border-navy/30">
           <h2
             id="chat-drawer-title"
-            class="text-lg font-semibold text-navy"
+            class="text-section-title text-navy"
           >
             Kodassistenten
           </h2>

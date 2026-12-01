@@ -127,13 +127,13 @@ function sourceLabel(ref: FileRefInfo): string {
     <div class="space-y-1">
       <p
         :class="[
-          'font-semibold uppercase tracking-wide',
-          isCompact ? 'text-[10px] text-navy/60' : 'text-xs text-navy/70',
+          'uppercase',
+          isCompact ? 'text-caps-label-dense text-navy/60' : 'text-field-label text-navy/70',
         ]"
       >
         {{ field.label }}
       </p>
-      <p :class="[isCompact ? 'text-[10px] text-navy/50' : 'text-xs text-navy/60']">
+      <p :class="[isCompact ? 'text-helper-dense text-navy/50' : 'text-helper text-navy/60']">
         Min {{ field.min }} · Max {{ field.max }}
       </p>
     </div>
@@ -144,7 +144,7 @@ function sourceLabel(ref: FileRefInfo): string {
         :class="[isCompact ? 'space-y-1.5' : 'space-y-2']"
       >
         <div class="flex items-center justify-between gap-3">
-          <p :class="[isCompact ? 'text-[10px] font-semibold uppercase tracking-wide text-navy/60' : 'text-xs font-semibold uppercase tracking-wide text-navy/70']">
+          <p :class="[isCompact ? 'text-caps-label-dense uppercase text-navy/60' : 'text-caps-label uppercase text-navy/70']">
             Mina filer
           </p>
           <button
@@ -166,7 +166,7 @@ function sourceLabel(ref: FileRefInfo): string {
             :key="refValue"
             class="flex items-center justify-between gap-3 border border-navy/20 bg-panel px-2.5 py-2"
           >
-            <span class="font-mono text-navy truncate text-sm">
+            <span class="font-mono text-navy truncate text-list-item-title">
               {{ fileNameForRef(refValue) }}
             </span>
             <UiDenseActionButton
@@ -179,14 +179,14 @@ function sourceLabel(ref: FileRefInfo): string {
         </div>
         <p
           v-else
-          :class="[isCompact ? 'text-[11px] text-navy/60' : 'text-xs text-navy/60']"
+          :class="[isCompact ? 'text-helper-dense text-navy/60' : 'text-supporting text-navy/60']"
         >
           Inga valda filer från Mina filer.
         </p>
 
         <p
           v-if="remainingVaultSlots === 0"
-          :class="[isCompact ? 'text-[11px] text-navy/50' : 'text-xs text-navy/50']"
+          :class="[isCompact ? 'text-helper-dense text-navy/50' : 'text-helper text-navy/50']"
         >
           Avmarkera en sessionfil för att välja bland Mina filer.
         </p>
@@ -196,7 +196,7 @@ function sourceLabel(ref: FileRefInfo): string {
         v-if="effectiveSources.includes('session')"
         :class="[isCompact ? 'space-y-1' : 'space-y-2']"
       >
-        <p :class="[isCompact ? 'text-[10px] font-semibold uppercase tracking-wide text-navy/60' : 'text-xs font-semibold uppercase tracking-wide text-navy/70']">
+        <p :class="[isCompact ? 'text-caps-label-dense uppercase text-navy/60' : 'text-caps-label uppercase text-navy/70']">
           Session
         </p>
 
@@ -209,7 +209,7 @@ function sourceLabel(ref: FileRefInfo): string {
             :key="sessionRef.ref"
             :class="[
               'flex items-start gap-2 border border-navy/20 bg-panel px-2.5 py-2',
-              isCompact ? 'text-[11px]' : 'text-sm',
+              isCompact ? 'text-list-item-title-dense' : 'text-list-item-title',
             ]"
           >
             <input
@@ -224,7 +224,7 @@ function sourceLabel(ref: FileRefInfo): string {
               <span
                 :class="[
                   'block text-navy/50',
-                  isCompact ? 'text-[10px]' : 'text-xs',
+                  isCompact ? 'text-helper-dense' : 'text-helper',
                 ]"
               >
                 {{ formatBytes(sessionRef.bytes) }} · {{ sourceLabel(sessionRef) }}
@@ -236,7 +236,7 @@ function sourceLabel(ref: FileRefInfo): string {
 
         <p
           v-else
-          :class="[isCompact ? 'text-[11px] text-navy/60' : 'text-xs text-navy/60']"
+          :class="[isCompact ? 'text-helper-dense text-navy/60' : 'text-supporting text-navy/60']"
         >
           Inga sessionfiler tillgängliga.
         </p>
@@ -245,7 +245,7 @@ function sourceLabel(ref: FileRefInfo): string {
 
     <p
       v-if="errorMessage"
-      :class="[isCompact ? 'text-[10px] font-semibold text-critical' : 'text-xs font-semibold text-critical']"
+      :class="[isCompact ? 'text-helper-dense text-critical' : 'text-helper text-critical']"
     >
       {{ errorMessage }}
     </p>

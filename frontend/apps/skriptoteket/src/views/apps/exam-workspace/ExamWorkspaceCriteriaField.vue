@@ -236,7 +236,7 @@ function isEmptyText(criterion: NativeExamCriterion): boolean {
       <p
         v-if="hasEmptyCriterionText(item)"
         :id="textHintId"
-        class="border-l-4 border-warning pl-2 text-sm leading-snug text-navy"
+        class="border-l-4 border-warning pl-2 text-supporting text-navy"
         data-test="exam-workspace-criterion-text-hint"
       >
         {{ EMPTY_CRITERION_TEXT_GUIDANCE }}
@@ -244,7 +244,7 @@ function isEmptyText(criterion: NativeExamCriterion): boolean {
       <p
         v-if="invalidPoints.size > 0"
         :id="pointsHintId"
-        class="border-l-4 border-warning pl-2 text-sm leading-snug text-navy"
+        class="border-l-4 border-warning pl-2 text-supporting text-navy"
         data-test="exam-workspace-criterion-points-hint"
       >
         {{ INVALID_CRITERION_POINTS_GUIDANCE }}

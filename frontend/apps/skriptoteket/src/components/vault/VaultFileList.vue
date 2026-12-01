@@ -106,10 +106,10 @@ function formatDate(value: string | null | undefined): string {
             >
 
             <div class="min-w-0">
-              <div class="font-mono text-sm text-navy truncate">
+              <div class="font-mono text-list-item-title text-navy truncate">
                 {{ file.name }}
               </div>
-              <div class="mt-0.5 flex flex-wrap gap-x-2 gap-y-0.5 text-[11px] text-navy/60">
+              <div class="mt-0.5 flex flex-wrap gap-x-2 gap-y-0.5 text-helper text-navy/60">
                 <span v-if="file.source_label">{{ file.source_label }}</span>
                 <span
                   v-if="file.source_label"
@@ -124,18 +124,18 @@ function formatDate(value: string | null | undefined): string {
                 >·</span>
                 <span
                   v-if="file.is_missing_on_disk"
-                  class="font-semibold text-critical"
+                  class="text-workbench-control text-critical"
                 >Saknas på servern</span>
               </div>
               <p
                 v-if="isPickerMode && state !== 'active'"
-                class="mt-1 text-[11px] text-navy/60"
+                class="mt-1 text-helper text-navy/60"
               >
                 Återställ filen för att kunna välja den.
               </p>
               <p
                 v-if="file.is_missing_on_disk"
-                class="mt-1 text-[11px] text-critical"
+                class="mt-1 text-supporting text-critical"
               >
                 Filen saknas på servern. Ta bort den eller skapa den igen om du behöver den.
               </p>
@@ -145,10 +145,10 @@ function formatDate(value: string | null | undefined): string {
             v-else
             class="min-w-0"
           >
-            <div class="font-mono text-sm text-navy truncate">
+            <div class="font-mono text-list-item-title text-navy truncate">
               {{ file.name }}
             </div>
-            <div class="mt-0.5 flex flex-wrap gap-x-2 gap-y-0.5 text-[11px] text-navy/60">
+            <div class="mt-0.5 flex flex-wrap gap-x-2 gap-y-0.5 text-helper text-navy/60">
               <span v-if="file.source_label">{{ file.source_label }}</span>
               <span
                 v-if="file.source_label"
@@ -163,7 +163,7 @@ function formatDate(value: string | null | undefined): string {
               >·</span>
               <span
                 v-if="file.is_missing_on_disk"
-                class="font-semibold text-critical"
+                class="text-workbench-control text-critical"
               >Saknas på servern</span>
             </div>
           </div>
@@ -258,14 +258,14 @@ function formatDate(value: string | null | undefined): string {
             :key="exportFile.id"
             class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"
           >
-            <span class="min-w-0 truncate font-mono text-[11px] text-navy/80">
+            <span class="min-w-0 truncate font-mono text-list-item-title text-navy/80">
               {{ exportFile.name }}
             </span>
-            <span class="flex items-center gap-2 text-[11px] text-navy/60">
+            <span class="flex items-center gap-2 text-helper text-navy/60">
               <span>{{ formatBytes(exportFile.bytes) }}</span>
               <span
                 v-if="exportFile.is_missing_on_disk"
-                class="font-semibold text-critical"
+                class="text-workbench-control text-critical"
               >Saknas på servern</span>
               <UiDenseActionButton
                 v-if="!props.isReadOnly"

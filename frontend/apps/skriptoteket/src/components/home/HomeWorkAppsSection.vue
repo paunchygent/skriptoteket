@@ -67,17 +67,17 @@ defineProps<{
 
         <div class="home-work-app__body">
           <div class="space-y-2">
-            <h3 class="text-xl font-semibold text-navy">
+            <h3 class="text-navy text-nested-title">
               {{ app.title }}
             </h3>
-            <p class="text-sm leading-6 text-navy/70">
+            <p class="text-navy/70 text-supporting">
               {{ app.description }}
             </p>
           </div>
 
           <p
             v-if="availabilityLabel(app.availability)"
-            class="text-xs font-semibold"
+            class="text-helper"
             :class="isUnavailable(app.availability) ? 'text-navy/55' : 'text-action'"
           >
             {{ availabilityLabel(app.availability) }}

@@ -390,13 +390,13 @@ async function expandFromGlyph(): Promise<void> {
   padding: var(--huleedu-space-1-5) var(--huleedu-space-4) var(--huleedu-space-1-5) var(--huleedu-space-6);
   border-bottom: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
 }
-.list__intro--selected { background: var(--huleedu-action-10); box-shadow: inset 4px 0 0 var(--huleedu-action); }
+.list__intro--selected { background: var(--huleedu-action-10); box-shadow: inset var(--huleedu-selected-marker-width) 0 0 var(--huleedu-action); }
 .list__instructions {
   all: unset; box-sizing: border-box; display: flex; flex-direction: column; width: 100%; min-width: 0;
   padding: var(--huleedu-space-1) 0; cursor: pointer;
 }
 .list__instructions:focus-visible { outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); outline-offset: var(--huleedu-space-1); }
-.list__instructions-title { font-size: var(--huleedu-text-sm); font-weight: var(--huleedu-font-medium); }
+.list__instructions-title { font-size: var(--huleedu-type-list-item-title-size); font-weight: var(--huleedu-type-list-item-title-weight); line-height: var(--huleedu-type-list-item-title-leading); }
 .list__instructions-preview {
   display: -webkit-box; -webkit-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
   font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight); color: var(--huleedu-navy-60);

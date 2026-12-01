@@ -432,7 +432,7 @@ function cites(entryId: string): string | null {
 .checklist--busy { opacity: 0.5; }
 .cl {
   display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: var(--huleedu-space-3); cursor: pointer;
-  padding: var(--huleedu-space-2-5) var(--huleedu-space-3); border-top: var(--huleedu-border-width) solid var(--huleedu-surface-divider); font-size: var(--huleedu-text-sm);
+  padding: var(--huleedu-space-2-5) var(--huleedu-space-3); border-top: var(--huleedu-border-width) solid var(--huleedu-surface-divider); font-size: var(--huleedu-type-list-item-title-size); font-weight: var(--huleedu-type-list-item-title-weight); line-height: var(--huleedu-type-list-item-title-leading);
 }
 .cl:first-child { border-top: 0; }
 .cl__box { width: 18px; height: 18px; margin: var(--huleedu-space-0-5) 0 0; accent-color: var(--huleedu-action); }

@@ -111,12 +111,12 @@ function closeModal(): void {
       >
         <div class="flex items-start justify-between gap-4 border-b border-navy/20 pb-4">
           <div class="min-w-0 space-y-1 px-6 pt-6 md:px-8 md:pt-8">
-            <p class="text-[11px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/60">
+            <p class="text-caps-label-dense uppercase text-navy/60">
               Klasslistor
             </p>
             <h2
               id="roster-modal-title"
-              class="font-sans text-2xl text-navy"
+              class="font-sans text-section-title text-navy"
             >
               {{ isEditing ? "Redigera klasslista" : "Ny klasslista" }}
             </h2>
@@ -152,10 +152,10 @@ function closeModal(): void {
               >
 
               <div class="space-y-1">
-                <p class="text-xs font-semibold uppercase tracking-wide text-navy/70">
+                <p class="text-caps-label uppercase text-navy/70">
                   Importera från fil
                 </p>
-                <p class="text-sm leading-relaxed text-navy/75">
+                <p class="text-helper text-navy/75">
                   Börja gärna med en Skola24-klasslista eller grupplista i Excel
                   (`.xls`), PDF eller text (`.txt`). Även `.csv` och `.tsv` stöds.
                 </p>
@@ -171,10 +171,10 @@ function closeModal(): void {
                 @dragleave="onImportDragLeave"
                 @drop="onImportDrop"
               >
-                <p class="text-sm font-semibold uppercase tracking-[var(--huleedu-tracking-label)]">
+                <p class="text-caps-label uppercase">
                   {{ isImportDropActive ? "Släpp filen här" : "Dra och släpp filen här" }}
                 </p>
-                <p class="max-w-md text-sm leading-relaxed">
+                <p class="max-w-md text-helper">
                   Dra och släpp filen här, eller klicka på knappen för att välja fil.
                 </p>
                 <button
@@ -204,18 +204,18 @@ function closeModal(): void {
               >
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="space-y-1">
-                    <p class="text-[11px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/60">
+                    <p class="text-caps-label-dense uppercase text-navy/60">
                       Importförslag
                     </p>
-                    <p class="text-sm text-navy">
+                    <p class="text-list-item-title text-navy">
                       {{ preview.file_name }}
                     </p>
                   </div>
-                  <div class="text-right text-[11px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/60">
+                  <div class="text-right text-caps-label-dense uppercase text-navy/60">
                     {{ preview.parsed_students.length }} elever
                   </div>
                 </div>
-                <p class="text-sm text-navy/70">
+                <p class="text-helper text-navy/70">
                   Klassens namn och elever är ifyllda nedan. Kontrollera att allt stämmer och ändra
                   vid behov.
                 </p>
@@ -225,7 +225,7 @@ function closeModal(): void {
             <div class="space-y-1">
               <label
                 for="roster-name"
-                class="text-xs font-semibold uppercase tracking-wide text-navy/70"
+                class="text-field-label uppercase text-navy/70"
               >
                 Klassens namn
               </label>
@@ -234,7 +234,7 @@ function closeModal(): void {
                 v-model="name"
                 type="text"
                 placeholder="Till exempel Klass 9A"
-                class="w-full border border-navy/20 bg-panel px-3 py-2 text-sm text-navy"
+                class="w-full border border-navy/20 bg-panel px-3 py-2 text-control-value text-navy"
               >
             </div>
 
@@ -242,11 +242,11 @@ function closeModal(): void {
               <div class="flex items-end justify-between gap-3">
                 <label
                   for="roster-students"
-                  class="text-xs font-semibold uppercase tracking-wide text-navy/70"
+                  class="text-field-label uppercase text-navy/70"
                 >
                   Elever
                 </label>
-                <span class="text-[11px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/60">
+                <span class="text-caps-label-dense uppercase text-navy/60">
                   {{ parsedStudents.length }} namn
                 </span>
               </div>
@@ -255,9 +255,9 @@ function closeModal(): void {
                 v-model="rawStudents"
                 rows="12"
                 placeholder="Anna Andersson&#10;Bilal Berg&#10;Cecilia Ceder"
-                class="min-h-[280px] w-full resize-y border border-navy/20 bg-panel px-3 py-3 font-mono text-sm text-navy"
+                class="min-h-[280px] w-full resize-y border border-navy/20 bg-panel px-3 py-3 font-mono text-control-value text-navy"
               />
-              <p class="text-[11px] leading-relaxed text-navy/60">
+              <p class="text-helper-dense text-navy/60">
                 Skriv eller klistra in ett namn per rad.
               </p>
             </div>
@@ -268,10 +268,10 @@ function closeModal(): void {
               data-test="roster-import-ambiguous"
             >
               <div class="space-y-1">
-                <p class="text-xs font-semibold uppercase tracking-wide text-warning">
+                <p class="text-caps-label uppercase text-warning">
                   Otydliga rader från importen
                 </p>
-                <p class="text-sm text-warning">
+                <p class="text-supporting text-warning">
                   Lägg till sådant som faktiskt är elevnamn, eller ignorera rader som inte hör till
                   klasslistan.
                 </p>
@@ -283,7 +283,7 @@ function closeModal(): void {
                   :key="`${row.raw_text}-${index}`"
                   class="space-y-2 border border-warning/20 bg-panel-muted p-3"
                 >
-                  <div class="break-all font-mono text-sm text-warning">
+                  <div class="break-all font-mono text-helper text-warning">
                     {{ row.raw_text }}
                   </div>
                   <div class="flex flex-wrap gap-3">

@@ -147,7 +147,7 @@ watch(
         v-model="draft"
         rows="2"
         aria-label="Meddelande till kodassistenten"
-        class="w-full resize-none border border-navy/30 bg-panel px-3 py-2 pr-10 text-sm text-navy shadow-none"
+        class="w-full resize-none border border-navy/30 bg-panel px-3 py-2 pr-10 text-control-value text-navy shadow-none"
         :placeholder="mode === 'chat' ? 'Fråga mig vad du vill' : 'Beskriv vad du vill ändra...'"
         :disabled="props.isStreaming || Boolean(props.aiBlockedNote)"
         @keydown="handleKeydown"
@@ -196,12 +196,12 @@ watch(
 
     <p
       v-if="props.aiBlockedNote"
-      class="text-[10px] text-navy/60"
+      class="text-helper-dense text-navy/60"
     >
       {{ props.aiBlockedNote }}
     </p>
 
-    <div class="text-[10px] text-navy/60">
+    <div class="text-helper-dense text-navy/60">
       <template v-if="props.isStreaming">
         {{ props.assistantActivity === "writing" ? "Skriver..." : "Tänker..." }}
       </template>

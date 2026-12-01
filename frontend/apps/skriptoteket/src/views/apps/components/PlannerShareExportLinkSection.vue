@@ -72,17 +72,17 @@ function formatActiveMeta(share: ClassroomPlannerShareArtifact): string {
   >
     <div
       v-if="visualVariant === 'desktop-overview'"
-      class="planner-share-export-link-actions px-3.5 py-3 md:px-4"
+      class="planner-share-export-link-actions px-4 py-3 md:px-4"
     >
       <h3
         id="planner-share-export-link-heading"
-        class="mb-2 text-[11px] font-semibold uppercase leading-none tracking-[var(--huleedu-tracking-label)] text-navy/65"
+        class="mb-2 text-caps-label-dense uppercase text-navy/65"
       >
         Länk
       </h3>
       <button
         type="button"
-        class="planner-share-export-link-create-button grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-[4px] border border-action/60 bg-canvas/40 px-2.5 text-left text-action transition-colors hover:border-action hover:bg-action/5 disabled:cursor-not-allowed disabled:opacity-55"
+        class="planner-share-export-link-create-button grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-2 rounded-workbench-control border border-action/60 bg-canvas/40 px-2.5 text-left text-action transition-colors hover:border-action hover:bg-action/5 disabled:cursor-not-allowed disabled:opacity-55"
         :disabled="isCreateActionBusy"
         :data-test="createShareTestId"
         :aria-busy="isCreateActionBusy ? 'true' : undefined"
@@ -99,19 +99,19 @@ function formatActiveMeta(share: ClassroomPlannerShareArtifact): string {
           :size="13"
           :stroke-width="2.25"
         />
-        <span class="truncate text-[11px] font-semibold leading-none">
+        <span class="truncate text-workbench-control">
           Skapa länk
         </span>
       </button>
     </div>
     <div
       v-else
-      class="planner-share-export-link-actions grid gap-3 px-3.5 py-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:px-4"
+      class="planner-share-export-link-actions grid gap-3 px-4 py-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:px-4"
     >
       <div>
         <h3
           id="planner-share-export-link-heading"
-          class="text-[11px] font-semibold uppercase leading-none tracking-[var(--huleedu-tracking-label)] text-navy/65"
+          class="text-caps-label-dense uppercase text-navy/65"
         >
           Länk
         </h3>
@@ -138,7 +138,7 @@ function formatActiveMeta(share: ClassroomPlannerShareArtifact): string {
       </div>
     </div>
 
-    <div class="border-t border-navy/10 px-3.5 py-2 md:hidden">
+    <div class="border-t border-navy/10 px-4 py-2 md:hidden">
       <button
         type="button"
         class="btn-primary w-full"
@@ -172,14 +172,14 @@ function formatActiveMeta(share: ClassroomPlannerShareArtifact): string {
       >
         <p
           v-if="shareStatusLabel"
-          class="border-b border-navy/10 px-3.5 py-2 text-[11px] font-semibold text-navy/65"
+          class="border-b border-navy/10 px-4 py-2 text-helper-dense text-navy/65"
           data-test="planner-share-status"
         >
           {{ shareStatusLabel }}
         </p>
         <p
           v-if="shareErrorMessage"
-          class="border-b border-critical/20 bg-critical/5 px-3.5 py-2 text-[11px] font-semibold text-critical"
+          class="border-b border-critical/20 bg-critical/5 px-4 py-2 text-helper-dense text-critical"
           data-test="planner-share-error"
         >
           {{ shareErrorMessage }}
@@ -187,13 +187,13 @@ function formatActiveMeta(share: ClassroomPlannerShareArtifact): string {
 
         <p
           v-if="shareLoading && activeShareCount === 0"
-          class="px-3.5 py-3 text-sm font-semibold text-navy/65"
+          class="px-4 py-3 text-supporting text-navy/65"
         >
           Hämtar länkar...
         </p>
         <p
           v-else-if="activeShareCount === 0"
-          class="px-3.5 py-3 text-sm text-navy/65"
+          class="px-4 py-3 text-supporting text-navy/65"
           data-test="planner-share-links-empty"
         >
           Inga aktiva delade länkar.
@@ -207,21 +207,21 @@ function formatActiveMeta(share: ClassroomPlannerShareArtifact): string {
           <li
             v-for="share in activeShares"
             :key="share.id"
-            class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-3.5 py-3"
+            class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3"
             :data-test="`planner-share-link-${share.id}`"
           >
             <div class="min-w-0">
-              <p class="truncate text-sm font-semibold leading-tight text-navy">
+              <p class="truncate text-list-item-title text-navy">
                 {{ share.title }}
               </p>
-              <p class="mt-0.5 truncate font-mono text-[10px] text-navy/50">
+              <p class="mt-0.5 truncate font-mono text-helper-dense text-navy/50">
                 {{ formatActiveMeta(share) }}
               </p>
             </div>
             <div class="flex min-w-max items-center justify-end gap-1.5">
               <button
                 type="button"
-                class="inline-flex h-8 w-8 items-center justify-center rounded-[4px] border border-navy/20 bg-canvas/40 text-navy transition-colors hover:border-action/45 hover:bg-action/5 disabled:cursor-not-allowed disabled:opacity-40 md:h-[26px] md:w-auto md:gap-1 md:px-2 md:text-[10px] md:font-semibold md:uppercase md:tracking-[var(--huleedu-tracking-label)]"
+                class="inline-flex h-8 w-8 items-center justify-center rounded-workbench-control border border-navy/20 bg-canvas/40 text-navy text-caps-label-dense uppercase transition-colors hover:border-action/45 hover:bg-action/5 disabled:cursor-not-allowed disabled:opacity-40 md:h-[26px] md:w-auto md:gap-1 md:px-2 md:uppercase"
                 :disabled="!share.public_url"
                 :data-test="`planner-share-copy-${share.id}`"
                 title="Kopiera länk till urklipp"
@@ -237,7 +237,7 @@ function formatActiveMeta(share: ClassroomPlannerShareArtifact): string {
               <button
                 v-if="showRevokeAction"
                 type="button"
-                class="inline-flex h-8 w-8 items-center justify-center rounded-[4px] border border-transparent bg-transparent text-critical md:border-critical/30 md:bg-canvas/40 transition-colors hover:bg-critical/5 disabled:cursor-not-allowed disabled:opacity-40 md:h-[26px] md:w-auto md:gap-1 md:px-2 md:text-[10px] md:font-semibold md:uppercase md:tracking-[var(--huleedu-tracking-label)]"
+                class="inline-flex h-8 w-8 items-center justify-center rounded-workbench-control border border-transparent bg-transparent text-critical text-caps-label-dense uppercase md:border-critical/30 md:bg-canvas/40 transition-colors hover:bg-critical/5 disabled:cursor-not-allowed disabled:opacity-40 md:h-[26px] md:w-auto md:gap-1 md:px-2 md:uppercase"
                 :disabled="revokingShareId === share.id"
                 :data-test="`planner-share-revoke-${share.id}`"
                 title="Återkalla länken"

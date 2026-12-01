@@ -159,7 +159,7 @@ function guestTemplateDeleteConfirmation(name: string) {
       Vissa funktioner kräver att du registrerar ett konto. Tryck
       <a
         :href="registerUrl"
-        class="font-semibold underline"
+        class="font-[var(--huleedu-link-weight)] underline"
       >
         här
       </a>
@@ -180,14 +180,14 @@ function guestTemplateDeleteConfirmation(name: string) {
     >
       <div class="mx-auto flex max-w-3xl flex-col gap-4 text-center text-navy">
         <div class="space-y-2">
-          <h2 class="min-h-[1.2em] font-sans text-lg font-semibold leading-[1.2] text-navy md:text-xl">
+          <h2 class="min-h-[1.2em] font-sans text-nested-title text-navy">
             Logga in för att fortsätta
           </h2>
-          <p class="text-sm leading-relaxed text-navy/80">
+          <p class="text-supporting text-navy/80">
             Klassrumskartan har redan använts inloggad i den här webbläsaren. Därför går det inte
             att skapa nya klasser eller klassrum här som gäst.
           </p>
-          <p class="text-sm leading-relaxed text-navy/70">
+          <p class="text-supporting text-navy/70">
             Om du inte har ett konto ännu, eller om det här är någon annans webbläsare, kan du
             skapa ett nytt konto.
           </p>

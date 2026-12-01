@@ -118,9 +118,9 @@ function optionIcon(option: UiSegmentedTileToggleOption): Component | null {
   border-radius: 0;
   background: var(--color-panel);
   color: var(--color-navy);
-  font-size: 0.8rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: var(--huleedu-type-action-label-size);
+  font-weight: var(--huleedu-type-action-label-weight);
+  line-height: var(--huleedu-type-action-label-leading);
   text-align: center;
 }
 

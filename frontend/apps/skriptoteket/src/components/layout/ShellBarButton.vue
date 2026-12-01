@@ -115,9 +115,9 @@ defineEmits<{
   background: transparent;
   color: inherit;
   font-family: var(--huleedu-font-sans);
-  font-size: var(--huleedu-text-sm);
-  font-weight: var(--huleedu-font-medium);
-  line-height: 1;
+  font-size: var(--huleedu-type-action-label-size);
+  font-weight: var(--huleedu-type-action-label-weight);
+  line-height: var(--huleedu-type-action-label-leading);
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;

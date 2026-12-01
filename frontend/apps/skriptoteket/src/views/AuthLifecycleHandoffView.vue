@@ -113,17 +113,17 @@ watch(
   <div class="flex min-h-[60vh] items-center justify-center px-4 py-10">
     <section class="w-full max-w-md space-y-5 text-center">
       <p
-        class="text-xs font-semibold tracking-[var(--huleedu-tracking-label)] text-navy/60 uppercase"
+        class="text-caps-label uppercase text-navy/60"
       >
         {{ lifecycleCopy.eyebrow }}
       </p>
       <h1 class="page-title">
         {{ lifecycleCopy.title }}
       </h1>
-      <p class="text-sm leading-6 text-navy/70">
+      <p class="text-supporting text-navy/70">
         {{ lifecycleCopy.body }}
       </p>
-      <p class="text-sm leading-6 text-navy/70">
+      <p class="text-supporting text-navy/70">
         Sidan öppnas automatiskt. Om inget händer kan du använda knappen.
       </p>
       <a
@@ -133,7 +133,7 @@ watch(
         {{ lifecycleCopy.action }}
       </a>
       <RouterLink
-        class="block text-sm font-[var(--huleedu-link-weight)] text-[var(--huleedu-link-color)] underline underline-offset-4"
+        class="block font-[var(--huleedu-link-weight)] text-[var(--huleedu-link-color)] underline underline-offset-4"
         :to="loginLocation"
       >
         Gå till inloggning

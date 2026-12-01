@@ -86,12 +86,12 @@ function stepClasses(step: ProgressStep): string {
     <div class="grid w-full max-w-[39rem] gap-6 border border-navy/25 bg-panel px-5 py-6 sm:px-8">
       <div>
         <h3
-          class="text-2xl font-semibold leading-tight text-navy"
+          class="text-nested-title text-navy"
           data-test="transcript-progress-title"
         >
           Vi skapar ditt transkript
         </h3>
-        <p class="mt-2 text-sm leading-snug text-navy/70">
+        <p class="mt-2 text-supporting text-navy/70">
           Transkriptet visas här när arbetet är klart.
         </p>
       </div>
@@ -102,24 +102,24 @@ function stepClasses(step: ProgressStep): string {
         aria-label="Aktuellt arbete"
         data-test="transcript-progress-steps"
       >
-        <div class="grid justify-items-center gap-2 text-xs font-semibold leading-tight text-navy">
+        <div class="grid justify-items-center gap-2 text-caps-label uppercase text-navy">
           <span>Hittar talare</span>
           <span
-            class="grid h-8 w-8 place-items-center border text-xs font-black"
+            class="grid h-8 w-8 place-items-center border text-workbench-control"
             :class="stepClasses('speakers')"
           >1</span>
         </div>
-        <div class="grid justify-items-center gap-2 text-xs font-semibold leading-tight text-navy">
+        <div class="grid justify-items-center gap-2 text-caps-label uppercase text-navy">
           <span>Skriver ut samtalet</span>
           <span
-            class="grid h-8 w-8 place-items-center border text-xs font-black"
+            class="grid h-8 w-8 place-items-center border text-workbench-control"
             :class="stepClasses('transcription')"
           >2</span>
         </div>
-        <div class="grid justify-items-center gap-2 text-xs font-semibold leading-tight text-navy">
+        <div class="grid justify-items-center gap-2 text-caps-label uppercase text-navy">
           <span>Gör texten klar</span>
           <span
-            class="grid h-8 w-8 place-items-center border text-xs font-black"
+            class="grid h-8 w-8 place-items-center border text-workbench-control"
             :class="stepClasses('finalizing')"
           >3</span>
         </div>
@@ -127,14 +127,14 @@ function stepClasses(step: ProgressStep): string {
 
       <div class="grid gap-3">
         <p
-          class="text-base font-semibold leading-tight text-navy"
+          class="text-supporting text-navy"
           data-test="transcript-progress-phase"
         >
           {{ phaseLabel }}
         </p>
         <p
           v-if="uploadPercentLabel"
-          class="text-4xl font-black leading-none text-navy"
+          class="text-metric-value tabular-nums text-navy"
           data-test="transcript-progress-percent"
         >
           {{ uploadPercentLabel }}
@@ -157,7 +157,7 @@ function stepClasses(step: ProgressStep): string {
 
       <dl
         v-if="!currentJob && uploadProgressBytes(uploadState)"
-        class="grid min-h-[2rem] grid-cols-1 gap-2 text-left text-xs font-semibold leading-snug text-navy/75"
+        class="grid min-h-[2rem] grid-cols-1 gap-2 text-left text-helper text-navy/75"
       >
         <div
           data-test="transcript-upload-bytes"
@@ -177,10 +177,10 @@ function stepClasses(step: ProgressStep): string {
           aria-hidden="true"
         />
         <div>
-          <p class="text-sm font-semibold leading-tight text-navy">
+          <p class="text-supporting text-navy">
             Vi arbetar med ljudet.
           </p>
-          <p class="mt-1 text-xs leading-snug text-navy/65">
+          <p class="mt-1 text-helper text-navy/65">
             Transkriptet visas automatiskt när det är klart.
           </p>
         </div>

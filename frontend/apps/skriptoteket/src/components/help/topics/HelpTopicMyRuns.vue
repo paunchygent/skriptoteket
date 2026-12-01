@@ -10,7 +10,7 @@ const { showIndex } = useHelp();
     title="Mina körningar"
     @back="showIndex"
   >
-    <ul class="list-disc pl-5 space-y-2 text-sm text-navy">
+    <ul class="list-disc pl-5 space-y-2 text-supporting text-navy">
       <li>
         Här ligger alla dina körningar, den senaste först. Du ser status, vilket
         verktyg det var och när den startade.

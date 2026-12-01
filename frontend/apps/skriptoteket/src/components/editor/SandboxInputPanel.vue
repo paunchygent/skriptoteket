@@ -59,7 +59,7 @@ function updateInputValues(value: ToolInputFormValues): void {
 
     <p
       v-if="inputSchemaError"
-      class="text-xs font-semibold text-critical"
+      class="text-critical text-helper"
     >
       {{ inputSchemaError }}
     </p>
@@ -96,14 +96,14 @@ function updateInputValues(value: ToolInputFormValues): void {
     </div>
 
     <details class="panel-inset">
-      <summary class="px-3 py-2 cursor-pointer text-xs font-semibold uppercase tracking-wide text-navy/70">
+      <summary class="px-3 py-2 cursor-pointer uppercase text-navy/70 text-nested-title">
         Indata (JSON)
       </summary>
       <div class="px-3 py-2 border-t border-navy/20 bg-canvas/30 space-y-2">
-        <p class="text-xs text-navy/60">
+        <p class="text-navy/60 text-supporting">
           Skickas som <span class="font-mono">SKRIPTOTEKET_INPUTS</span>.
         </p>
-        <pre class="whitespace-pre-wrap font-mono text-xs text-navy">{{ inputsPreview }}</pre>
+        <pre class="whitespace-pre-wrap font-mono text-navy text-helper">{{ inputsPreview }}</pre>
       </div>
     </details>
   </div>

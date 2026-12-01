@@ -10,7 +10,7 @@ const { showIndex } = useHelp();
     title="Kontot behöver aktiveras"
     @back="showIndex"
   >
-    <ul class="list-disc pl-5 space-y-2 text-sm text-navy">
+    <ul class="list-disc pl-5 space-y-2 text-supporting text-navy">
       <li>Inloggningen gick bra, men ditt konto är inte fullt aktiverat i Skriptoteket ännu.</li>
       <li>Oftast löser det sig av sig själv inom några minuter. Ladda om sidan och försök igen.</li>
       <li>

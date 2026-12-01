@@ -208,7 +208,7 @@ watch(hasSettingsSchema, (hasSchema) => {
   <div class="max-w-3xl space-y-6">
     <RouterLink
       to="/browse"
-      class="text-sm text-navy/70 underline hover:text-action"
+      class="font-[var(--huleedu-link-weight)] text-navy/70 underline hover:text-action"
     >
       {{ "\u2190" }} Tillbaka till katalog
     </RouterLink>
@@ -225,7 +225,7 @@ watch(hasSettingsSchema, (hasSchema) => {
 
     <div
       v-if="isLoadingTool"
-      class="p-4 border border-navy/20 bg-panel text-navy/70 text-sm"
+      class="p-4 border border-navy/20 bg-panel text-navy/70 text-supporting"
     >
       Laddar...
     </div>
@@ -333,7 +333,7 @@ watch(hasSettingsSchema, (hasSchema) => {
 
       <!-- Running state -->
       <UiCollapse :open="showRunningState">
-        <div class="px-4 py-3 flex items-center gap-2 text-navy/70 text-sm">
+        <div class="px-4 py-3 flex items-center gap-2 text-navy/70 text-supporting">
           <UiDenseSpinner :size="16" />
           <span>{{ displayedRun?.status === "queued" ? "Köar..." : "Kör..." }}</span>
         </div>
@@ -348,7 +348,7 @@ watch(hasSettingsSchema, (hasSchema) => {
           <!-- Viewing past step notice -->
           <div
             v-if="selectedStepRun"
-            class="text-xs text-navy/60"
+            class="text-helper text-navy/60"
           >
             Visar resultat för {{ selectedStepRun.label }}.
             <button
@@ -361,9 +361,9 @@ watch(hasSettingsSchema, (hasSchema) => {
           </div>
 
           <!-- Status row -->
-          <div class="flex items-center gap-2 text-sm">
+          <div class="flex items-center gap-2 text-supporting">
             <UiDenseStatusPill :label="statusLabel(displayedRun.status)" />
-            <span class="font-mono text-xs text-navy/50">
+            <span class="font-mono text-helper text-navy/50">
               {{ displayedRun.run_id.slice(0, 8) }}
             </span>
           </div>
@@ -371,10 +371,10 @@ watch(hasSettingsSchema, (hasSchema) => {
           <!-- Error summary -->
           <div
             v-if="displayedRun.error_summary"
-            class="text-sm text-error"
+            class="text-supporting text-error"
           >
-            <p class="font-semibold">Ett fel uppstod</p>
-            <pre class="mt-1 whitespace-pre-wrap font-mono text-xs">{{ displayedRun.error_summary }}</pre>
+            <p class="text-supporting">Ett fel uppstod</p>
+            <pre class="mt-1 whitespace-pre-wrap font-mono text-supporting">{{ displayedRun.error_summary }}</pre>
           </div>
 
           <!-- Outputs -->
@@ -413,7 +413,7 @@ watch(hasSettingsSchema, (hasSchema) => {
 
       <!-- Empty state when no run yet -->
       <UiCollapse :open="showEmptyState">
-        <div class="px-4 py-6 text-center text-navy/50 text-sm">
+        <div class="px-4 py-6 text-center text-navy/50 text-supporting">
           Välj filer och klicka Kör för att starta.
         </div>
       </UiCollapse>

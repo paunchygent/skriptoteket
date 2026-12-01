@@ -41,8 +41,8 @@ onMounted(() => {
 
 <template>
   <div class="max-w-2xl">
-    <h2 class="text-2xl font-semibold text-navy mb-2">Bläddra verktyg</h2>
-    <p class="text-sm text-navy/60 mb-6">Välj en yrkesgrupp för att se kategorier och verktyg.</p>
+    <h2 class="text-page-title text-navy mb-2">Bläddra verktyg</h2>
+    <p class="text-supporting text-navy/60 mb-6">Välj en yrkesgrupp för att se kategorier och verktyg.</p>
 
     <div
       v-if="isLoading"
@@ -71,7 +71,7 @@ onMounted(() => {
           :to="`/browse/professions/${profession.slug}`"
           class="group flex justify-between items-center p-4 no-underline text-inherit hover:bg-canvas transition-colors"
         >
-          <span class="font-medium">{{ profession.label }}</span>
+          <span class="text-list-item-title">{{ profession.label }}</span>
           <span class="text-navy/40 group-hover:text-action transition-colors">→</span>
         </RouterLink>
       </li>

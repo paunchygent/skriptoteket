@@ -41,13 +41,13 @@ const emit = defineEmits<{
     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-navy/15 pb-2">
       <div class="space-y-1">
         <p
-          class="text-[11px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/70"
+          class="text-caps-label-dense uppercase text-navy/70"
           data-test="rules-map-surface-heading"
         >
           {{ headingLabel }}
         </p>
         <p
-          class="text-xs font-medium text-navy/55"
+          class="text-supporting text-navy/55"
           data-test="rules-map-unplaced-count"
         >
           {{ studentCountLabel }}
@@ -55,7 +55,7 @@ const emit = defineEmits<{
       </div>
       <p
         v-if="selectedCount > 0"
-        class="text-[10px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-action"
+        class="text-caps-label-dense uppercase text-action"
         data-test="rules-map-unplaced-selected-count"
       >
         {{ selectedCount }} valda
@@ -120,9 +120,9 @@ const emit = defineEmits<{
 
 .rules-unplaced-student-name {
   min-width: 0;
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1.35;
+  font-size: var(--huleedu-type-list-item-title-size);
+  font-weight: var(--huleedu-type-list-item-title-weight);
+  line-height: var(--huleedu-type-list-item-title-leading);
   text-wrap: balance;
 }
 
@@ -137,7 +137,7 @@ const emit = defineEmits<{
   flex-shrink: 0;
   font-size: var(--huleedu-workbench-control-text);
   font-weight: var(--huleedu-workbench-control-weight);
-  line-height: 1;
+  line-height: var(--huleedu-leading-none);
 }
 
 .rules-unplaced-fixed-seat-preview {
@@ -147,10 +147,10 @@ const emit = defineEmits<{
   border: var(--huleedu-border-width) dashed currentColor;
   flex-shrink: 0;
   padding: 0 var(--huleedu-space-2);
-  font-size: 0.625rem;
-  font-weight: 700;
-  letter-spacing: var(--huleedu-tracking-label);
-  line-height: 1;
-  text-transform: uppercase;
+  font-size: var(--huleedu-type-caps-label-dense-size);
+  font-weight: var(--huleedu-type-caps-label-dense-weight);
+  line-height: var(--huleedu-type-caps-label-dense-leading);
+  letter-spacing: var(--huleedu-type-caps-label-dense-tracking);
+  text-transform: var(--huleedu-type-caps-label-dense-transform);
 }
 </style>

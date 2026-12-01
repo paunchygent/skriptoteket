@@ -83,24 +83,24 @@ function onSubmitAction(payload: SubmitPayload): void {
 
 <template>
   <div class="space-y-6">
-    <div class="flex items-center gap-3 text-sm text-navy/70">
+    <div class="flex items-center gap-3 text-supporting text-navy/70">
       <UiDenseStatusPill :label="statusLabel(run.status)" />
-      <span class="font-mono text-xs text-navy/50">{{ run.run_id }}</span>
+      <span class="font-mono text-helper text-navy/50">{{ run.run_id }}</span>
     </div>
 
     <div
       v-if="run.error_summary"
       class="p-4 border border-error bg-panel text-error"
     >
-      <p class="font-semibold">Ett fel uppstod</p>
-      <pre class="mt-2 whitespace-pre-wrap font-mono text-xs">{{ run.error_summary }}</pre>
+      <p class="text-nested-title">Ett fel uppstod</p>
+      <pre class="mt-2 whitespace-pre-wrap font-mono text-helper">{{ run.error_summary }}</pre>
     </div>
 
     <div
       v-if="outputs.length > 0"
       class="space-y-3"
     >
-      <h2 class="text-sm font-semibold uppercase tracking-wide text-navy/70">
+      <h2 class="text-section-title uppercase text-navy/70">
         Resultat
       </h2>
       <UiOutputRenderer
@@ -114,7 +114,7 @@ function onSubmitAction(payload: SubmitPayload): void {
       v-if="nextActions.length > 0"
       class="space-y-3"
     >
-      <h2 class="text-sm font-semibold uppercase tracking-wide text-navy/70">
+      <h2 class="text-section-title uppercase text-navy/70">
         Fortsätt
       </h2>
 
@@ -136,7 +136,7 @@ function onSubmitAction(payload: SubmitPayload): void {
 
       <p
         v-if="!canSubmitActions && !actionErrorMessage"
-        class="text-xs text-navy/60"
+        class="text-helper text-navy/60"
       >
         Sessionen är inte redo än. Uppdatera och försök igen.
       </p>
@@ -146,7 +146,7 @@ function onSubmitAction(payload: SubmitPayload): void {
       v-if="artifacts.length > 0"
       class="space-y-2"
     >
-      <h2 class="text-sm font-semibold uppercase tracking-wide text-navy/70">
+      <h2 class="text-section-title uppercase text-navy/70">
         Filer
       </h2>
 
@@ -162,11 +162,11 @@ function onSubmitAction(payload: SubmitPayload): void {
               class="underline text-action hover:text-navy break-all"
               download
             >{{ a.path }}</a>
-            <div class="text-xs text-navy/60">
+            <div class="text-helper text-navy/60">
               {{ a.bytes }} byte
             </div>
           </div>
-          <span class="text-xs font-mono text-navy/50">{{ a.artifact_id }}</span>
+          <span class="font-mono text-helper text-navy/50">{{ a.artifact_id }}</span>
         </li>
       </ul>
     </div>

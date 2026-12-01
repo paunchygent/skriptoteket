@@ -382,7 +382,7 @@ onMounted(() => {
       >
         <p
           :id="optionsLabelId"
-          class="text-xs font-semibold text-navy/80"
+          class="text-caps-label uppercase text-navy/80"
         >
           Lucka {{ gapNumber }} – alternativ i rullistan
         </p>
@@ -402,7 +402,7 @@ onMounted(() => {
             @change="handleSelectCorrect(option.choice_id)"
           >
           <input
-            class="min-h-10 min-w-0 flex-1 border border-navy/35 bg-canvas px-3 text-sm font-normal text-navy"
+            class="min-h-10 min-w-0 flex-1 border border-navy/35 bg-canvas px-3 text-control-value text-navy"
             type="text"
             :value="optionText(option)"
             :aria-label="`Alternativ ${index + 1}`"
@@ -458,7 +458,7 @@ onMounted(() => {
         <p
           v-if="options.some((option) => option.choice_id === correctOptionId)"
           :id="removeHintId"
-          class="text-[11px] leading-snug text-navy/65"
+          class="text-helper text-navy/65"
           data-test="exam-workspace-gap-option-remove-hint"
         >
           {{ REMOVE_CORRECT_COPY }}
@@ -482,7 +482,7 @@ onMounted(() => {
         v-if="!dropdown"
         class="grid min-w-0 gap-1.5"
       >
-        <p class="text-xs font-semibold text-navy/80">
+        <p class="text-caps-label uppercase text-navy/80">
           Lucka {{ gapNumber }} – godkända svar
         </p>
         <ExamWorkspaceGapAnswerList
@@ -515,7 +515,7 @@ onMounted(() => {
       <p
         v-if="!dropdown && showAsTextDisabledReason"
         :id="showAsTextExplanationId"
-        class="text-[11px] leading-snug text-navy/65"
+        class="text-helper text-navy/65"
         data-test="exam-workspace-gap-as-text-disabled"
       >
         {{ showAsTextDisabledReason }}

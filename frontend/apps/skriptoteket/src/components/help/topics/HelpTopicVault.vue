@@ -10,7 +10,7 @@ const { showIndex } = useHelp();
     title="Mina filer"
     @back="showIndex"
   >
-    <ul class="list-disc pl-5 space-y-2 text-sm text-navy">
+    <ul class="list-disc pl-5 space-y-2 text-supporting text-navy">
       <li>
         Här ligger sparade filer och exporter, till exempel körresultat eller
         dokument du använder ofta.

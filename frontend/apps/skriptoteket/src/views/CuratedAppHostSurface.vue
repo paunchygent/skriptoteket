@@ -46,10 +46,10 @@ defineProps<{
       tone="warning"
     >
       <div class="space-y-2">
-        <p class="text-sm font-semibold">
+        <p class="text-supporting">
           Den här appen kräver en anpassad vy som inte är installerad ännu.
         </p>
-        <p class="text-sm text-navy/70">
+        <p class="text-supporting text-navy/70">
           Kontakta admin eller uppdatera installationen för att få tillgång till appen.
         </p>
       </div>

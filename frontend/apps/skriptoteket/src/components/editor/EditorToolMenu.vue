@@ -266,8 +266,8 @@ async function createDraftTool(): Promise<void> {
           <div :class="DENSE_MENU_SECTION_LABEL_CLASS">
             Aktivt verktyg
           </div>
-          <div class="text-[11px] text-navy/70">
-            <span class="font-semibold">{{ props.activeToolTitle || "(Namnlöst verktyg)" }}</span>
+          <div class="text-navy/70 text-helper-dense">
+            <span class="text-list-item-title">{{ props.activeToolTitle || "(Namnlöst verktyg)" }}</span>
             <span class="text-navy/50"> · </span>
             <span class="font-mono text-navy/60">{{ props.activeToolSlug || props.activeToolId }}</span>
           </div>
@@ -282,7 +282,7 @@ async function createDraftTool(): Promise<void> {
             :class="DENSE_FORM_INPUT_CLASS"
             placeholder="Sök på titel eller URL-namn…"
           >
-          <div class="text-[10px] text-navy/50">
+          <div class="text-navy/50 text-helper-dense">
             Söker i alla verktyg du har rätt att redigera.
           </div>
         </div>
@@ -297,14 +297,14 @@ async function createDraftTool(): Promise<void> {
 
           <div
             v-if="searchErrorMessage"
-            class="border border-error/30 bg-error/10 px-2 py-1 text-[11px] text-error"
+            class="border border-error/30 bg-error/10 px-2 py-1 text-error text-helper-dense"
           >
             {{ searchErrorMessage }}
           </div>
 
           <div
             v-else-if="isSearchLoading"
-            class="flex items-center gap-2 text-[11px] text-navy/60"
+            class="flex items-center gap-2 text-navy/60 text-helper-dense"
           >
             <UiDenseSpinner />
             <span>Laddar…</span>
@@ -312,7 +312,7 @@ async function createDraftTool(): Promise<void> {
 
           <div
             v-else-if="toolSearch.results.length === 0"
-            class="text-[11px] text-navy/60"
+            class="text-navy/60 text-helper-dense"
           >
             Inga verktyg matchar sökningen.
           </div>
@@ -329,10 +329,10 @@ async function createDraftTool(): Promise<void> {
               @click="openTool(tool.id)"
             >
               <div class="min-w-0">
-                <div class="text-[11px] font-semibold text-navy truncate">
+                <div class="text-navy truncate text-list-item-title-dense">
                   {{ tool.title || "(Namnlöst verktyg)" }}
                 </div>
-                <div class="text-[10px] text-navy/60 font-mono truncate">
+                <div class="text-navy/60 font-mono truncate text-helper-dense">
                   {{ tool.slug || tool.id }}
                 </div>
               </div>
@@ -341,13 +341,13 @@ async function createDraftTool(): Promise<void> {
 
           <div
             v-if="shouldShowSearchOverflow"
-            class="text-[10px] text-navy/60"
+            class="text-navy/60 text-helper-dense"
           >
             Visar {{ toolSearch.results.length }} av {{ toolSearch.totalMatches }}.
             <template v-if="props.canCreateTool">
               <button
                 type="button"
-                class="font-semibold uppercase tracking-wide text-navy underline underline-offset-4 hover:text-action"
+                class="uppercase text-navy underline underline-offset-4 hover:text-action font-[var(--huleedu-link-weight)]"
                 @click="void openAdminToolsIndex()"
               >
                 Visa alla verktyg
@@ -363,7 +363,7 @@ async function createDraftTool(): Promise<void> {
             </div>
             <div
               v-if="recentTools.length === 0"
-              class="text-[11px] text-navy/60"
+              class="text-navy/60 text-helper-dense"
             >
               Inga senaste verktyg än.
             </div>
@@ -378,10 +378,10 @@ async function createDraftTool(): Promise<void> {
                 :class="denseMenuItemClass()"
                 @click="openTool(tool.toolId)"
               >
-                <div class="text-[11px] font-semibold text-navy truncate">
+                <div class="text-navy truncate text-list-item-title-dense">
                   {{ tool.title || "(Namnlöst verktyg)" }}
                 </div>
-                <div class="text-[10px] text-navy/60 font-mono truncate">
+                <div class="text-navy/60 font-mono truncate text-helper-dense">
                   {{ tool.slug || tool.toolId }}
                 </div>
               </button>
@@ -396,7 +396,7 @@ async function createDraftTool(): Promise<void> {
               <button
                 v-if="props.canCreateTool"
                 type="button"
-                class="text-[10px] font-semibold uppercase tracking-wide text-navy underline underline-offset-4 hover:text-action"
+                class="uppercase text-navy underline underline-offset-4 hover:text-action text-caps-label-dense"
                 @click="void openAdminToolsIndex()"
               >
                 Alla verktyg
@@ -405,14 +405,14 @@ async function createDraftTool(): Promise<void> {
 
             <div
               v-if="myToolsError"
-              class="border border-error/30 bg-error/10 px-2 py-1 text-[11px] text-error"
+              class="border border-error/30 bg-error/10 px-2 py-1 text-error text-helper-dense"
             >
               {{ myToolsError }}
             </div>
 
             <div
               v-else-if="isLoadingMyTools"
-              class="flex items-center gap-2 text-[11px] text-navy/60"
+              class="flex items-center gap-2 text-navy/60 text-helper-dense"
             >
               <UiDenseSpinner />
               <span>Laddar…</span>
@@ -420,7 +420,7 @@ async function createDraftTool(): Promise<void> {
 
             <div
               v-else-if="sortedMyTools.length === 0"
-              class="text-[11px] text-navy/60"
+              class="text-navy/60 text-helper-dense"
             >
               Inga verktyg hittades.
             </div>
@@ -436,10 +436,10 @@ async function createDraftTool(): Promise<void> {
                 :class="denseMenuItemClass()"
                 @click="openTool(tool.id)"
               >
-                <div class="text-[11px] font-semibold text-navy truncate">
+                <div class="text-navy truncate text-list-item-title-dense">
                   {{ tool.title }}
                 </div>
-                <div class="text-[10px] text-navy/60 truncate">
+                <div class="text-navy/60 truncate text-helper-dense">
                   {{ tool.is_published ? "Publicerad" : "Ej publicerad" }}
                 </div>
               </button>

@@ -320,16 +320,16 @@ function chooseDelete(mode: ExamParentDeleteMode): void {
   cursor: pointer;
 }
 .kid__open:focus-visible { outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); }
-.kid__text { font-size: var(--huleedu-text-sm); font-weight: var(--huleedu-font-medium); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kid__text { font-size: var(--huleedu-type-list-item-title-size); font-weight: var(--huleedu-type-list-item-title-weight); line-height: var(--huleedu-type-list-item-title-leading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kid__meta { font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); color: var(--huleedu-navy-60); }
 @media (hover: hover) { .kid__open:hover .kid__text { color: var(--huleedu-action); text-decoration: underline; } }
-.kid__pts { font-size: var(--huleedu-text-sm); white-space: nowrap; }
+.kid__pts { font-size: var(--huleedu-type-metric-value-size); font-weight: var(--huleedu-type-metric-value-weight); line-height: var(--huleedu-type-metric-value-leading); font-variant-numeric: var(--huleedu-type-metric-value-numeric); white-space: nowrap; }
 .kid__ctl { display: flex; gap: var(--huleedu-space-0-5); }
 .psum {
   display: flex; flex-wrap: wrap; gap: var(--huleedu-space-2) var(--huleedu-space-4); margin: var(--huleedu-space-3) 0 0;
   font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight); color: var(--huleedu-navy-70);
 }
-.psum__points { font-weight: var(--huleedu-font-semibold); color: var(--huleedu-navy); overflow-wrap: anywhere; }
+.psum__points { font-size: var(--huleedu-type-metric-value-size); font-weight: var(--huleedu-type-metric-value-weight); line-height: var(--huleedu-type-metric-value-leading); font-variant-numeric: var(--huleedu-type-metric-value-numeric); color: var(--huleedu-navy); overflow-wrap: anywhere; }
 @media (max-width: 767px) {
   .ied__number { display: none; }
   .kid { grid-template-columns: 28px minmax(0, 1fr) auto; }

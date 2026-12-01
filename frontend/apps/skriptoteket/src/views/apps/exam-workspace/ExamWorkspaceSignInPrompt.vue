@@ -68,7 +68,7 @@ async function followLogin(event: Event): Promise<void> {
     <span class="xw-grow">{{ props.message }}</span>
     <a
       :href="loginUrl"
-      class="font-semibold underline"
+      class="font-[var(--huleedu-link-weight)] underline"
       data-test="exam-workspace-sign-in-prompt-login"
       @click="followLogin"
     >

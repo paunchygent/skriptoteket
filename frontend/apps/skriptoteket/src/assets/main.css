@@ -102,7 +102,7 @@ body::before {
 
   .system-message {
     @apply pointer-events-auto border;
-    @apply flex items-start gap-3 p-3 text-sm leading-snug;
+    @apply flex items-start gap-3 p-3 text-supporting;
   }
 
   .system-message-content {
@@ -113,8 +113,10 @@ body::before {
     @apply ml-auto -mt-1.5 -mr-1.5 shrink-0;
     @apply w-8 h-8 flex items-center justify-center;
     @apply bg-transparent border-0 p-0;
-    @apply text-lg leading-none opacity-80;
+    @apply opacity-80;
     @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-current focus-visible:outline-offset-2;
+    font-size: var(--huleedu-workbench-icon-size);
+    line-height: var(--huleedu-leading-none);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -162,7 +164,7 @@ body::before {
   .input-inline {
     @apply w-full max-w-xs;
     @apply px-3 py-2;
-    @apply text-sm text-navy bg-canvas;
+    @apply text-control-value text-navy bg-canvas;
     @apply border-2 border-navy/25;
     @apply transition-colors;
     @apply placeholder:text-navy/40;
@@ -177,7 +179,7 @@ body::before {
   }
 
   .label-inline {
-    @apply text-[11px] font-semibold uppercase tracking-wide text-navy/60;
+    @apply text-caps-label uppercase text-navy/60;
   }
 
   /* Radio option card - for expandable settings panels */

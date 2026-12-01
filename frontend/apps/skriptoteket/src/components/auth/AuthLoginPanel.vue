@@ -56,7 +56,7 @@ const passwordResetUrl = computed(() =>
 
 <template>
   <div class="rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel p-6 md:p-8">
-    <div class="space-y-4 text-sm leading-6 text-navy/75">
+    <div class="space-y-4 text-navy/75 text-supporting">
       <p>
         {{ introCopy }}
       </p>

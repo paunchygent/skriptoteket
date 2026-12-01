@@ -10,7 +10,7 @@ const { showIndex } = useHelp();
     title="Skapa konto, glömt lösenord och bekräfta e-post"
     @back="showIndex"
   >
-    <ul class="list-disc pl-5 space-y-2 text-sm text-navy">
+    <ul class="list-disc pl-5 space-y-2 text-supporting text-navy">
       <li>
         Kontohanteringen sker hos HuleEdu. Det är där du skapar konto, byter
         lösenord och bekräftar din e-postadress.

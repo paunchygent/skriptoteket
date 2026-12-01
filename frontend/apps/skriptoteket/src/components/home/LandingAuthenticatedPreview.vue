@@ -76,7 +76,7 @@ const panels = [
     <div class="max-w-[42ch]">
       <h2
         id="landing-authenticated-preview-heading"
-        class="font-serif text-3xl font-semibold tracking-[-0.02em] text-navy md:text-4xl"
+        class="font-serif text-navy text-section-title"
       >
         När du loggar in
       </h2>
@@ -106,29 +106,29 @@ const panels = [
             fetchpriority="high"
           >
         </div>
-        <h3 class="mt-5 text-base font-semibold leading-[1.35] text-navy">
+        <h3 class="mt-5 text-navy text-nested-title">
           {{ panel.title }}
         </h3>
         <p
           v-if="availabilityLabel(panel.availability)"
-          class="mt-2 text-xs font-semibold text-navy/55"
+          class="mt-2 text-navy/55 text-helper"
         >
           {{ availabilityLabel(panel.availability) }}
         </p>
       </article>
     </div>
 
-    <p class="mt-8 text-sm leading-6 text-navy/70">
+    <p class="mt-8 text-navy/70 text-supporting">
       <a
         :href="loginUrl"
-        class="font-medium text-navy underline decoration-1 underline-offset-3 transition-colors hover:text-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-2"
+        class="text-navy underline decoration-1 underline-offset-3 transition-colors hover:text-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-2 font-[var(--huleedu-link-weight)]"
       >
         Logga in
       </a>
       ·
       <a
         :href="registerUrl"
-        class="font-medium text-navy underline decoration-1 underline-offset-3 transition-colors hover:text-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-2"
+        class="text-navy underline decoration-1 underline-offset-3 transition-colors hover:text-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-action/40 focus-visible:outline-offset-2 font-[var(--huleedu-link-weight)]"
       >
         Skapa konto
       </a>

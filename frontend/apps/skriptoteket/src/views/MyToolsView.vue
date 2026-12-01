@@ -78,7 +78,7 @@ onMounted(() => {
 
     <div
       v-if="isLoading"
-      class="p-4 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-sm text-navy/70"
+      class="p-4 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-supporting text-navy/70"
     >
       Laddar...
     </div>
@@ -94,8 +94,8 @@ onMounted(() => {
       class="w-full p-8 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel flex flex-col items-center text-center space-y-4"
     >
       <div class="space-y-2 max-w-[40rem]">
-        <p class="text-navy font-semibold">Du har inga verktyg att underhålla ännu.</p>
-        <p class="text-sm text-navy/60 max-w-sm">
+        <p class="text-navy text-nested-title">Du har inga verktyg att underhålla ännu.</p>
+        <p class="text-supporting text-navy/60 max-w-sm">
           Här samlas verktyg som du skapat eller blivit tilldelad ansvar för.
           <template v-if="canCreateTool">Vill du börja bygga något nytt?</template>
           <template v-else>Har du en idé? Föreslå ett verktyg.</template>
@@ -130,12 +130,12 @@ onMounted(() => {
         status-class="justify-self-start"
       >
         <template #main>
-          <div class="text-base font-semibold text-navy truncate">
+          <div class="text-list-item-title text-navy truncate">
             {{ tool.title }}
           </div>
           <div
             v-if="tool.summary"
-            class="text-xs text-navy/70"
+            class="text-supporting text-navy/70"
           >
             {{ tool.summary }}
           </div>
@@ -143,8 +143,8 @@ onMounted(() => {
 
         <template #status>
           <span
-            class="text-xs whitespace-nowrap"
-            :class="tool.is_published ? 'text-success font-medium' : 'text-navy/50'"
+            class="text-workbench-control whitespace-nowrap"
+            :class="tool.is_published ? 'text-success text-workbench-control' : 'text-navy/50'"
           >
             {{ tool.is_published ? "Publicerad" : "Ej publicerad" }}
           </span>

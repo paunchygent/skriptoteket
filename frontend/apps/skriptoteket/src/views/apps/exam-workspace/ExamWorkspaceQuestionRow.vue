@@ -190,14 +190,14 @@ const aiTitle = computed(() =>
   border-bottom: var(--huleedu-border-width) solid var(--huleedu-surface-divider); cursor: pointer; position: relative;
 }
 .row:focus-visible { outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); outline-offset: calc(var(--huleedu-space-0-5) * -1); }
-.row--selected { background: var(--huleedu-action-10); box-shadow: inset 4px 0 0 var(--huleedu-action); }
+.row--selected { background: var(--huleedu-action-10); box-shadow: inset var(--huleedu-selected-marker-width) 0 0 var(--huleedu-action); }
 .row__n { font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); font-family: var(--huleedu-font-mono); color: var(--huleedu-navy-70); }
 /* The mark cell keeps its grid track in both states; only its content is hidden when not marking. */
 .row__mark { display: flex; align-items: center; }
 .row__mark--idle { visibility: hidden; }
 .row__body { min-width: 0; display: flex; flex-direction: column; }
 .row__text {
-  font-size: var(--huleedu-text-sm); font-weight: var(--huleedu-font-medium);
+  font-size: var(--huleedu-type-list-item-title-size); font-weight: var(--huleedu-type-list-item-title-weight); line-height: var(--huleedu-type-list-item-title-leading);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .row__meta {
@@ -214,13 +214,13 @@ const aiTitle = computed(() =>
   min-width: 0; font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   color: var(--huleedu-navy-60);
 }
-.row--parent .row__text { font-weight: var(--huleedu-font-normal); }
+.row--parent .row__text { font-size: var(--huleedu-type-list-item-title-size); font-weight: var(--huleedu-type-list-item-title-weight); line-height: var(--huleedu-type-list-item-title-leading); }
 .row--child { padding-left: calc(var(--huleedu-space-6) + var(--huleedu-space-6)); }
 .row--child::before {
   content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--huleedu-space-6) + 8px);
   border-left: var(--huleedu-border-width-2) solid var(--huleedu-navy-20);
 }
-.row--converting .row__text { color: var(--huleedu-navy-60); font-weight: var(--huleedu-font-normal); }
+.row--converting .row__text { color: var(--huleedu-navy-60); font-size: var(--huleedu-type-list-item-title-size); font-weight: var(--huleedu-type-list-item-title-weight); line-height: var(--huleedu-type-list-item-title-leading); }
 .row svg { display: block; }
 @media (hover: hover) {
   .row:hover { background: var(--huleedu-action-05); }

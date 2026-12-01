@@ -43,8 +43,8 @@ const emit = defineEmits<{
     <div class="p-4 space-y-4">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div class="space-y-1">
-          <h2 class="text-lg font-semibold text-navy">Riskbedömning</h2>
-          <p class="text-sm text-navy/60">
+          <h2 class="text-section-title text-navy">Riskbedömning</h2>
+          <p class="text-supporting text-navy/60">
             Utkastet bygger på beräkningen och appens säkerhetsdata. Bekräfta checklistan innan export.
           </p>
         </div>
@@ -60,7 +60,7 @@ const emit = defineEmits<{
 
       <p
         v-if="props.isRiskSaving"
-        class="text-xs text-navy/60"
+        class="text-helper text-navy/60"
       >
         Sparar utkast…
       </p>
@@ -82,7 +82,7 @@ const emit = defineEmits<{
           tone="warning"
           class="space-y-1"
         >
-          <p class="font-semibold">Varningar</p>
+          <p class="text-nested-title">Varningar</p>
           <ul class="list-disc pl-5 space-y-1">
             <li
               v-for="warning in props.riskWarnings"
@@ -93,7 +93,7 @@ const emit = defineEmits<{
           </ul>
         </SystemMessage>
 
-        <div class="flex flex-wrap items-center gap-2 text-xs text-navy/70">
+        <div class="flex flex-wrap items-center gap-2 text-supporting text-navy/70">
           <button
             v-if="props.riskDraft.sds.markdown_available"
             type="button"
@@ -107,10 +107,10 @@ const emit = defineEmits<{
 
         <div class="grid gap-4 lg:grid-cols-2">
           <div class="space-y-3">
-            <h3 class="text-sm font-semibold text-navy">Lokal kontext</h3>
+            <h3 class="text-nested-title text-navy">Lokal kontext</h3>
             <div class="grid gap-3">
               <div class="space-y-1">
-                <label class="text-xs font-semibold text-navy">Omfattning</label>
+                <label class="text-field-label text-navy">Omfattning</label>
                 <textarea
                   v-model="riskContext.scope"
                   rows="3"
@@ -118,7 +118,7 @@ const emit = defineEmits<{
                 />
               </div>
               <div class="space-y-1">
-                <label class="text-xs font-semibold text-navy">Plats</label>
+                <label class="text-field-label text-navy">Plats</label>
                 <input
                   v-model="riskContext.location"
                   type="text"
@@ -127,7 +127,7 @@ const emit = defineEmits<{
               </div>
               <div class="grid gap-3 sm:grid-cols-2">
                 <div class="space-y-1">
-                  <label class="text-xs font-semibold text-navy">Deltagare</label>
+                  <label class="text-field-label text-navy">Deltagare</label>
                   <input
                     v-model="riskContext.participants"
                     type="text"
@@ -135,7 +135,7 @@ const emit = defineEmits<{
                   >
                 </div>
                 <div class="space-y-1">
-                  <label class="text-xs font-semibold text-navy">Ansvarig/Approver</label>
+                  <label class="text-field-label text-navy">Ansvarig/Approver</label>
                   <input
                     v-model="riskContext.approver"
                     type="text"
@@ -145,7 +145,7 @@ const emit = defineEmits<{
               </div>
               <div class="grid gap-3 sm:grid-cols-2">
                 <div class="space-y-1">
-                  <label class="text-xs font-semibold text-navy">Datum</label>
+                  <label class="text-field-label text-navy">Datum</label>
                   <input
                     v-model="riskContext.assessment_date"
                     type="date"
@@ -153,7 +153,7 @@ const emit = defineEmits<{
                   >
                 </div>
                 <div class="space-y-1">
-                  <label class="text-xs font-semibold text-navy">Nästa översyn</label>
+                  <label class="text-field-label text-navy">Nästa översyn</label>
                   <input
                     v-model="riskContext.next_review_date"
                     type="date"
@@ -162,7 +162,7 @@ const emit = defineEmits<{
                 </div>
               </div>
               <div class="space-y-1">
-                <label class="text-xs font-semibold text-navy">Lokala rutiner</label>
+                <label class="text-field-label text-navy">Lokala rutiner</label>
                 <textarea
                   v-model="riskContext.local_routines"
                   rows="2"
@@ -173,8 +173,8 @@ const emit = defineEmits<{
           </div>
 
           <div class="space-y-3">
-            <h3 class="text-sm font-semibold text-navy">Säkerhetsdata</h3>
-            <div class="p-3 rounded-[var(--huleedu-panel-radius)] border border-navy/20 bg-canvas space-y-1 text-xs text-navy/80">
+            <h3 class="text-nested-title text-navy">Säkerhetsdata</h3>
+            <div class="p-3 rounded-[var(--huleedu-panel-radius)] border border-navy/20 bg-canvas space-y-1 text-supporting text-navy/80">
               <p v-if="props.riskDraft.sheet.safety.level === 'unknown'">
                 {{ props.riskDraft.sheet.safety.message || "Konsultera SDS innan användning." }}
               </p>
@@ -189,10 +189,10 @@ const emit = defineEmits<{
 
         <div class="space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-semibold text-navy">Risker</h3>
+            <h3 class="text-nested-title text-navy">Risker</h3>
             <span
               v-if="props.riskDraft.requires_confirmation"
-              class="text-xs text-warning"
+              class="text-helper text-warning"
             >
               Bekräfta alla risker innan export.
             </span>
@@ -205,10 +205,10 @@ const emit = defineEmits<{
           >
             <div class="flex items-start justify-between gap-3">
               <div class="space-y-1">
-                <p class="font-semibold text-navy">{{ risk.title }}</p>
+                <p class="text-nested-title text-navy">{{ risk.title }}</p>
                 <p
                   v-if="risk.description"
-                  class="text-xs text-navy/60"
+                  class="text-helper text-navy/60"
                 >
                   {{ risk.description }}
                 </p>
@@ -217,12 +217,12 @@ const emit = defineEmits<{
 
             <p
               v-if="risk.hazard_codes?.length"
-              class="text-xs text-navy/60"
+              class="text-helper text-navy/60"
             >
               H-koder: {{ risk.hazard_codes.join(", ") }}
             </p>
 
-            <label class="flex items-center gap-2 text-xs text-navy/70">
+            <label class="flex items-center gap-2 text-field-label text-navy/70">
               <input
                 v-model="riskOverrides[risk.id].confirmed"
                 type="checkbox"
@@ -232,7 +232,7 @@ const emit = defineEmits<{
             </label>
 
             <div class="space-y-1">
-              <label class="text-xs font-semibold text-navy">Åtgärder (en per rad)</label>
+              <label class="text-field-label text-navy">Åtgärder (en per rad)</label>
               <textarea
                 v-model="riskMeasuresDraft[risk.id]"
                 rows="3"
@@ -278,7 +278,7 @@ const emit = defineEmits<{
 
         <p
           v-if="props.lastSavedRiskPdfVaultRef"
-          class="text-xs text-navy/60"
+          class="text-helper text-navy/60"
         >
           Sparad i Mina filer.
           <RouterLink

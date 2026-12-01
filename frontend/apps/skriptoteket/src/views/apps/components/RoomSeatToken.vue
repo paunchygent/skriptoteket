@@ -49,13 +49,13 @@ const displaySeatId = computed(() => props.seatId.replace(/^seat-/i, "plats-"));
       <span class="line-clamp-2 text-xs font-semibold leading-tight">
         {{ studentName }}
       </span>
-      <span class="mt-1 text-[10px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/60">
+      <span class="mt-1 text-caps-label-dense uppercase text-navy/60">
         {{ displaySeatId }}
       </span>
     </div>
     <div
       v-else
-      class="text-[10px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)]"
+      class="text-caps-label-dense uppercase"
     >
       {{ displaySeatId }}
     </div>

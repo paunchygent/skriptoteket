@@ -226,8 +226,8 @@ function checklistHeading(entry: ExamWorkspaceExportChecklistEntry): string {
 .choice small { display: block; color: var(--huleedu-navy-60); font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); }
 .choice input { flex: none; width: 18px; height: 18px; margin: var(--huleedu-space-0-5) 0 0; accent-color: var(--huleedu-action); }
 .checklist { margin: 0; padding: 0; list-style: none; border: var(--huleedu-border-width) solid var(--huleedu-panel-border); border-radius: var(--huleedu-panel-radius); background: var(--huleedu-surface-content); }
-.xl { display: grid; gap: var(--huleedu-space-0-5); padding: var(--huleedu-space-2-5) var(--huleedu-space-3); border-top: var(--huleedu-border-width) solid var(--huleedu-surface-divider); font-size: var(--huleedu-text-sm); }
+.xl { display: grid; gap: var(--huleedu-space-0-5); padding: var(--huleedu-space-2-5) var(--huleedu-space-3); border-top: var(--huleedu-border-width) solid var(--huleedu-surface-divider); font-size: var(--huleedu-type-list-item-title-size); font-weight: var(--huleedu-type-list-item-title-weight); line-height: var(--huleedu-type-list-item-title-leading); }
 .xl:first-child { border-top: 0; }
-.xl b { font-weight: var(--huleedu-font-semibold); }
+.xl b { font-size: var(--huleedu-type-list-item-title-size); font-weight: var(--huleedu-type-list-item-title-weight); line-height: var(--huleedu-type-list-item-title-leading); }
 .xl span { font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight); color: var(--huleedu-navy-70); }
 </style>

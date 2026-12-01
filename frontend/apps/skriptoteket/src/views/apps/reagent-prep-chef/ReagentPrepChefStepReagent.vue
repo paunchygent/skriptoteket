@@ -44,8 +44,8 @@ const emit = defineEmits<{
   <section class="rounded-[var(--huleedu-panel-radius)] border border-navy/20 bg-panel">
     <div class="p-4 space-y-4">
       <div class="space-y-1">
-        <h2 class="text-lg font-semibold text-navy">Ämne</h2>
-        <p class="text-sm text-navy/60">
+        <h2 class="text-section-title text-navy">Ämne</h2>
+        <p class="text-helper text-navy/60">
           Exempel: <span class="font-mono">CuSO4·5H2O</span>, <span class="font-mono">NaCl</span>,
           <span class="font-mono">KMnO4</span>
         </p>
@@ -55,7 +55,7 @@ const emit = defineEmits<{
         <div class="space-y-2">
           <label
             for="rpc-chemical-list"
-            class="text-sm font-semibold text-navy"
+            class="text-field-label text-navy"
           >Ämneslista (valfritt)</label>
 
           <div class="relative">
@@ -74,7 +74,7 @@ const emit = defineEmits<{
               >
                 <div
                   v-if="props.chemicalSearchResults.length === 0"
-                  class="p-3 text-xs text-navy/60"
+                  class="p-3 text-helper text-navy/60"
                 >
                   Inga träffar.
                 </div>
@@ -91,7 +91,7 @@ const emit = defineEmits<{
                       class="w-full text-left px-3 py-2 hover:bg-canvas transition-colors"
                       @click="selectChemical(item)"
                     >
-                      <span class="text-sm font-semibold text-navy">{{ chemicalLabel(item) }}</span>
+                      <span class="text-list-item-title text-navy">{{ chemicalLabel(item) }}</span>
                     </button>
                   </li>
                 </ul>
@@ -113,7 +113,7 @@ const emit = defineEmits<{
               {{ chemicalLabel(item) }}
             </option>
           </select>
-          <p class="text-xs text-navy/60">
+          <p class="text-helper text-navy/60">
             Listan fylls på över tid. Saknas ditt ämne? Skriv formeln manuellt.
           </p>
         </div>
@@ -121,7 +121,7 @@ const emit = defineEmits<{
         <div class="space-y-2">
           <label
             for="rpc-formula"
-            class="text-sm font-semibold text-navy"
+            class="text-field-label text-navy"
           >Kemisk formel</label>
           <input
             id="rpc-formula"
@@ -131,7 +131,7 @@ const emit = defineEmits<{
             placeholder="CuSO4·5H2O"
             class="w-full rounded-[var(--huleedu-radius-sm)] border border-navy/20 bg-panel px-3 py-2 text-navy"
           >
-          <p class="text-xs text-navy/60">
+          <p class="text-helper text-navy/60">
             Tips: skriv hydrat som <span class="font-mono">CuSO4·5H2O</span>.
           </p>
         </div>

@@ -97,7 +97,7 @@ function commitName(): void {
           v-model="editableName"
           type="text"
           data-test="group-name-input"
-          class="h-[36px] w-full border border-navy/30 bg-canvas px-3 text-sm font-semibold text-navy shadow-none"
+          class="h-[36px] w-full border border-navy/30 bg-canvas px-3 text-control-value text-navy shadow-none"
           :disabled="props.disabled"
           @blur="commitName"
           @keyup.enter="commitName"
@@ -155,7 +155,7 @@ function commitName(): void {
           <div class="space-y-1">
             <div
               data-test="group-student-name"
-              class="break-words text-sm font-semibold leading-snug"
+              class="break-words text-list-item-title"
             >
               {{ student.display_name }}
             </div>
@@ -182,7 +182,7 @@ function commitName(): void {
       <div
         v-if="students.length === 0"
         data-test="group-empty-drop-zone"
-        class="flex min-h-[112px] flex-1 items-center justify-center border border-dashed border-navy/30 bg-canvas px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/40"
+        class="flex min-h-[112px] flex-1 items-center justify-center border border-dashed border-navy/30 bg-canvas px-4 py-4 text-center text-caps-label-dense uppercase text-navy/40"
       >
         Släpp elever här
       </div>

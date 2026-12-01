@@ -143,13 +143,13 @@ function setActiveFileId(fileId: VirtualFileId): void {
         <div class="flex items-center gap-2">
           <label
             for="ai-edit-ops-diff-file"
-            class="text-[10px] font-semibold uppercase tracking-wide text-navy/60"
+            class="uppercase text-navy/60 text-caps-label-dense"
           >
             Fil
           </label>
           <select
             id="ai-edit-ops-diff-file"
-            class="h-[28px] border border-navy/30 bg-panel px-2.5 text-[11px] text-navy shadow-none leading-none max-w-[min(360px,100%)]"
+            class="h-[28px] border border-navy/30 bg-panel px-2.5 text-navy shadow-none max-w-[min(360px,100%)] text-control-value-dense"
             :value="activeFileId ?? ''"
             :disabled="props.items.length === 0"
             @change="setActiveFileId(($event.target as HTMLSelectElement).value as VirtualFileId)"
@@ -164,17 +164,17 @@ function setActiveFileId(fileId: VirtualFileId): void {
           </select>
         </div>
 
-        <div class="text-[10px] text-navy/60 whitespace-nowrap">
-          <span class="font-semibold uppercase tracking-wide">{{ props.beforeLabel }}</span>
+        <div class="text-navy/60 whitespace-nowrap text-caps-label-dense uppercase">
+          <span class="uppercase text-caps-label">{{ props.beforeLabel }}</span>
           <span class="px-2 text-navy/40">→</span>
-          <span class="font-semibold uppercase tracking-wide">{{ props.afterLabel }}</span>
+          <span class="uppercase text-caps-label">{{ props.afterLabel }}</span>
         </div>
       </div>
     </div>
 
     <div
       v-if="!activeItem"
-      class="p-4 text-sm text-navy/70"
+      class="p-4 text-navy/70 text-supporting"
     >
       Ingen diff att visa.
     </div>

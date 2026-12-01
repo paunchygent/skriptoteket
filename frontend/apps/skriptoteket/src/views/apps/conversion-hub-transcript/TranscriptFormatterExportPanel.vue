@@ -154,7 +154,7 @@ function stateMessage(): string {
     </div>
 
     <p
-      class="min-h-[2rem] text-xs font-medium leading-snug text-navy/65"
+      class="min-h-[2rem] text-helper text-navy/65"
       data-test="transcript-formatter-export-state"
       aria-live="polite"
     >

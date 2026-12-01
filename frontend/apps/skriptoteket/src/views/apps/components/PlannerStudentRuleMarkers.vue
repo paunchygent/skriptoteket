@@ -25,7 +25,7 @@ withDefaults(defineProps<{
     <span
       v-for="marker in markers"
       :key="marker"
-      class="border border-navy/20 bg-canvas px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/70"
+      class="border border-navy/20 bg-canvas px-1.5 py-0.5 text-caps-label-dense uppercase text-navy/70"
     >
       {{ marker }}
     </span>

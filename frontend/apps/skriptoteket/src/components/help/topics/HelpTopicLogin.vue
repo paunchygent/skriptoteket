@@ -10,7 +10,7 @@ const { showIndex } = useHelp();
     title="Logga in"
     @back="showIndex"
   >
-    <ul class="list-disc pl-5 space-y-2 text-sm text-navy">
+    <ul class="list-disc pl-5 space-y-2 text-supporting text-navy">
       <li>
         Logga in med ditt skolkonto. HuleEdu sköter själva inloggningen och
         skickar dig tillbaka till Skriptoteket när du är klar.

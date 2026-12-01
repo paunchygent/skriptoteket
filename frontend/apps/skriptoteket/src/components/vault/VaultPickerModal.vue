@@ -78,11 +78,11 @@ function onConfirm(): void {
             <div>
               <h2
                 :id="titleId"
-                class="text-xl font-semibold text-navy"
+                class="text-section-title text-navy"
               >
                 {{ title }}
               </h2>
-              <p class="mt-1 text-sm text-navy/70">
+              <p class="mt-1 text-supporting text-navy/70">
                 {{ selectionLabel }}
               </p>
             </div>

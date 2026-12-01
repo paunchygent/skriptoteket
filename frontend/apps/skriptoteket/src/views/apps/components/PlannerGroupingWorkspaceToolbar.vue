@@ -174,7 +174,7 @@ function incrementGroupCount(): void {
       <template #primary>
         <div
           v-if="isUndoRedoInline"
-          class="flex items-center [&>*+*]:-ml-px"
+          class="flex items-center [&>*+*]:-ml-[var(--huleedu-border-width)]"
           data-overflow-contribution="undo-redo"
           data-test="grouping-undo-redo-cluster"
         >
@@ -265,7 +265,7 @@ function incrementGroupCount(): void {
           class="flex items-center"
           data-test="grouping-group-count-control"
         >
-          <div class="flex items-center [&>*+*]:-ml-px">
+          <div class="flex items-center [&>*+*]:-ml-[var(--huleedu-border-width)]">
             <UiDenseActionButton
               icon-only
               label="Minska antal grupper"
@@ -373,7 +373,7 @@ function incrementGroupCount(): void {
               class="block space-y-1"
               data-test="grouping-overflow-roster-control"
             >
-              <span class="text-[10px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/55">
+              <span class="text-caps-label-dense uppercase text-navy/55">
                 Klass
               </span>
               <select

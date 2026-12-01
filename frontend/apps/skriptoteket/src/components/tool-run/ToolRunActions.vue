@@ -288,10 +288,10 @@ watch(
       v-if="isCompact"
       class="border-b border-navy/20 px-3 py-2 flex items-center justify-between gap-3"
     >
-      <span class="text-[10px] font-semibold uppercase tracking-wide text-navy/60">
+      <span class="text-caps-label uppercase text-navy/60">
         &Aring;tg&auml;rder
       </span>
-      <span class="text-[10px] text-navy/60">
+      <span class="text-workbench-control text-navy/60">
         {{ actions.length }}
       </span>
     </div>

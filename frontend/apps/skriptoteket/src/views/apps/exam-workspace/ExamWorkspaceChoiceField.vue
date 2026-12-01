@@ -44,7 +44,7 @@ function choiceBorderClass(choiceId: string, body: NativeExamBodyParagraph[]): s
     return "border-warning";
   }
   return isCorrectChoice(choiceId)
-    ? "border-success shadow-[inset_4px_0_0_var(--color-success)]"
+    ? "border-success shadow-[inset_var(--huleedu-selected-marker-width)_0_0_var(--color-success)]"
     : "border-navy/35";
 }
 
@@ -76,7 +76,7 @@ function choiceLetter(index: number): string {
     v-if="item.kind === 'single_choice' || item.kind === 'multiple_response'"
     class="grid gap-2"
   >
-    <legend class="mb-2 text-xs font-semibold text-navy/80">
+    <legend class="mb-2 text-caps-label uppercase text-navy/80">
       Svarsalternativ – markera {{ item.kind === 'single_choice' ? 'det rätta svaret' : 'alla rätta svar' }}
     </legend>
     <div
@@ -106,7 +106,7 @@ function choiceLetter(index: number): string {
         @change="handleMultipleCorrectChoice(choice.choice_id, $event)"
       >
       <span
-        class="mt-2 w-5 text-center text-sm font-semibold text-navy/70"
+        class="mt-2 w-5 text-center text-helper font-mono text-navy/70"
         aria-hidden="true"
       >{{ choiceLetter(choiceIndex) }}</span>
       <ExamWorkspaceRichTextEntry
@@ -124,7 +124,7 @@ function choiceLetter(index: number): string {
     <p
       v-if="hasEmptyChoiceText(item)"
       :id="choiceHintId"
-      class="border-l-4 border-warning pl-2 text-sm leading-snug text-navy"
+      class="border-l-4 border-warning pl-2 text-supporting text-navy"
       data-test="exam-workspace-choice-text-hint"
     >
       {{ EMPTY_CHOICE_TEXT_GUIDANCE }}

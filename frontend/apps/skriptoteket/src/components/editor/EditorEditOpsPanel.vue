@@ -48,10 +48,10 @@ async function copyText(text: string): Promise<void> {
     <div class="space-y-3">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div class="min-w-0 space-y-1">
-          <p class="text-[10px] font-semibold uppercase tracking-wide text-navy/60">
+          <p class="text-caps-label-dense uppercase text-navy/60">
             AI-f&ouml;rslag
           </p>
-          <p class="text-sm text-navy/80">
+          <p class="text-supporting text-navy/80">
             {{ summaryText }}
           </p>
         </div>
@@ -68,7 +68,7 @@ async function copyText(text: string): Promise<void> {
               @click="showDebug = !showDebug"
             />
             <span
-              class="pointer-events-none absolute right-0 top-full z-10 mt-1 whitespace-nowrap border border-navy/30 bg-modal px-2 py-1 text-[10px] text-navy/70 opacity-0 shadow-md transition-opacity group-hover:opacity-100"
+              class="pointer-events-none absolute right-0 top-full z-10 mt-1 whitespace-nowrap border border-navy/30 bg-modal px-2 py-1 text-helper-dense text-navy/70 opacity-0 shadow-md transition-opacity group-hover:opacity-100"
               aria-hidden="true"
             >
               Visa correlation-id
@@ -94,7 +94,7 @@ async function copyText(text: string): Promise<void> {
 
       <div
         v-if="showDebug && props.state.proposal?.correlationId"
-        class="border border-navy/20 bg-canvas px-3 py-2 text-[10px] text-navy/70"
+        class="border border-navy/20 bg-canvas px-3 py-2 text-helper-dense text-navy/70"
       >
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="font-mono break-all">correlation-id: {{ props.state.proposal.correlationId }}</span>
@@ -107,30 +107,30 @@ async function copyText(text: string): Promise<void> {
 
       <div
         v-if="props.state.previewError"
-        class="p-3 border border-error bg-error/10 text-sm text-error"
+        class="p-3 border border-error bg-error/10 text-supporting text-error"
       >
         <p>{{ props.state.previewError }}</p>
         <details
           v-if="props.state.previewErrorDetails"
           class="mt-2"
         >
-          <summary class="cursor-pointer text-xs text-error/90">
+          <summary class="cursor-pointer text-workbench-control text-error/90">
             Visa detaljer
           </summary>
           <div class="mt-2 space-y-2">
             <p
               v-if="props.state.previewErrorDetails.hunk_header"
-              class="text-[11px] font-mono text-error/90 break-words"
+              class="text-helper-dense font-mono text-error/90 break-words"
             >
               {{ props.state.previewErrorDetails.hunk_header }}
             </p>
             <pre
               v-if="props.state.previewErrorDetails.expected_snippet"
-              class="text-[11px] whitespace-pre-wrap border border-error/30 bg-panel/60 p-2"
+              class="text-helper-dense font-mono whitespace-pre-wrap border border-error/30 bg-panel/60 p-2"
             ><code>{{ props.state.previewErrorDetails.expected_snippet }}</code></pre>
             <pre
               v-if="props.state.previewErrorDetails.base_snippet"
-              class="text-[11px] whitespace-pre-wrap border border-error/30 bg-panel/60 p-2"
+              class="text-helper-dense font-mono whitespace-pre-wrap border border-error/30 bg-panel/60 p-2"
             ><code>{{ props.state.previewErrorDetails.base_snippet }}</code></pre>
           </div>
         </details>
@@ -138,29 +138,29 @@ async function copyText(text: string): Promise<void> {
 
       <div
         v-if="props.state.applyError"
-        class="p-3 border border-error bg-error/10 text-sm text-error"
+        class="p-3 border border-error bg-error/10 text-supporting text-error"
       >
         {{ props.state.applyError }}
       </div>
 
       <div
         v-if="requiresConfirmation && props.state.previewMeta"
-        class="p-3 border border-warning bg-warning/10 text-sm text-navy space-y-2"
+        class="p-3 border border-warning bg-warning/10 text-supporting text-navy space-y-2"
       >
-        <p class="font-semibold">
+        <p class="text-supporting">
           Granska extra noga
         </p>
-        <p class="text-xs text-navy/80">
-          Förhandsvisningen använde <span class="font-semibold">fuzz={{ fuzzLevel }}</span> och
-          <span class="font-semibold">förskjutning={{ maxOffset }} rader</span>.
+        <p class="text-supporting text-navy/80">
+          Förhandsvisningen använde <span class="text-supporting">fuzz={{ fuzzLevel }}</span> och
+          <span class="text-supporting">förskjutning={{ maxOffset }} rader</span>.
         </p>
         <p
           v-if="normalizations.length > 0"
-          class="text-xs text-navy/70"
+          class="text-supporting text-navy/70"
         >
           Normaliseringar: {{ normalizations.join(", ") }}.
         </p>
-        <label class="flex items-start gap-2 text-xs text-navy/80">
+        <label class="flex items-start gap-2 text-field-label text-navy/80">
           <input
             type="checkbox"
             class="mt-0.5"
@@ -174,7 +174,7 @@ async function copyText(text: string): Promise<void> {
 
       <div
         v-if="applyDisabledReason && !props.state.canApply && !props.state.previewError"
-        class="text-xs text-navy/60"
+        class="text-helper text-navy/60"
       >
         {{ applyDisabledReason }}
       </div>
@@ -191,7 +191,7 @@ async function copyText(text: string): Promise<void> {
       </div>
       <div
         v-else
-        class="p-3 panel-inset-canvas text-sm text-navy/70"
+        class="p-3 panel-inset-canvas text-supporting text-navy/70"
       >
         Ingen diff att visa.
       </div>

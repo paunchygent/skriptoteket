@@ -42,8 +42,8 @@ const containerClass = computed(() => {
 
 const inputClass = computed(() => {
   return props.variant === "popover"
-    ? "flex-1 min-w-0 h-[28px] px-2.5 bg-transparent text-[11px] text-navy outline-none"
-    : "flex-1 min-w-0 h-[38px] px-3 bg-transparent text-sm text-navy outline-none";
+    ? "flex-1 min-w-0 h-[28px] px-2.5 bg-transparent text-control-value text-navy outline-none"
+    : "flex-1 min-w-0 h-[38px] px-3 bg-transparent text-control-value text-navy outline-none";
 });
 
 function onInput(event: Event): void {
@@ -61,7 +61,7 @@ function onSubmit(): void {
   <div class="space-y-1">
     <label
       v-if="label"
-      class="block text-xs font-semibold uppercase tracking-wide text-navy/70"
+      class="block text-field-label uppercase text-navy/70"
     >
       {{ label }}
     </label>

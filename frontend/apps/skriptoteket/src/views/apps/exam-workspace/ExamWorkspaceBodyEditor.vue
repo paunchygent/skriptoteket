@@ -418,13 +418,13 @@ watch(newGapId, (gapId) => {
 
     <p
       v-if="item.kind === 'free_text'"
-      class="text-[11px] leading-snug text-navy/65"
+      class="text-helper text-navy/65"
     >
       Fritextfråga – eleven svarar med egen text.
     </p>
     <p
       v-if="hasPartialGapKey"
-      class="text-xs leading-snug text-navy/70"
+      class="text-supporting text-navy/70"
       role="status"
       aria-live="polite"
       data-test="exam-workspace-gap-key-hint"

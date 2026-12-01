@@ -52,7 +52,7 @@ const emit = defineEmits<{
   >
     <h2
       v-if="props.variant !== 'mode'"
-      class="text-sm font-semibold uppercase tracking-wide text-navy/70"
+      class="text-section-title uppercase text-navy/70"
     >
       Testkör kod
     </h2>
@@ -94,7 +94,7 @@ const emit = defineEmits<{
         </template>
         <template #fallback>
           <div
-            class="panel-inset p-4 text-sm text-navy/70"
+            class="panel-inset p-4 text-supporting text-navy/70"
             :class="[
               props.variant === 'mode'
                 ? 'flex-1 min-h-0 flex items-center justify-center gap-3'
@@ -110,7 +110,7 @@ const emit = defineEmits<{
       <div
         v-if="!props.selectedVersion"
         :class="[
-          'text-sm text-navy/60',
+          'text-nested-title text-navy/60',
           props.variant === 'mode'
             ? 'flex-1 min-h-0 panel-inset p-4 flex items-center justify-center'
             : '',

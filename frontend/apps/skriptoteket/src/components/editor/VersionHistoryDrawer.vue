@@ -134,11 +134,11 @@ function checkpointKindLabel(kind: EditorWorkingCopyCheckpointSummary["kind"]): 
           <div class="space-y-0.5">
             <h2
               id="history-drawer-title"
-              class="text-xs font-semibold uppercase tracking-wide text-navy/70"
+              class="uppercase text-navy/70 text-section-title"
             >
               Öppna sparade
             </h2>
-            <p class="text-[11px] text-navy/60">
+            <p class="text-navy/60 text-helper-dense">
               Serverversioner och återställningspunkter.
             </p>
           </div>
@@ -158,16 +158,16 @@ function checkpointKindLabel(kind: EditorWorkingCopyCheckpointSummary["kind"]): 
 
         <div class="flex-1 overflow-y-auto p-3 space-y-3">
           <div class="space-y-1">
-            <h3 class="text-[10px] font-semibold uppercase tracking-wide text-navy/70">
+            <h3 class="uppercase text-navy/70 text-caps-label-dense">
               Serverversioner
             </h3>
-            <p class="text-[11px] text-navy/60">
+            <p class="text-navy/60 text-helper-dense">
               Välj en version att öppna. Arkiverad = äldre version (kan återställas).
             </p>
           </div>
           <p
             v-if="versions.length === 0"
-            class="text-sm text-navy/60"
+            class="text-navy/60 text-supporting"
           >
             Inga versioner ännu.
           </p>
@@ -196,10 +196,10 @@ function checkpointKindLabel(kind: EditorWorkingCopyCheckpointSummary["kind"]): 
                 >
                   <div class="min-w-0 w-full text-left">
                     <div class="flex items-center gap-2 min-w-0">
-                      <span class="text-[11px] font-semibold text-navy">
+                      <span class="text-navy text-list-item-title-dense">
                         v{{ version.version_number }}
                       </span>
-                      <span class="text-[11px] text-navy/60 whitespace-nowrap">
+                      <span class="text-navy/60 whitespace-nowrap text-helper-dense">
                         {{ formatDateTime(version.created_at) }}
                       </span>
                     </div>
@@ -207,7 +207,7 @@ function checkpointKindLabel(kind: EditorWorkingCopyCheckpointSummary["kind"]): 
                 </button>
 
                 <div class="justify-self-end">
-                  <span class="text-[10px] font-medium text-navy/50 whitespace-nowrap">
+                  <span class="text-navy/50 whitespace-nowrap text-workbench-control">
                     {{ versionLabel(version.state) }}
                   </span>
                 </div>
@@ -250,17 +250,17 @@ function checkpointKindLabel(kind: EditorWorkingCopyCheckpointSummary["kind"]): 
 
           <div class="border-t border-navy/20 pt-4 mt-4 space-y-3">
             <div class="space-y-1">
-              <h3 class="text-[10px] font-semibold uppercase tracking-wide text-navy/70">
+              <h3 class="uppercase text-navy/70 text-caps-label-dense">
                 Återställningspunkter
               </h3>
-              <p class="text-[11px] text-navy/60">
+              <p class="text-navy/60 text-helper-dense">
                 Sparas i webbläsaren.
               </p>
             </div>
 
             <p
               v-if="checkpoints.length === 0"
-              class="text-sm text-navy/60"
+              class="text-navy/60 text-supporting"
             >
               Inga återställningspunkter ännu.
             </p>
@@ -276,10 +276,10 @@ function checkpointKindLabel(kind: EditorWorkingCopyCheckpointSummary["kind"]): 
               >
                 <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
                   <div>
-                    <div class="text-[11px] font-semibold text-navy">
+                    <div class="text-navy text-list-item-title-dense">
                       {{ formatCheckpointLabel(checkpoint.label) }}
                     </div>
-                    <div class="text-[11px] text-navy/60">
+                    <div class="text-navy/60 text-helper-dense">
                       {{ formatDateTime(checkpoint.createdAt) }}
                       · {{ checkpointKindLabel(checkpoint.kind) }}
                     </div>

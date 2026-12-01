@@ -95,30 +95,30 @@ const previewSurfaceStyle = computed<CSSProperties>(() => {
     data-test="overview-template-panel"
   >
     <div class="planner-overview-panel-header">
-      <p class="text-[0.7rem] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/55">
+      <p class="text-caps-label uppercase text-navy/55">
         Klassrum
       </p>
       <div class="flex flex-wrap items-baseline gap-2">
-        <p class="text-xl font-semibold text-navy">
+        <p class="text-section-title text-navy">
           {{ selectedTemplate?.name ?? "Klassrum saknas" }}
         </p>
         <span
           v-if="selectedTemplate"
-          class="text-[0.8rem] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/55"
+          class="text-helper uppercase text-navy/55"
         >
           {{ selectedTemplate.seats.length }} platser
         </span>
       </div>
       <p
         v-if="description"
-        class="text-sm text-navy/70"
+        class="text-supporting text-navy/70"
       >
         {{ description }}
       </p>
     </div>
 
     <label class="planner-overview-panel-selector">
-      <span class="font-semibold">Välj klassrum</span>
+      <span class="text-field-label">Välj klassrum</span>
       <select
         class="planner-overview-panel-select"
         :disabled="isLoadingWorkspace"

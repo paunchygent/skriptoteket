@@ -102,7 +102,7 @@ function updateActiveBundleFile(value: string): void {
         type="button"
         role="tab"
         :aria-selected="activeFile === null"
-        class="px-2 py-1 text-[10px] font-semibold tracking-[var(--huleedu-tracking-label)] leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy/40"
+        class="px-2 py-1 text-caps-label-dense uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy/40"
         :class="activeFile === null ? 'bg-navy text-canvas' : 'text-navy/70 hover:text-navy'"
         @click="selectEntrypointFile"
       >
@@ -114,7 +114,7 @@ function updateActiveBundleFile(value: string): void {
         type="button"
         role="tab"
         :aria-selected="activeFile === name"
-        class="px-2 py-1 text-[10px] font-semibold tracking-[var(--huleedu-tracking-label)] leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy/40"
+        class="px-2 py-1 text-caps-label-dense uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy/40"
         :class="activeFile === name ? 'bg-navy text-canvas' : 'text-navy/70 hover:text-navy'"
         @click="selectBundleFile(name)"
       >
@@ -145,7 +145,7 @@ function updateActiveBundleFile(value: string): void {
           </div>
         </template>
         <template #fallback>
-          <div class="h-full w-full flex items-center justify-center gap-3 text-sm text-navy/70">
+          <div class="h-full w-full flex items-center justify-center gap-3 text-supporting text-navy/70">
             <UiDenseSpinner :size="16" />
             <span>Laddar kodredigerare...</span>
           </div>
@@ -153,7 +153,7 @@ function updateActiveBundleFile(value: string): void {
       </Suspense>
       <p
         v-if="ghostTextLimitNote"
-        class="pointer-events-none absolute bottom-2 right-3 z-10 max-w-[calc(100%-1.5rem)] border border-[var(--huleedu-panel-border)] bg-canvas px-2 py-1 text-[10px] text-navy/60"
+        class="pointer-events-none absolute bottom-2 right-3 z-10 max-w-[calc(100%-1.5rem)] border border-[var(--huleedu-panel-border)] bg-canvas px-2 py-1 text-helper-dense text-navy/60"
         role="status"
         data-test="editor-ai-limit-note"
       >

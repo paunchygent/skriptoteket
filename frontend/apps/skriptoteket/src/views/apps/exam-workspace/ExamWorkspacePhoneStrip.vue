@@ -121,7 +121,7 @@ const emit = defineEmits<{ previous: []; next: []; openList: [] }>();
 }
 .strip__nav > button {
   all: unset; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: var(--huleedu-space-2);
-  min-width: 0; overflow: hidden; white-space: nowrap; cursor: pointer; font-size: var(--huleedu-text-sm);
+  min-width: 0; overflow: hidden; white-space: nowrap; cursor: pointer; font-size: var(--huleedu-type-action-label-size); font-weight: var(--huleedu-type-action-label-weight); line-height: var(--huleedu-type-action-label-leading);
 }
 .strip__nav > button:disabled { cursor: default; color: var(--huleedu-navy-30); }
 .strip__nav > button:focus-visible { outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); outline-offset: calc(var(--huleedu-space-0-5) * -1); }

@@ -10,7 +10,7 @@ const { showIndex } = useHelp();
     title="Sidan hittades inte"
     @back="showIndex"
   >
-    <ul class="list-disc pl-5 space-y-2 text-sm text-navy">
+    <ul class="list-disc pl-5 space-y-2 text-supporting text-navy">
       <li>Adressen leder inte någonstans just nu. Kanske har länken blivit gammal, eller så har något flyttats.</li>
       <li>Prova att gå till startsidan och leta dig fram därifrån, eller använd sökfältet.</li>
       <li>

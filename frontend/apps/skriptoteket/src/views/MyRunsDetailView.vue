@@ -197,7 +197,7 @@ onUnmounted(() => {
   <div class="max-w-3xl space-y-6">
     <RouterLink
       to="/my-runs"
-      class="text-sm text-navy/70 underline hover:text-action"
+      class="font-[var(--huleedu-link-weight)] text-navy/70 underline hover:text-action"
     >
       ← Tillbaka
     </RouterLink>
@@ -208,7 +208,7 @@ onUnmounted(() => {
       <RouterLink
         v-if="run?.tool_slug"
         :to="{ name: 'tool-run', params: { slug: run.tool_slug } }"
-        class="inline-block text-sm underline text-action hover:text-navy"
+        class="inline-block font-[var(--huleedu-link-weight)] underline text-action hover:text-navy"
       >
         Kör igen
       </RouterLink>
@@ -216,7 +216,7 @@ onUnmounted(() => {
 
     <div
       v-if="isLoading"
-      class="p-4 border border-navy/20 bg-panel text-navy/70 text-sm"
+      class="p-4 border border-navy/20 bg-panel text-navy/70 text-supporting"
     >
       Laddar...
     </div>

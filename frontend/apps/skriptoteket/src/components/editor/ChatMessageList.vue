@@ -66,18 +66,18 @@ async function copyText(text: string): Promise<void> {
     >
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
-          <span class="text-xs font-semibold uppercase tracking-wide text-navy/60">
+          <span class="text-caps-label uppercase text-navy/60">
             {{ labelForRole(message.role) }}
           </span>
           <span
             v-if="message.role === 'assistant' && message.status === 'failed'"
-            class="text-[11px] font-semibold text-critical/70"
+            class="text-workbench-control text-critical/70"
           >
             Misslyckades
           </span>
           <span
             v-else-if="message.role === 'assistant' && message.status === 'cancelled'"
-            class="text-[11px] font-semibold text-navy/50"
+            class="text-workbench-control text-navy/50"
           >
             Avbruten
           </span>
@@ -92,7 +92,7 @@ async function copyText(text: string): Promise<void> {
               @click="toggleDebug(message.id)"
             />
             <span
-              class="pointer-events-none absolute left-0 top-full z-10 mt-1 whitespace-nowrap border border-navy/30 bg-modal px-2 py-1 text-[10px] text-navy/70 opacity-0 shadow-md transition-opacity group-hover:opacity-100"
+              class="pointer-events-none absolute left-0 top-full z-10 mt-1 whitespace-nowrap border border-navy/30 bg-modal px-2 py-1 text-helper-dense text-navy/70 opacity-0 shadow-md transition-opacity group-hover:opacity-100"
               aria-hidden="true"
             >
               Visa correlation-id
@@ -101,13 +101,13 @@ async function copyText(text: string): Promise<void> {
         </div>
         <span
           v-if="message.isStreaming"
-          class="text-xs text-navy/60"
+          class="text-helper text-navy/60"
         >
           {{ streamingStatusLabel(message) }}
         </span>
       </div>
 
-      <div class="mt-2 text-sm text-navy whitespace-pre-wrap">
+      <div class="mt-2 text-supporting text-navy whitespace-pre-wrap">
         <template v-if="message.reveal === 'type' && (message.visibleContent || message.content)">
           <ChatMessageContent :content="message.visibleContent ?? ''" />
         </template>
@@ -124,7 +124,7 @@ async function copyText(text: string): Promise<void> {
 
       <div
         v-if="message.correlationId && isDebugOpen(message.id)"
-        class="mt-2 flex flex-wrap items-center justify-between gap-2 border border-navy/20 bg-canvas px-2 py-1 text-[10px] text-navy/70"
+        class="mt-2 flex flex-wrap items-center justify-between gap-2 border border-navy/20 bg-canvas px-2 py-1 text-helper-dense text-navy/70"
       >
         <span class="font-mono break-all">correlation-id: {{ message.correlationId }}</span>
         <UiDenseActionButton

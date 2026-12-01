@@ -121,11 +121,11 @@ watch(() => props.profile, () => {
         {{ initials }}
       </div>
       <div class="min-w-0 space-y-0.5">
-        <h2 class="truncate text-lg font-semibold text-navy">{{ displayName }}</h2>
-        <p class="truncate text-sm text-navy/70">{{ email }}</p>
+        <h2 class="truncate text-navy text-nested-title">{{ displayName }}</h2>
+        <p class="truncate text-navy/70 text-supporting">{{ email }}</p>
         <p
           v-if="memberSince"
-          class="text-xs text-navy/50"
+          class="text-navy/50 text-helper"
         >
           Medlem sedan {{ memberSince }}
         </p>
@@ -188,7 +188,7 @@ watch(() => props.profile, () => {
             id="edit-first-name"
             v-model="personalForm.first_name"
             type="text"
-            class="w-full max-w-xs border border-[var(--huleedu-panel-border)] bg-canvas px-3 py-2 text-sm text-navy transition-colors placeholder:text-navy/40 focus:border-navy focus:outline-none disabled:opacity-60"
+            class="w-full max-w-xs border border-[var(--huleedu-panel-border)] bg-canvas px-3 py-2 text-navy transition-colors placeholder:text-navy/40 focus:border-navy focus:outline-none disabled:opacity-60 text-control-value"
             :disabled="isSaving"
           >
         </div>
@@ -201,7 +201,7 @@ watch(() => props.profile, () => {
             id="edit-last-name"
             v-model="personalForm.last_name"
             type="text"
-            class="w-full max-w-xs border border-[var(--huleedu-panel-border)] bg-canvas px-3 py-2 text-sm text-navy transition-colors placeholder:text-navy/40 focus:border-navy focus:outline-none disabled:opacity-60"
+            class="w-full max-w-xs border border-[var(--huleedu-panel-border)] bg-canvas px-3 py-2 text-navy transition-colors placeholder:text-navy/40 focus:border-navy focus:outline-none disabled:opacity-60 text-control-value"
             :disabled="isSaving"
           >
         </div>
@@ -214,7 +214,7 @@ watch(() => props.profile, () => {
             id="edit-display-name"
             v-model="personalForm.display_name"
             type="text"
-            class="w-full max-w-xs border border-[var(--huleedu-panel-border)] bg-canvas px-3 py-2 text-sm text-navy transition-colors placeholder:text-navy/40 focus:border-navy focus:outline-none disabled:opacity-60"
+            class="w-full max-w-xs border border-[var(--huleedu-panel-border)] bg-canvas px-3 py-2 text-navy transition-colors placeholder:text-navy/40 focus:border-navy focus:outline-none disabled:opacity-60 text-control-value"
             placeholder="Valfritt"
             :disabled="isSaving"
           >
@@ -227,7 +227,7 @@ watch(() => props.profile, () => {
           <select
             id="edit-locale"
             v-model="personalForm.locale"
-            class="w-full max-w-xs border border-[var(--huleedu-panel-border)] bg-canvas px-3 py-2 text-sm text-navy transition-colors placeholder:text-navy/40 focus:border-navy focus:outline-none disabled:opacity-60"
+            class="w-full max-w-xs border border-[var(--huleedu-panel-border)] bg-canvas px-3 py-2 text-navy transition-colors placeholder:text-navy/40 focus:border-navy focus:outline-none disabled:opacity-60 text-control-value"
             :disabled="isSaving"
           >
             <option
@@ -304,10 +304,11 @@ watch(() => props.profile, () => {
 }
 
 .section-title {
-  font-size: var(--huleedu-text-xs);
-  font-weight: var(--huleedu-font-semibold);
-  text-transform: uppercase;
-  letter-spacing: var(--huleedu-tracking-label);
+  font-size: var(--huleedu-type-caps-label-size);
+  font-weight: var(--huleedu-type-caps-label-weight);
+  line-height: var(--huleedu-type-caps-label-leading);
+  letter-spacing: var(--huleedu-type-caps-label-tracking);
+  text-transform: var(--huleedu-type-caps-label-transform);
   color: var(--huleedu-navy-70);
 }
 

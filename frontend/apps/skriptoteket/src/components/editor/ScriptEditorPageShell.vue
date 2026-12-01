@@ -155,7 +155,7 @@ const {
     <!-- Loading state -->
     <div
       v-if="isLoading"
-      class="flex items-center gap-3 p-4 border border-navy/20 bg-panel text-sm text-navy/70"
+      class="flex items-center gap-3 p-4 border border-navy/20 bg-panel text-helper text-navy/70"
     >
       <UiDenseSpinner :size="16" />
       <span>Laddar editorn...</span>
@@ -164,7 +164,7 @@ const {
     <!-- Error state -->
     <div
       v-else-if="!editor"
-      class="p-4 border border-navy/20 bg-panel text-sm text-navy/70"
+      class="p-4 border border-navy/20 bg-panel text-supporting text-navy/70"
     >
       Det gick inte att ladda editorn.
     </div>

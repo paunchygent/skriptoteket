@@ -76,21 +76,21 @@ function buildSummaryLine(summary: ClassroomPlannerGuestSnapshotSummary | null):
     aria-labelledby="guest-upgrade-title"
     data-test="guest-upgrade-modal"
   >
-    <section class="w-full max-w-[34rem] rounded-[var(--huleedu-panel-radius)] border border-navy/20 bg-modal p-6 shadow-md md:p-7">
+    <section class="w-full max-w-[34rem] rounded-[var(--huleedu-panel-radius)] border border-navy/20 bg-modal p-6 shadow-md md:p-8">
       <div class="space-y-3">
-        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta">
+        <p class="text-caps-label uppercase text-terracotta">
           Arbete från gästläge hittat
         </p>
         <div class="space-y-2">
           <h1
             id="guest-upgrade-title"
-            class="font-sans text-3xl font-semibold text-navy"
+            class="font-sans text-page-title text-navy"
           >
             Vill du importera det?
           </h1>
           <p
             data-test="guest-upgrade-summary-line"
-            class="text-base leading-7 text-navy/78"
+            class="text-supporting text-navy/78"
           >
             {{ buildSummaryLine(props.summary) }}
           </p>
@@ -100,7 +100,7 @@ function buildSummaryLine(summary: ClassroomPlannerGuestSnapshotSummary | null):
       <p
         v-if="errorMessage"
         data-test="guest-upgrade-error-message"
-        class="mt-4 text-sm leading-6 text-critical"
+        class="mt-4 text-supporting text-critical"
       >
         {{ errorMessage }}
       </p>

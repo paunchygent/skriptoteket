@@ -108,10 +108,10 @@ function onSave(): void {
       class="flex items-center justify-between gap-3"
     >
       <div>
-        <h2 class="text-xs font-semibold uppercase tracking-wide text-navy/70">
+        <h2 class="text-caps-label uppercase text-navy/70">
           Inställningar
         </h2>
-        <p class="text-xs text-navy/60">
+        <p class="text-helper text-navy/60">
           Sparas per användare och gäller för nästa körning.
         </p>
       </div>
@@ -142,7 +142,7 @@ function onSave(): void {
 
     <div
       v-if="isLoading"
-      :class="[isCompact ? 'flex items-center gap-2 text-[11px] text-navy/70' : 'flex items-center gap-2 text-sm text-navy/70']"
+      :class="[isCompact ? 'flex items-center gap-2 text-helper-dense text-navy/70' : 'flex items-center gap-2 text-supporting text-navy/70']"
     >
       <UiDenseSpinner :size="16" />
       <span>Laddar inställningar...</span>

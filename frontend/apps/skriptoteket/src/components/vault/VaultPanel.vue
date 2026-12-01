@@ -276,13 +276,13 @@ onUnmounted(() => {
       <div class="flex flex-wrap items-center justify-between gap-3">
         <p
           v-if="vaultHeaderStatusLabel"
-          class="text-xs font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/60"
+          class="text-caps-label uppercase text-navy/60"
         >
           {{ vaultHeaderStatusLabel }}
         </p>
         <p
           v-else-if="isRefreshingResults"
-          class="text-xs font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/60"
+          class="text-caps-label uppercase text-navy/60"
         >
           Laddar filer…
         </p>
@@ -304,8 +304,8 @@ onUnmounted(() => {
         v-if="usage"
         class="rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-canvas/30 p-3 space-y-2"
       >
-        <div class="flex items-center justify-between gap-3 text-xs text-navy/70">
-          <span class="font-semibold uppercase tracking-wide">Kvot</span>
+        <div class="flex items-center justify-between gap-3 text-caps-label uppercase text-navy/70">
+          <span class="text-caps-label uppercase">Kvot</span>
           <span>{{ formatBytes(usage.bytes_total) }} / {{ formatBytes(usage.max_total_bytes) }}</span>
         </div>
         <div class="h-2 border border-navy/30 bg-panel-muted">
@@ -314,7 +314,7 @@ onUnmounted(() => {
             :style="{ width: `${Math.round(usagePercent * 100)}%` }"
           />
         </div>
-        <div class="text-[11px] text-navy/60 flex flex-wrap gap-x-4 gap-y-1">
+        <div class="text-helper text-navy/60 flex flex-wrap gap-x-4 gap-y-1">
           <span>Max fil: {{ formatBytes(usage.max_file_bytes) }}</span>
           <span>Max totalt: {{ formatBytes(usage.max_total_bytes) }}</span>
         </div>
@@ -334,7 +334,7 @@ onUnmounted(() => {
             />
             <p
               v-if="searchDraft.trim().length > 0 && searchDraft.trim().length < searchMinChars"
-              class="mt-1 text-[11px] text-navy/60"
+              class="mt-1 text-helper text-navy/60"
             >
               Skriv minst {{ searchMinChars }} tecken.
             </p>
@@ -410,14 +410,14 @@ onUnmounted(() => {
 
     <div
       v-if="isInitialLoad"
-      class="p-4 text-sm text-navy/70"
+      class="p-4 text-supporting text-navy/70"
     >
       Laddar Mina filer…
     </div>
 
     <div
       v-else-if="files.length === 0"
-      class="p-4 text-sm text-navy/70"
+      class="p-4 text-supporting text-navy/70"
     >
       <span v-if="state === 'trash'">Papperskorgen är tom.</span>
       <span v-else>Du har inga sparade filer ännu.</span>

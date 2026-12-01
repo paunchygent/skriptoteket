@@ -68,7 +68,7 @@ function fixedSeatRuleHeading(rule: FixedSeatRule): string {
     aria-label="Aktiva regler"
     data-test="rules-summary-panel"
   >
-    <p class="border-b border-navy/20 pb-2.5 text-sm text-navy/70">
+    <p class="border-b border-navy/20 pb-2.5 text-helper text-navy/70">
       Reglerna gäller hela klassen och sparas gemensamt.
     </p>
 
@@ -82,7 +82,7 @@ function fixedSeatRuleHeading(rule: FixedSeatRule): string {
             && relationshipRules.length === 0
             && fixedSeatRules.length === 0
         "
-        class="flex min-h-full w-full items-center border border-dashed border-navy/20 bg-panel px-3 py-3 text-sm text-navy/55"
+        class="flex min-h-full w-full items-center border border-dashed border-navy/20 bg-panel px-3 py-3 text-supporting text-navy/55"
         data-test="rules-summary-empty-state"
       >
         Inga smarta regler ännu.
@@ -99,10 +99,10 @@ function fixedSeatRuleHeading(rule: FixedSeatRule): string {
         "
         data-test="rules-fixed-seat-card"
       >
-        <p class="text-sm font-semibold text-navy">
+        <p class="text-nested-title text-navy">
           Fast plats
         </p>
-        <p class="mt-1 text-sm text-navy/70">
+        <p class="mt-1 text-supporting text-navy/70">
           {{ fixedSeatRuleHeading(rule) }}
         </p>
 
@@ -141,10 +141,10 @@ function fixedSeatRuleHeading(rule: FixedSeatRule): string {
         :class="editingNearTeacherRule ? 'planner-rules-summary-card-editing' : ''"
         data-test="rules-active-card"
       >
-        <p class="text-sm font-semibold text-navy">
+        <p class="text-nested-title text-navy">
           Nära läraren
         </p>
-        <p class="mt-1 text-sm text-navy/70">
+        <p class="mt-1 text-supporting text-navy/70">
           {{ nearTeacherStudentNames.join(", ") }}
         </p>
 
@@ -188,10 +188,10 @@ function fixedSeatRuleHeading(rule: FixedSeatRule): string {
         "
         data-test="rules-active-card"
       >
-        <p class="text-sm font-semibold text-navy">
+        <p class="text-nested-title text-navy">
           {{ relationshipRuleHeading(rule, index) }}
         </p>
-        <p class="mt-1 text-sm text-navy/70">
+        <p class="mt-1 text-supporting text-navy/70">
           {{ resolveStudentNames(rule.student_ids, props.studentsById).join(", ") }}
         </p>
 

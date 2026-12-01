@@ -10,7 +10,7 @@ const { showIndex } = useHelp();
     title="Åtkomst saknas"
     @back="showIndex"
   >
-    <ul class="list-disc pl-5 space-y-2 text-sm text-navy">
+    <ul class="list-disc pl-5 space-y-2 text-supporting text-navy">
       <li>Den här sidan kräver en roll eller behörighet som ditt konto inte har just nu.</li>
       <li>
         Det är inget fel på dig -- det kan handla om att du behöver tilldelas en

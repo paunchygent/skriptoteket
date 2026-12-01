@@ -231,13 +231,13 @@ function downloadPatch(): void {
         <div class="flex items-center gap-2">
           <label
             for="editor-diff-file"
-            class="text-[10px] font-semibold uppercase tracking-wide text-navy/60"
+            class="text-caps-label-dense uppercase text-navy/60"
           >
             Fil
           </label>
           <select
             id="editor-diff-file"
-            class="h-[28px] border border-navy/30 bg-panel px-2.5 text-[11px] text-navy shadow-none leading-none max-w-[min(360px,100%)]"
+            class="h-[28px] border border-navy/30 bg-panel px-2.5 text-control-value-dense text-navy shadow-none max-w-[min(360px,100%)]"
             :value="activeFileId ?? ''"
             :disabled="props.items.length === 0"
             @change="setActiveFileId(($event.target as HTMLSelectElement).value as EditorFileId)"
@@ -254,10 +254,10 @@ function downloadPatch(): void {
 
         <div class="flex flex-wrap items-center justify-end gap-2">
           <div class="min-w-0 text-right">
-            <p class="text-[10px] font-semibold uppercase tracking-wide text-navy/60 leading-none">
+            <p class="text-caps-label-dense uppercase text-navy/60">
               Patch (hela diffen)
             </p>
-            <p class="text-[10px] text-navy/60 truncate">
+            <p class="text-helper-dense font-mono text-navy/60 truncate">
               {{ activeItem ? `${editorFileLabel(activeItem.virtualFileId)}.patch` : "" }}
             </p>
           </div>
@@ -280,10 +280,10 @@ function downloadPatch(): void {
       <div class="grid grid-cols-1 md:grid-cols-2">
         <div class="flex items-start justify-between gap-3 px-3 py-2 min-w-0">
           <div class="min-w-0">
-            <p class="text-[10px] font-semibold uppercase tracking-wide text-navy/60 leading-none">
+            <p class="text-caps-label-dense uppercase text-navy/60">
               Före
             </p>
-            <p class="text-[10px] text-navy/60 truncate">
+            <p class="text-helper-dense text-navy/60 truncate">
               {{ props.beforeLabel }}
             </p>
           </div>
@@ -301,10 +301,10 @@ function downloadPatch(): void {
 
         <div class="flex items-start justify-between gap-3 px-3 py-2 min-w-0 md:border-l md:border-navy/20">
           <div class="min-w-0">
-            <p class="text-[10px] font-semibold uppercase tracking-wide text-navy/60 leading-none">
+            <p class="text-caps-label-dense uppercase text-navy/60">
               Efter
             </p>
-            <p class="text-[10px] text-navy/60 truncate">
+            <p class="text-helper-dense text-navy/60 truncate">
               {{ props.afterLabel }}
             </p>
           </div>
@@ -324,7 +324,7 @@ function downloadPatch(): void {
 
     <div
       v-if="!activeItem"
-      class="p-4 text-sm text-navy/70"
+      class="p-4 text-supporting text-navy/70"
     >
       Ingen diff att visa.
     </div>

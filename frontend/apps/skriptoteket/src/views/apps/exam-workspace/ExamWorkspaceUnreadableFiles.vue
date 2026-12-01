@@ -91,7 +91,7 @@ async function handleRemove(file: ExamWorkspaceUnreadableDocument): Promise<void
 .file:first-child { border-top: 0; }
 .file > svg { margin-top: var(--huleedu-space-0-5); color: var(--huleedu-navy-60); }
 .file__body { min-width: 0; }
-.file__title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--huleedu-text-sm); font-weight: var(--huleedu-font-medium); }
+.file__title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--huleedu-type-list-item-title-size); font-weight: var(--huleedu-type-list-item-title-weight); line-height: var(--huleedu-type-list-item-title-leading); }
 .file__meta {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--huleedu-space-1-5); margin-top: var(--huleedu-space-1);
   font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); color: var(--huleedu-navy-60);

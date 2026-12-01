@@ -64,17 +64,17 @@ const messageText = computed(() => props.message ?? fallbackMessage.value);
 <template>
   <div
     v-if="isVisible && messageText"
-    class="flex flex-col gap-3 border p-3 text-sm"
+    class="flex flex-col gap-3 border p-3 text-supporting"
     :class="variantClass"
   >
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div class="space-y-1">
-        <p class="font-semibold">
+        <p class="text-supporting">
           {{ messageText }}
         </p>
         <p
           v-if="expiresLabel && state === 'locked'"
-          class="text-xs opacity-80"
+          class="text-helper opacity-80"
         >
           Låset går ut {{ expiresLabel }}.
         </p>

@@ -71,14 +71,14 @@ function numericInputValue(event: Event): number {
   >
     <h1
       id="transcript-workflow-title"
-      class="text-base font-semibold leading-tight text-navy"
+      class="text-page-title text-navy"
     >
       Transkribera samtal
     </h1>
 
     <div class="mt-5 grid gap-6">
       <section class="grid gap-2">
-        <h2 class="text-sm font-semibold leading-tight text-navy">
+        <h2 class="text-section-title text-navy">
           1. Ljud eller video
         </h2>
         <div
@@ -92,10 +92,10 @@ function numericInputValue(event: Event): number {
             aria-hidden="true"
           />
           <span class="min-w-0">
-            <span class="block truncate text-sm font-medium leading-snug text-navy">
+            <span class="block truncate text-list-item-title text-navy">
               {{ selectedTranscriptFile.name }}
             </span>
-            <span class="mt-0.5 block text-xs leading-none text-navy/65">
+            <span class="mt-0.5 block text-helper text-navy/65">
               {{ selectedTranscriptFile.sizeLabel }}
             </span>
           </span>
@@ -132,19 +132,19 @@ function numericInputValue(event: Event): number {
             class="h-5 w-5 text-action"
             aria-hidden="true"
           />
-          <span class="min-w-0 text-sm font-medium leading-snug text-navy">
+          <span class="min-w-0 text-action-label text-navy">
             Välj inspelning
           </span>
         </label>
         <p
           v-if="transcriptFileError"
-          class="text-xs leading-snug text-error"
+          class="text-helper text-error"
         >
           {{ transcriptFileError }}
         </p>
         <p
           v-else-if="selectedTranscriptFile"
-          class="flex items-center gap-2 text-xs leading-snug text-success"
+          class="flex items-center gap-2 text-supporting text-success"
         >
           <UiGlyph
             meaning="completed"
@@ -155,7 +155,7 @@ function numericInputValue(event: Event): number {
         </p>
         <p
           v-else
-          class="text-xs leading-snug text-navy/65"
+          class="text-helper text-navy/65"
         >
           Ljudfiler och video med ljud kan användas.
         </p>
@@ -165,13 +165,13 @@ function numericInputValue(event: Event): number {
         class="grid gap-2"
         data-test="transcript-speaker-controls"
       >
-        <h2 class="text-sm font-semibold leading-tight text-navy">
+        <h2 class="text-section-title text-navy">
           2. Talare
         </h2>
         <div class="grid gap-2">
           <button
             type="button"
-            class="border px-3 py-2 text-left text-sm font-medium"
+            class="border px-3 py-2 text-left text-action-label"
             :class="speakerMode === 'auto' ? 'border-navy bg-panel' : 'border-navy/20 bg-panel-muted'"
             data-test="transcript-speaker-mode-auto"
             :aria-pressed="speakerMode === 'auto'"
@@ -182,7 +182,7 @@ function numericInputValue(event: Event): number {
           </button>
           <button
             type="button"
-            class="border px-3 py-2 text-left text-sm font-medium"
+            class="border px-3 py-2 text-left text-action-label"
             :class="speakerMode === 'known_speaker_count' ? 'border-navy bg-panel' : 'border-navy/20 bg-panel-muted'"
             data-test="transcript-speaker-mode-known"
             :aria-pressed="speakerMode === 'known_speaker_count'"
@@ -193,11 +193,11 @@ function numericInputValue(event: Event): number {
           </button>
           <label
             v-if="speakerMode === 'known_speaker_count'"
-            class="grid gap-1 text-xs font-semibold uppercase text-navy/70"
+            class="grid gap-1 text-field-label uppercase text-navy/70"
           >
             Antal talare
             <input
-              class="border border-navy/30 bg-panel px-2 py-2 text-sm font-medium text-navy"
+              class="border border-navy/30 bg-panel px-2 py-2 text-control-value text-navy"
               type="number"
               min="1"
               :value="speakerCount"
@@ -208,7 +208,7 @@ function numericInputValue(event: Event): number {
           </label>
           <button
             type="button"
-            class="border px-3 py-2 text-left text-sm font-medium"
+            class="border px-3 py-2 text-left text-action-label"
             :class="speakerMode === 'speaker_range' ? 'border-navy bg-panel' : 'border-navy/20 bg-panel-muted'"
             data-test="transcript-speaker-mode-range"
             :aria-pressed="speakerMode === 'speaker_range'"
@@ -221,10 +221,10 @@ function numericInputValue(event: Event): number {
             v-if="speakerMode === 'speaker_range'"
             class="grid grid-cols-2 gap-2"
           >
-            <label class="grid gap-1 text-xs font-semibold uppercase text-navy/70">
+            <label class="grid gap-1 text-field-label uppercase text-navy/70">
               Min
               <input
-                class="border border-navy/30 bg-panel px-2 py-2 text-sm font-medium text-navy"
+                class="border border-navy/30 bg-panel px-2 py-2 text-control-value text-navy"
                 type="number"
                 min="1"
                 :value="minSpeakers"
@@ -233,10 +233,10 @@ function numericInputValue(event: Event): number {
                 @input="emit('minSpeakersChanged', numericInputValue($event))"
               >
             </label>
-            <label class="grid gap-1 text-xs font-semibold uppercase text-navy/70">
+            <label class="grid gap-1 text-field-label uppercase text-navy/70">
               Max
               <input
-                class="border border-navy/30 bg-panel px-2 py-2 text-sm font-medium text-navy"
+                class="border border-navy/30 bg-panel px-2 py-2 text-control-value text-navy"
                 type="number"
                 min="1"
                 :value="maxSpeakers"
@@ -249,14 +249,14 @@ function numericInputValue(event: Event): number {
         </div>
         <p
           v-if="speakerError"
-          class="text-xs leading-snug text-error"
+          class="text-helper text-error"
         >
           {{ speakerError }}
         </p>
       </section>
 
       <section class="grid gap-3">
-        <h2 class="text-sm font-semibold leading-tight text-navy">
+        <h2 class="text-section-title text-navy">
           3. Starta
         </h2>
         <button

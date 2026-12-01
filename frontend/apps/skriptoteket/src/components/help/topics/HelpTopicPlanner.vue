@@ -21,12 +21,12 @@ const html = computed(() => plannerHelpSections[props.section] ?? "");
     <TutorialClipThumbnails :section="props.section" />
     <!-- eslint-disable vue/no-v-html -->
     <div
-      class="help-planner-content space-y-3 text-sm text-navy"
+      class="help-planner-content space-y-3 text-supporting text-navy"
       v-html="html"
     />
     <!-- eslint-enable vue/no-v-html -->
     <template #footer>
-      <p class="text-xs text-navy/50">
+      <p class="text-helper text-navy/50">
         Innehållet genereras från kom igång-guiden.
       </p>
     </template>
@@ -79,7 +79,11 @@ const html = computed(() => plannerHelpSections[props.section] ?? "");
 }
 
 .help-planner-content :deep(th) {
-  font-weight: var(--huleedu-font-semibold);
+  font-size: var(--huleedu-type-caps-label-size);
+  font-weight: var(--huleedu-type-caps-label-weight);
+  line-height: var(--huleedu-type-caps-label-leading);
+  letter-spacing: var(--huleedu-type-caps-label-tracking);
+  text-transform: var(--huleedu-type-caps-label-transform);
   background: var(--huleedu-canvas);
 }
 

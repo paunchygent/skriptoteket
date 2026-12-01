@@ -60,14 +60,14 @@ const isBlocked = computed(() => props.blockedItems.length > 0);
 
           <h2
             id="workflow-modal-title"
-            class="text-xl font-semibold text-navy"
+            class="text-section-title text-navy"
           >
             {{ actionMeta.title }}
           </h2>
 
           <p
             v-if="actionMeta.description && !isBlocked"
-            class="mt-2 text-sm text-navy/70"
+            class="mt-2 text-supporting text-navy/70"
           >
             {{ actionMeta.description }}
           </p>
@@ -84,16 +84,16 @@ const isBlocked = computed(() => props.blockedItems.length > 0);
 
           <div
             v-if="isBlocked"
-            class="mt-4 space-y-4 text-sm text-navy"
+            class="mt-4 space-y-4 text-supporting text-navy"
           >
-            <p class="text-sm text-navy/70">
+            <p class="text-supporting text-navy/70">
               {{ blockedIntro }}
             </p>
             <ul class="space-y-1 text-navy/70">
               <li
                 v-for="item in blockedItems"
                 :key="item"
-                class="leading-snug"
+                class="text-supporting"
               >
                 - {{ item }}
               </li>
@@ -122,7 +122,7 @@ const isBlocked = computed(() => props.blockedItems.length > 0);
             @submit.prevent="emit('submit')"
           >
             <div v-if="showNoteField">
-              <label class="block text-sm font-semibold text-navy mb-1">
+              <label class="block text-field-label text-navy mb-1">
                 {{ actionMeta.noteLabel }}
               </label>
               <textarea

@@ -67,11 +67,11 @@ useDialogFocus(dialog, {
             <div class="space-y-1">
               <h2
                 :id="titleId"
-                class="text-xl font-semibold text-navy"
+                class="text-section-title text-navy"
               >
                 {{ props.title }}
               </h2>
-              <p class="text-xs text-navy/70">
+              <p class="text-helper text-navy/70">
                 Leverantör: {{ props.provider || "—" }} · Revision: {{ props.revision || "—" }}
               </p>
             </div>

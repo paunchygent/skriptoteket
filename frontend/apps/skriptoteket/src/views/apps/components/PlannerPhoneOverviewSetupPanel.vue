@@ -128,10 +128,10 @@ function selectTemplate(event: Event): void {
       :data-test="rosterPanelTestId"
     >
       <div class="planner-overview-setup-heading">
-        <h3 class="text-sm font-semibold text-navy">
+        <h3 class="text-section-title text-navy">
           Klasslista
         </h3>
-        <span class="text-xs text-navy/65">
+        <span class="text-supporting text-navy/65">
           {{ rosterCountLabel }}
         </span>
       </div>
@@ -219,10 +219,10 @@ function selectTemplate(event: Event): void {
       :data-test="templatePanelTestId"
     >
       <div class="planner-overview-setup-heading">
-        <h3 class="text-sm font-semibold text-navy">
+        <h3 class="text-section-title text-navy">
           Klassrum
         </h3>
-        <span class="text-xs text-navy/65">
+        <span class="text-supporting text-navy/65">
           {{ templateCountLabel }}
         </span>
       </div>

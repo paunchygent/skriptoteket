@@ -183,9 +183,10 @@ defineExpose({ menuButtonElement });
 
 .topbar-brand-app {
   color: var(--huleedu-terracotta);
-  font-family: var(--huleedu-font-sans);
-  font-size: var(--huleedu-text-xs);
-  font-weight: var(--huleedu-font-bold);
+  font-size: var(--huleedu-type-wordmark-suffix-size);
+  font-weight: var(--huleedu-type-wordmark-suffix-weight);
+  line-height: var(--huleedu-type-wordmark-suffix-leading);
+  font-family: var(--huleedu-type-wordmark-suffix-family);
 }
 
 .topbar-back-link {

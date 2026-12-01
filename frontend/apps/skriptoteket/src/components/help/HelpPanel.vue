@@ -128,7 +128,7 @@ watch(
         <header class="flex items-center justify-between gap-3 p-4 border-b border-navy/20">
           <h2
             id="help-panel-title"
-            class="text-lg font-semibold text-navy"
+            class="text-section-title text-navy"
           >
             Hjälp
           </h2>

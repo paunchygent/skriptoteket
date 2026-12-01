@@ -10,7 +10,7 @@ const { showIndex } = useHelp();
     title="Katalog: välj yrke"
     @back="showIndex"
   >
-    <ul class="list-disc pl-5 space-y-2 text-sm text-navy">
+    <ul class="list-disc pl-5 space-y-2 text-supporting text-navy">
       <li>
         Här hittar du verktyg och appar sorterade efter yrke. Välj det som
         ligger närmast ditt uppdrag -- du kan alltid gå tillbaka.

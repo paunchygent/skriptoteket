@@ -86,12 +86,12 @@ function confirmDelete(draftId: string): void {
     >
       <div class="flex items-start justify-between gap-3 border-b border-navy/20 p-4">
         <div class="min-w-0">
-          <p class="text-[10px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/60">
+          <p class="text-caps-label-dense uppercase text-navy/60">
             Historik
           </p>
           <h3
             id="planner-history-title"
-            class="font-sans text-xl text-navy"
+            class="font-sans text-section-title text-navy"
           >
             {{ props.title }}
           </h3>
@@ -115,35 +115,35 @@ function confirmDelete(draftId: string): void {
           v-if="props.activeSummary"
           class="space-y-2"
         >
-          <p class="text-[10px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/55">
+          <p class="text-caps-label-dense uppercase text-navy/55">
             {{ renderedActiveLabel }}
           </p>
           <article class="space-y-2 border border-navy bg-panel-muted p-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <p class="text-sm font-semibold text-navy">
+              <p class="text-list-item-title text-navy">
                 {{ props.activeSummary.template_name ?? "Utan klassrum" }}
               </p>
-              <span class="border border-navy/20 bg-canvas px-2 py-1 text-[10px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/60">
+              <span class="border border-navy/20 bg-canvas px-2 py-1 text-caps-label-dense uppercase text-navy/60">
                 Aktivt nu
               </span>
             </div>
-            <p class="text-sm text-navy/70">
+            <p class="text-supporting text-navy/70">
               Revision {{ props.activeSummary.revision }} · uppdaterad
               {{ formatTimestamp(props.activeSummary.updated_at) }}
             </p>
-            <p class="text-xs uppercase tracking-[var(--huleedu-tracking-label)] text-navy/50">
+            <p class="text-helper uppercase text-navy/50">
               Senast öppnad {{ formatTimestamp(props.activeSummary.last_opened_at) }}
             </p>
           </article>
         </section>
 
         <section class="space-y-2">
-          <p class="text-[10px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/55">
+          <p class="text-caps-label-dense uppercase text-navy/55">
             {{ renderedHistoryLabel }}
           </p>
           <div
             v-if="props.summaries.length === 0"
-            class="border border-dashed border-navy/20 bg-canvas px-4 py-8 text-center text-sm leading-relaxed text-navy/60"
+            class="border border-dashed border-navy/20 bg-canvas px-4 py-8 text-center text-supporting text-navy/60"
           >
             {{ props.emptyLabel }}
           </div>
@@ -160,15 +160,15 @@ function confirmDelete(draftId: string): void {
                 @click="props.canOpenSummaries ? emit('open-summary', summary.id) : undefined"
               >
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <p class="text-sm font-semibold text-navy">
+                  <p class="text-list-item-title text-navy">
                     {{ summary.template_name ?? "Utan klassrum" }}
                   </p>
                   <UiDenseStatusPill :label="statusLabel(summary.status)" />
                 </div>
-                <p class="text-sm text-navy/70">
+                <p class="text-supporting text-navy/70">
                   Revision {{ summary.revision }} · uppdaterad {{ formatTimestamp(summary.updated_at) }}
                 </p>
-                <p class="text-xs uppercase tracking-[var(--huleedu-tracking-label)] text-navy/50">
+                <p class="text-helper uppercase text-navy/50">
                   Senast öppnad {{ formatTimestamp(summary.last_opened_at) }}
                 </p>
               </button>
@@ -193,10 +193,10 @@ function confirmDelete(draftId: string): void {
               class="space-y-3 border border-critical/20 bg-critical/5 p-3"
             >
               <div class="space-y-1">
-                <p class="text-sm font-semibold text-navy">
+                <p class="text-supporting text-navy">
                   Ta bort utkast?
                 </p>
-                <p class="text-sm text-navy/70">
+                <p class="text-supporting text-navy/70">
                   Det här tar bort det här historiska utkastet permanent.
                 </p>
               </div>

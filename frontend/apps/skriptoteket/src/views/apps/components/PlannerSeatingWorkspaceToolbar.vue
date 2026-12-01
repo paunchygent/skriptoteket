@@ -216,7 +216,7 @@ function editCurrentTemplate(): void {
       <template #primary>
         <div
           v-if="isUndoRedoInline"
-          class="flex items-center [&>*+*]:-ml-px"
+          class="flex items-center [&>*+*]:-ml-[var(--huleedu-border-width)]"
           data-overflow-contribution="undo-redo"
           data-test="seating-undo-redo-cluster"
         >
@@ -347,7 +347,7 @@ function editCurrentTemplate(): void {
           </select>
           <p
             v-if="showSeatingTemplateRequiredHint"
-            class="mt-1 text-xs font-semibold text-critical"
+            class="mt-1 text-helper text-critical"
           >
             Välj klassrum innan du startar ett nytt sittschema.
           </p>
@@ -381,7 +381,7 @@ function editCurrentTemplate(): void {
               class="block space-y-1"
               data-test="seating-overflow-template-control"
             >
-              <span class="text-[10px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/55">
+              <span class="text-caps-label-dense uppercase text-navy/55">
                 Klassrum
               </span>
               <select

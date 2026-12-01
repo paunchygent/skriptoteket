@@ -73,10 +73,10 @@ const canClearSelection = computed(() => (
   >
     <div class="flex items-start justify-between gap-3">
       <div>
-        <h3 class="text-sm font-semibold text-navy">
+        <h3 class="text-section-title text-navy">
           Fast plats
         </h3>
-        <p class="text-xs text-navy/65">
+        <p class="text-helper text-navy/65">
           Välj elev och plats.
         </p>
       </div>

@@ -25,8 +25,8 @@ const emit = defineEmits<{
   <section class="rounded-[var(--huleedu-panel-radius)] border border-navy/20 bg-panel">
     <div class="p-4 space-y-4">
       <div class="space-y-1">
-        <h2 class="text-lg font-semibold text-navy">Källa</h2>
-        <p class="text-sm text-navy/60">
+        <h2 class="text-section-title text-navy">Källa</h2>
+        <p class="text-supporting text-navy/60">
           Välj om du väger fast ämne eller späder från en stocklösning.
         </p>
       </div>
@@ -35,7 +35,7 @@ const emit = defineEmits<{
         <div class="space-y-2">
           <label
             for="rpc-target"
-            class="text-sm font-semibold text-navy"
+            class="text-field-label text-navy"
           >Målmolaritet (M)</label>
           <input
             id="rpc-target"
@@ -48,7 +48,7 @@ const emit = defineEmits<{
           <p
             v-if="props.fieldErrors.targetMolarity"
             id="rpc-target-error"
-            class="text-xs text-error"
+            class="text-helper text-error"
             role="alert"
           >
             {{ props.fieldErrors.targetMolarity }}
@@ -58,7 +58,7 @@ const emit = defineEmits<{
         <div class="space-y-2">
           <label
             for="rpc-source"
-            class="text-sm font-semibold text-navy"
+            class="text-field-label text-navy"
           >Källa</label>
           <select
             id="rpc-source"
@@ -76,7 +76,7 @@ const emit = defineEmits<{
         >
           <label
             for="rpc-stock"
-            class="text-sm font-semibold text-navy"
+            class="text-field-label text-navy"
           >Stockmolaritet (M)</label>
           <input
             id="rpc-stock"
@@ -89,7 +89,7 @@ const emit = defineEmits<{
           <p
             v-if="props.fieldErrors.stockMolarity"
             id="rpc-stock-error"
-            class="text-xs text-error"
+            class="text-helper text-error"
             role="alert"
           >
             {{ props.fieldErrors.stockMolarity }}
@@ -99,7 +99,7 @@ const emit = defineEmits<{
         <div class="space-y-2">
           <label
             for="rpc-purity"
-            class="text-sm font-semibold text-navy"
+            class="text-field-label text-navy"
           >Renhet (0–1)</label>
           <input
             id="rpc-purity"
@@ -109,11 +109,11 @@ const emit = defineEmits<{
             inputmode="decimal"
             class="w-full rounded-[var(--huleedu-radius-sm)] border border-navy/20 bg-panel px-3 py-2 text-navy"
           >
-          <p class="text-xs text-navy/60">Ex: 0,95 om du har teknisk kvalitet.</p>
+          <p class="text-helper text-navy/60">Ex: 0,95 om du har teknisk kvalitet.</p>
           <p
             v-if="props.fieldErrors.solutePurity"
             id="rpc-purity-error"
-            class="text-xs text-error"
+            class="text-helper text-error"
             role="alert"
           >
             {{ props.fieldErrors.solutePurity }}

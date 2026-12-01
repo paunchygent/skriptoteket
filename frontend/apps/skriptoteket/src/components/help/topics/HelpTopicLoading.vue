@@ -10,7 +10,7 @@ const { showIndex } = useHelp();
     title="Laddar hjälp"
     @back="showIndex"
   >
-    <p class="text-sm text-navy/70">
+    <p class="text-supporting text-navy/70">
       Hämtar innehållet. Det här tar bara en liten stund.
     </p>
   </HelpTopicLayout>

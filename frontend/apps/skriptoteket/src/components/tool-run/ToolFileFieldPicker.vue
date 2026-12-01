@@ -201,13 +201,13 @@ function modeSurfaceKey(field: ToolFileFieldSpec): string {
           <div class="space-y-1">
             <p
               :class="[
-                'font-semibold uppercase tracking-wide',
-                isCompact ? 'text-[10px] text-navy/60' : 'text-xs text-navy/70',
+                'uppercase',
+                isCompact ? 'text-caps-label-dense text-navy/60' : 'text-field-label text-navy/70',
               ]"
             >
               {{ field.label }}
             </p>
-            <p :class="[isCompact ? 'text-[10px] text-navy/50' : 'text-xs text-navy/60']">
+            <p :class="[isCompact ? 'text-helper-dense text-navy/50' : 'text-helper text-navy/60']">
               Min {{ field.min }} · Max {{ field.max }} · {{ countLabel(field) }}
             </p>
           </div>
@@ -242,16 +242,16 @@ function modeSurfaceKey(field: ToolFileFieldSpec): string {
                 >
                   <span
                     :class="[
-                      'shrink-0 font-semibold uppercase underline underline-offset-4 decoration-navy/30',
+                      'shrink-0 uppercase underline underline-offset-4 decoration-navy/30',
                       isCompact
-                        ? 'text-[10px] tracking-[var(--huleedu-tracking-label)] text-navy/80'
-                        : 'text-xs tracking-wide text-navy',
+                        ? 'text-workbench-control text-navy/80'
+                        : 'text-workbench-control text-navy',
                       isReadOnly ? '' : 'group-hover:text-action',
                     ]"
                   >
                     Välj filer
                   </span>
-                  <span :class="[isCompact ? 'text-[11px] text-navy/60 truncate' : 'text-sm text-navy/60 truncate']">
+                  <span :class="[isCompact ? 'text-helper-dense text-navy/60 truncate' : 'text-supporting text-navy/60 truncate']">
                     {{
                       selectionFor(field).uploads.length > 0
                         ? `${selectionFor(field).uploads.length} fil(er) valda`
@@ -302,7 +302,7 @@ function modeSurfaceKey(field: ToolFileFieldSpec): string {
                     v-if="sessionRefsForField(field).length > 0"
                     :class="[isCompact ? 'space-y-1' : 'space-y-2']"
                   >
-                    <p :class="[isCompact ? 'text-[10px] font-semibold uppercase tracking-wide text-navy/60' : 'text-xs font-semibold uppercase tracking-wide text-navy/70']">
+                    <p :class="[isCompact ? 'text-caps-label-dense uppercase text-navy/60' : 'text-caps-label uppercase text-navy/70']">
                       Session
                     </p>
                     <label
@@ -310,7 +310,7 @@ function modeSurfaceKey(field: ToolFileFieldSpec): string {
                       :key="sessionRef.ref"
                       :class="[
                         'flex items-start gap-2 border border-navy/20 bg-panel px-2.5 py-2',
-                        isCompact ? 'text-[11px]' : 'text-sm',
+                        isCompact ? 'text-list-item-title-dense' : 'text-list-item-title',
                         isReadOnly ? 'opacity-60 pointer-events-none' : '',
                       ]"
                     >
@@ -328,7 +328,7 @@ function modeSurfaceKey(field: ToolFileFieldSpec): string {
                         <span
                           :class="[
                             'block text-navy/50',
-                            isCompact ? 'text-[10px]' : 'text-xs',
+                            isCompact ? 'text-helper-dense' : 'text-helper',
                           ]"
                         >
                           {{ formatBytes(sessionRef.bytes) }} · {{ sourceLabel(sessionRef) }}
@@ -340,7 +340,7 @@ function modeSurfaceKey(field: ToolFileFieldSpec): string {
 
                   <div :class="[isCompact ? 'space-y-1.5' : 'space-y-2']">
                     <div class="flex items-center justify-between gap-3">
-                      <p :class="[isCompact ? 'text-[10px] font-semibold uppercase tracking-wide text-navy/60' : 'text-xs font-semibold uppercase tracking-wide text-navy/70']">
+                      <p :class="[isCompact ? 'text-caps-label-dense uppercase text-navy/60' : 'text-caps-label uppercase text-navy/70']">
                         Mina filer
                       </p>
                       <button
@@ -364,7 +364,7 @@ function modeSurfaceKey(field: ToolFileFieldSpec): string {
                         :key="refValue"
                         class="flex items-center justify-between gap-3 border border-navy/20 bg-panel px-2.5 py-2"
                       >
-                        <span class="font-mono text-navy truncate text-sm">
+                        <span class="font-mono text-list-item-title text-navy truncate">
                           {{ fileNameForRef(refValue) }}
                         </span>
                         <UiDenseActionButton
@@ -377,14 +377,14 @@ function modeSurfaceKey(field: ToolFileFieldSpec): string {
                     </div>
                     <p
                       v-else
-                      :class="[isCompact ? 'text-[11px] text-navy/60' : 'text-xs text-navy/60']"
+                      :class="[isCompact ? 'text-helper-dense text-navy/60' : 'text-supporting text-navy/60']"
                     >
                       Inga valda filer från Mina filer.
                     </p>
 
                     <p
                       v-if="remainingVaultSlots(field) === 0"
-                      :class="[isCompact ? 'text-[11px] text-navy/50' : 'text-xs text-navy/50']"
+                      :class="[isCompact ? 'text-helper-dense text-navy/50' : 'text-helper text-navy/50']"
                     >
                       Avmarkera en sessionfil för att välja bland Mina filer.
                     </p>
@@ -398,7 +398,7 @@ function modeSurfaceKey(field: ToolFileFieldSpec): string {
         <p
           v-if="errors[field.name]"
           :id="errorId(field)"
-          :class="[isCompact ? 'text-[10px] font-semibold text-critical' : 'text-xs font-semibold text-critical']"
+          :class="[isCompact ? 'text-helper-dense text-critical' : 'text-helper text-critical']"
         >
           {{ errors[field.name] }}
         </p>

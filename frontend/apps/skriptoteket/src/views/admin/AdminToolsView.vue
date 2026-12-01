@@ -185,7 +185,7 @@ onMounted(() => {
 
     <div
       v-if="isLoading"
-      class="p-4 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-sm text-navy/70"
+      class="p-4 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-supporting text-navy/70"
     >
       Laddar...
     </div>
@@ -196,7 +196,7 @@ onMounted(() => {
         v-if="inProgressTools.length > 0"
         class="space-y-3"
       >
-        <h2 class="text-xs font-semibold uppercase tracking-wide text-navy/70">
+        <h2 class="text-caps-label uppercase text-navy/70">
           Pågående
         </h2>
         <ul class="rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel">
@@ -207,8 +207,8 @@ onMounted(() => {
           >
             <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 sm:gap-4 p-4 hover:bg-action/5 transition-colors">
               <div class="flex flex-col gap-1 min-w-0 max-w-[40rem]">
-                <span class="text-sm font-medium text-navy">{{ tool.title }}</span>
-                <span class="text-xs text-navy/60 break-words">{{ truncate(tool.summary, 80) }}</span>
+                <span class="text-list-item-title text-navy">{{ tool.title }}</span>
+                <span class="text-supporting text-navy/60 break-words">{{ truncate(tool.summary, 80) }}</span>
               </div>
               <RouterLink
                 :to="`/admin/tools/${tool.id}`"
@@ -231,7 +231,7 @@ onMounted(() => {
         v-if="readyToolsWithPendingReview.length > 0"
         class="space-y-3"
       >
-        <h2 class="text-xs font-semibold uppercase tracking-wide text-navy/70">
+        <h2 class="text-caps-label uppercase text-navy/70">
           Klara med ändringar
         </h2>
         <ul class="rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel">
@@ -242,8 +242,8 @@ onMounted(() => {
           >
             <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 sm:gap-4 p-4 hover:bg-action/5 transition-colors">
               <div class="flex flex-col gap-1 min-w-0 max-w-[40rem]">
-                <span class="text-sm font-medium text-navy">{{ tool.title }}</span>
-                <span class="text-xs text-navy/60 break-words">{{ truncate(tool.summary, 80) }}</span>
+                <span class="text-list-item-title text-navy">{{ tool.title }}</span>
+                <span class="text-supporting text-navy/60 break-words">{{ truncate(tool.summary, 80) }}</span>
               </div>
               <div class="flex items-center gap-4 shrink-0">
                 <div class="flex items-center gap-2 w-[8.5rem]">
@@ -253,15 +253,15 @@ onMounted(() => {
                     @update:model-value="togglePublishState(tool, $event)"
                   />
                   <span
-                    class="text-xs whitespace-nowrap"
-                    :class="tool.is_published ? 'text-success font-medium' : 'text-navy/50'"
+                    class="text-workbench-control whitespace-nowrap"
+                    :class="tool.is_published ? 'text-success' : 'text-navy/50'"
                   >
                     {{ tool.is_published ? "Publicerad" : "Ej publicerad" }}
                   </span>
                 </div>
                 <RouterLink
                   :to="`/admin/tools/${tool.id}`"
-                  class="text-sm font-semibold text-action border-b border-action/40 pb-0.5 hover:border-action transition-colors"
+                  class="font-[var(--huleedu-link-weight)] text-action border-b border-action/40 pb-0.5 hover:border-action transition-colors"
                 >
                   Granska
                 </RouterLink>
@@ -276,7 +276,7 @@ onMounted(() => {
         v-if="readyToolsWithoutPendingReview.length > 0"
         class="space-y-3"
       >
-        <h2 class="text-xs font-semibold uppercase tracking-wide text-navy/70">
+        <h2 class="text-caps-label uppercase text-navy/70">
           Klara
         </h2>
         <ul class="rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel">
@@ -287,8 +287,8 @@ onMounted(() => {
           >
             <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 sm:gap-4 p-4 hover:bg-action/5 transition-colors">
               <div class="flex flex-col gap-1 min-w-0 max-w-[40rem]">
-                <span class="text-sm font-medium text-navy">{{ tool.title }}</span>
-                <span class="text-xs text-navy/60 break-words">{{ truncate(tool.summary, 80) }}</span>
+                <span class="text-list-item-title text-navy">{{ tool.title }}</span>
+                <span class="text-supporting text-navy/60 break-words">{{ truncate(tool.summary, 80) }}</span>
               </div>
               <div class="flex items-center gap-4 shrink-0">
                 <div class="flex items-center gap-2 w-[8.5rem]">
@@ -298,8 +298,8 @@ onMounted(() => {
                     @update:model-value="togglePublishState(tool, $event)"
                   />
                   <span
-                    class="text-xs whitespace-nowrap"
-                    :class="tool.is_published ? 'text-success font-medium' : 'text-navy/50'"
+                    class="text-workbench-control whitespace-nowrap"
+                    :class="tool.is_published ? 'text-success' : 'text-navy/50'"
                   >
                     {{ tool.is_published ? "Publicerad" : "Ej publicerad" }}
                   </span>

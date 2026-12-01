@@ -446,7 +446,7 @@ const keyLine = computed<{ ai: boolean; aiLead: boolean; lead: string; facit: st
 .pref__head[aria-expanded="true"] .pref__chevron { transform: rotate(180deg); }
 .pref__head[aria-expanded="true"] .pref__excerpt { visibility: hidden; }
 .pref__body {
-  padding: 0 var(--huleedu-space-3) var(--huleedu-space-3); font-size: var(--huleedu-text-sm); line-height: 1.55;
+  padding: 0 var(--huleedu-space-3) var(--huleedu-space-3); font-size: var(--huleedu-type-reading-size); font-weight: var(--huleedu-type-reading-weight); line-height: var(--huleedu-type-reading-leading);
   font-family: var(--huleedu-font-serif);
 }
 .pref__body p { margin: 0 0 var(--huleedu-space-2); white-space: pre-line; }

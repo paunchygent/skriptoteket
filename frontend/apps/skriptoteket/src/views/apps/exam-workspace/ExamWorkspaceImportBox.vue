@@ -207,11 +207,11 @@ function chooseKind(event: Event): void {
 }
 .imp h3 {
   margin: 0 0 var(--huleedu-space-1-5); display: flex; align-items: center; gap: var(--huleedu-space-2);
-  font-size: var(--huleedu-text-xs); font-weight: var(--huleedu-font-semibold); color: var(--huleedu-navy-70);
+  font-size: var(--huleedu-type-caps-label-size); font-weight: var(--huleedu-type-caps-label-weight); line-height: var(--huleedu-type-caps-label-leading); letter-spacing: var(--huleedu-type-caps-label-tracking); text-transform: var(--huleedu-type-caps-label-transform); color: var(--huleedu-navy-70);
 }
 .imp .imp__gap { margin-top: var(--huleedu-space-2-5); }
 .imp__src { font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight); color: var(--huleedu-navy-60); }
-.imp__orig { font-size: var(--huleedu-text-sm); line-height: 1.55; font-family: var(--huleedu-font-serif); white-space: pre-line; }
+.imp__orig { font-size: var(--huleedu-type-reading-size); font-weight: var(--huleedu-type-reading-weight); line-height: var(--huleedu-type-reading-leading); font-family: var(--huleedu-font-serif); white-space: pre-line; }
 .imp__issue {
   display: flex; gap: var(--huleedu-space-1-5); align-items: center; margin: var(--huleedu-space-2) 0 0;
   color: var(--huleedu-warning); font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight);

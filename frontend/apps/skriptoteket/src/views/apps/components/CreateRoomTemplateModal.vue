@@ -217,11 +217,11 @@ async function confirmDeleteTemplate(): Promise<void> {
           <div class="space-y-1 px-6 pt-6 md:px-8 md:pt-8">
             <h2
               id="room-template-modal-title"
-              class="font-sans text-2xl text-navy"
+              class="font-sans text-section-title text-navy"
             >
               {{ isEditing ? "Redigera klassrum" : "Nytt klassrum" }}
             </h2>
-            <p class="max-w-[40rem] text-sm leading-relaxed text-navy/70">
+            <p class="max-w-[40rem] text-supporting text-navy/70">
               Placera ut sittplatser och möbler i klassrummet.
             </p>
           </div>

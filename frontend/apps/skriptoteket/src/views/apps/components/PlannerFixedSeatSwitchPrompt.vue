@@ -38,7 +38,7 @@ const emit = defineEmits<{
         :stroke-width="2.5"
       />
     </UiDenseIconButton>
-    <p class="pr-6 text-sm font-semibold leading-relaxed text-navy">
+    <p class="pr-6 text-supporting text-navy">
       Fast plats kräver en fysisk plats. Vill du byta till klassrumsvyn?
     </p>
     <div class="mt-3 flex gap-2">

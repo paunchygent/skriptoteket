@@ -210,14 +210,14 @@ const shouldCenterSurface = computed(() => {
   <div class="flex min-h-0 min-w-0 flex-1 flex-col border border-navy bg-canvas p-4">
     <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h3 class="text-sm font-semibold uppercase tracking-wide text-navy/70">
+        <h3 class="text-section-title uppercase text-navy/70">
           Klassrumsyta
         </h3>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <span
           data-test="builder-zoom-percent"
-          class="border border-navy/20 bg-panel px-2 py-1 text-[11px] font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy/60"
+          class="border border-navy/20 bg-panel px-2 py-1 text-caps-label-dense uppercase text-navy/60"
         >
           {{ builderScalePercent }}%
         </span>
