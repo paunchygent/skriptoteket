@@ -70,15 +70,18 @@ function groupPositionClass(position: DenseActionGroupPosition): string {
 
 function toneClass(tone: DenseActionTone, active: boolean, iconOnly: boolean): string {
   // An icon-only action is its glyph alone; the border stays for geometry.
+  // Plain icon tones never tint on hover while disabled: hover applies only
+  // when enabled, and the disabled state falls back to muted navy text on a
+  // transparent background, even from the active tint.
   if (tone === "danger" && iconOnly) {
     return active
-      ? "border-transparent bg-burgundy/10 text-burgundy"
-      : "border-transparent bg-transparent text-burgundy hover:bg-burgundy/5";
+      ? "border-transparent bg-burgundy/10 text-burgundy disabled:bg-transparent disabled:text-navy/50"
+      : "border-transparent bg-transparent text-burgundy enabled:hover:bg-burgundy/5 disabled:bg-transparent disabled:text-navy/50";
   }
   if (tone === "default" && iconOnly) {
     return active
-      ? "border-transparent bg-navy/10 text-navy"
-      : "border-transparent bg-transparent text-navy hover:bg-navy/5";
+      ? "border-transparent bg-navy/10 text-navy disabled:bg-transparent disabled:text-navy/50"
+      : "border-transparent bg-transparent text-navy enabled:hover:bg-navy/5 disabled:bg-transparent disabled:text-navy/50";
   }
   switch (tone) {
     case "primary":
@@ -142,15 +145,16 @@ export function denseActionButtonClass(options: DenseActionClassOptions = {}): s
       : size === "icon"
         ? `${DENSE_ICON_SIZE_CLASS} p-0 text-[12px]`
         : `${DENSE_TEXT_HEIGHT_CLASS} px-2.5 py-1`;
-  const disabledClass = iconOnly ? "disabled:opacity-40" : "disabled:opacity-50";
+  const plainIconMuted = iconOnly && (tone === "default" || tone === "danger");
+  const disabledClass = plainIconMuted
+    ? ""
+    : iconOnly
+      ? "disabled:opacity-40"
+      : "disabled:opacity-50";
 
-  return [
-    base,
-    sizeClass,
-    disabledClass,
-    groupPositionClass(groupPosition),
-    toneClass(tone, active, iconOnly),
-  ].join(" ");
+  return [base, sizeClass, disabledClass, groupPositionClass(groupPosition), toneClass(tone, active, iconOnly)]
+    .filter(Boolean)
+    .join(" ");
 }
 
 export function denseMenuItemClass(tone: DenseActionTone = "default"): string {

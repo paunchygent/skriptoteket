@@ -14,7 +14,7 @@
 
 import { computed } from "vue";
 
-import { SystemMessage } from "../../../components/ui";
+import { SystemMessage, UiProgressBar } from "../../../components/ui";
 import { UiGlyph } from "../../../components/ui/shared";
 
 import type { SirConvertTranscriptJob } from "../../../api/sirConvertGateway";
@@ -48,9 +48,6 @@ const phaseLabel = computed(() =>
     ? uploadProgressLabel(props.uploadState)
     : transcriptProgressLabel(props.currentJob),
 );
-const uploadProgressBarStyle = computed(() => ({
-  width: `${uploadPercentValue.value ?? 0}%`,
-}));
 const shouldShowAbortState = computed(() => props.abortState.message !== null);
 
 function activeStep(job: SirConvertTranscriptJob | null): ProgressStep {
@@ -139,20 +136,11 @@ function stepClasses(step: ProgressStep): string {
         >
           {{ uploadPercentLabel }}
         </p>
-        <div
+        <UiProgressBar
           v-if="uploadPercentValue !== null"
-          class="h-4 border border-navy/20 bg-canvas"
-          aria-label="Uppladdningsprogress"
-          :aria-valuenow="uploadPercentValue"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          role="progressbar"
-        >
-          <div
-            class="h-full bg-navy transition-[width]"
-            :style="uploadProgressBarStyle"
-          />
-        </div>
+          :value="uploadPercentValue ?? 0"
+          label="Uppladdningsprogress"
+        />
       </div>
 
       <dl
