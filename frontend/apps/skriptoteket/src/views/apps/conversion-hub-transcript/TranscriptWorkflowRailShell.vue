@@ -65,7 +65,7 @@ function numericInputValue(event: Event): number {
 
 <template>
   <aside
-    class="border-b border-navy/20 bg-panel p-4 min-[821px]:border-b-0 min-[821px]:border-r"
+    class="border-b border-navy/20 bg-panel p-panel-inset-phone md:p-panel-inset-tablet lg:p-panel-inset-desktop min-[821px]:border-b-0 min-[821px]:border-r"
     aria-labelledby="transcript-workflow-title"
     data-test="transcript-workflow-rail-shell"
   >
@@ -76,7 +76,7 @@ function numericInputValue(event: Event): number {
       Transkribera samtal
     </h1>
 
-    <div class="mt-5 grid gap-6">
+    <div class="mt-5 grid gap-section-gap">
       <section class="grid gap-2">
         <h2 class="text-section-title text-navy">
           1. Ljud eller video

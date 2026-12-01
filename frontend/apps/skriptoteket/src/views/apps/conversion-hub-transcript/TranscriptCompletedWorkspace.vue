@@ -178,7 +178,7 @@ function handleSpeakerOverlayInput(label: string, event: Event): void {
       </section>
 
       <aside
-        class="grid min-h-0 min-w-0 content-start gap-5 border-x border-b border-navy/20 bg-panel-muted px-4 py-4 @min-[56rem]:border-l-0 @min-[56rem]:border-t"
+        class="grid min-h-0 min-w-0 content-start gap-5 border-x border-b border-navy/20 bg-panel-muted p-panel-inset-phone md:p-panel-inset-tablet lg:p-panel-inset-desktop @min-[56rem]:border-l-0 @min-[56rem]:border-t"
         data-test="transcript-inspector"
         aria-label="Talare och export"
       >

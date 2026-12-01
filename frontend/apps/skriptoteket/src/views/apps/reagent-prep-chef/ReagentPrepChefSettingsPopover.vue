@@ -114,7 +114,7 @@ onUnmounted(() => {
           <p class="text-helper text-navy/60">
             Standardinställningar sparas per användare. Du kan alltid ändra dem senare.
           </p>
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="flex flex-wrap items-center gap-workbench-control-gap">
             <button
               type="button"
               class="btn-primary"
@@ -146,7 +146,7 @@ onUnmounted(() => {
           <p class="text-helper text-navy/60">
             Du kan också spara och ladda standardinställningar som en fil i Mina filer.
           </p>
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="flex flex-wrap items-center gap-workbench-control-gap">
             <button
               type="button"
               class="btn-ghost"

@@ -159,7 +159,13 @@ watch(
 .pp__frame { display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; }
 .pp__body {
   display: grid; align-content: start; gap: var(--huleedu-space-4); flex: 1; min-height: 0; overflow-y: auto;
-  padding: var(--huleedu-space-5);
+  padding: var(--huleedu-panel-inset-phone);
+}
+@media (width >= 48rem) {
+  .pp__body { padding: var(--huleedu-panel-inset-tablet); }
+}
+@media (width >= 64rem) {
+  .pp__body { padding: var(--huleedu-panel-inset-desktop); }
 }
 .pp__status { margin: 0; font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight); color: var(--huleedu-navy-60); }
 .pp__detail { margin: 0; font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); color: var(--huleedu-navy-60); }

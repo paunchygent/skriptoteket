@@ -47,7 +47,7 @@ useDialogFocus(dialog, {
         :aria-describedby="error ? 'create-tool-dialog-error' : undefined"
         @click.self="emit('close')"
       >
-        <div class="relative w-full max-w-lg mx-4 p-6 bg-modal rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] shadow-md">
+        <div class="relative w-full max-w-lg mx-4 p-panel-inset-phone md:p-panel-inset-tablet lg:p-panel-inset-desktop bg-modal rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] shadow-md">
           <UiDenseIconButton
             label="Stäng"
             class="absolute top-3 right-3"
@@ -67,7 +67,7 @@ useDialogFocus(dialog, {
             Skapa ett utkast. Du kan lägga till kod och publicera senare.
           </p>
 
-          <div class="mt-5 space-y-4">
+          <div class="mt-5 space-y-field-gap">
             <div class="space-y-1">
               <label class="block text-field-label uppercase text-navy/70">
                 Titel
@@ -106,7 +106,7 @@ useDialogFocus(dialog, {
             />
           </div>
 
-          <div class="mt-6 flex flex-wrap justify-end gap-3">
+          <div class="mt-6 flex flex-wrap justify-end gap-workbench-control-gap">
             <button
               type="button"
               class="btn-ghost"

@@ -122,7 +122,7 @@ function stateMessage(): string {
       @update:model-value="selectedFormat = $event as TranscriptFormatterRequestedArtifact"
     />
 
-    <div class="grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2">
+    <div class="grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-workbench-control-gap">
       <button
         type="button"
         class="btn-ghost"

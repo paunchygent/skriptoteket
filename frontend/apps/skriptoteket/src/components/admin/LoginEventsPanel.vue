@@ -94,7 +94,15 @@ function statusLabel(event: LoginEvent): string {
   border: var(--huleedu-border-width) solid var(--huleedu-panel-border);
   border-radius: var(--huleedu-panel-radius);
   background-color: var(--huleedu-panel);
-  padding: var(--huleedu-space-4);
+  padding: var(--huleedu-panel-inset-phone);
+}
+
+@media (width >= 48rem) {
+  .panel { padding: var(--huleedu-panel-inset-tablet); }
+}
+
+@media (width >= 64rem) {
+  .panel { padding: var(--huleedu-panel-inset-desktop); }
 }
 
 .panel-header {

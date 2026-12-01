@@ -184,7 +184,7 @@ const showDecisionFields = computed(() => decision.value === "accept");
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div class="space-y-section-gap">
     <div class="flex items-center justify-between">
       <div class="space-y-1">
         <h1 class="page-title">Granska förslag</h1>
@@ -222,9 +222,9 @@ const showDecisionFields = computed(() => decision.value === "accept");
 
     <div
       v-else
-      class="space-y-6"
+      class="space-y-section-gap"
     >
-      <div class="rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel p-4 space-y-2">
+      <div class="rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel p-panel-inset-phone md:p-panel-inset-tablet lg:p-panel-inset-desktop space-y-2">
         <div class="flex items-center justify-between gap-3">
           <h2 class="text-section-title text-navy">{{ suggestion.title }}</h2>
           <UiDenseStatusPill
@@ -279,7 +279,7 @@ const showDecisionFields = computed(() => decision.value === "accept");
         </div>
       </div>
 
-      <div class="rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel p-4 space-y-3">
+      <div class="rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel p-panel-inset-phone md:p-panel-inset-tablet lg:p-panel-inset-desktop space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-section-title text-navy">Historik</h3>
           <span class="text-helper text-navy/60">Senaste först</span>
@@ -322,7 +322,7 @@ const showDecisionFields = computed(() => decision.value === "accept");
 
       <div
         v-if="canDecide"
-        class="rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel p-4 space-y-4"
+        class="rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel p-panel-inset-phone md:p-panel-inset-tablet lg:p-panel-inset-desktop space-y-4"
       >
         <div class="flex items-center justify-between">
           <h3 class="text-section-title text-navy">Beslut</h3>
@@ -366,7 +366,7 @@ const showDecisionFields = computed(() => decision.value === "accept");
 
         <div
           v-if="showDecisionFields"
-          class="space-y-4"
+          class="space-y-field-gap"
         >
           <div class="space-y-2">
             <label
@@ -441,7 +441,7 @@ const showDecisionFields = computed(() => decision.value === "accept");
           </div>
         </div>
 
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-workbench-control-gap">
           <button
             type="button"
             class="btn-cta"

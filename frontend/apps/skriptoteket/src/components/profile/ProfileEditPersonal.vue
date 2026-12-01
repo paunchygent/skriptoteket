@@ -91,10 +91,10 @@ onMounted(() => {
       />
 
       <form
-        class="space-y-4"
+        class="space-y-field-gap"
         @submit.prevent="handleSubmit"
       >
-        <div class="grid gap-4 sm:grid-cols-2">
+        <div class="grid gap-field-gap sm:grid-cols-2">
           <div class="space-y-1">
             <label
               for="edit-first-name"
@@ -156,7 +156,7 @@ onMounted(() => {
           </select>
         </div>
 
-        <div class="flex gap-2 pt-2">
+        <div class="flex gap-workbench-control-gap pt-2">
           <button
             type="submit"
             class="btn-primary"

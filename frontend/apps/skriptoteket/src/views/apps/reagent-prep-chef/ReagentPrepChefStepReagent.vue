@@ -42,7 +42,7 @@ const emit = defineEmits<{
 
 <template>
   <section class="rounded-[var(--huleedu-panel-radius)] border border-navy/20 bg-panel">
-    <div class="p-4 space-y-4">
+    <div class="p-panel-inset-phone md:p-panel-inset-tablet lg:p-panel-inset-desktop space-y-field-gap">
       <div class="space-y-1">
         <h2 class="text-section-title text-navy">Ämne</h2>
         <p class="text-helper text-navy/60">
@@ -51,7 +51,7 @@ const emit = defineEmits<{
         </p>
       </div>
 
-      <div class="grid gap-4 sm:grid-cols-2">
+      <div class="grid gap-field-gap sm:grid-cols-2">
         <div class="space-y-2">
           <label
             for="rpc-chemical-list"

@@ -148,7 +148,7 @@ async function save(): Promise<void> {
 
 <template>
   <div
-    class="space-y-4"
+    class="space-y-field-gap"
     data-test="profile-exam-courses"
   >
     <SystemMessage

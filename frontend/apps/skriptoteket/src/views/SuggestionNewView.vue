@@ -120,7 +120,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div class="space-y-section-gap">
     <header class="expand-left-40 space-y-1">
       <h1 class="page-title">Föreslå ett nytt verktyg</h1>
       <p class="page-description">Kom med ett förslag på ett nytt verktyg som du skulle vilja skapa själv eller tillsammans med Skriptotekets admins.</p>
@@ -144,7 +144,7 @@ onMounted(() => {
       />
 
       <form
-        class="expand-left-40 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel p-4 space-y-4"
+        class="expand-left-40 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel p-panel-inset-phone md:p-panel-inset-tablet lg:p-panel-inset-desktop space-y-field-gap"
         @submit.prevent="submit"
       >
         <SystemMessage
@@ -245,7 +245,7 @@ onMounted(() => {
           </div>
         </div>
 
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-workbench-control-gap">
           <button
             type="submit"
             class="btn-cta"

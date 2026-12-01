@@ -102,7 +102,7 @@ function onSave(): void {
 </script>
 
 <template>
-  <div :class="[isCompact ? 'space-y-3' : 'space-y-4']">
+  <div :class="[isCompact ? 'space-y-3' : 'space-y-field-gap']">
     <div
       v-if="props.variant === 'standalone'"
       class="flex items-center justify-between gap-3"

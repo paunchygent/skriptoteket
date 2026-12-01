@@ -414,7 +414,7 @@ function openEntry(entry: ExamWorkspaceDocumentSummary): void {
 .drop__format { font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); font-family: var(--huleedu-font-mono); color: var(--huleedu-navy-70); white-space: nowrap; }
 .drop__input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .drop small { color: var(--huleedu-navy-60); font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); }
-.egroup + .egroup { margin-top: var(--huleedu-space-4); }
+.egroup + .egroup { margin-top: var(--huleedu-section-gap); }
 .egroup h4 {
   display: flex; gap: var(--huleedu-space-2); margin: 0 0 var(--huleedu-space-1-5);
   font-size: var(--huleedu-type-caps-label-size); font-weight: var(--huleedu-type-caps-label-weight); line-height: var(--huleedu-type-caps-label-leading); letter-spacing: var(--huleedu-type-caps-label-tracking); text-transform: var(--huleedu-type-caps-label-transform); color: var(--huleedu-navy-70);

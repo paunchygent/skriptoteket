@@ -52,7 +52,7 @@ const authenticatedIndexSections = computed(() =>
 <template>
   <div
     id="help-index"
-    class="space-y-6"
+    class="space-y-section-gap"
   >
     <div class="space-y-3">
       <h3 class="text-section-title text-navy">Hjälpindex</h3>
@@ -66,7 +66,7 @@ const authenticatedIndexSections = computed(() =>
 
     <div
       v-if="isAuthenticated"
-      class="space-y-6"
+      class="space-y-section-gap"
     >
       <section
         v-for="section in authenticatedIndexSections"

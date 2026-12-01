@@ -142,7 +142,7 @@ const emit = defineEmits<{
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2 pt-2">
+      <div class="flex flex-wrap items-center gap-workbench-control-gap pt-2">
         <button
           type="button"
           class="btn-ghost"

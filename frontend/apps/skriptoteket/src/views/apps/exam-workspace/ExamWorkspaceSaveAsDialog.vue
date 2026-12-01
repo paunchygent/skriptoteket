@@ -141,13 +141,19 @@ function submit(): void {
 .scrim { position: fixed; inset: 0; z-index: 45; background: var(--huleedu-overlay); }
 .dialog {
   position: fixed; z-index: 46; left: 50%; top: 18vh; transform: translateX(-50%); outline: none;
-  width: min(480px, calc(100vw - 32px)); padding: var(--huleedu-space-6);
+  width: min(480px, calc(100vw - 32px)); padding: var(--huleedu-panel-inset-phone);
   border: var(--huleedu-border-width) solid var(--huleedu-panel-border); border-radius: var(--huleedu-panel-radius);
   background: var(--huleedu-modal); box-shadow: var(--huleedu-shadow-md);
+}
+@media (width >= 48rem) {
+  .dialog { padding: var(--huleedu-panel-inset-tablet); }
+}
+@media (width >= 64rem) {
+  .dialog { padding: var(--huleedu-panel-inset-desktop); }
 }
 .dialog h2 { margin: 0 0 var(--huleedu-space-2); font-size: var(--huleedu-type-section-title-size); font-weight: var(--huleedu-type-section-title-weight); line-height: var(--huleedu-type-title-leading); }
 .dialog .dialog__label { margin-top: var(--huleedu-space-3); }
 .dialog__help { margin: var(--huleedu-space-2) 0 0; font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); color: var(--huleedu-navy-60); }
-.dialog__actions { display: flex; justify-content: flex-end; gap: var(--huleedu-space-2); margin-top: var(--huleedu-space-6); }
+.dialog__actions { display: flex; justify-content: flex-end; gap: var(--huleedu-workbench-control-gap); margin-top: var(--huleedu-space-6); }
 @media (max-width: 767px) { .dialog { top: 12vh; } }
 </style>

@@ -144,7 +144,7 @@ watch(
           </UiDenseIconButton>
         </header>
 
-        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+        <div class="flex-1 overflow-y-auto p-panel-inset-phone md:p-panel-inset-tablet lg:p-panel-inset-desktop space-y-section-gap">
           <HelpIndex v-if="!activeTopic" />
           <component
             :is="activeTopicComponent"

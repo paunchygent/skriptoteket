@@ -82,7 +82,7 @@ function onSubmitAction(payload: SubmitPayload): void {
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div class="space-y-section-gap">
     <div class="flex items-center gap-3 text-supporting text-navy/70">
       <UiDenseStatusPill :label="statusLabel(run.status)" />
       <span class="font-mono text-helper text-navy/50">{{ run.run_id }}</span>

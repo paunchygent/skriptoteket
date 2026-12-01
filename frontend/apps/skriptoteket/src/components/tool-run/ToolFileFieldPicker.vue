@@ -186,7 +186,7 @@ function modeSurfaceKey(field: ToolFileFieldSpec): string {
   <div>
     <div
       v-if="fields.length > 0"
-      :class="[isCompact ? 'space-y-3' : 'space-y-4']"
+      :class="[isCompact ? 'space-y-3' : 'space-y-field-gap']"
     >
       <div
         v-for="field in fields"

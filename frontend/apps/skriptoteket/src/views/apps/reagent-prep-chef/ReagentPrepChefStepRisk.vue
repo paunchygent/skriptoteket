@@ -40,7 +40,7 @@ const emit = defineEmits<{
 
 <template>
   <section class="rounded-[var(--huleedu-panel-radius)] border border-navy/20 bg-panel">
-    <div class="p-4 space-y-4">
+    <div class="p-panel-inset-phone md:p-panel-inset-tablet lg:p-panel-inset-desktop space-y-field-gap">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div class="space-y-1">
           <h2 class="text-section-title text-navy">Riskbedömning</h2>
@@ -243,7 +243,7 @@ const emit = defineEmits<{
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2 pt-2">
+        <div class="flex flex-wrap items-center gap-workbench-control-gap pt-2">
           <button
             type="button"
             class="btn-ghost"

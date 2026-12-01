@@ -271,7 +271,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel p-4 space-y-4">
+  <section class="rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel p-panel-inset-phone md:p-panel-inset-tablet lg:p-panel-inset-desktop space-y-section-gap">
     <header class="space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <p
@@ -357,7 +357,7 @@ onUnmounted(() => {
 
         <div
           v-if="showBulkActions"
-          class="flex w-full flex-wrap items-center justify-start gap-2 lg:w-auto lg:justify-end"
+          class="flex w-full flex-wrap items-center justify-start gap-workbench-control-gap lg:w-auto lg:justify-end"
         >
           <UiDenseActionButton
             label="Markera alla"

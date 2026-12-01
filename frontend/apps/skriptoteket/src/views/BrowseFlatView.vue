@@ -62,7 +62,7 @@ async function handleFavoriteToggled(payload: { id: string; isFavorite: boolean 
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div class="space-y-section-gap">
     <header class="space-y-4 max-w-[40rem]">
       <div>
         <h2 class="page-title">Katalog</h2>
@@ -81,7 +81,7 @@ async function handleFavoriteToggled(payload: { id: string; isFavorite: boolean 
     </header>
 
     <div class="grid gap-6 lg:grid-cols-[260px_1fr]">
-      <aside class="space-y-4 lg:sticky lg:top-8 lg:h-fit">
+      <aside class="space-y-section-gap lg:sticky lg:top-8 lg:h-fit">
         <h3 class="text-caps-label uppercase text-navy/70">
           Filter
         </h3>
