@@ -41,7 +41,7 @@ function updateField(name: string, value: ToolInputFormValue): void {
 </script>
 
 <template>
-  <div :class="[isCompact ? 'space-y-3' : 'space-y-field-gap']">
+  <div class="space-y-field-gap">
     <div
       v-if="fields.length === 0"
       class="text-supporting text-navy/60"
