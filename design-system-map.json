@@ -47,91 +47,107 @@
     "one_offs": [
       {
         "file": "frontend/apps/skriptoteket/src/assets/main.css",
-        "line": 34
+        "value": "16px"
       },
       {
         "file": "frontend/apps/skriptoteket/src/components/profile/ProfileDisplay.vue",
-        "line": 119
+        "value": "font-bold"
       },
       {
         "file": "frontend/apps/skriptoteket/src/components/profile/ProfileDisplay.vue",
-        "line": 411
+        "value": "text-xl"
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/components/profile/ProfileDisplay.vue",
+        "value": "11rem"
       },
       {
         "file": "frontend/apps/skriptoteket/src/views/apps/ClassroomPlannerGuestOverviewView.vue",
-        "line": 171
+        "value": "font-semibold"
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/ClassroomPlannerGuestOverviewView.vue",
+        "value": "text-sm"
       },
       {
         "file": "frontend/apps/skriptoteket/src/views/apps/ClassroomPlannerView.vue",
-        "line": 158
+        "value": "font-semibold"
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/ClassroomPlannerView.vue",
+        "value": "text-sm"
       },
       {
         "file": "frontend/apps/skriptoteket/src/views/apps/components/PlannerClassWorkspace.vue",
-        "line": 222
+        "value": "font-semibold"
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/components/PlannerClassWorkspace.vue",
+        "value": "text-sm"
       },
       {
         "file": "frontend/apps/skriptoteket/src/views/apps/components/PlannerRulesSeatNode.vue",
-        "line": 98
+        "value": "text-[9px]"
       },
       {
         "file": "frontend/apps/skriptoteket/src/views/apps/components/SeatNode.vue",
-        "line": 120
+        "value": "text-[9px]"
       },
       {
         "file": "frontend/apps/skriptoteket/src/views/apps/components/RoomFixtureArtwork.vue",
-        "line": 184
+        "value": "font-semibold"
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/components/RoomFixtureArtwork.vue",
+        "value": "text-[10px]"
       },
       {
         "file": "frontend/apps/skriptoteket/src/views/apps/components/RoomSeatToken.vue",
-        "line": 49
+        "value": "font-semibold"
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/components/RoomSeatToken.vue",
+        "value": "leading-tight"
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/components/RoomSeatToken.vue",
+        "value": "text-xs"
       },
       {
         "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/ExamWorkspaceChoiceField.vue",
-        "line": 127
+        "value": "border-l-4"
       },
       {
         "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/ExamWorkspaceCriteriaField.vue",
-        "line": 239
-      },
-      {
-        "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/ExamWorkspaceCriteriaField.vue",
-        "line": 247
+        "value": "border-l-4"
       },
       {
         "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/ExamWorkspaceKategoriseraGrid.vue",
-        "line": 157
-      },
-      {
-        "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/ExamWorkspaceKategoriseraGrid.vue",
-        "line": 165
+        "value": "border-l-4"
       },
       {
         "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/ExamWorkspaceOrderingField.vue",
-        "line": 206
+        "value": "4px solid var(--huleedu-warning)"
       },
       {
         "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/examWorkspace.css",
-        "line": 208
+        "value": "1.75rem"
       },
       {
         "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/examWorkspace.css",
-        "line": 295
+        "value": "inset 0 0 0 3px var(--huleedu-surface-content)"
       },
       {
         "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/examWorkspace.css",
-        "line": 341
+        "value": "26px"
       },
       {
         "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/examWorkspace.css",
-        "line": 349
+        "value": "38px"
       },
       {
         "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/examWorkspace.css",
-        "line": 405
-      },
-      {
-        "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/examWorkspace.css",
-        "line": 411
+        "value": "1.5"
       }
     ]
   }
