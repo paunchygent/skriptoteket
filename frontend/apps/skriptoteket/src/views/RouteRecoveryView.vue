@@ -113,9 +113,9 @@ const primaryRecoveryPath = computed(() => {
 }
 
 .route-recovery__title {
-  font-size: clamp(2rem, 4vw, var(--huleedu-text-5xl));
-  line-height: 0.95;
-  font-weight: var(--huleedu-type-page-title-weight);
+  font-size: var(--huleedu-type-nested-title-size);
+  line-height: var(--huleedu-type-title-leading);
+  font-weight: var(--huleedu-type-nested-title-weight);
   letter-spacing: var(--huleedu-tracking-tight);
   color: var(--huleedu-navy);
 }
@@ -123,8 +123,9 @@ const primaryRecoveryPath = computed(() => {
 .route-recovery__body,
 .route-recovery__hint {
   max-width: 36rem;
-  font-size: var(--huleedu-text-base);
-  line-height: 1.6;
+  font-size: var(--huleedu-type-supporting-size);
+  font-weight: var(--huleedu-type-supporting-weight);
+  line-height: var(--huleedu-type-body-leading);
   color: var(--huleedu-navy-70);
 }
 
@@ -136,7 +137,8 @@ const primaryRecoveryPath = computed(() => {
 
 .route-recovery__hint code {
   font-family: var(--huleedu-font-mono);
-  font-size: 0.95em;
+  font-size: var(--huleedu-type-helper-size);
+  font-weight: var(--huleedu-type-helper-weight);
   color: var(--huleedu-navy);
 }
 

@@ -430,18 +430,18 @@ const keyLine = computed<{ ai: boolean; aiLead: boolean; lead: string; facit: st
 
 <style scoped>
 .qed { display: flex; flex-direction: column; min-width: 0; }
-.qed__line { margin: -8px 0 12px; }
+.qed__line { margin: calc(var(--huleedu-space-2) * -1) 0 var(--huleedu-space-3); }
 .qed__notice { margin-bottom: var(--huleedu-space-3); }
 .pref {
-  margin-bottom: var(--huleedu-space-3); border: 1px solid var(--huleedu-panel-border);
-  border-radius: var(--huleedu-radius-lg); background: var(--huleedu-navy-02);
+  margin-bottom: var(--huleedu-space-3); border: var(--huleedu-border-width) solid var(--huleedu-panel-border);
+  border-radius: var(--huleedu-panel-radius); background: var(--huleedu-navy-02);
 }
 .pref__head {
   all: unset; box-sizing: border-box; display: flex; align-items: center; gap: var(--huleedu-space-2); width: 100%;
-  min-height: 40px; padding: 0 var(--huleedu-space-3); cursor: pointer; font-size: var(--huleedu-text-sm);
+  min-height: 40px; padding: 0 var(--huleedu-space-3); cursor: pointer; font-size: var(--huleedu-type-nested-title-size); font-weight: var(--huleedu-type-nested-title-weight);
 }
-.pref__head:focus-visible { outline: 2px solid var(--huleedu-action-40); }
-.pref__title { font-weight: var(--huleedu-font-medium); white-space: nowrap; }
+.pref__head:focus-visible { outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); }
+.pref__title { font-size: var(--huleedu-type-nested-title-size); font-weight: var(--huleedu-type-nested-title-weight); white-space: nowrap; }
 .pref__excerpt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--huleedu-navy-60); }
 .pref__head[aria-expanded="true"] .pref__chevron { transform: rotate(180deg); }
 .pref__head[aria-expanded="true"] .pref__excerpt { visibility: hidden; }
@@ -452,7 +452,7 @@ const keyLine = computed<{ ai: boolean; aiLead: boolean; lead: string; facit: st
 .pref__body p { margin: 0 0 var(--huleedu-space-2); white-space: pre-line; }
 .keyline {
   display: flex; align-items: center; gap: var(--huleedu-space-2); margin-top: var(--huleedu-space-3);
-  font-size: var(--huleedu-text-sm); color: var(--huleedu-navy-70);
+  font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); color: var(--huleedu-navy-70);
 }
 .keyline q { font-family: var(--huleedu-font-serif); color: var(--huleedu-navy); }
 @media (max-width: 767px) {

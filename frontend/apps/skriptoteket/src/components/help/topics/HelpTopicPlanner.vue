@@ -36,22 +36,22 @@ const html = computed(() => plannerHelpSections[props.section] ?? "");
 <style scoped>
 .help-planner-content :deep(h3) {
   font-size: var(--huleedu-type-nested-title-size);
-  font-weight: var(--huleedu-font-semibold);
-  margin-top: 1rem;
+  font-weight: var(--huleedu-type-nested-title-weight);
+  margin-top: var(--huleedu-space-4);
 }
 
 .help-planner-content :deep(h4) {
-  font-size: var(--huleedu-type-control-value-size);
-  font-weight: var(--huleedu-font-semibold);
-  margin-top: 0.75rem;
+  font-size: var(--huleedu-type-nested-title-size);
+  font-weight: var(--huleedu-type-nested-title-weight);
+  margin-top: var(--huleedu-space-3);
 }
 
 .help-planner-content :deep(ul),
 .help-planner-content :deep(ol) {
-  padding-left: 1.25rem;
+  padding-left: var(--huleedu-space-5);
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
+  gap: var(--huleedu-space-1-5);
 }
 
 .help-planner-content :deep(ul) {
@@ -65,13 +65,14 @@ const html = computed(() => plannerHelpSections[props.section] ?? "");
 .help-planner-content :deep(table) {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--huleedu-type-control-value-size);
+  font-size: var(--huleedu-type-supporting-size);
+  font-weight: var(--huleedu-type-supporting-weight);
 }
 
 .help-planner-content :deep(th),
 .help-planner-content :deep(td) {
-  border: 1px solid var(--huleedu-surface-divider);
-  padding: 0.375rem 0.5rem;
+  border: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
+  padding: var(--huleedu-space-1-5) var(--huleedu-space-2);
   text-align: left;
 }
 
@@ -81,6 +82,8 @@ const html = computed(() => plannerHelpSections[props.section] ?? "");
 }
 
 .help-planner-content :deep(p) {
-  line-height: var(--huleedu-leading-normal);
+  font-size: var(--huleedu-type-supporting-size);
+  font-weight: var(--huleedu-type-supporting-weight);
+  line-height: var(--huleedu-type-body-leading);
 }
 </style>

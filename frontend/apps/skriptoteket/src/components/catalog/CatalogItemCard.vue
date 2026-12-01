@@ -281,7 +281,7 @@ function handleCardKeydown(event: KeyboardEvent): void {
 }
 
 .catalog-card-interactive:focus-visible {
-  outline: 2px solid var(--huleedu-action-40);
+  outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40);
   outline-offset: 2px;
 }
 

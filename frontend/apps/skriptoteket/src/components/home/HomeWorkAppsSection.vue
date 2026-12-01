@@ -104,8 +104,8 @@ defineProps<{
 .home-work-app__body {
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
-  gap: 1rem;
-  padding: 1rem;
+  gap: var(--huleedu-space-4);
+  padding: var(--huleedu-space-4);
 }
 
 .home-work-app__graphic {
@@ -113,7 +113,7 @@ defineProps<{
   display: grid;
   place-items: center;
   overflow: hidden;
-  border-bottom: 1px solid color-mix(in srgb, var(--color-navy) 18%, transparent);
+  border-bottom: var(--huleedu-border-width) solid color-mix(in srgb, var(--color-navy) 18%, transparent);
   background: color-mix(in srgb, var(--color-canvas) 88%, var(--color-panel));
 }
 

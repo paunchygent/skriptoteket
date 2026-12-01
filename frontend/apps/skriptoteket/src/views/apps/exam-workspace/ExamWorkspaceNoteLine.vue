@@ -78,7 +78,7 @@ defineEmits<{
 }
 .note-line__button:disabled { cursor: not-allowed; opacity: 0.5; }
 .note-line__button:focus-visible {
-  outline: 2px solid var(--huleedu-action-40); outline-offset: 2px;
+  outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); outline-offset: 2px;
 }
 @media (hover: hover) {
   .note-line__button:not(:disabled):hover {

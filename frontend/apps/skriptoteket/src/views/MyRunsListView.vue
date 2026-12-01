@@ -249,7 +249,8 @@ onMounted(() => {
 
 .panel-state {
   padding: var(--huleedu-space-4);
-  font-size: var(--huleedu-text-sm);
+  font-size: var(--huleedu-type-supporting-size);
+  font-weight: var(--huleedu-type-supporting-weight);
 }
 
 .table-wrapper {
@@ -259,7 +260,8 @@ onMounted(() => {
 .panel-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--huleedu-text-sm);
+  font-size: var(--huleedu-type-supporting-size);
+  font-weight: var(--huleedu-type-supporting-weight);
 }
 
 .panel-table th,
@@ -279,7 +281,7 @@ onMounted(() => {
 
 .download-link {
   display: inline-block;
-  font-size: var(--huleedu-text-xs);
+  font-weight: var(--huleedu-link-weight);
   color: var(--huleedu-navy);
   text-decoration: underline;
   transition: color var(--huleedu-duration-default) var(--huleedu-ease-default);
@@ -290,7 +292,7 @@ onMounted(() => {
 }
 
 .action-link {
-  font-size: var(--huleedu-text-xs);
+  font-weight: var(--huleedu-link-weight);
   color: var(--huleedu-navy);
   text-decoration: none;
   transition: color var(--huleedu-duration-default) var(--huleedu-ease-default);

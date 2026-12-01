@@ -83,11 +83,11 @@ useDialogFocus(frame, {
 .dialog {
   position: fixed; z-index: 46; left: 50%; top: 18vh; transform: translateX(-50%); outline: none;
   width: min(480px, calc(100vw - 32px)); padding: var(--huleedu-space-6);
-  border: 1px solid var(--huleedu-panel-border); border-radius: var(--huleedu-radius-xl);
+  border: var(--huleedu-border-width) solid var(--huleedu-panel-border); border-radius: var(--huleedu-panel-radius);
   background: var(--huleedu-modal); box-shadow: var(--huleedu-shadow-md);
 }
-.dialog h2 { margin: 0 0 var(--huleedu-space-2); font-size: var(--huleedu-text-xl); font-weight: var(--huleedu-font-semibold); }
-.dialog__body { margin: var(--huleedu-space-3) 0 0; font-size: var(--huleedu-text-sm); }
+.dialog h2 { margin: 0 0 var(--huleedu-space-2); font-size: var(--huleedu-type-section-title-size); font-weight: var(--huleedu-type-section-title-weight); }
+.dialog__body { margin: var(--huleedu-space-3) 0 0; font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight); }
 .dialog__actions { display: flex; justify-content: flex-end; gap: var(--huleedu-space-2); margin-top: var(--huleedu-space-6); }
 @media (max-width: 767px) { .dialog { top: 12vh; } }
 </style>

@@ -202,7 +202,7 @@ function chooseKind(event: Event): void {
 .imp-wrap > div { min-height: 0; overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .imp-wrap { transition: none; } }
 .imp {
-  background: var(--huleedu-navy-02); border: 1px solid var(--huleedu-panel-border); border-radius: var(--huleedu-radius-lg);
+  background: var(--huleedu-navy-02); border: var(--huleedu-border-width) solid var(--huleedu-panel-border); border-radius: var(--huleedu-panel-radius);
   padding: var(--huleedu-space-3) var(--huleedu-space-4); margin-bottom: var(--huleedu-space-3);
 }
 .imp h3 {
@@ -210,32 +210,32 @@ function chooseKind(event: Event): void {
   font-size: var(--huleedu-text-xs); font-weight: var(--huleedu-font-semibold); color: var(--huleedu-navy-70);
 }
 .imp .imp__gap { margin-top: var(--huleedu-space-2-5); }
-.imp__src { font-weight: var(--huleedu-font-normal); color: var(--huleedu-navy-60); }
+.imp__src { font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight); color: var(--huleedu-navy-60); }
 .imp__orig { font-size: var(--huleedu-text-sm); line-height: 1.55; font-family: var(--huleedu-font-serif); white-space: pre-line; }
 .imp__issue {
   display: flex; gap: var(--huleedu-space-1-5); align-items: center; margin: var(--huleedu-space-2) 0 0;
-  color: var(--huleedu-warning); font-size: var(--huleedu-text-sm);
+  color: var(--huleedu-warning); font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight);
 }
-.imp__steps { margin: var(--huleedu-space-3) 0 0; padding: 0; list-style: none; display: grid; gap: 2px; counter-reset: step; }
-.imp__steps li { display: flex; gap: var(--huleedu-space-2); font-size: var(--huleedu-text-xs); color: var(--huleedu-navy-70); }
+.imp__steps { margin: var(--huleedu-space-3) 0 0; padding: 0; list-style: none; display: grid; gap: var(--huleedu-space-0-5); counter-reset: step; }
+.imp__steps li { display: flex; gap: var(--huleedu-space-2); font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); color: var(--huleedu-navy-70); }
 .imp__steps li::before {
   counter-increment: step; content: counter(step); flex: none; display: inline-flex; align-items: center; justify-content: center;
   width: 16px; height: 16px; border-radius: 50%; background: var(--huleedu-navy-10);
-  font-size: 10px; font-weight: var(--huleedu-font-semibold);
+  font-size: var(--huleedu-workbench-control-text); font-weight: var(--huleedu-workbench-control-weight);
 }
 .imp__retry {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--huleedu-space-2);
-  margin-top: var(--huleedu-space-3); padding-top: var(--huleedu-space-3); border-top: 1px solid var(--huleedu-surface-divider);
+  margin-top: var(--huleedu-space-3); padding-top: var(--huleedu-space-3); border-top: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
 }
-.imp__retry-label { font-size: var(--huleedu-text-xs); }
+.imp__retry-label { font-size: var(--huleedu-type-field-label-size); font-weight: var(--huleedu-type-field-label-weight); }
 .imp__retry-note { flex-basis: 100%; margin: 0; }
 .imp__retry select {
   height: 28px; padding: 0 var(--huleedu-space-2);
-  border: 1px solid var(--huleedu-panel-border); border-radius: var(--huleedu-workbench-control-radius);
+  border: var(--huleedu-border-width) solid var(--huleedu-panel-border); border-radius: var(--huleedu-workbench-control-radius);
   background: var(--huleedu-surface-content);
 }
 /* This rule outranks main.css's 16 px touch field rule, so it applies to non-touch pointers only. */
 @media (hover: hover) and (pointer: fine) {
-  .imp__retry select { font-size: var(--huleedu-text-xs); }
+  .imp__retry select { font-size: var(--huleedu-type-control-value-size); font-weight: var(--huleedu-type-control-value-weight); }
 }
 </style>

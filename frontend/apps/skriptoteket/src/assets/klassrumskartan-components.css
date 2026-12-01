@@ -1,8 +1,9 @@
 @layer components {
   .planner-shell-title {
     font-family: var(--huleedu-font-serif);
-    font-size: var(--huleedu-text-lg);
-    line-height: 1.2;
+    font-size: var(--huleedu-type-page-title-size);
+    font-weight: var(--huleedu-type-page-title-weight);
+    line-height: var(--huleedu-type-title-leading);
     min-height: 1.2em;
     color: var(--huleedu-navy);
     margin: 0;
@@ -14,7 +15,8 @@
 
   @media (min-width: 768px) {
     .planner-shell-title {
-      font-size: var(--huleedu-text-xl);
+      font-size: var(--huleedu-type-page-title-size);
+      font-weight: var(--huleedu-type-page-title-weight);
     }
   }
 
@@ -119,7 +121,7 @@
   .planner-desktop-overview-section {
     @apply grid border border-navy/20 bg-panel p-3.5;
     grid-template-rows: minmax(3.5rem, auto) minmax(4.75rem, auto) 15rem auto;
-    gap: 0.625rem;
+    gap: var(--huleedu-space-2-5);
   }
 
   .planner-overview-panel-header {
@@ -198,7 +200,7 @@
 
   .planner-share-export-overview-desktop [data-test="planner-share-export-scroll"] > section {
     border-bottom: 0;
-    border-right: 1px solid var(--huleedu-surface-divider);
+    border-right: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
     min-height: 0;
   }
 

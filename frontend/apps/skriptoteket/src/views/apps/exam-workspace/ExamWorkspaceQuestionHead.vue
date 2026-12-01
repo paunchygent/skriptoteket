@@ -422,14 +422,14 @@ function chooseMore(action: "up" | "down" | "remove"): void {
 
 <style scoped>
 .qhead { display: flex; align-items: center; gap: var(--huleedu-space-2); min-width: 0; padding-bottom: var(--huleedu-space-4); }
-.qhead__number { margin: 0; font-size: var(--huleedu-text-lg); font-weight: var(--huleedu-font-semibold); white-space: nowrap; }
+.qhead__number { margin: 0; font-size: var(--huleedu-type-page-title-size); font-weight: var(--huleedu-type-page-title-weight); white-space: nowrap; }
 /* The trigger is a built compact button; these rules only let it shrink and truncate its name. */
 .qhead__kind { flex: 0 1 auto; min-width: 0; overflow: hidden; }
 .qhead__kindtext { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .qhead__kind--error { border-color: var(--huleedu-error); color: var(--huleedu-error); }
 .qhead__tools { margin-left: auto; display: flex; align-items: center; gap: var(--huleedu-space-2); flex: none; }
 .qhead__desk-tools { display: contents; }
-.qhead__unbuilt { margin: -8px 0 12px; }
+.qhead__unbuilt { margin: calc(var(--huleedu-space-2) * -1) 0 var(--huleedu-space-3); }
 @media (max-width: 767px) {
   .qhead { padding-bottom: var(--huleedu-space-2); }
   .qhead__number { display: none; }

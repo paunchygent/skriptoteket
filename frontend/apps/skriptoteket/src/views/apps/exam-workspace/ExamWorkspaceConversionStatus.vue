@@ -99,8 +99,8 @@ const isWorking = computed(() => props.isConverting || props.isImporting);
 /* The single track is minmax(0, 1fr): an implicit auto track would size to the nowrap message's full width and push the clock past the drawer. */
 .prog {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--huleedu-space-2); padding: var(--huleedu-space-3) var(--huleedu-space-4);
-  border: 1px solid var(--huleedu-panel-border); border-radius: var(--huleedu-radius-lg); background: var(--huleedu-surface-content);
-  font-size: var(--huleedu-text-sm);
+  border: var(--huleedu-border-width) solid var(--huleedu-panel-border); border-radius: var(--huleedu-panel-radius); background: var(--huleedu-surface-content);
+  font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight);
 }
 .prog__line { display: flex; align-items: center; gap: var(--huleedu-space-2); }
 .prog__glyph { flex: none; }
@@ -110,8 +110,8 @@ const isWorking = computed(() => props.isConverting || props.isImporting);
 .prog__message--full { overflow: visible; white-space: normal; overflow-wrap: anywhere; }
 /* The clock slot is always in the row and sized for its widest value, so the message never reflows when it appears. */
 .prog__elapsed { flex: none; width: 5ch; text-align: right; font-variant-numeric: tabular-nums; }
-.prog__bar { height: 6px; overflow: hidden; border-radius: 3px; border: 1px solid var(--huleedu-surface-divider); background: var(--huleedu-navy-02); }
+.prog__bar { height: 6px; overflow: hidden; border-radius: var(--huleedu-radius-md); border: var(--huleedu-border-width) solid var(--huleedu-surface-divider); background: var(--huleedu-navy-02); }
 .prog__bar > i { display: block; height: 100%; background: var(--huleedu-action); }
-.prog small { font-size: var(--huleedu-text-xs); }
+.prog small { font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); }
 .prog__retry { justify-self: start; }
 </style>

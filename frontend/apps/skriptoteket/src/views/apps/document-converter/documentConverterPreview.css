@@ -18,7 +18,7 @@
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   overflow: hidden;
-  padding: 0 1.35rem 1.25rem;
+  padding: 0 var(--huleedu-space-5) var(--huleedu-space-5);
 }
 
 .dc-column-header--preview {
@@ -27,8 +27,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.75rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--color-navy) 20%, transparent);
+  gap: var(--huleedu-space-3);
+  border-bottom: var(--huleedu-border-width) solid color-mix(in srgb, var(--color-navy) 20%, transparent);
 }
 
 .dc-column-header--preview h2 {
@@ -37,8 +37,8 @@
   margin: 0;
   overflow: hidden;
   font-family: var(--huleedu-font-sans);
-  font-size: var(--huleedu-text-base);
-  font-weight: var(--huleedu-font-bold);
+  font-size: var(--huleedu-type-section-title-size);
+  font-weight: var(--huleedu-type-section-title-weight);
   letter-spacing: 0;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -47,15 +47,15 @@
 .dc-preview-toolbar {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: var(--huleedu-space-2);
 }
 
 .dc-preview-zoom-label {
   min-width: 3rem;
   text-align: center;
   font-family: var(--huleedu-font-mono);
-  font-size: var(--huleedu-text-xs);
-  font-weight: var(--huleedu-font-semibold);
+  font-size: var(--huleedu-type-helper-size);
+  font-weight: var(--huleedu-type-helper-weight);
   color: color-mix(in srgb, var(--color-navy) 72%, transparent);
 }
 
@@ -64,14 +64,14 @@
   display: grid;
   grid-template-rows: minmax(0, 1fr);
   overflow: hidden;
-  padding: 1rem 0 0.75rem;
+  padding: var(--huleedu-space-4) 0 var(--huleedu-space-3);
 }
 
 .dc-artifact-result {
   min-height: 0;
   display: grid;
   grid-template-rows: minmax(0, 1fr);
-  border: 1px solid color-mix(in srgb, var(--color-navy) 20%, transparent);
+  border: var(--huleedu-border-width) solid color-mix(in srgb, var(--color-navy) 20%, transparent);
   background: var(--color-canvas);
   overflow: hidden;
 }
@@ -122,8 +122,8 @@
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: 0.85rem;
-  padding: 1.5rem;
+  gap: var(--huleedu-space-3);
+  padding: var(--huleedu-space-6);
   text-align: center;
 }
 
@@ -132,9 +132,9 @@
   aspect-ratio: 210 / 297;
   display: grid;
   align-content: start;
-  gap: 0.42rem;
-  padding: 1rem 0.85rem;
-  border: 1px solid color-mix(in srgb, var(--color-navy) 24%, transparent);
+  gap: var(--huleedu-space-1-5);
+  padding: var(--huleedu-space-4) var(--huleedu-space-3);
+  border: var(--huleedu-border-width) solid color-mix(in srgb, var(--color-navy) 24%, transparent);
   background:
     linear-gradient(color-mix(in srgb, var(--color-navy) 5%, transparent) 1px, transparent 1px),
     var(--color-panel);
@@ -166,15 +166,15 @@
 
 .dc-result-empty strong {
   font-family: var(--huleedu-font-sans);
-  font-size: var(--huleedu-text-sm);
-  font-weight: var(--huleedu-font-extrabold);
+  font-size: var(--huleedu-type-nested-title-size);
+  font-weight: var(--huleedu-type-nested-title-weight);
 }
 
 .dc-feedback {
   margin: 0;
   color: var(--color-navy);
-  font-size: var(--huleedu-text-sm);
-  font-weight: var(--huleedu-font-bold);
+  font-size: var(--huleedu-type-supporting-size);
+  font-weight: var(--huleedu-type-supporting-weight);
 }
 
 .dc-feedback--error {
@@ -184,22 +184,22 @@
 .dc-action-error {
   margin: 0;
   color: var(--color-error);
-  font-size: var(--huleedu-text-sm);
-  font-weight: var(--huleedu-font-semibold);
+  font-size: var(--huleedu-type-supporting-size);
+  font-weight: var(--huleedu-type-supporting-weight);
 }
 
 .dc-result-actions {
   display: grid;
-  gap: 1.15rem;
+  gap: var(--huleedu-space-5);
   border-bottom: 0;
-  padding: 1.35rem 1.6rem;
+  padding: var(--huleedu-space-5) var(--huleedu-space-6);
   background: color-mix(in srgb, var(--color-panel-muted) 82%, var(--color-canvas) 18%);
 }
 
 .dc-result-actions__status-row,
 .dc-result-actions__buttons {
   display: grid;
-  gap: 0.75rem;
+  gap: var(--huleedu-space-3);
 }
 
 .dc-result-actions__status-row {
@@ -209,12 +209,12 @@
 
 .dc-result-actions__status-copy {
   display: grid;
-  gap: 0.45rem;
+  gap: var(--huleedu-space-2);
 }
 
 .dc-result-actions__status-copy strong {
-  font-size: var(--huleedu-text-sm);
-  font-weight: var(--huleedu-font-extrabold);
+  font-size: var(--huleedu-type-nested-title-size);
+  font-weight: var(--huleedu-type-nested-title-weight);
 }
 
 .dc-result-actions__buttons {
@@ -224,10 +224,10 @@
 .dc-filename-field {
   min-width: 0;
   display: grid;
-  gap: 0.5rem;
+  gap: var(--huleedu-space-2);
   font-family: var(--huleedu-font-sans);
-  font-size: var(--huleedu-text-xs);
-  font-weight: var(--huleedu-font-semibold);
+  font-size: var(--huleedu-type-field-label-size);
+  font-weight: var(--huleedu-type-field-label-weight);
   color: color-mix(in srgb, var(--color-navy) 72%, transparent);
 }
 
@@ -236,7 +236,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  border: 1px solid color-mix(in srgb, var(--color-navy) 22%, transparent);
+  border: var(--huleedu-border-width) solid color-mix(in srgb, var(--color-navy) 22%, transparent);
   background: var(--color-panel);
 }
 
@@ -244,19 +244,19 @@
   min-width: 0;
   height: 2.25rem;
   border: 0;
-  padding: 0 0.55rem;
+  padding: 0 var(--huleedu-space-2);
   background: transparent;
   color: var(--color-navy);
   font: inherit;
 }
 
 .dc-filename-field input:focus {
-  outline: 2px solid color-mix(in srgb, var(--color-action) 40%, transparent);
+  outline: var(--huleedu-border-width-2) solid color-mix(in srgb, var(--color-action) 40%, transparent);
   outline-offset: 1px;
 }
 
 .dc-filename-field strong {
-  padding-right: 0.55rem;
+  padding-right: var(--huleedu-space-2);
   color: color-mix(in srgb, var(--color-navy) 58%, transparent);
 }
 

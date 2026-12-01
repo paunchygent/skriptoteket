@@ -142,12 +142,12 @@ defineExpose({ focusCollapse });
 .list__head {
   display: flex; align-items: center; gap: var(--huleedu-space-2); flex: none;
   height: calc(var(--huleedu-workbench-control-height) + 2 * var(--huleedu-space-1-5));
-  padding: 0 var(--huleedu-space-2) 0 var(--huleedu-space-4); border-bottom: 1px solid var(--huleedu-surface-divider);
+  padding: 0 var(--huleedu-space-2) 0 var(--huleedu-space-4); border-bottom: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
 }
 /* The title is never truncated. */
 .list__title {
   flex: none; margin: 0; white-space: nowrap;
-  font-size: var(--huleedu-type-control-value-size); font-weight: var(--huleedu-font-semibold);
+  font-size: var(--huleedu-type-section-title-size); font-weight: var(--huleedu-type-section-title-weight);
 }
 .list__spacer { flex: 1; min-width: 0; }
 /* On a coarse pointer the tools grow to 44 px, so the row keeps the same inset around them. */

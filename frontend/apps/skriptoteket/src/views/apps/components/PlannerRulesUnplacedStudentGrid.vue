@@ -105,7 +105,7 @@ const emit = defineEmits<{
 .rules-unplaced-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 0.65rem;
+  gap: var(--huleedu-space-2-5);
 }
 
 .rules-unplaced-student {
@@ -114,8 +114,8 @@ const emit = defineEmits<{
   width: 100%;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.75rem 0.875rem;
+  gap: var(--huleedu-space-3);
+  padding: var(--huleedu-space-3) var(--huleedu-space-4);
 }
 
 .rules-unplaced-student-name {
@@ -132,11 +132,11 @@ const emit = defineEmits<{
   min-width: 1.5rem;
   align-items: center;
   justify-content: center;
-  border: 1px solid currentColor;
-  border-radius: 999px;
+  border: var(--huleedu-border-width) solid currentColor;
+  border-radius: var(--huleedu-radius-full);
   flex-shrink: 0;
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: var(--huleedu-workbench-control-text);
+  font-weight: var(--huleedu-workbench-control-weight);
   line-height: 1;
 }
 
@@ -144,9 +144,9 @@ const emit = defineEmits<{
   display: inline-flex;
   min-height: 1.5rem;
   align-items: center;
-  border: 1px dashed currentColor;
+  border: var(--huleedu-border-width) dashed currentColor;
   flex-shrink: 0;
-  padding: 0 0.45rem;
+  padding: 0 var(--huleedu-space-2);
   font-size: 0.625rem;
   font-weight: 700;
   letter-spacing: var(--huleedu-tracking-label);

@@ -162,7 +162,7 @@ defineExpose({ menuButtonElement });
   min-width: 0;
   height: var(--shell-top, 56px);
   padding: 0 var(--huleedu-space-4);
-  border-bottom: 1px solid var(--huleedu-surface-divider);
+  border-bottom: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
   background: var(--huleedu-canvas);
   color: var(--huleedu-navy);
 }
@@ -176,7 +176,7 @@ defineExpose({ menuButtonElement });
 }
 
 .topbar-back-link:focus-visible {
-  outline: 2px solid var(--huleedu-action-40);
+  outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40);
   outline-offset: 2px;
   border-radius: var(--huleedu-radius-md);
 }
@@ -196,8 +196,7 @@ defineExpose({ menuButtonElement });
   min-height: 44px;
   padding: 0 var(--huleedu-space-2);
   color: var(--huleedu-navy-70);
-  font-size: var(--huleedu-text-sm);
-  font-weight: var(--huleedu-font-medium);
+  font-weight: var(--huleedu-link-weight);
   text-decoration: none;
 }
 

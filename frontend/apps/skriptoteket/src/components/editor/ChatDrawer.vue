@@ -233,7 +233,7 @@ const assistantActivity = computed(() => {
   position: static;
   flex: 0 0 var(--chat-rail-width, 64px);
   height: 100%;
-  padding-top: 12px;
+  padding-top: var(--huleedu-space-3);
 }
 
 .drawer-backdrop-enter-active,

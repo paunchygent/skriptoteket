@@ -321,8 +321,8 @@ onBeforeUnmount(() => {
   width: 5rem;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--huleedu-navy);
-  border-radius: 9999px;
+  border: var(--huleedu-border-width) solid var(--huleedu-navy);
+  border-radius: var(--huleedu-radius-full);
   background: var(--huleedu-canvas);
   transition: background-color var(--huleedu-duration-fast) var(--huleedu-ease-default),
     color var(--huleedu-duration-fast) var(--huleedu-ease-default);
@@ -334,8 +334,8 @@ onBeforeUnmount(() => {
   min-height: 2.75rem;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.5rem 1.25rem;
+  gap: var(--huleedu-space-3);
+  padding: var(--huleedu-space-2) var(--huleedu-space-5);
   text-align: left;
   font-size: var(--huleedu-text-sm);
   color: var(--huleedu-navy);
@@ -349,7 +349,7 @@ onBeforeUnmount(() => {
 
 .tutorial-clip-play:focus-visible .tutorial-clip-play-disc,
 .tutorial-clip-list-item:focus-visible {
-  outline: 2px solid var(--huleedu-action-40);
+  outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40);
   outline-offset: 2px;
 }
 

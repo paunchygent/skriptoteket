@@ -26,6 +26,6 @@ import heroPreviewUrl from "../../assets/home/klassrumskartan/landing/redesign-v
 .hero-preview {
   border: var(--huleedu-border-width) solid var(--huleedu-panel-border);
   background-color: var(--color-canvas);
-  padding: 1.125rem;
+  padding: var(--huleedu-space-5);
 }
 </style>

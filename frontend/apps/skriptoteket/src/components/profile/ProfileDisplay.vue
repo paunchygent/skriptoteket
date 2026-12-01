@@ -299,7 +299,7 @@ watch(() => props.profile, () => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.625rem 1rem;
+  padding: var(--huleedu-space-2-5) var(--huleedu-space-4);
   background: var(--huleedu-canvas-50);
 }
 
@@ -313,15 +313,15 @@ watch(() => props.profile, () => {
 
 /* Read-only fields list */
 .section-fields {
-  padding: 0 1rem;
+  padding: 0 var(--huleedu-space-4);
 }
 
 .field-row {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.25rem;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--huleedu-surface-divider);
+  gap: var(--huleedu-space-1);
+  padding: var(--huleedu-space-2) 0;
+  border-bottom: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
 }
 
 .field-row:last-child {
@@ -331,21 +331,22 @@ watch(() => props.profile, () => {
 @media (min-width: 640px) {
   .field-row {
     grid-template-columns: 11rem 1fr auto;
-    gap: 1rem;
+    gap: var(--huleedu-space-4);
     align-items: center;
   }
 }
 
 .field-label {
-  font-size: var(--huleedu-text-xs);
-  font-weight: var(--huleedu-font-semibold);
+  font-size: var(--huleedu-type-field-label-size);
+  font-weight: var(--huleedu-type-field-label-weight);
   text-transform: uppercase;
   letter-spacing: var(--huleedu-tracking-label);
   color: var(--huleedu-navy-70);
 }
 
 .field-value {
-  font-size: var(--huleedu-text-sm);
+  font-size: var(--huleedu-type-supporting-size);
+  font-weight: var(--huleedu-type-supporting-weight);
   color: var(--huleedu-navy);
 }
 
@@ -356,29 +357,29 @@ watch(() => props.profile, () => {
 @media (max-width: 639px) {
   .field-action {
     justify-self: start;
-    margin-top: 0.25rem;
+    margin-top: var(--huleedu-space-1);
   }
 }
 
 /* Edit form within section */
 .section-edit-form {
-  padding: 1rem;
+  padding: var(--huleedu-space-4);
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--huleedu-space-3);
 }
 
 .edit-field {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--huleedu-space-1);
 }
 
 @media (min-width: 640px) {
   .edit-field {
     flex-direction: row;
     align-items: center;
-    gap: 1rem;
+    gap: var(--huleedu-space-4);
   }
 
   .edit-field-label {
@@ -388,8 +389,8 @@ watch(() => props.profile, () => {
 }
 
 .edit-field-label {
-  font-size: var(--huleedu-text-xs);
-  font-weight: var(--huleedu-font-semibold);
+  font-size: var(--huleedu-type-field-label-size);
+  font-weight: var(--huleedu-type-field-label-weight);
   text-transform: uppercase;
   letter-spacing: var(--huleedu-tracking-label);
   color: var(--huleedu-navy-60);
@@ -398,10 +399,10 @@ watch(() => props.profile, () => {
 .section-actions {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-top: 0.5rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--huleedu-surface-divider);
+  gap: var(--huleedu-space-3);
+  margin-top: var(--huleedu-space-2);
+  padding-top: var(--huleedu-space-3);
+  border-top: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
 }
 
 @media (min-width: 640px) {

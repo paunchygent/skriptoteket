@@ -106,20 +106,23 @@ function statusLabel(event: LoginEvent): string {
 
 .panel-title {
   font-family: var(--huleedu-font-sans);
-  font-size: var(--huleedu-text-lg);
+  font-size: var(--huleedu-type-section-title-size);
+  font-weight: var(--huleedu-type-section-title-weight);
   color: var(--huleedu-navy);
   margin: 0;
 }
 
 .panel-subtitle {
-  font-size: var(--huleedu-text-xs);
+  font-size: var(--huleedu-type-helper-size);
+  font-weight: var(--huleedu-type-helper-weight);
   text-transform: uppercase;
   letter-spacing: var(--huleedu-tracking-label);
   color: var(--huleedu-navy-60);
 }
 
 .panel-state {
-  font-size: var(--huleedu-text-sm);
+  font-size: var(--huleedu-type-supporting-size);
+  font-weight: var(--huleedu-type-supporting-weight);
   color: var(--huleedu-navy-70);
 }
 
@@ -130,7 +133,8 @@ function statusLabel(event: LoginEvent): string {
 .panel-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--huleedu-text-sm);
+  font-size: var(--huleedu-type-supporting-size);
+  font-weight: var(--huleedu-type-supporting-weight);
 }
 
 .panel-table th,

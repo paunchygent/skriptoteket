@@ -31,7 +31,8 @@ body {
   [contenteditable=""],
   [contenteditable="true"],
   .cm-content {
-    font-size: 16px;
+    font-size: var(--huleedu-type-control-value-size);
+    font-weight: var(--huleedu-type-control-value-weight);
   }
 }
 
@@ -65,7 +66,8 @@ body::before {
   }
 
   .page-description {
-    font-size: var(--huleedu-text-sm);
+    font-size: var(--huleedu-type-supporting-size);
+    font-weight: var(--huleedu-type-supporting-weight);
     color: var(--huleedu-navy-70);
     margin: 0;
   }
@@ -143,10 +145,10 @@ body::before {
   .status-pill {
     display: inline-flex;
     align-items: center;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-size: var(--huleedu-text-xs);
-    font-weight: var(--huleedu-font-medium);
+    padding: var(--huleedu-space-0-5) var(--huleedu-space-2);
+    border-radius: var(--huleedu-radius-full);
+    font-size: var(--huleedu-workbench-control-text);
+    font-weight: var(--huleedu-workbench-control-weight);
   }
 
   /* ════════════════════════════════════════════════════════════════════════

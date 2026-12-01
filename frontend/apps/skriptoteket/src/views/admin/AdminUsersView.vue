@@ -158,7 +158,8 @@ onMounted(() => {
 
 
 .page-meta {
-  font-size: var(--huleedu-text-sm);
+  font-size: var(--huleedu-type-helper-size);
+  font-weight: var(--huleedu-type-helper-weight);
   color: var(--huleedu-navy-70);
 }
 
@@ -170,7 +171,8 @@ onMounted(() => {
 }
 
 .panel-state {
-  font-size: var(--huleedu-text-sm);
+  font-size: var(--huleedu-type-supporting-size);
+  font-weight: var(--huleedu-type-supporting-weight);
   color: var(--huleedu-navy-70);
 }
 
@@ -181,7 +183,8 @@ onMounted(() => {
 .panel-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--huleedu-text-sm);
+  font-size: var(--huleedu-type-supporting-size);
+  font-weight: var(--huleedu-type-supporting-weight);
 }
 
 .panel-table th,

@@ -82,18 +82,18 @@ async function handleRemove(file: ExamWorkspaceUnreadableDocument): Promise<void
 
 <style scoped>
 .unreadable { margin-top: var(--huleedu-space-4); }
-.files { overflow: hidden; border: 1px solid var(--huleedu-panel-border); border-radius: var(--huleedu-radius-lg); background: var(--huleedu-surface-content); }
+.files { overflow: hidden; border: var(--huleedu-border-width) solid var(--huleedu-panel-border); border-radius: var(--huleedu-panel-radius); background: var(--huleedu-surface-content); }
 .file {
   display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: start; gap: var(--huleedu-space-3);
-  padding: var(--huleedu-space-2-5) var(--huleedu-space-3); border-top: 1px solid var(--huleedu-surface-divider);
+  padding: var(--huleedu-space-2-5) var(--huleedu-space-3); border-top: var(--huleedu-border-width) solid var(--huleedu-surface-divider);
   cursor: default;
 }
 .file:first-child { border-top: 0; }
-.file > svg { margin-top: 2px; color: var(--huleedu-navy-60); }
+.file > svg { margin-top: var(--huleedu-space-0-5); color: var(--huleedu-navy-60); }
 .file__body { min-width: 0; }
 .file__title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--huleedu-text-sm); font-weight: var(--huleedu-font-medium); }
 .file__meta {
-  display: flex; flex-wrap: wrap; align-items: center; gap: var(--huleedu-space-1-5); margin-top: 3px;
-  font-size: var(--huleedu-text-xs); color: var(--huleedu-navy-60);
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--huleedu-space-1-5); margin-top: var(--huleedu-space-1);
+  font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); color: var(--huleedu-navy-60);
 }
 </style>

@@ -110,7 +110,7 @@ defineEmits<{
   height: 44px;
   min-width: 44px;
   padding: 0 var(--huleedu-space-3);
-  border: 1px solid transparent;
+  border: var(--huleedu-border-width) solid transparent;
   border-radius: var(--huleedu-radius-md);
   background: transparent;
   color: inherit;
@@ -186,7 +186,7 @@ defineEmits<{
 }
 
 .shell-bar-button:focus-visible {
-  outline: 2px solid var(--huleedu-action-40);
+  outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40);
   outline-offset: 2px;
 }
 
