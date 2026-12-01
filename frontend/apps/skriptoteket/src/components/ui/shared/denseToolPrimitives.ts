@@ -135,7 +135,7 @@ export function denseActionButtonClass(options: DenseActionClassOptions = {}): s
   } = options;
 
   const base =
-    "inline-flex items-center justify-center gap-1.5 border text-workbench-control normal-case transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-burgundy/40 focus-visible:outline-offset-2 disabled:cursor-not-allowed";
+    "inline-flex items-center justify-center gap-1.5 border font-control text-workbench-control normal-case transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-burgundy/40 focus-visible:outline-offset-2 disabled:cursor-not-allowed";
   const sizeClass =
     size === "touch"
       ? `h-[44px] min-h-[44px] min-w-[44px] shrink-0 ${iconOnly ? "w-[44px] p-0 text-[12px]" : "px-2.5 py-1"}`
@@ -181,7 +181,7 @@ export function denseActionValueClass(options: DenseActionValueClassOptions = {}
   const { groupPosition = "single" } = options;
 
   return [
-    "inline-flex h-[28px] items-center justify-center border border-navy/20 bg-canvas/40 px-2.5 text-workbench-control text-navy/70",
+    "inline-flex h-[28px] items-center justify-center border border-navy/20 bg-canvas/40 px-2.5 font-control text-workbench-control text-navy/70",
     groupPositionClass(groupPosition),
   ].join(" ");
 }

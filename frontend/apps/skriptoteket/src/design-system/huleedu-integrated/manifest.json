@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "huleedu-integrated-frontend-design-system",
-  "version": "0.1.57",
+  "version": "0.1.58",
   "compatibility": {
     "tailwind": ">=4.0.0",
     "vue": ">=3.5.0",
@@ -16,13 +16,13 @@
       "id": "tokens",
       "kind": "css.tokens",
       "path": "src/css/huleedu-design-tokens.css",
-      "sha256": "f42abcade17affc7d5c6d6c5cb9be162e79b53c70bd170bb1739981084d1493e"
+      "sha256": "ae89e8cc0baa482cd9359090c690ba518ec0ecde19269d662958165bccd022e1"
     },
     {
       "id": "tailwind-theme",
       "kind": "css.tailwind-theme",
       "path": "src/css/tailwind-theme.css",
-      "sha256": "0f583fc7bef5dcd25b54a5c741f790190dd06602c239d2536e8c98f22a84083c"
+      "sha256": "3343f89b2d1e0d31e93f95e23ec0b6bee57db2d531406a15016c73a72e99ef4c"
     },
     {
       "id": "brand",
@@ -52,7 +52,7 @@
       "id": "dense-tool-primitives",
       "kind": "typescript.primitive",
       "path": "src/vue/denseToolPrimitives.ts",
-      "sha256": "74945975c76d49e461bd192b0e31cd562089e809cd87337f62ff20bd9dbb5a4f"
+      "sha256": "af0eb310340cf64051e3742803d60bacbc67dd371666de3a6d4f58715419da67"
     },
     {
       "id": "ui-glyphs",
@@ -88,7 +88,7 @@
       "id": "ui-segmented-toggle",
       "kind": "vue.component",
       "path": "src/vue/components/UiSegmentedToggle.vue",
-      "sha256": "6965c482e358979fcdaeaa816cd6322d3478c6a1d7ee51f35971c3c2fa0df5bc"
+      "sha256": "0e197d42ef3ce0247f2807b4ef617484dab94d3eb0a7bab013c2b38211786ad0"
     },
     {
       "id": "ui-glyph",
@@ -112,7 +112,7 @@
       "id": "ui-theme-sample-page",
       "kind": "vue.component",
       "path": "src/vue/components/ThemeSamplePage.vue",
-      "sha256": "98a42592bcc9f26ae4b59a01a2957f4fc0b19e1dad81ec023391b8622505fada"
+      "sha256": "50f43284c95146838ae083d0b4779aecc9d149ba72549eb9760268caaaeccbdf"
     },
     {
       "id": "ui-theme-sample-top-bars",

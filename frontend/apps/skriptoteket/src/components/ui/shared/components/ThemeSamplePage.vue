@@ -67,7 +67,7 @@ const TYPE_ROLES: readonly TypeRoleSpecimen[] = [
   { role: "list-item-title", utility: "text-list-item-title", extra: "", sample: "Listpost", approved: "14px / 500 / 1.25" },
   { role: "field-label", utility: "text-field-label", extra: "", sample: "Fältetikett", approved: "14px / 500 / 1.5" },
   { role: "action-label", utility: "text-action-label", extra: "", sample: "Åtgärd", approved: "14px / 500 / 1" },
-  { role: "workbench-control", utility: "text-workbench-control", extra: "", sample: "Verktygsknapp", approved: "12px / 500 / 1" },
+  { role: "workbench-control", utility: "text-workbench-control", extra: "font-control", sample: "Verktygsknapp", approved: "12px / 500 / 1" },
   { role: "control-value", utility: "text-control-value", extra: "", sample: "Kontrollvärde", approved: "13px / 400 / 1.5" },
   { role: "reading", utility: "text-reading", extra: "", sample: "Brödtext för läsning i innehållsytor.", approved: "14px / 400 / 1.625" },
   { role: "reading-phone", utility: "text-reading-phone", extra: "", sample: "Brödtext för läsning i innehållsytor.", approved: "16px / 400 / 1.625" },

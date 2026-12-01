@@ -8,7 +8,7 @@
  *   1. Import this file: @import url('huleedu-design-tokens.css');
  *   2. Or link directly: <link rel="stylesheet" href="huleedu-design-tokens.css">
  *   3. Add Google Fonts in your HTML head:
- *      <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Serif:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+ *      <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Serif:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
  */
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -154,6 +154,7 @@
   --huleedu-font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
   --huleedu-font-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   --huleedu-font-mono: "IBM Plex Mono", ui-monospace, "Courier New", monospace;
+  --huleedu-font-control: "IBM Plex Sans Condensed", var(--huleedu-font-sans); /* Compact control labels */
 
   /* Font sizes */
   --huleedu-text-xs: 0.75rem;       /* 12px - labels, meta */

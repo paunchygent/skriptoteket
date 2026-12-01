@@ -3,6 +3,7 @@
   --font-sans: var(--huleedu-font-sans);
   --font-serif: var(--huleedu-font-serif);
   --font-mono: var(--huleedu-font-mono);
+  --font-control: var(--huleedu-font-control);
 
   /* Core brand colors */
   --color-paper: var(--huleedu-paper);
