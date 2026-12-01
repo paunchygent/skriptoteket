@@ -313,11 +313,13 @@ def test_service_health_accepts_json_array_output() -> None:
 
 
 def is_runner_inspect(command: Command) -> bool:
-    return tuple(command) == hemma_dev.RUNNER_IMAGE_INSPECT
+    expected: Command = hemma_dev.RUNNER_IMAGE_INSPECT
+    return tuple(command) == expected
 
 
 def is_runner_build(command: Command) -> bool:
-    return tuple(command) == hemma_dev.BUILD_RUNNER_IMAGE
+    expected: Command = hemma_dev.BUILD_RUNNER_IMAGE
+    return tuple(command) == expected
 
 
 def test_start_builds_missing_runner_image_before_db_up() -> None:
