@@ -52,7 +52,7 @@
       "id": "dense-tool-primitives",
       "kind": "typescript.primitive",
       "path": "src/vue/denseToolPrimitives.ts",
-      "sha256": "2ff03b49e3e6b48539f5dbd269225ba6bfaaf88bd4e315b8c7549ffe318df6eb"
+      "sha256": "b8b85a77d96a8973f4bc598325bbe56f133be6eb5769d9a88d8e20b3189a2a8e"
     },
     {
       "id": "ui-glyphs",

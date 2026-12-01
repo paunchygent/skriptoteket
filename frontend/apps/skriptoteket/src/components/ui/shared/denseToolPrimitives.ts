@@ -83,6 +83,15 @@ function toneClass(tone: DenseActionTone, active: boolean, iconOnly: boolean): s
       ? "border-transparent bg-navy/10 text-navy disabled:bg-transparent disabled:text-navy/50"
       : "border-transparent bg-transparent text-navy enabled:hover:bg-navy/5 disabled:bg-transparent disabled:text-navy/50";
   }
+  // Framed icon tones share their rest classes with text actions, so only the
+  // inactive icon-only branch gets static enabled:hover: strings; the hover
+  // never fires while natively disabled and text behavior stays untouched.
+  if (tone === "primary" && iconOnly && !active) {
+    return "border-navy bg-navy text-canvas enabled:hover:bg-navy/90";
+  }
+  if (tone === "secondary" && iconOnly && !active) {
+    return "border-action/60 bg-canvas/40 text-action enabled:hover:border-action enabled:hover:bg-action/5";
+  }
   switch (tone) {
     case "primary":
       return active
