@@ -322,6 +322,7 @@
   display: block;
   font-size: var(--huleedu-type-helper-size);
   font-weight: var(--huleedu-type-helper-weight);
+  line-height: var(--huleedu-type-body-leading);
 }
 
 .planner-phone-grouping-target {
