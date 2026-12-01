@@ -50,7 +50,7 @@ const emit = defineEmits<{
       v-if="showSummary"
       class="flex flex-wrap items-center gap-3"
     >
-      <div class="flex-1 min-w-[220px] space-y-1">
+      <div class="flex-1 min-w-[220px] space-y-2">
         <InlineEditableText
           :model-value="props.metadataSummary"
           tag="p"
@@ -61,11 +61,11 @@ const emit = defineEmits<{
           @update:model-value="emit('update:metadataSummary', $event)"
           @commit="emit('commitSummary')"
         />
-        <div class="flex flex-wrap items-center gap-2 text-navy/70 text-supporting">
-          <span class="uppercase text-navy/60 text-caps-label-dense">
+        <div class="flex flex-wrap items-baseline gap-2">
+          <span class="text-navy/60 text-helper">
             URL-namn
           </span>
-          <span class="font-mono text-navy text-helper">
+          <span class="text-navy text-helper">
             {{ props.toolSlug }}
           </span>
         </div>

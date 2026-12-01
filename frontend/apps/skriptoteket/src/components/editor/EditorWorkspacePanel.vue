@@ -74,7 +74,7 @@ const chatColumnWidth = computed(() => {
             />
           </div>
 
-          <div class="min-w-0 md:col-start-1 md:row-start-2 md:-mt-0.5">
+          <div class="min-w-0 md:col-start-1 md:row-start-2">
             <ScriptEditorHeaderPanel
               section="summary"
               :metadata-title="props.metadataTitle"
