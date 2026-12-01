@@ -49,11 +49,11 @@ export const DENSE_SEGMENTED_SUBRAIL_SHELL_CLASS =
 export const DENSE_SEGMENTED_WORKSPACE_SHELL_CLASS =
   `${DENSE_ACTION_RADIUS_CLASS} border border-navy/25 bg-[var(--huleedu-surface-content)] p-[2px]`;
 export const DENSE_MENU_ITEM_BASE_CLASS =
-  "flex w-full items-center gap-2 px-3 py-2 text-left text-[11px] font-semibold normal-case tracking-[var(--huleedu-tracking-label)] leading-snug transition-colors focus-visible:outline-none focus:bg-canvas hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-50";
+  "flex w-full items-center gap-2 px-3 py-2 text-left text-list-item-title-dense normal-case transition-colors focus-visible:outline-none focus:bg-canvas hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-50";
 export const DENSE_MENU_SECTION_LABEL_CLASS =
-  "text-[10px] font-semibold uppercase tracking-wide text-navy/60";
+  "text-caps-label-dense uppercase text-navy/60";
 export const DENSE_FORM_INPUT_CLASS =
-  `w-full ${DENSE_TEXT_HEIGHT_CLASS} ${DENSE_ACTION_RADIUS_CLASS} border border-navy/30 bg-[var(--huleedu-surface-content)] px-2.5 text-[11px] text-navy shadow-none leading-none`;
+  `w-full ${DENSE_TEXT_HEIGHT_CLASS} ${DENSE_ACTION_RADIUS_CLASS} border border-navy/30 bg-[var(--huleedu-surface-content)] px-2.5 text-control-value-dense text-navy shadow-none`;
 
 function groupPositionClass(position: DenseActionGroupPosition): string {
   switch (position) {
@@ -135,13 +135,13 @@ export function denseActionButtonClass(options: DenseActionClassOptions = {}): s
   } = options;
 
   const base =
-    "inline-flex items-center justify-center gap-1.5 border font-semibold normal-case tracking-[var(--huleedu-tracking-label)] leading-none transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-burgundy/40 focus-visible:outline-offset-2 disabled:cursor-not-allowed";
+    "inline-flex items-center justify-center gap-1.5 border text-workbench-control normal-case transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-burgundy/40 focus-visible:outline-offset-2 disabled:cursor-not-allowed";
   const sizeClass =
     size === "touch"
-      ? `h-[44px] min-h-[44px] min-w-[44px] shrink-0 ${iconOnly ? "w-[44px] p-0 text-[12px]" : "px-2.5 py-1 text-[10px]"}`
+      ? `h-[44px] min-h-[44px] min-w-[44px] shrink-0 ${iconOnly ? "w-[44px] p-0 text-[12px]" : "px-2.5 py-1"}`
       : size === "icon"
         ? `${DENSE_ICON_SIZE_CLASS} p-0 text-[12px]`
-        : `${DENSE_TEXT_HEIGHT_CLASS} px-2.5 py-1 text-[10px]`;
+        : `${DENSE_TEXT_HEIGHT_CLASS} px-2.5 py-1`;
   const disabledClass = iconOnly ? "disabled:opacity-40" : "disabled:opacity-50";
 
   return [
@@ -161,7 +161,7 @@ export function denseStatusPillClass(options: DenseStatusPillClassOptions = {}):
   const { tone = "neutral", interactive = false, active = false, compact = false } = options;
   const base = compact
     ? "inline-flex h-3 w-3 shrink-0 items-center justify-center rounded-full border-0 bg-transparent p-0"
-    : "inline-flex h-[28px] items-center justify-center rounded-full border px-2 py-1 text-[10px] font-semibold uppercase tracking-wide leading-none";
+    : "inline-flex h-[28px] items-center justify-center rounded-full border px-2 py-1 text-caps-label-dense uppercase";
   const interactiveClass = interactive
     ? "cursor-pointer transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-burgundy/40 focus-visible:outline-offset-2"
     : "";
@@ -181,7 +181,7 @@ export function denseActionValueClass(options: DenseActionValueClassOptions = {}
   const { groupPosition = "single" } = options;
 
   return [
-    "inline-flex h-[28px] items-center justify-center border border-navy/20 bg-canvas/40 px-2.5 text-[10px] font-semibold tracking-[var(--huleedu-tracking-label)] leading-none text-navy/70",
+    "inline-flex h-[28px] items-center justify-center border border-navy/20 bg-canvas/40 px-2.5 text-workbench-control text-navy/70",
     groupPositionClass(groupPosition),
   ].join(" ");
 }

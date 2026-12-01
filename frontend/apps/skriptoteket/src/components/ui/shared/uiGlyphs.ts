@@ -56,6 +56,7 @@ import {
   History,
   Image,
   ImagePlus,
+  InfinityIcon,
   Info,
   Italic,
   LayoutDashboard,
@@ -70,6 +71,7 @@ import {
   Menu,
   Minus,
   Moon,
+  NotebookPen,
   OctagonAlert,
   PanelLeft,
   Pencil,
@@ -116,6 +118,7 @@ export type UiGlyphNavigationMeaning =
   | "home"
   | "assessments"
   | "raters"
+  | "assignment-bank"
   | "continue"
   | "back"
   | "previous"
@@ -219,7 +222,12 @@ export type UiGlyphUtilityMeaning =
   | "autosave-saving"
   | "theme-light"
   | "theme-dark"
-  | "theme-system";
+  | "theme-system"
+  | "sort-ascending"
+  | "sort-descending"
+  | "result-missing"
+  | "not-included"
+  | "unlimited";
 
 export type UiGlyphEditorToolbarMeaning =
   | "bold"
@@ -268,6 +276,7 @@ const navigationGlyphs: Record<UiGlyphNavigationMeaning, UiGlyphSource> = {
     ],
   }),
   raters: lucide(Users),
+  "assignment-bank": lucide(NotebookPen),
   continue: lucide(ArrowRight),
   back: lucide(ArrowLeft),
   previous: lucide(ChevronLeft),
@@ -377,6 +386,11 @@ const utilityGlyphs: Record<UiGlyphUtilityMeaning, UiGlyphSource> = {
   "theme-light": lucide(Sun),
   "theme-dark": lucide(Moon),
   "theme-system": lucide(SunMoon),
+  "sort-ascending": lucide(ArrowUp),
+  "sort-descending": lucide(ArrowDown),
+  "result-missing": lucide(TriangleAlert),
+  "not-included": lucide(Minus),
+  unlimited: lucide(InfinityIcon),
 };
 
 const editorToolbarGlyphs: Record<UiGlyphEditorToolbarMeaning, UiGlyphSource> = {

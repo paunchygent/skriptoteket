@@ -21,4 +21,103 @@
   --color-success: var(--huleedu-success);
   --color-warning: var(--huleedu-warning);
   --color-error: var(--huleedu-error);
+
+  /* Spacing: numeric utilities derive from the token scale; named roles. */
+  --spacing: var(--huleedu-space-1);
+  --spacing-panel-inset-phone: var(--huleedu-panel-inset-phone);
+  --spacing-panel-inset-tablet: var(--huleedu-panel-inset-tablet);
+  --spacing-panel-inset-desktop: var(--huleedu-panel-inset-desktop);
+  --spacing-section-gap: var(--huleedu-section-gap);
+  --spacing-field-gap: var(--huleedu-field-gap);
+  --spacing-workbench-control-gap: var(--huleedu-workbench-control-gap);
+  --spacing-workbench-control-padding-inline: var(--huleedu-workbench-control-padding-inline);
+  --spacing-toolbar-tool-gap: var(--huleedu-toolbar-tool-gap);
+  --spacing-toolbar-separator-margin: var(--huleedu-toolbar-separator-margin);
+
+  /* Radius and shadow roles. */
+  --radius-sm: var(--huleedu-radius-sm);
+  --radius-md: var(--huleedu-radius-md);
+  --radius-full: var(--huleedu-radius-full);
+  --radius-panel: var(--huleedu-panel-radius);
+  --radius-workbench-control: var(--huleedu-workbench-control-radius);
+  --shadow-sm: var(--huleedu-shadow-sm);
+  --shadow-md: var(--huleedu-shadow-md);
+
+  /* Type role utilities. Templates use text-<role>; uppercase, font family
+     and tabular figures stay explicit utilities, never raw values. */
+  --text-display-title-phone: var(--huleedu-type-display-title-size-phone);
+  --text-display-title-phone--line-height: var(--huleedu-type-display-title-leading);
+  --text-display-title-phone--font-weight: var(--huleedu-type-display-title-weight);
+  --text-display-title-tablet: var(--huleedu-type-display-title-size-tablet);
+  --text-display-title-tablet--line-height: var(--huleedu-type-display-title-leading);
+  --text-display-title-tablet--font-weight: var(--huleedu-type-display-title-weight);
+  --text-display-title-desktop: var(--huleedu-type-display-title-size-desktop);
+  --text-display-title-desktop--line-height: var(--huleedu-type-display-title-leading);
+  --text-display-title-desktop--font-weight: var(--huleedu-type-display-title-weight);
+  --text-page-title: var(--huleedu-type-page-title-size);
+  --text-page-title--line-height: var(--huleedu-type-title-leading);
+  --text-page-title--font-weight: var(--huleedu-type-page-title-weight);
+  --text-section-title: var(--huleedu-type-section-title-size);
+  --text-section-title--line-height: var(--huleedu-type-title-leading);
+  --text-section-title--font-weight: var(--huleedu-type-section-title-weight);
+  --text-nested-title: var(--huleedu-type-nested-title-size);
+  --text-nested-title--line-height: var(--huleedu-type-title-leading);
+  --text-nested-title--font-weight: var(--huleedu-type-nested-title-weight);
+  --text-list-item-title: var(--huleedu-type-list-item-title-size);
+  --text-list-item-title--line-height: var(--huleedu-type-list-item-title-leading);
+  --text-list-item-title--font-weight: var(--huleedu-type-list-item-title-weight);
+  --text-field-label: var(--huleedu-type-field-label-size);
+  --text-field-label--line-height: var(--huleedu-type-body-leading);
+  --text-field-label--font-weight: var(--huleedu-type-field-label-weight);
+  --text-action-label: var(--huleedu-type-action-label-size);
+  --text-action-label--line-height: var(--huleedu-type-action-label-leading);
+  --text-action-label--font-weight: var(--huleedu-type-action-label-weight);
+  --text-workbench-control: var(--huleedu-workbench-control-text);
+  --text-workbench-control--line-height: var(--huleedu-leading-none);
+  --text-workbench-control--font-weight: var(--huleedu-workbench-control-weight);
+  --text-control-value: var(--huleedu-type-control-value-size);
+  --text-control-value--line-height: var(--huleedu-type-body-leading);
+  --text-control-value--font-weight: var(--huleedu-type-control-value-weight);
+  --text-reading: var(--huleedu-type-reading-size);
+  --text-reading--line-height: var(--huleedu-type-reading-leading);
+  --text-reading--font-weight: var(--huleedu-type-reading-weight);
+  --text-reading-phone: var(--huleedu-type-reading-size-phone);
+  --text-reading-phone--line-height: var(--huleedu-type-reading-leading);
+  --text-reading-phone--font-weight: var(--huleedu-type-reading-weight);
+  --text-supporting: var(--huleedu-type-supporting-size);
+  --text-supporting--line-height: var(--huleedu-type-body-leading);
+  --text-supporting--font-weight: var(--huleedu-type-supporting-weight);
+  --text-metric-value: var(--huleedu-type-metric-value-size);
+  --text-metric-value--line-height: var(--huleedu-type-metric-value-leading);
+  --text-metric-value--font-weight: var(--huleedu-type-metric-value-weight);
+  --text-caps-label: var(--huleedu-type-caps-label-size);
+  --text-caps-label--line-height: var(--huleedu-type-caps-label-leading);
+  --text-caps-label--font-weight: var(--huleedu-type-caps-label-weight);
+  --text-caps-label--letter-spacing: var(--huleedu-type-caps-label-tracking);
+  --text-helper: var(--huleedu-type-helper-size);
+  --text-helper--line-height: var(--huleedu-type-body-leading);
+  --text-helper--font-weight: var(--huleedu-type-helper-weight);
+  --text-helper-dense: var(--huleedu-type-helper-dense-size);
+  --text-helper-dense--line-height: var(--huleedu-type-helper-dense-leading);
+  --text-helper-dense--font-weight: var(--huleedu-type-helper-dense-weight);
+  --text-list-item-title-dense: var(--huleedu-type-list-item-title-dense-size);
+  --text-list-item-title-dense--line-height: var(--huleedu-type-list-item-title-dense-leading);
+  --text-list-item-title-dense--font-weight: var(--huleedu-type-list-item-title-dense-weight);
+  --text-caps-label-dense: var(--huleedu-type-caps-label-dense-size);
+  --text-caps-label-dense--line-height: var(--huleedu-type-caps-label-dense-leading);
+  --text-caps-label-dense--font-weight: var(--huleedu-type-caps-label-dense-weight);
+  --text-caps-label-dense--letter-spacing: var(--huleedu-type-caps-label-dense-tracking);
+  --text-control-value-dense: var(--huleedu-type-control-value-dense-size);
+  --text-control-value-dense--line-height: var(--huleedu-type-control-value-dense-leading);
+  --text-control-value-dense--font-weight: var(--huleedu-type-control-value-dense-weight);
+  --text-product-identity: var(--huleedu-product-identity-text);
+  --text-product-identity--line-height: var(--huleedu-type-title-leading);
+  --text-product-identity--font-weight: var(--huleedu-product-identity-weight);
+  --text-wordmark-suffix: var(--huleedu-type-wordmark-suffix-size);
+  --text-wordmark-suffix--line-height: var(--huleedu-type-wordmark-suffix-leading);
+  --text-wordmark-suffix--font-weight: var(--huleedu-type-wordmark-suffix-weight);
+}
+
+@utility border-selected-marker {
+  border-left-width: var(--huleedu-selected-marker-width);
 }
