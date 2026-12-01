@@ -32,5 +32,104 @@
   },
   "mirror": "frontend/apps/skriptoteket/src/design-system/huleedu-integrated",
   "package": "huleedu-integrated-frontend-design-system",
-  "version": "0.1.56"
+  "version": "0.1.56",
+  "raw_values": {
+    "exempt_surfaces": [
+      "frontend/apps/skriptoteket/src/components/apps/flunk-out-frenzy/",
+      "frontend/apps/skriptoteket/src/views/apps/FlunkOutFrenzyView.vue",
+      "frontend/apps/skriptoteket/src/views/apps/styles/fof-shell-layout.css",
+      "frontend/apps/skriptoteket/src/views/apps/styles/fof-shell-panels.css",
+      "frontend/apps/skriptoteket/src/assets/klassrumskartan-phone-seat-map.css"
+    ],
+    "one_offs": [
+      {
+        "file": "frontend/apps/skriptoteket/src/assets/main.css",
+        "line": 34
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/components/profile/ProfileDisplay.vue",
+        "line": 119
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/components/profile/ProfileDisplay.vue",
+        "line": 411
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/ClassroomPlannerGuestOverviewView.vue",
+        "line": 171
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/ClassroomPlannerView.vue",
+        "line": 158
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/components/PlannerClassWorkspace.vue",
+        "line": 222
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/components/PlannerRulesSeatNode.vue",
+        "line": 98
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/components/SeatNode.vue",
+        "line": 120
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/components/RoomFixtureArtwork.vue",
+        "line": 184
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/components/RoomSeatToken.vue",
+        "line": 49
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/ExamWorkspaceChoiceField.vue",
+        "line": 127
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/ExamWorkspaceCriteriaField.vue",
+        "line": 239
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/ExamWorkspaceCriteriaField.vue",
+        "line": 247
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/ExamWorkspaceKategoriseraGrid.vue",
+        "line": 157
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/ExamWorkspaceKategoriseraGrid.vue",
+        "line": 165
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/ExamWorkspaceOrderingField.vue",
+        "line": 206
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/examWorkspace.css",
+        "line": 208
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/examWorkspace.css",
+        "line": 295
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/examWorkspace.css",
+        "line": 341
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/examWorkspace.css",
+        "line": 349
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/examWorkspace.css",
+        "line": 405
+      },
+      {
+        "file": "frontend/apps/skriptoteket/src/views/apps/exam-workspace/examWorkspace.css",
+        "line": 411
+      }
+    ]
+  }
 }
