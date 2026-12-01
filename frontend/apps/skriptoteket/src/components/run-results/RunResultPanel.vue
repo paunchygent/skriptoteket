@@ -16,6 +16,7 @@ import { computed } from "vue";
 import { resolveProtectedApiUrl } from "../../api/client";
 import type { components } from "../../api/openapi";
 import type { FileRefInfo } from "../../composables/tools/fileRefHelpers";
+import { useDismissibleMessage } from "../../composables/useDismissibleMessage";
 import { UiActionForm } from "../ui-actions";
 import { UiOutputRenderer } from "../ui-outputs";
 import { SystemMessage, UiDenseStatusPill } from "../ui";
@@ -76,6 +77,13 @@ const outputs = computed<UiOutput[]>(() => props.run.ui_payload?.outputs ?? []);
 const nextActions = computed<UiFormAction[]>(() => props.run.ui_payload?.next_actions ?? []);
 const artifacts = computed(() => props.run.artifacts ?? []);
 
+const { message: errorSummaryKey, dismiss: dismissErrorSummary } = useDismissibleMessage(
+  () => props.run.error_summary ?? null,
+);
+const { message: actionError, dismiss: dismissActionError } = useDismissibleMessage(
+  () => props.actionErrorMessage,
+);
+
 function onSubmitAction(payload: SubmitPayload): void {
   emit("submit-action", payload);
 }
@@ -88,13 +96,15 @@ function onSubmitAction(payload: SubmitPayload): void {
       <span class="font-mono text-helper text-navy/50">{{ run.run_id }}</span>
     </div>
 
-    <div
-      v-if="run.error_summary"
-      class="p-4 border border-error bg-panel text-error"
+    <SystemMessage
+      v-if="errorSummaryKey"
+      tone="failure"
+      dismissible
+      @dismiss="dismissErrorSummary"
     >
       <p class="text-nested-title">Ett fel uppstod</p>
       <pre class="mt-2 whitespace-pre-wrap font-mono text-helper">{{ run.error_summary }}</pre>
-    </div>
+    </SystemMessage>
 
     <div
       v-if="outputs.length > 0"
@@ -119,9 +129,10 @@ function onSubmitAction(payload: SubmitPayload): void {
       </h2>
 
       <SystemMessage
-        v-if="actionErrorMessage"
-        :model-value="actionErrorMessage"
+        :model-value="actionError"
         tone="failure"
+        dismissible
+        @dismiss="dismissActionError"
       />
 
       <UiActionForm

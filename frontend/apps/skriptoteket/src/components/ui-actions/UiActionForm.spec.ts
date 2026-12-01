@@ -79,4 +79,20 @@ describe("UiActionForm", () => {
 
     wrapper.unmount();
   });
+
+  it("dismisses the conversion error and shows it again on the next submit", async () => {
+    const wrapper = mountNumericAction("integer");
+    wrapper.findComponent({ name: "UiActionFieldRenderer" }).vm.$emit("update:modelValue", "12junk");
+    await wrapper.find("form").trigger("submit");
+
+    const alert = wrapper.get('[role="alert"]');
+    expect(alert.text()).toContain("Ogiltigt heltal");
+
+    await alert.get('button[aria-label="Stäng"]').trigger("click");
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false);
+
+    await wrapper.find("form").trigger("submit");
+    expect(wrapper.get('[role="alert"]').text()).toContain("Ogiltigt heltal");
+    wrapper.unmount();
+  });
 });

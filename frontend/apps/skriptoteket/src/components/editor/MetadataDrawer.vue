@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import type { components } from "../../api/openapi";
+import { useDismissibleMessage } from "../../composables/useDismissibleMessage";
 import { SystemMessage, UiDenseActionButton, UiGlyph } from "../ui";
 
 type ProfessionItem = components["schemas"]["ProfessionItem"];
@@ -26,6 +27,11 @@ type MetadataDrawerProps = {
 const props = withDefaults(defineProps<MetadataDrawerProps>(), {
   variant: "drawer",
 });
+
+const { message: slugErrorMessage, dismiss: dismissSlugError } = useDismissibleMessage(() => props.slugError);
+const { message: taxonomyErrorMessage, dismiss: dismissTaxonomyError } = useDismissibleMessage(
+  () => props.taxonomyError,
+);
 
 const isPanel = computed(() => props.variant === "panel");
 
@@ -175,10 +181,10 @@ function toggleCategory(value: string): void {
           </p>
 
           <SystemMessage
-            :model-value="slugError"
+            :model-value="slugErrorMessage"
             tone="failure"
             dismissible
-            @update:model-value="emit('update:slugError', $event)"
+            @dismiss="dismissSlugError"
           />
         </div>
 
@@ -210,11 +216,10 @@ function toggleCategory(value: string): void {
         </div>
 
         <SystemMessage
-          v-if="taxonomyError"
-          :model-value="taxonomyError"
+          :model-value="taxonomyErrorMessage"
           tone="failure"
           dismissible
-          @update:model-value="emit('update:taxonomyError', $event)"
+          @dismiss="dismissTaxonomyError"
         />
 
         <div

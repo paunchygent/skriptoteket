@@ -51,7 +51,8 @@ async function fetchSessionState(toolId: string): Promise<void> {
 
 async function load(): Promise<void> {
   if (!runId.value) {
-    errorMessage.value = "Missing route params";
+    errorMessage.value = "Länken saknar körningens id.";
+    isLoading.value = false;
     return;
   }
 
@@ -70,7 +71,7 @@ async function load(): Promise<void> {
     } else if (error instanceof Error) {
       errorMessage.value = error.message;
     } else {
-      errorMessage.value = "Failed to load run";
+      errorMessage.value = "Det gick inte att ladda körningen.";
     }
 
     isLoading.value = false;

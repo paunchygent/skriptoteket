@@ -9,11 +9,13 @@
 
 import { computed, ref } from "vue";
 
+import { useDismissibleMessage } from "../../composables/useDismissibleMessage";
 import { UiGlyph } from "../ui/shared";
 import {
   DENSE_FORM_INPUT_CLASS,
   DENSE_MENU_PANEL_CLASS,
   DENSE_MENU_SECTION_LABEL_CLASS,
+  SystemMessage,
   UiDenseIconButton,
   UiDenseMenuButton,
   UiDenseStatusPill,
@@ -92,6 +94,8 @@ const { toggleMenu: toggleAiMenu, onMenuKeydown: onAiMenuKeydown } = useDenseMen
   menuRef: aiMenuRef,
   triggerRef: aiMenuTriggerRef,
 });
+
+const { message: aiErrorMessage, dismiss: dismissAiError } = useDismissibleMessage(() => props.aiError);
 
 const isSaveDisabled = computed(
   () =>
@@ -369,12 +373,14 @@ function formatDateTime(value: string | number): string {
               </div>
             </div>
 
-            <div
-              v-if="props.aiError"
-              class="border border-error/30 bg-error/10 px-2 py-1 text-error text-helper-dense"
+            <SystemMessage
+              :model-value="aiErrorMessage"
+              tone="failure"
+              dismissible
+              @dismiss="dismissAiError"
             >
               {{ props.aiError }}
-            </div>
+            </SystemMessage>
 
             <p class="text-navy/60 text-helper-dense">
               Återställningspunkt finns i “Öppna sparade”.

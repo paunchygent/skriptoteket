@@ -324,7 +324,7 @@ describe("ExamWorkspaceView host frame", () => {
 
     expect(apiMocks.importExamWorkspaceQti).not.toHaveBeenCalled();
     expect(apiMocks.importExamWorkspaceDocument).not.toHaveBeenCalled();
-    expect(wrapper.find('[data-test="exam-workspace-source-file-error"]').text()).toBe(
+    expect(wrapper.find('[data-test="exam-workspace-source-file-error"]').text()).toContain(
       "Det gick inte att använda filen. Välj en Word-fil (.docx), en PDF-fil (.pdf), en DigiExam-fil (.dxe) eller en QTI-fil (.zip).",
     );
   });

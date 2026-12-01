@@ -127,5 +127,41 @@ describe("VaultPanel", () => {
     expect(wrapper.text()).not.toContain("Laddar Mina filer…");
     expect(wrapper.text()).toContain("lektion.pdf");
     expect(wrapper.find('[aria-busy="true"]').exists()).toBe(true);
+    wrapper.unmount();
+  });
+
+  it("dismisses the picker selection error", async () => {
+    if (!vaultMocks.refs) {
+      throw new Error("Vault refs were not initialized.");
+    }
+    vaultMocks.refs.files.value = [
+      { id: "a", ref: "vault:a", name: "a.txt", bytes: 10, created_at: "2026-03-29T12:00:00Z", source_label: null, is_missing_on_disk: false },
+      { id: "b", ref: "vault:b", name: "b.txt", bytes: 10, created_at: "2026-03-29T12:00:00Z", source_label: null, is_missing_on_disk: false },
+      { id: "c", ref: "vault:c", name: "c.txt", bytes: 10, created_at: "2026-03-29T12:00:00Z", source_label: null, is_missing_on_disk: false },
+    ];
+
+    const wrapper = mount(VaultPanel, {
+      props: {
+        mode: "picker",
+        modelValue: ["vault:a", "vault:b"],
+        maxSelected: 2,
+      },
+      global: {
+        stubs: {
+          UiSearchBar: {
+            template: "<div data-test='vault-search-stub' />",
+          },
+        },
+      },
+    });
+
+    await wrapper.get("#vault-file-select-c").setValue(true);
+
+    const box = wrapper.get('[role="alert"]');
+    expect(box.text()).toContain("Du kan välja max 2 filer.");
+
+    await box.get('button[aria-label="Stäng"]').trigger("click");
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false);
+    wrapper.unmount();
   });
 });

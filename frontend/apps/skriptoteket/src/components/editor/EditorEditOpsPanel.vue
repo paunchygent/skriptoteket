@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref } from "vue";
-import { UiDenseActionButton } from "../ui";
+import { SystemMessage, UiDenseActionButton } from "../ui";
+import { useDismissibleMessage } from "../../composables/useDismissibleMessage";
 
 import type { EditOpsPanelState } from "../../composables/editor/editOps/editOpsState";
 import { writeTextToClipboard } from "../../utils/clipboard";
@@ -17,6 +18,13 @@ const emit = defineEmits<{
   (event: "regenerate"): void;
   (event: "setConfirmationAccepted", value: boolean): void;
 }>();
+
+const { message: previewErrorMessage, dismiss: dismissPreviewError } = useDismissibleMessage(
+  () => props.state.previewError,
+);
+const { message: applyErrorMessage, dismiss: dismissApplyError } = useDismissibleMessage(
+  () => props.state.applyError,
+);
 
 const hasProposal = computed(() => Boolean(props.state.proposal));
 const summaryText = computed(
@@ -105,9 +113,11 @@ async function copyText(text: string): Promise<void> {
         </div>
       </div>
 
-      <div
-        v-if="props.state.previewError"
-        class="p-3 border border-error bg-error/10 text-supporting text-error"
+      <SystemMessage
+        :model-value="previewErrorMessage"
+        tone="failure"
+        dismissible
+        @dismiss="dismissPreviewError"
       >
         <p>{{ props.state.previewError }}</p>
         <details
@@ -134,14 +144,16 @@ async function copyText(text: string): Promise<void> {
             ><code>{{ props.state.previewErrorDetails.base_snippet }}</code></pre>
           </div>
         </details>
-      </div>
+      </SystemMessage>
 
-      <div
-        v-if="props.state.applyError"
-        class="p-3 border border-error bg-error/10 text-supporting text-error"
+      <SystemMessage
+        :model-value="applyErrorMessage"
+        tone="failure"
+        dismissible
+        @dismiss="dismissApplyError"
       >
         {{ props.state.applyError }}
-      </div>
+      </SystemMessage>
 
       <div
         v-if="requiresConfirmation && props.state.previewMeta"

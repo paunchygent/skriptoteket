@@ -317,6 +317,34 @@ describe("CreateRoomTemplateModal", () => {
     expect(wrapper.text()).toContain("Redigera klassrum");
   });
 
+  it("announces a failed save and hides it on dismissal", async () => {
+    const saveTemplate = vi.fn().mockRejectedValue(new Error("Kunde inte spara klassrummet."));
+    const wrapper = mount(CreateRoomTemplateModal, {
+      props: {
+        template: {
+          id: "template-1",
+          name: "Sal 101",
+          grid_cols: 14,
+          grid_rows: 9,
+          seats: [{ id: "seat-1", x: 0, y: 0, zone: null }],
+          fixtures: [],
+        },
+        saveTemplate,
+      },
+    });
+
+    await wrapper.get("[data-test='room-template-save-button']").trigger("click");
+    await flushPromises();
+
+    const alert = wrapper.get('[role="alert"]');
+    expect(alert.text()).toContain("Kunde inte spara klassrummet.");
+
+    await alert.get('button[aria-label="Stäng"]').trigger("click");
+    await flushPromises();
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false);
+    wrapper.unmount();
+  });
+
   it("updates an existing classroom through the edit save contract", async () => {
     clientMocks.apiPut.mockResolvedValueOnce({
       id: "template-1",

@@ -394,18 +394,16 @@ onUnmounted(() => {
     />
     <SystemMessage
       v-else
-      :model-value="actionError"
+      v-model="actionError"
       tone="failure"
       dismissible
-      @update:model-value="actionError = $event"
     />
 
     <SystemMessage
       v-if="selectionError"
-      :model-value="selectionError"
+      v-model="selectionError"
       tone="failure"
       dismissible
-      @update:model-value="selectionError = $event"
     />
 
     <div

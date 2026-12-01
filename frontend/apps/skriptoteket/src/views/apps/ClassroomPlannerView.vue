@@ -168,8 +168,9 @@ function templateDeleteConfirmation(name: string) {
 
     <SystemMessage
       v-else-if="plannerActionError"
-      :model-value="plannerActionError"
+      v-model="plannerActionError"
       tone="failure"
+      dismissible
     />
 
     <div

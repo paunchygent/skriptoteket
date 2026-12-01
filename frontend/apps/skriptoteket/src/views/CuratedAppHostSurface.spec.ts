@@ -52,6 +52,15 @@ describe("CuratedAppHostSurface", () => {
     expect(wrapper.find('[role="alert"]').exists()).toBe(false);
   });
 
+  it("dismisses the blocked-app notice with the close button", async () => {
+    const wrapper = mountSurface({ shouldBlock: true });
+    const notice = wrapper.get('[role="status"]');
+    expect(notice.text()).toContain("anpassad vy");
+    await notice.get('button[aria-label="Stäng"]').trigger("click");
+    expect(wrapper.find('[role="status"]').exists()).toBe(false);
+    expect(wrapper.text()).not.toContain("anpassad vy");
+  });
+
   it("mounts the selected host with its props after loading resolves", async () => {
     const wrapper = mountSurface({ isLoading: true });
     await wrapper.setProps({ isLoading: false });

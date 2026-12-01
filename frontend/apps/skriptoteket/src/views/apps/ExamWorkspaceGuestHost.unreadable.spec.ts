@@ -304,7 +304,7 @@ describe("ExamWorkspaceGuestHost unreadable drafts", () => {
     await flushPromises();
 
     expect(wrapper.find('[data-test="exam-workspace-file-notice"]').exists()).toBe(false);
-    expect(wrapper.find("[data-test='exam-workspace-guest-browser-notice']").text()).toBe(
+    expect(wrapper.find("[data-test='exam-workspace-guest-browser-notice']").text()).toContain(
       GUEST_BROWSER_ONLY_NOTICE,
     );
     expect(wrapper.find("[data-test='exam-workspace-view-stub']").exists()).toBe(true);
@@ -319,7 +319,7 @@ describe("ExamWorkspaceGuestHost unreadable drafts", () => {
     });
     await flushPromises();
 
-    expect(wrapper.find("[data-test='exam-workspace-guest-browser-notice']").text()).toBe(
+    expect(wrapper.find("[data-test='exam-workspace-guest-browser-notice']").text()).toContain(
       GUEST_BROWSER_ONLY_NOTICE,
     );
     expect(wrapper.find("[data-test='exam-workspace-view-stub']").exists()).toBe(true);

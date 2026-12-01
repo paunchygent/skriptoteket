@@ -7,8 +7,9 @@
  */
 
 import { SystemMessage } from "../../../components/ui";
+import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 
-defineProps<{
+const props = defineProps<{
   eyebrow: string;
   title: string;
   message: string;
@@ -17,11 +18,19 @@ defineProps<{
   errorMessage?: string | null;
 }>();
 
+const { message: dismissibleErrorMessage, dismiss: dismissLocalError } =
+  useDismissibleMessage(() => props.errorMessage ?? null);
+
 const emit = defineEmits<{
   (e: "cancel"): void;
   (e: "confirm"): void;
   (e: "dismiss-error"): void;
 }>();
+
+function onDismissError(): void {
+  dismissLocalError();
+  emit("dismiss-error");
+}
 </script>
 
 <template>
@@ -55,12 +64,11 @@ const emit = defineEmits<{
         </div>
 
         <SystemMessage
-          v-if="errorMessage"
           class="mt-4"
-          :model-value="errorMessage ?? null"
+          :model-value="dismissibleErrorMessage"
           tone="failure"
           dismissible
-          @update:model-value="emit('dismiss-error')"
+          @dismiss="onDismissError"
         />
 
         <div class="mt-6 flex flex-wrap items-center justify-end gap-2 border-t border-navy/15 pt-4">

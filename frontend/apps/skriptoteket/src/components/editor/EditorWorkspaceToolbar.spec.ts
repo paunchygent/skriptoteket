@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { nextTick } from "vue";
 
 import { mountWithContext } from "../../test/utils";
 import { UiGlyph } from "../ui/shared";
@@ -77,6 +78,51 @@ describe("EditorWorkspaceToolbar", () => {
     await wrapper.find('button[aria-label="AI-ändring"]').trigger("click");
 
     expect(wrapper.text()).toContain("Det gick inte att ångra.");
+  });
+
+  it("dismisses the AI error locally and shows a new error again", async () => {
+    const wrapper = mountWithContext(EditorWorkspaceToolbar, {
+      props: {
+        ...baseProps,
+        isSaving: false,
+        isReadOnly: false,
+        hasDirtyChanges: false,
+        isChatCollapsed: false,
+        saveLabel: "Spara arbetsversion",
+        saveTitle: "",
+        changeSummary: "",
+        inputSchemaError: null,
+        settingsSchemaError: null,
+        hasBlockingSchemaIssues: false,
+        isCheckpointBusy: false,
+        lockBadgeLabel: null,
+        lockBadgeTone: "neutral",
+        aiStatus: "applied",
+        aiAppliedAt: new Date().toISOString(),
+        aiCanUndo: true,
+        aiUndoDisabledReason: null,
+        aiCanRedo: false,
+        aiRedoDisabledReason: "Ingen AI-ändring att återställa.",
+        aiError: "Det gick inte att ångra.",
+      },
+    });
+
+    await wrapper.find('button[aria-label="AI-ändring"]').trigger("click");
+
+    let messages = wrapper.findAll('[data-ui="system-message"]');
+    expect(messages).toHaveLength(1);
+    expect(messages[0].text()).toContain("Det gick inte att ångra.");
+    expect(messages[0].attributes("role")).toBe("alert");
+    await messages[0].get('button[aria-label="Stäng"]').trigger("click");
+    await nextTick();
+
+    expect(wrapper.findAll('[data-ui="system-message"]')).toHaveLength(0);
+    await wrapper.setProps({ aiError: "Det gick inte att göra om." });
+    await nextTick();
+    messages = wrapper.findAll('[data-ui="system-message"]');
+    expect(messages).toHaveLength(1);
+    expect(messages[0].text()).toContain("Det gick inte att göra om.");
+    wrapper.unmount();
   });
 
   it("keeps assistant visibility and AI undo/redo as separately named actions with decorative glyphs", async () => {

@@ -219,7 +219,7 @@ describe("ExamWorkspaceGuestHost removal route order", () => {
       expect(wrapper.find('[data-test="exam-workspace-file-notice"]').exists()).toBe(false);
       expect(wrapper.find('[data-test="minimal-view"]').exists()).toBe(true);
       expect(router.currentRoute.value.query.document).toBeUndefined();
-      expect(wrapper.find("[data-test='exam-workspace-guest-browser-notice']").text()).toBe(
+      expect(wrapper.find("[data-test='exam-workspace-guest-browser-notice']").text()).toContain(
         GUEST_BROWSER_ONLY_NOTICE,
       );
       expect(toastMessages()).toEqual([]);

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { SystemMessage } from "../../../components/ui";
+import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 import type {
   ReagentPrepChefRiskAssessmentResult,
   ReagentPrepChefRiskContext,
@@ -24,6 +25,12 @@ const riskContext = defineModel<ReagentPrepChefRiskContext>("riskContext", { req
 const riskOverrides = defineModel<Record<string, RiskOverrideDraft>>("riskOverrides", {
   required: true,
 });
+
+const { message: riskWarningsKey, dismiss: dismissRiskWarnings } = useDismissibleMessage(
+  () => props.riskWarnings.join("\n"),
+);
+const { message: missingRiskContext, dismiss: dismissMissingRiskContext } =
+  useDismissibleMessage(() => props.missingRiskContextMessage);
 const riskMeasuresDraft = defineModel<Record<string, string>>("riskMeasuresDraft", {
   required: true,
 });
@@ -78,9 +85,11 @@ const emit = defineEmits<{
 
       <template v-else-if="props.riskDraft">
         <SystemMessage
-          v-if="props.riskWarnings.length > 0"
+          v-if="riskWarningsKey"
           tone="warning"
           class="space-y-1"
+          dismissible
+          @dismiss="dismissRiskWarnings"
         >
           <p class="text-nested-title">Varningar</p>
           <ul class="list-disc pl-5 space-y-1">
@@ -270,11 +279,11 @@ const emit = defineEmits<{
         </div>
 
         <SystemMessage
-          v-if="props.missingRiskContextMessage"
+          :model-value="missingRiskContext"
           tone="warning"
-        >
-          {{ props.missingRiskContextMessage }}
-        </SystemMessage>
+          dismissible
+          @dismiss="dismissMissingRiskContext"
+        />
 
         <p
           v-if="props.lastSavedRiskPdfVaultRef"

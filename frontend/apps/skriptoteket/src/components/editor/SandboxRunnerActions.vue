@@ -9,6 +9,7 @@ import {
   buildSandboxDebugText,
   getSandboxDebugState,
 } from "../../composables/editor/sandboxDebugHelpers";
+import { useDismissibleMessage } from "../../composables/useDismissibleMessage";
 import { writeTextToClipboard } from "../../utils/clipboard";
 import { UiOutputRenderer } from "../ui-outputs";
 import ToolRunActions from "../tool-run/ToolRunActions.vue";
@@ -44,6 +45,10 @@ const displayedRun = computed<EditorRunDetails | null>(() => {
   }
   return props.runResult;
 });
+
+const { message: runErrorMessage, dismiss: dismissRunError } = useDismissibleMessage(
+  () => displayedRun.value?.error_summary ?? null,
+);
 
 const outputs = computed<UiOutput[]>(() => {
   const payload = displayedRun.value?.ui_payload;
@@ -184,13 +189,15 @@ async function copyDebugText(): Promise<void> {
       </div>
 
       <!-- Error summary -->
-      <div
-        v-if="displayedRun?.error_summary"
-        class="text-critical text-helper-dense"
+      <SystemMessage
+        :model-value="runErrorMessage"
+        tone="failure"
+        dismissible
+        @dismiss="dismissRunError"
       >
         <p class="text-nested-title">Ett fel uppstod</p>
-        <pre class="mt-1 whitespace-pre-wrap font-mono text-helper-dense">{{ displayedRun.error_summary }}</pre>
-      </div>
+        <pre class="mt-1 whitespace-pre-wrap font-mono text-helper-dense">{{ displayedRun?.error_summary }}</pre>
+      </SystemMessage>
 
       <!-- Debug panel -->
       <div

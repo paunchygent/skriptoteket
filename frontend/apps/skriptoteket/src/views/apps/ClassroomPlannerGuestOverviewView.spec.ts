@@ -409,4 +409,30 @@ describe("ClassroomPlannerGuestOverviewView", () => {
     expect(wrapper.find("[data-test='public-guest-authoring-closed-state']").exists()).toBe(true);
     expect(wrapper.text()).not.toContain("Stale error");
   });
+
+  it("announces the planner action error and hides it on dismissal, then shows a new error", async () => {
+    // The shared mock uses a plain value holder; swap in a real ref so the
+    // test drives the same reactive source the production controller owns.
+    const { ref } = await import("vue");
+    const originalActionError = guestOverviewMocks.plannerActionError;
+    guestOverviewMocks.plannerActionError = ref("Kunde inte öppna grupperingen just nu.");
+    try {
+      const wrapper = mountView();
+      await nextTick();
+
+      const alert = wrapper.get('[role="alert"]');
+      expect(alert.text()).toContain("Kunde inte öppna grupperingen just nu.");
+
+      await alert.get('button[aria-label="Stäng"]').trigger("click");
+      await nextTick();
+      expect(wrapper.find('[role="alert"]').exists()).toBe(false);
+
+      guestOverviewMocks.plannerActionError.value = "Kunde inte spara utkastet.";
+      await nextTick();
+      expect(wrapper.get('[role="alert"]').text()).toContain("Kunde inte spara utkastet.");
+      wrapper.unmount();
+    } finally {
+      guestOverviewMocks.plannerActionError = originalActionError;
+    }
+  });
 });

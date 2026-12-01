@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 
+import { useDismissibleMessage } from "../../composables/useDismissibleMessage";
 import { SystemMessage, UiDenseIconButton } from "../ui";
 
 type WorkflowActionMeta = {
@@ -33,6 +34,8 @@ const emit = defineEmits<{
   (event: "update:note", value: string): void;
   (event: "update:error", value: string | null): void;
 }>();
+
+const { message: errorMessage, dismiss: dismissError } = useDismissibleMessage(() => props.error);
 
 const isBlocked = computed(() => props.blockedItems.length > 0);
 </script>
@@ -76,10 +79,10 @@ const isBlocked = computed(() => props.blockedItems.length > 0);
             v-if="!isBlocked"
             id="workflow-modal-error"
             class="mt-4"
-            :model-value="error"
+            :model-value="errorMessage"
             tone="failure"
             dismissible
-            @update:model-value="emit('update:error', $event)"
+            @dismiss="dismissError"
           />
 
           <div

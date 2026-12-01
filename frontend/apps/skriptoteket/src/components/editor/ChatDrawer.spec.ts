@@ -49,10 +49,10 @@ describe("ChatDrawer", () => {
     wrapper.unmount();
   });
   it.each([
-    ["error", "clearError", "Chat failed", "alert", "assertive"],
-    ["editOpsError", "clearEditOpsError", "Edit failed", "alert", "assertive"],
-    ["editOpsDisabledMessage", "clearEditOpsDisabled", "Edit disabled", "status", "polite"],
-  ] as const)("dismisses %s through its clear handler exactly once", async (prop, event, text, role, live) => {
+    ["error", "Chat failed", "alert", "assertive"],
+    ["editOpsError", "Edit failed", "alert", "assertive"],
+    ["editOpsDisabledMessage", "Edit disabled", "status", "polite"],
+  ] as const)("dismisses %s locally and shows a new text again", async (prop, text, role, live) => {
     const wrapper = mountWithContext(ChatDrawer, {
       props: {
         variant: "column",
@@ -71,12 +71,14 @@ describe("ChatDrawer", () => {
     expect(message, `Missing ${prop} message`).toBeDefined();
     expect(message!.attributes()).toMatchObject({ role, "aria-live": live, "aria-atomic": "true" });
     await message!.get('button[aria-label="Stäng"]').trigger("click");
+    await nextTick();
 
-    for (const clearEvent of ["clearError", "clearEditOpsError", "clearEditOpsDisabled"]) {
-      expect(wrapper.emitted(clearEvent)).toEqual(clearEvent === event ? [[]] : undefined);
-    }
-    await wrapper.setProps({ [prop]: null });
     expect(wrapper.findAllComponents(SystemMessage).some((item) => item.text().includes(text))).toBe(false);
+    await wrapper.setProps({ [prop]: `${text} igen` });
+    await nextTick();
+    expect(
+      wrapper.findAllComponents(SystemMessage).some((item) => item.text().includes(`${text} igen`)),
+    ).toBe(true);
     wrapper.unmount();
   });
 

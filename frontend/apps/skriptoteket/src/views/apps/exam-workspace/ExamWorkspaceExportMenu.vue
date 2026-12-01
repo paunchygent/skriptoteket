@@ -22,7 +22,7 @@
 import { computed, ref } from "vue";
 
 import type { ExamWorkspaceExportTarget } from "../../../api/examWorkspaceExports";
-import { UiGlyph } from "../../../components/ui";
+import { UiGlyph, SystemMessage } from "../../../components/ui";
 import ExamWorkspaceExportBlockers from "./ExamWorkspaceExportBlockers.vue";
 import ExamWorkspaceMenu from "./ExamWorkspaceMenu.vue";
 import type { ExamWorkspaceBlockerEntry } from "./examWorkspaceBlockers";
@@ -32,6 +32,7 @@ import {
   type ExamWorkspaceExportFormat,
 } from "./examWorkspaceExportFormats";
 import { useInjectedExamWorkspaceStore } from "./examWorkspaceStore";
+import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 import type { ExportDestination } from "./useExamWorkspaceExports";
 
 const props = defineProps<{
@@ -63,6 +64,7 @@ const emit = defineEmits<{
 
 const trigger = ref<HTMLButtonElement | null>(null);
 const open = ref(false);
+const { message: resultMessage, dismiss: dismissResult } = useDismissibleMessage(() => props.result);
 const store = useInjectedExamWorkspaceStore();
 const isGuest = computed(() => store.teacher === null);
 const formatsDisabled = computed(() => props.blockers.length > 0 || props.exportingTarget !== null);
@@ -211,14 +213,14 @@ function choose(action: () => void): void {
       </span>
     </div>
     <div class="xw-mdiv" />
-    <p
-      v-if="result"
-      class="xw-mhead xw-ok"
-      role="status"
+    <SystemMessage
+      :model-value="resultMessage"
+      class="ex-result"
+      tone="success"
+      dismissible
       data-test="exam-workspace-export-menu-result"
-    >
-      {{ result }}
-    </p>
+      @dismiss="dismissResult"
+    />
     <button
       v-if="checklistCount > 0"
       type="button"
@@ -243,6 +245,7 @@ function choose(action: () => void): void {
 
 <style scoped>
 .xw-mi__stack .ex-note { display: block; white-space: normal; color: var(--huleedu-navy-70); }
+.ex-result { margin: 0 var(--huleedu-space-2) var(--huleedu-space-1-5); }
 @media (max-width: 1279px) {
   .ex-word { display: none; }
 }

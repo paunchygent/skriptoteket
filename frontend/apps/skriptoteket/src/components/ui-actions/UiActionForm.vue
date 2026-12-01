@@ -276,9 +276,9 @@ watch(
     @submit.prevent="onSubmit"
   >
     <SystemMessage
-      v-if="errorMessage"
-      :model-value="errorMessage"
+      v-model="errorMessage"
       tone="failure"
+      dismissible
     />
 
     <UiActionFieldRenderer

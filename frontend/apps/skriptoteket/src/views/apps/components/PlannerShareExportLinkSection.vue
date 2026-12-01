@@ -10,8 +10,9 @@
 
 import { computed } from "vue";
 
-import { UiDenseActionButton, UiDenseSpinner } from "../../../components/ui";
+import { SystemMessage, UiDenseActionButton, UiDenseSpinner } from "../../../components/ui";
 import { UiGlyph } from "../../../components/ui/shared";
+import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 import type { ClassroomPlannerShareArtifact } from "../classroomPlannerShareApi";
 
 const props = withDefaults(
@@ -38,6 +39,9 @@ const props = withDefaults(
     visualVariant: "default",
   },
 );
+
+const { message: dismissibleShareErrorMessage, dismiss: dismissShareErrorMessage } =
+  useDismissibleMessage(() => props.shareErrorMessage);
 
 const emit = defineEmits<{
   (e: "create-share"): void;
@@ -177,13 +181,13 @@ function formatActiveMeta(share: ClassroomPlannerShareArtifact): string {
         >
           {{ shareStatusLabel }}
         </p>
-        <p
-          v-if="shareErrorMessage"
-          class="border-b border-critical/20 bg-critical/5 px-4 py-2 text-helper-dense text-critical"
+        <SystemMessage
+          :model-value="dismissibleShareErrorMessage"
+          tone="failure"
+          dismissible
           data-test="planner-share-error"
-        >
-          {{ shareErrorMessage }}
-        </p>
+          @dismiss="dismissShareErrorMessage"
+        />
 
         <p
           v-if="shareLoading && activeShareCount === 0"

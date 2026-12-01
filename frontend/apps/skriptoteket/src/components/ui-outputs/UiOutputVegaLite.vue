@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed } from "vue";
-
 import type { components } from "../../api/openapi";
+import { useDismissibleMessage } from "../../composables/useDismissibleMessage";
+import { SystemMessage } from "../ui";
 
 type UiVegaLiteOutput = components["schemas"]["UiVegaLiteOutput"];
 
@@ -9,18 +9,20 @@ const props = withDefaults(defineProps<{ output: UiVegaLiteOutput; density?: "de
   density: "default",
 });
 
-const isCompact = computed(() => props.density === "compact");
+const { message: vegaLiteKey, dismiss: dismissVegaLite } = useDismissibleMessage(
+  () => JSON.stringify(props.output),
+);
 </script>
 
 <template>
-  <div
-    :class="[
-      isCompact ? 'p-3 border bg-panel' : 'p-4 border bg-panel',
-      'border-warning text-warning',
-    ]"
+  <SystemMessage
+    v-if="vegaLiteKey"
+    tone="warning"
+    dismissible
+    @dismiss="dismissVegaLite"
   >
     <p class="text-supporting">
       Vega-Lite stöds inte ännu i klienten.
     </p>
-  </div>
+  </SystemMessage>
 </template>

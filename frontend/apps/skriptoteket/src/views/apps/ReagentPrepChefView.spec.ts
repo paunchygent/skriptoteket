@@ -191,4 +191,25 @@ describe("ReagentPrepChefView step actions", () => {
     expect(riskStep.props("riskDraft")).toEqual(riskResult.draft);
     expect(riskStep.props("riskContext")).toMatchObject(riskResult.draft.context);
   });
+
+  it("keeps the safety notice until the teacher dismisses it", async () => {
+    const router = createRouter({
+      history: createMemoryHistory(),
+      routes: [
+        { path: "/apps/:appId", component: ReagentPrepChefView },
+        { path: "/browse", component: { template: "<div />" } },
+      ],
+    });
+    await router.push(`/apps/${appDetail.app_id}`);
+    await router.isReady();
+    const wrapper = mount(ReagentPrepChefView, {
+      global: { plugins: [router], stubs: { VaultPickerModal: true, ReagentPrepChefSdsModal: true } },
+    });
+    wrappers.push(wrapper);
+    await flushPromises();
+
+    expect(wrapper.text()).toContain("Den här appen ger endast råd");
+    await wrapper.get('button[aria-label="Stäng"]').trigger("click");
+    expect(wrapper.text()).not.toContain("Den här appen ger endast råd");
+  });
 });

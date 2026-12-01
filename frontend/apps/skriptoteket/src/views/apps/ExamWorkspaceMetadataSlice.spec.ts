@@ -169,7 +169,7 @@ describe("ExamWorkspaceView metadata", () => {
     await flushPromises();
     expect(useToastStore().failure).toHaveBeenCalledWith(message);
     await openMetadata(wrapper);
-    expect(wrapper.get('[data-test="exam-workspace-metadata-name-error"]').text()).toBe(message);
+    expect(wrapper.get('[data-test="exam-workspace-metadata-name-error"]').text()).toContain(message);
     expect(wrapper.get<HTMLInputElement>('[data-test="exam-workspace-metadata-name"]').element.value)
       .toBe("Upptaget namn");
     rename.mockResolvedValueOnce({ file: { name: "Upptaget namn.provdokument.zip" } });

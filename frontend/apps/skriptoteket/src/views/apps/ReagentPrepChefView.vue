@@ -6,6 +6,7 @@ import { apiGet, isApiError } from "../../api/client";
 import VaultPickerModal from "../../components/vault/VaultPickerModal.vue";
 import { SystemMessage, UiDenseActionButton } from "../../components/ui";
 import { useToast } from "../../composables/useToast";
+import { useDismissibleMessage } from "../../composables/useDismissibleMessage";
 import { useReagentPrepChefDefaults } from "../../composables/reagentPrepChef/useReagentPrepChefDefaults";
 import { useReagentPrepChefForm } from "../../composables/reagentPrepChef/useReagentPrepChefForm";
 import { useReagentPrepChefPrep } from "../../composables/reagentPrepChef/useReagentPrepChefPrep";
@@ -41,6 +42,10 @@ const isLoading = ref(true);
 const errorMessage = ref<string | null>(null);
 const actionErrorMessage = ref<string | null>(null);
 const step = ref<StepId>("reagent");
+
+const { message: safetyNoticeKey, dismiss: dismissSafetyNotice } = useDismissibleMessage(
+  () => "reagent-prep-chef-safety-notice",
+);
 
 const {
   form,
@@ -318,7 +323,12 @@ onMounted(() => {
     </SystemMessage>
 
     <template v-else>
-      <SystemMessage class="space-y-2">
+      <SystemMessage
+        v-if="safetyNoticeKey"
+        class="space-y-2"
+        dismissible
+        @dismiss="dismissSafetyNotice"
+      >
         <p class="text-nested-title">Säkerhet</p>
         <p>
           Den här appen ger endast råd för ämnen i listan. Om ämnet saknas: konsultera alltid SDS och lokala rutiner.

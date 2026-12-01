@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { SystemMessage } from "../../../components/ui";
+import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 import type { ReagentPrepChefPrepSheet } from "./types";
 
 type Props = {
@@ -16,6 +17,13 @@ type Props = {
 };
 
 const props = defineProps<Props>();
+
+const { message: warningsKey, dismiss: dismissWarnings } = useDismissibleMessage(
+  () => props.warnings.join("\n"),
+);
+const { message: actionError, dismiss: dismissActionError } = useDismissibleMessage(
+  () => props.actionErrorMessage,
+);
 
 const emit = defineEmits<{
   (event: "back"): void;
@@ -89,9 +97,11 @@ const emit = defineEmits<{
           </div>
 
           <SystemMessage
-            v-if="props.warnings.length > 0"
+            v-if="warningsKey"
             tone="warning"
             class="space-y-1"
+            dismissible
+            @dismiss="dismissWarnings"
           >
             <p class="text-nested-title">Varningar</p>
             <ul class="list-disc pl-5 space-y-1">
@@ -193,12 +203,12 @@ const emit = defineEmits<{
       </p>
 
       <SystemMessage
-        v-if="props.actionErrorMessage"
+        :model-value="actionError"
         tone="failure"
         class="whitespace-pre-wrap"
-      >
-        {{ props.actionErrorMessage }}
-      </SystemMessage>
+        dismissible
+        @dismiss="dismissActionError"
+      />
     </div>
   </section>
 </template>

@@ -167,7 +167,7 @@ describe("ExamWorkspaceGuestHost", () => {
     });
     await flushPromises();
 
-    expect(wrapper.find("[data-test='exam-workspace-guest-browser-notice']").text()).toBe(
+    expect(wrapper.find("[data-test='exam-workspace-guest-browser-notice']").text()).toContain(
       GUEST_BROWSER_ONLY_NOTICE,
     );
     const store = guestStoreOf(wrapper);
@@ -426,10 +426,69 @@ describe("ExamWorkspaceGuestHost", () => {
     await flushPromises();
 
     expect(routeMocks.replace).not.toHaveBeenCalled();
-    expect(wrapper.find("[data-test='exam-workspace-guest-departure-error']").text()).toBe(
+    expect(wrapper.find("[data-test='exam-workspace-guest-departure-error']").text()).toContain(
       DEPARTURE_FAILURE_COPY,
     );
     expect(wrapper.find("[data-test='exam-workspace-view-stub']").exists()).toBe(true);
+
+    wrapper.unmount();
+  });
+});
+
+describe("ExamWorkspaceGuestHost inline notices", () => {
+  it("hides the browser-only notice when dismissed", async () => {
+    const wrapper = mount(ExamWorkspaceGuestHost, {
+      global: { plugins: [createPinia()] },
+    });
+    await flushPromises();
+
+    const notice = () => wrapper.find("[data-test='exam-workspace-guest-browser-notice']");
+    expect(notice().text()).toContain(GUEST_BROWSER_ONLY_NOTICE);
+    expect(notice().attributes("role")).toBe("status");
+    await notice().get('button[aria-label="Stäng"]').trigger("click");
+    expect(notice().exists()).toBe(false);
+
+    wrapper.unmount();
+  });
+
+  it("hides the departure failure when dismissed and shows a later failure again", async () => {
+    const pinia = createPinia();
+    setActivePinia(pinia);
+    const authStore = useAuthStore();
+    viewMocks.depart.mockResolvedValueOnce(false);
+    const wrapper = mount(ExamWorkspaceGuestHost, {
+      global: { plugins: [pinia] },
+    });
+    await flushPromises();
+
+    authStore.user = {
+      auth_provider: "huleedu",
+      email: "teacher@example.com",
+      id: "user-1",
+      role: "user",
+    };
+    await flushPromises();
+
+    const error = () => wrapper.find("[data-test='exam-workspace-guest-departure-error']");
+    expect(error().text()).toContain(DEPARTURE_FAILURE_COPY);
+    expect(error().attributes("role")).toBe("alert");
+    await error().get('button[aria-label="Stäng"]').trigger("click");
+    expect(error().exists()).toBe(false);
+
+    viewMocks.depart.mockImplementationOnce(async (leave: () => boolean | Promise<boolean>) => {
+      await leave();
+      return false;
+    });
+    authStore.user = null;
+    await flushPromises();
+    authStore.user = {
+      auth_provider: "huleedu",
+      email: "teacher@example.com",
+      id: "user-1",
+      role: "user",
+    };
+    await flushPromises();
+    expect(error().text()).toContain(DEPARTURE_FAILURE_COPY);
 
     wrapper.unmount();
   });

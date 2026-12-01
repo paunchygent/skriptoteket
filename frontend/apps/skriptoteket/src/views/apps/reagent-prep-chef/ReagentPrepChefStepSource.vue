@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { SystemMessage } from "../../../components/ui";
+import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 import type { ReagentPrepChefFieldErrors, ReagentPrepChefFormState } from "./types";
 
 type Props = {
@@ -13,6 +14,12 @@ type Props = {
 
 const props = defineProps<Props>();
 const form = defineModel<ReagentPrepChefFormState>("form", { required: true });
+
+const { message: prerequisiteErrorsKey, dismiss: dismissPrerequisiteErrors } =
+  useDismissibleMessage(() => props.prerequisiteErrors.join("\n"));
+const { message: actionError, dismiss: dismissActionError } = useDismissibleMessage(
+  () => props.actionErrorMessage,
+);
 
 const emit = defineEmits<{
   (event: "back"): void;
@@ -122,8 +129,10 @@ const emit = defineEmits<{
       </div>
 
       <SystemMessage
-        v-if="props.prerequisiteErrors.length"
+        v-if="prerequisiteErrorsKey"
         tone="failure"
+        dismissible
+        @dismiss="dismissPrerequisiteErrors"
       >
         <ul>
           <li
@@ -164,12 +173,12 @@ const emit = defineEmits<{
       </div>
 
       <SystemMessage
-        v-if="props.actionErrorMessage"
+        :model-value="actionError"
         tone="failure"
         class="whitespace-pre-wrap"
-      >
-        {{ props.actionErrorMessage }}
-      </SystemMessage>
+        dismissible
+        @dismiss="dismissActionError"
+      />
     </div>
   </section>
 </template>

@@ -20,7 +20,7 @@
 import { computed, onMounted, ref, watch } from "vue";
 
 import type { ExamListOrdering, ExamWorkspaceDocumentSummary } from "../../../api/examWorkspace";
-import { UiGlyph } from "../../../components/ui";
+import { UiGlyph, SystemMessage } from "../../../components/ui";
 import { useToast } from "../../../composables/useToast";
 import ExamCourseCombobox from "./ExamCourseCombobox.vue";
 import ExamWorkspaceConversionStatus from "./ExamWorkspaceConversionStatus.vue";
@@ -34,6 +34,7 @@ import { isGuestImportFile, useExamWorkspaceOpenBlocking } from "./useExamWorksp
 import { aiDailyLimitFor } from "../../../composables/aiDailyLimit";
 import { useExamCourseCatalog } from "./useExamCourseCatalog";
 import { useInjectedExamWorkspaceStore } from "./examWorkspaceStore";
+import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 
 const props = defineProps<{
   documents: ExamWorkspaceDocumentSummary[];
@@ -106,6 +107,9 @@ const { openBlocked, blockedReason } = useExamWorkspaceOpenBlocking({
   saveState: () => props.saveState,
   isOpenBlockedByOtherOperation: () => props.isOpenBlockedByOtherOperation,
 });
+const { message: sourceFileMessage, dismiss: dismissSourceFile } = useDismissibleMessage(
+  () => props.sourceFileError,
+);
 /** Unreadable saved exams reported by the rows below, so the empty hint hides when they exist. */
 const unreadableCount = ref(0);
 const toast = useToast();
@@ -263,18 +267,21 @@ function openEntry(entry: ExamWorkspaceDocumentSummary): void {
         data-test="ai-daily-limit-note"
       >{{ aiDailyLimitNote }}</small>
     </div>
-    <p
-      v-if="sourceFileError"
-      class="xw-errline"
+    <SystemMessage
+      :model-value="sourceFileMessage"
+      class="conv-msg"
+      tone="failure"
+      dismissible
       data-test="exam-workspace-source-file-error"
+      @dismiss="dismissSourceFile"
     >
       <UiGlyph
         meaning="blocker"
         :size="16"
-      />{{ sourceFileError }}
-    </p>
+      />{{ sourceFileMessage }}
+    </SystemMessage>
     <p
-      v-else-if="blockedReason"
+      v-if="!sourceFileMessage && blockedReason"
       class="xw-hint"
       data-test="exam-workspace-open-dirty-hint"
     >
@@ -400,6 +407,7 @@ function openEntry(entry: ExamWorkspaceDocumentSummary): void {
   font-size: var(--huleedu-type-section-title-size); font-weight: var(--huleedu-type-section-title-weight); line-height: var(--huleedu-type-title-leading);
 }
 .sect .sect__first { margin-top: 0; }
+.conv-msg { margin: var(--huleedu-space-1-5) 0 0; }
 .sect > * + .prog, .sect > * + .drop { margin-top: var(--huleedu-space-3); }
 .drop {
   display: flex; flex-direction: column; align-items: center; gap: var(--huleedu-space-2); padding: var(--huleedu-space-5) var(--huleedu-space-3);

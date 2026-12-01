@@ -79,12 +79,9 @@ async function confirmDeleteRoster(): Promise<void> {
   }
 }
 
-async function updateImportError(value: string | null): Promise<void> {
-  importError.value = value;
-  if (value === null) {
-    await nextTick();
-    importTrigger.value?.focus();
-  }
+async function focusImportTriggerAfterDismiss(): Promise<void> {
+  await nextTick();
+  importTrigger.value?.focus();
 }
 
 function closeModal(): void {
@@ -135,7 +132,6 @@ function closeModal(): void {
 
         <div class="min-h-0 flex-1 overflow-y-auto px-6 pb-6 pt-4 md:px-8 md:pb-8">
           <SystemMessage
-            v-if="formError"
             v-model="formError"
             tone="failure"
             dismissible
@@ -190,11 +186,10 @@ function closeModal(): void {
               </div>
 
               <SystemMessage
-                v-if="importError"
-                :model-value="importError"
+                v-model="importError"
                 tone="failure"
                 dismissible
-                @update:model-value="updateImportError"
+                @dismiss="focusImportTriggerAfterDismiss"
               />
 
               <div

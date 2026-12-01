@@ -255,7 +255,7 @@ describe("ExamWorkspaceGuestHost admission", () => {
       expect(slot.stored).toBeNull();
       expect(wrapper.find('[data-test="exam-workspace-file-notice"]').exists()).toBe(false);
       expect(wrapper.find('[data-test="minimal-view"]').exists()).toBe(true);
-      expect(wrapper.find("[data-test='exam-workspace-guest-browser-notice']").text()).toBe(
+      expect(wrapper.find("[data-test='exam-workspace-guest-browser-notice']").text()).toContain(
         GUEST_BROWSER_ONLY_NOTICE,
       );
     } finally {

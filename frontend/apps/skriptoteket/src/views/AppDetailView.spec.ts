@@ -93,6 +93,66 @@ describe("AppDetailView fallback actions", () => {
     });
     wrapper.unmount();
   });
+});
+
+describe("AppDetailView action errors", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(apiGet).mockImplementation(async (path) => {
+      if (path === "/api/v1/apps/test.fallback") {
+        return { app_id: "test.fallback", tool_id: "tool-1", title: "Fallback" };
+      }
+      if (path === "/api/v1/tools/tool-1/sessions/default") {
+        return { session_state: { state_rev: 7, latest_run_id: null } };
+      }
+      if (path === "/api/v1/tools/tool-1/file-refs?context=default") {
+        return { tool_id: "tool-1", context: "default", files: [] };
+      }
+      throw new Error(`Unexpected request: ${path}`);
+    });
+    vi.mocked(apiPost).mockRejectedValueOnce(new Error("Nätverksfel"));
+  });
+
+  it("renders the start-action failure as a dismissible alert", async () => {
+    const wrapper = mountFallback();
+    await flushPromises();
+
+    await wrapper.get("button.btn-cta").trigger("click");
+    await flushPromises();
+
+    const alert = wrapper.get('[role="alert"]');
+    expect(alert.text()).toContain("Nätverksfel");
+    expect(alert.attributes("aria-live")).toBe("assertive");
+
+    await alert.get('button[aria-label="Stäng"]').trigger("click");
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false);
+    wrapper.unmount();
+  });
+});
+
+describe("AppDetailView fallback file refs", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(apiGet).mockImplementation(async (path) => {
+      if (path === "/api/v1/apps/test.fallback") {
+        return { app_id: "test.fallback", tool_id: "tool-1", title: "Fallback" };
+      }
+      if (path === "/api/v1/tools/tool-1/sessions/default") {
+        return { session_state: { state_rev: 7, latest_run_id: "run-1" } };
+      }
+      if (path === "/api/v1/runs/run-1" || path === "/api/v1/runs/run-2") {
+        return { run };
+      }
+      if (path === "/api/v1/tools/tool-1/file-refs?context=default") {
+        return {
+          tool_id: "tool-1", context: "default",
+          files: [{ ref: "session:source.pdf", name: "source.pdf", bytes: 100 }],
+        };
+      }
+      throw new Error(`Unexpected request: ${path}`);
+    });
+    vi.mocked(apiPost).mockResolvedValue({ run_id: "run-2", state_rev: 8 });
+  });
 
   it("loads tool-scoped session files and sends the selected reference", async () => {
     const wrapper = mountFallback();

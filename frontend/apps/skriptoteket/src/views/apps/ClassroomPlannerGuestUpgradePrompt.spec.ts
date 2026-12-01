@@ -86,8 +86,30 @@ describe("ClassroomPlannerGuestUpgradePrompt", () => {
       },
     });
 
-    expect(wrapper.get("[data-test='guest-upgrade-error-message']").text()).toBe(
+    expect(wrapper.get("[data-test='guest-upgrade-error-message']").text()).toContain(
       "Allt gick inte att spara. Det som blev kvar finns fortfarande i den här webbläsaren.",
     );
+  });
+
+  it("announces the error as an alert and hides it on dismissal, then shows a new error", async () => {
+    const wrapper = mount(ClassroomPlannerGuestUpgradePrompt, {
+      props: {
+        summary: null,
+        previewReceipt: null,
+        errorMessage: "Allt gick inte att spara.",
+      },
+    });
+
+    const alert = wrapper.get("[data-test='guest-upgrade-error-message']");
+    expect(alert.attributes("role")).toBe("alert");
+    expect(alert.text()).toContain("Allt gick inte att spara.");
+
+    await alert.get('button[aria-label="Stäng"]').trigger("click");
+    expect(wrapper.find("[data-test='guest-upgrade-error-message']").exists()).toBe(false);
+
+    await wrapper.setProps({ errorMessage: "Importen avbröts." });
+    const nextAlert = wrapper.get("[data-test='guest-upgrade-error-message']");
+    expect(nextAlert.attributes("role")).toBe("alert");
+    expect(nextAlert.text()).toContain("Importen avbröts.");
   });
 });

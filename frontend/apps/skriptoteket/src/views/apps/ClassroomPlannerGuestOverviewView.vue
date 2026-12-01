@@ -13,6 +13,7 @@ import { useRouter } from "vue-router";
 
 import { sharedAuthCeremonyUrl } from "../../api/sharedAuth";
 import { SystemMessage } from "../../components/ui";
+import { useDismissibleMessage } from "../../composables/useDismissibleMessage";
 import CreateRosterModal from "./components/CreateRosterModal.vue";
 import PlannerConfirmationDialog from "./components/PlannerConfirmationDialog.vue";
 import PlannerClassWorkspace from "./components/PlannerClassWorkspace.vue";
@@ -64,6 +65,9 @@ const registerUrl = computed(() =>
     origin: window.location.origin,
   }),
 );
+
+const { message: dismissiblePlannerActionError, dismiss: dismissPlannerActionError } =
+  useDismissibleMessage(() => guestController.plannerActionError.value);
 
 async function exitPublicPlanner(): Promise<void> {
   await router.push({ name: "home" });
@@ -220,10 +224,11 @@ function guestTemplateDeleteConfirmation(name: string) {
     />
 
     <SystemMessage
-      v-else-if="guestController.plannerActionError.value"
-      :dismissible="false"
-      :model-value="guestController.plannerActionError.value"
+      v-else-if="dismissiblePlannerActionError"
+      :model-value="dismissiblePlannerActionError"
       tone="failure"
+      dismissible
+      @dismiss="dismissPlannerActionError"
     />
 
     <div

@@ -63,7 +63,7 @@ describe("Reagent Prep Chef failure announcements", () => {
       expect(wrapper.find('[role="alert"]').exists()).toBe(false);
       await wrapper.setProps({ [site.errorProp]: "Åtgärden misslyckades." });
       const alert = wrapper.get('[role="alert"]');
-      expect(alert.text()).toBe("Åtgärden misslyckades.");
+      expect(alert.text()).toContain("Åtgärden misslyckades.");
       expect(alert.attributes("aria-live")).toBe("assertive");
       expect(alert.attributes("aria-atomic")).toBe("true");
       await wrapper.setProps({ [site.errorProp]: null });
@@ -85,6 +85,40 @@ describe("Reagent Prep Chef failure announcements", () => {
       expect(wrapper.get('[role="status"]').text()).toContain("Laddar riskutkast");
       expect(wrapper.find('[role="alert"]').exists()).toBe(false);
       expect(wrapper.find('[aria-live="assertive"]').exists()).toBe(false);
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
+  it("dismisses result warnings until they change", async () => {
+    const wrapper = mount(ReagentPrepChefStepResult, { global: { stubs: { RouterLink: true } }, props: {
+      prep: sheet, instructions: [], warnings: ["Kontrollera mängden."], safety: null,
+      safetyPpe: [], isExporting: false, isSavingPdfToVault: false, canExport: true,
+      lastSavedPdfVaultRef: null, actionErrorMessage: null,
+    } });
+    try {
+      expect(wrapper.get('[role="status"]').text()).toContain("Kontrollera mängden.");
+      await wrapper.get('button[aria-label="Stäng"]').trigger("click");
+      expect(wrapper.text()).not.toContain("Kontrollera mängden.");
+      await wrapper.setProps({ warnings: ["Annan varning."] });
+      expect(wrapper.get('[role="status"]').text()).toContain("Annan varning.");
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
+  it("dismisses the result action error until a new error arrives", async () => {
+    const wrapper = mount(ReagentPrepChefStepResult, { global: { stubs: { RouterLink: true } }, props: {
+      prep: sheet, instructions: [], warnings: [], safety: null,
+      safetyPpe: [], isExporting: false, isSavingPdfToVault: false, canExport: true,
+      lastSavedPdfVaultRef: null, actionErrorMessage: "Exporten misslyckades.",
+    } });
+    try {
+      expect(wrapper.get('[role="alert"]').text()).toContain("Exporten misslyckades.");
+      await wrapper.get('button[aria-label="Stäng"]').trigger("click");
+      expect(wrapper.find('[role="alert"]').exists()).toBe(false);
+      await wrapper.setProps({ actionErrorMessage: "Sparandet misslyckades." });
+      expect(wrapper.get('[role="alert"]').text()).toContain("Sparandet misslyckades.");
     } finally {
       wrapper.unmount();
     }

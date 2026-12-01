@@ -7,8 +7,10 @@
  * prompt owns its own teacher-facing summary and action surface.
  */
 
+import { SystemMessage } from "../../components/ui";
 import { UiDenseIconButton } from "../../components/ui";
 import { UiGlyph } from "../../components/ui/shared";
+import { useDismissibleMessage } from "../../composables/useDismissibleMessage";
 import type { ClassroomPlannerGuestUpgradeReceipt } from "./classroomPlannerGuestUpgradeApi";
 import type { ClassroomPlannerGuestSnapshotSummary } from "./classroomPlannerGuestSnapshot";
 
@@ -17,6 +19,9 @@ const props = defineProps<{
   previewReceipt: ClassroomPlannerGuestUpgradeReceipt | null;
   errorMessage: string | null;
 }>();
+
+const { message: dismissibleErrorMessage, dismiss: dismissErrorMessage } =
+  useDismissibleMessage(() => props.errorMessage);
 
 defineEmits<{
   import: [];
@@ -97,13 +102,14 @@ function buildSummaryLine(summary: ClassroomPlannerGuestSnapshotSummary | null):
         </div>
       </div>
 
-      <p
-        v-if="errorMessage"
+      <SystemMessage
+        :model-value="dismissibleErrorMessage"
+        tone="failure"
+        dismissible
         data-test="guest-upgrade-error-message"
-        class="mt-4 text-supporting text-critical"
-      >
-        {{ errorMessage }}
-      </p>
+        class="mt-4"
+        @dismiss="dismissErrorMessage"
+      />
 
       <div
         class="mt-8 flex flex-nowrap items-center gap-3"

@@ -140,6 +140,27 @@ describe("CreateRosterModal", () => {
     wrapper.unmount();
   });
 
+  it("announces a failed save and hides it on dismissal", async () => {
+    const saveRoster = vi.fn().mockRejectedValue(new Error("Kunde inte spara klasslistan."));
+    const wrapper = mount(CreateRosterModal, { props: { saveRoster } });
+
+    await wrapper.get("input[type='text']").setValue("SA24D");
+    await wrapper.get("textarea").setValue("Ada");
+    const saveButton = wrapper.findAll("button").find((button) => button.text() === "Skapa klasslista");
+    if (!saveButton) {
+      throw new Error("Expected the create save button to be rendered.");
+    }
+    await saveButton.trigger("click");
+    await flushPromises();
+
+    const alert = wrapper.get('[role="alert"]');
+    expect(alert.text()).toContain("Kunde inte spara klasslistan.");
+
+    await alert.get('button[aria-label="Stäng"]').trigger("click");
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false);
+    wrapper.unmount();
+  });
+
   it("returns focus to import after dismissing its failed-upload announcement", async () => {
     clientMocks.apiPost.mockRejectedValueOnce(new Error("Upload failed"));
     const wrapper = mount(CreateRosterModal, { attachTo: document.body });

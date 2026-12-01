@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import type { components } from "../../api/openapi";
+import { useDismissibleMessage } from "../../composables/useDismissibleMessage";
 
 import { SystemMessage, UiDenseActionButton, UiDenseSpinner, UiDenseStatusPill, UiGlyph } from "../ui";
 
@@ -30,6 +31,8 @@ const emit = defineEmits<{
   (event: "remove", userId: string): void;
   (event: "update:error", value: string | null): void;
 }>();
+
+const { message: errorMessage, dismiss: dismissError } = useDismissibleMessage(() => props.error);
 
 const email = ref("");
 
@@ -138,11 +141,10 @@ function removalBlockedReason(maintainer: MaintainerSummary): string | null {
       ]"
     >
       <SystemMessage
-        v-if="error"
-        :model-value="error"
+        :model-value="errorMessage"
         tone="failure"
         dismissible
-        @update:model-value="emit('update:error', $event)"
+        @dismiss="dismissError"
       />
 
       <div

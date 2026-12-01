@@ -300,12 +300,11 @@ onUnmounted(() => {
           <UiDenseSpinner v-if="isSubmittingAction" />
           <span v-else>Starta</span>
         </button>
-        <p
-          v-if="actionErrorMessage"
-          class="text-error text-supporting"
-        >
-          {{ actionErrorMessage }}
-        </p>
+        <SystemMessage
+          v-model="actionErrorMessage"
+          tone="failure"
+          dismissible
+        />
       </div>
 
       <!-- Unified result card -->

@@ -9,8 +9,9 @@
 
 import { computed } from "vue";
 
-import { UiDenseSpinner } from "../../../components/ui";
+import { SystemMessage, UiDenseSpinner } from "../../../components/ui";
 import { UiGlyph } from "../../../components/ui/shared";
+import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 import type {
   PlannerExportFileOption,
   PlannerExportOptionValue,
@@ -23,6 +24,9 @@ const props = defineProps<{
   fileOptionTestIdPrefix: string;
   visualVariant?: "default" | "desktop-overview";
 }>();
+
+const { message: dismissibleExportErrorMessage, dismiss: dismissExportErrorMessage } =
+  useDismissibleMessage(() => props.exportErrorMessage);
 
 const emit = defineEmits<{
   (e: "export-default"): void;
@@ -70,13 +74,13 @@ function fileTypeLabel(option: PlannerExportFileOption): string {
       </h3>
     </div>
 
-    <p
-      v-if="exportErrorMessage"
-      class="mb-2 border border-critical/20 bg-critical/5 px-2 py-1.5 text-helper-dense text-critical"
+    <SystemMessage
+      :model-value="dismissibleExportErrorMessage"
+      tone="failure"
+      dismissible
       data-test="planner-export-error"
-    >
-      {{ exportErrorMessage }}
-    </p>
+      @dismiss="dismissExportErrorMessage"
+    />
 
     <div class="grid gap-1.5">
       <button

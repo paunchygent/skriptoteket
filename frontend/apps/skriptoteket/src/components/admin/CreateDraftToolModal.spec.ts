@@ -114,6 +114,20 @@ describe("CreateDraftToolModal focus", () => {
       expect(wrapper.emitted(action === "Skapa" ? "submit" : "close")).toHaveLength(cycle);
     }
   });
+describe("CreateDraftToolModal error feedback", () => {
+    it("forwards dismissal of the command error to the parent-owned error", async () => {
+      const wrapper = mountModal();
+      await wrapper.setProps({ error: "Titeln används redan." });
+
+      const box = wrapper.get('[data-ui="system-message"]');
+      expect(box.attributes("role")).toBe("alert");
+      expect(box.text()).toContain("Titeln används redan.");
+
+      await box.get('button[aria-label="Stäng"]').trigger("click");
+      expect(wrapper.emitted("update:error")).toEqual([[null]]);
+      wrapper.unmount();
+    });
+  });
 });
 
 describe("CreateDraftToolModal close action", () => {
