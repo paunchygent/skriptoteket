@@ -11,13 +11,20 @@
     "theme-preference": "frontend/apps/skriptoteket/src/theme/themePreference.ts",
     "theme-sample-page": "frontend/apps/skriptoteket/src/theme/theme-sample.html",
     "toast-host": "frontend/apps/skriptoteket/src/components/ui/shared/components/ToastHost.vue",
+    "toast-queue": "frontend/apps/skriptoteket/src/components/ui/shared/toastQueue.ts",
     "tokens": "src/skriptoteket/web/static/css/huleedu-design-tokens.css",
     "ui-dense-action-button": "frontend/apps/skriptoteket/src/components/ui/shared/components/UiDenseActionButton.vue",
     "ui-dense-icon-button": "frontend/apps/skriptoteket/src/components/ui/shared/components/UiDenseIconButton.vue",
     "ui-dense-spinner": "frontend/apps/skriptoteket/src/components/ui/shared/components/UiDenseSpinner.vue",
     "ui-dense-status-pill": "frontend/apps/skriptoteket/src/components/ui/shared/components/UiDenseStatusPill.vue",
+    "ui-feedback-action": "frontend/apps/skriptoteket/src/components/ui/shared/components/UiFeedbackAction.vue",
     "ui-glyph": "frontend/apps/skriptoteket/src/components/ui/shared/components/UiGlyph.vue",
     "ui-glyphs": "frontend/apps/skriptoteket/src/components/ui/shared/uiGlyphs.ts",
+    "ui-load-failed": "frontend/apps/skriptoteket/src/components/ui/shared/components/UiLoadFailed.vue",
+    "ui-loading-line": "frontend/apps/skriptoteket/src/components/ui/shared/components/UiLoadingLine.vue",
+    "ui-progress-bar": "frontend/apps/skriptoteket/src/components/ui/shared/components/UiProgressBar.vue",
+    "ui-progress-panel": "frontend/apps/skriptoteket/src/components/ui/shared/components/UiProgressPanel.vue",
+    "ui-save-status": "frontend/apps/skriptoteket/src/components/ui/shared/components/UiSaveStatus.vue",
     "ui-segmented-toggle": "frontend/apps/skriptoteket/src/components/ui/shared/components/UiSegmentedToggle.vue",
     "ui-symbol": "frontend/apps/skriptoteket/src/components/ui/shared/components/UiSymbol.vue",
     "ui-theme-sample-controls": "frontend/apps/skriptoteket/src/components/ui/shared/components/ThemeSampleControls.vue",
@@ -150,5 +157,5 @@
       }
     ]
   },
-  "version": "0.1.58"
+  "version": "0.1.60"
 }

@@ -4,17 +4,26 @@
  *     Render shared inline system feedback without app-specific store coupling.
  *
  * Relationships:
- *     - Uses HuleEdu token utilities from the shared Tailwind bridge.
- *     - Complements ToastHost for persistent inline feedback.
- *     - The parent owns visibility: an omitted modelValue renders the slot
- *       unconditionally, null or empty text hides the message, and dismissal
- *       only emits update:modelValue(null) followed by dismiss.
- *     - Failure messages default to an assertive, atomic alert; other tones
- *       default to role="status". Consumer announcement attributes override
- *       these defaults; id and class also pass through to the root.
+ *     - Complements ToastHost for persistent inline feedback; mirrors the
+ *       toast's status glyphs, close-button geometry and tone border tokens.
+ *     - The parent owns visibility for a controlled message: an omitted
+ *       modelValue renders the slot unconditionally, null or empty text hides
+ *       the message, and dismissal only emits update:modelValue(null)
+ *       followed by dismiss. When modelValue is undefined (uncontrolled) the
+ *       close button hides the message through a local dismissed flag.
+ *     - Dismissible by default; carries at most one optional action; the
+ *       message never closes by itself (no timer).
+ *     - Failure messages default to an assertive, atomic alert in the
+ *       CJ/toast burgundy (--huleedu-critical); other tones default to
+ *       role="status". Consumer announcement attributes override these
+ *       defaults; id and class also pass through to the root.
  */
 
-import { computed } from "vue";
+import { computed, ref } from "vue";
+
+import type { UiGlyphMeaning } from "../uiGlyphs";
+import UiFeedbackAction from "./UiFeedbackAction.vue";
+import UiGlyph from "./UiGlyph.vue";
 
 export type SystemMessageTone = "info" | "success" | "warning" | "failure";
 
@@ -24,26 +33,47 @@ const props = withDefaults(
     modelValue?: string | null;
     dismissible?: boolean;
     dismissLabel?: string;
+    actionLabel?: string;
+    actionDisabled?: boolean;
   }>(),
   {
     tone: "info",
     modelValue: undefined,
-    dismissible: false,
+    dismissible: true,
     dismissLabel: "Stäng",
+    actionLabel: undefined,
+    actionDisabled: false,
   },
 );
 
 const emit = defineEmits<{
   "update:modelValue": [value: string | null];
   dismiss: [];
+  action: [];
 }>();
 
-const visible = computed(
-  () => props.modelValue === undefined || (props.modelValue !== null && props.modelValue !== ""),
-);
+const STATUS_GLYPHS: Record<SystemMessageTone, UiGlyphMeaning> = {
+  info: "info",
+  success: "status-success",
+  warning: "status-warning",
+  failure: "status-failure",
+};
+
+const dismissed = ref(false);
+
+const visible = computed(() => {
+  if (props.modelValue === undefined) {
+    return !dismissed.value;
+  }
+  return props.modelValue !== null && props.modelValue !== "";
+});
 
 function dismissMessage(): void {
-  emit("update:modelValue", null);
+  if (props.modelValue === undefined) {
+    dismissed.value = true;
+  } else {
+    emit("update:modelValue", null);
+  }
   emit("dismiss");
 }
 </script>
@@ -51,33 +81,140 @@ function dismissMessage(): void {
 <template>
   <div
     v-if="visible"
-    :class="[
-      'min-w-0 break-words rounded-[var(--huleedu-panel-radius)] border px-3 py-2 font-sans text-sm font-normal leading-snug shadow-none',
-      tone === 'success' && 'border-success/45 bg-success/10 text-success',
-      tone === 'warning' && 'border-warning/50 bg-warning/15 text-navy',
-      tone === 'failure' && 'border-error/40 bg-error/10 text-error',
-      tone === 'info' && 'border-navy/20 bg-canvas/60 text-navy',
-      dismissible && 'flex items-start gap-2',
-    ]"
+    class="huleedu-system-message"
+    :class="[`huleedu-system-message--${tone}`, dismissible ? 'huleedu-system-message--dismissible' : 'huleedu-system-message--static']"
     :role="tone === 'failure' ? 'alert' : 'status'"
     :aria-live="tone === 'failure' ? 'assertive' : undefined"
     :aria-atomic="tone === 'failure' ? 'true' : undefined"
     data-ui="system-message"
   >
-    <template v-if="dismissible">
-      <div class="min-w-0 flex-1">
+    <span
+      class="huleedu-system-message-glyph"
+      aria-hidden="true"
+    >
+      <UiGlyph :meaning="STATUS_GLYPHS[tone]" />
+    </span>
+    <div class="huleedu-system-message-body">
+      <div class="huleedu-system-message-text">
         <slot>{{ modelValue }}</slot>
       </div>
-      <button
-        type="button"
-        class="-my-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[4px] text-base leading-none text-current opacity-70 transition-opacity hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-current"
-        :aria-label="dismissLabel"
-        data-ui="system-message-dismiss"
-        @click="dismissMessage"
+      <UiFeedbackAction
+        v-if="actionLabel"
+        data-ui="system-message-action"
+        :disabled="actionDisabled"
+        @click="emit('action')"
       >
-        <span aria-hidden="true">&times;</span>
-      </button>
-    </template>
-    <slot v-else>{{ modelValue }}</slot>
+        {{ actionLabel }}
+      </UiFeedbackAction>
+    </div>
+    <button
+      v-if="dismissible"
+      type="button"
+      class="huleedu-system-message-dismiss"
+      data-ui="system-message-dismiss"
+      :aria-label="dismissLabel"
+      @click="dismissMessage"
+    >
+      <UiGlyph meaning="close" />
+    </button>
   </div>
 </template>
+
+<style scoped>
+.huleedu-system-message {
+  --huleedu-system-message-tone-border: var(--huleedu-workbench-control-border);
+  --huleedu-system-message-tone-text: var(--huleedu-navy);
+  --huleedu-system-message-tone-glyph: var(--huleedu-action-strong);
+  --huleedu-system-message-line: calc(var(--huleedu-type-supporting-size) * var(--huleedu-type-body-leading));
+
+  display: grid;
+  grid-template-columns: var(--huleedu-navigation-icon-size) minmax(0, 1fr);
+  column-gap: var(--huleedu-space-2);
+  align-items: start;
+  min-width: 0;
+  padding-inline-start: var(--huleedu-space-3);
+  border: var(--huleedu-border-width) solid var(--huleedu-system-message-tone-border);
+  border-radius: var(--huleedu-panel-radius);
+  background: var(--huleedu-surface-content);
+  color: var(--huleedu-system-message-tone-text);
+  font: var(--huleedu-type-supporting-weight) var(--huleedu-type-supporting-size) / var(--huleedu-type-body-leading) var(--huleedu-font-interface);
+}
+
+/* Without the close button the text keeps the same inset on both sides. */
+.huleedu-system-message--static {
+  padding-inline-end: var(--huleedu-space-3);
+}
+
+.huleedu-system-message--dismissible {
+  grid-template-columns: var(--huleedu-navigation-icon-size) minmax(0, 1fr) var(--huleedu-action-control-height);
+}
+
+.huleedu-system-message--success {
+  --huleedu-system-message-tone-border: var(--huleedu-success-45);
+  --huleedu-system-message-tone-glyph: var(--huleedu-success-strong);
+}
+
+.huleedu-system-message--warning {
+  --huleedu-system-message-tone-border: var(--huleedu-warning-50);
+  --huleedu-system-message-tone-glyph: var(--huleedu-warning-strong);
+}
+
+.huleedu-system-message--failure {
+  --huleedu-system-message-tone-border: var(--huleedu-critical-30);
+  --huleedu-system-message-tone-text: var(--huleedu-critical);
+  --huleedu-system-message-tone-glyph: var(--huleedu-critical);
+}
+
+/* The glyph centres on the first text line: text inset + half the line/glyph difference. */
+.huleedu-system-message-glyph {
+  display: block;
+  width: var(--huleedu-navigation-icon-size);
+  height: var(--huleedu-navigation-icon-size);
+  margin-block-start: calc(var(--huleedu-space-3) + (var(--huleedu-system-message-line) - var(--huleedu-navigation-icon-size)) / 2);
+  color: var(--huleedu-system-message-tone-glyph);
+}
+
+.huleedu-system-message-glyph :deep(svg),
+.huleedu-system-message-dismiss :deep(svg) {
+  width: var(--huleedu-navigation-icon-size);
+  height: var(--huleedu-navigation-icon-size);
+}
+
+.huleedu-system-message-body {
+  min-width: 0;
+}
+
+/* The action's 44px target already leaves 8px under its face; this keeps the
+   bottom inset equal to the text's top inset. */
+.huleedu-system-message-body > .huleedu-feedback-action {
+  margin-block-end: var(--huleedu-space-1);
+}
+
+.huleedu-system-message-text {
+  padding-block: var(--huleedu-space-3);
+  overflow-wrap: anywhere;
+}
+
+/* 44px touch target; the message's first line centres on it. */
+.huleedu-system-message-dismiss {
+  display: inline-grid;
+  place-items: center;
+  width: var(--huleedu-action-control-height);
+  height: var(--huleedu-action-control-height);
+  padding: 0;
+  border: 0;
+  border-radius: var(--huleedu-workbench-control-radius);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.huleedu-system-message-dismiss:hover {
+  background: var(--huleedu-navy-05);
+}
+
+.huleedu-system-message-dismiss:focus-visible {
+  outline: var(--huleedu-border-width-2) solid var(--huleedu-action);
+  outline-offset: calc(var(--huleedu-border-width-2) * -1);
+}
+</style>
