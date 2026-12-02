@@ -15,6 +15,7 @@ Relationships:
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
 from uuid import UUID
@@ -120,6 +121,14 @@ class ExamAnswerKeyEnrichmentJob(BaseModel):
         if self.source_dxe is not None:
             raise ValueError("only DigiExam import jobs carry source_dxe")
         return self
+
+
+@dataclass(frozen=True, slots=True)
+class ExpiredExamAnswerKeyJobClaim:
+    """Ownership lease on one expired RUNNING enrichment job."""
+
+    job: ExamAnswerKeyEnrichmentJob
+    import_retry_exhausted: bool
 
 
 class ExamWorkspaceConversionJobView(BaseModel):

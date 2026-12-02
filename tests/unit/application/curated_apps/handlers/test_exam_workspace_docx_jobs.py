@@ -287,6 +287,22 @@ async def test_invalid_docx_finishes_failed_and_deletes_source():
 
 
 @pytest.mark.asyncio
+async def test_exhausted_docx_import_fails_without_reading_the_source():
+    env = environment()
+    running = await claim(env, b"invalid docx")
+    reason = "Konverteringen avbröts. Kontrollera innehållet i provet."
+
+    finished = await env.processor.fail_expired(job=running, reason=reason)
+
+    assert env.jobs.jobs[running.id] == finished
+    assert finished.status is ExamAnswerKeyEnrichmentJobStatus.FAILED
+    assert finished.last_error == reason
+    assert finished.source_docx is None
+    assert env.replay.progress.calls == ["abandon"]
+    assert env.replay.provider.requests == []
+
+
+@pytest.mark.asyncio
 async def test_status_owner_authorization_and_upload_validation():
     env = environment()
     running = await claim(env)

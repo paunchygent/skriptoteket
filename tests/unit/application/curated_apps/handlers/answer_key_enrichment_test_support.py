@@ -23,6 +23,7 @@ from skriptoteket.application.curated_apps.exam_answer_key_enrichment import (
     ExamAnswerKeyEnrichmentJobStatus,
     ExamAnswerKeySourceKind,
     ExamWorkspaceConversionJobView,
+    ExpiredExamAnswerKeyJobClaim,
 )
 from skriptoteket.application.curated_apps.handlers.exam_workspace_conversion_progress import (
     ExamWorkspaceConversionProgress,
@@ -194,7 +195,7 @@ class InMemoryEnrichmentJobRepository:
         now: datetime,
         lease_ttl: timedelta,
         source_kind: ExamAnswerKeySourceKind | None = None,
-    ) -> ExamAnswerKeyEnrichmentJob | None:
+    ) -> ExpiredExamAnswerKeyJobClaim | None:
         for job in self.jobs.values():
             if (
                 job.status is ExamAnswerKeyEnrichmentJobStatus.RUNNING
@@ -202,15 +203,25 @@ class InMemoryEnrichmentJobRepository:
                 and job.locked_until < now
                 and (source_kind is None or job.source_kind is source_kind)
             ):
+                is_import = job.source_kind in (
+                    ExamAnswerKeySourceKind.DOCX_IMPORT,
+                    ExamAnswerKeySourceKind.DIGIEXAM_IMPORT,
+                )
+                can_retry = is_import and job.attempts < job.max_attempts
                 claimed = job.model_copy(
                     update={
+                        "attempts": job.attempts + (1 if can_retry else 0),
                         "locked_by": worker_id,
                         "locked_until": now + lease_ttl,
                         "updated_at": now,
                     }
                 )
+                import_retry_exhausted = is_import and not can_retry
                 self.jobs[job.id] = claimed
-                return claimed
+                return ExpiredExamAnswerKeyJobClaim(
+                    job=claimed,
+                    import_retry_exhausted=import_retry_exhausted,
+                )
         return None
 
     async def heartbeat(

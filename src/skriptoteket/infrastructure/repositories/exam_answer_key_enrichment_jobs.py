@@ -25,6 +25,7 @@ from skriptoteket.application.curated_apps.exam_answer_key_enrichment import (
     ExamAnswerKeyEnrichmentJobStatus,
     ExamAnswerKeySourceKind,
     ExamWorkspaceConversionJobView,
+    ExpiredExamAnswerKeyJobClaim,
 )
 from skriptoteket.domain.errors import DomainError, ErrorCode, not_found
 from skriptoteket.infrastructure.db.models.exam_answer_key_enrichment_job import (
@@ -361,11 +362,11 @@ class PostgreSQLExamAnswerKeyEnrichmentJobRepository(
         now: datetime,
         lease_ttl: timedelta,
         source_kind: ExamAnswerKeySourceKind | None = None,
-    ) -> ExamAnswerKeyEnrichmentJob | None:
-        """Take one RUNNING job whose worker lease expired, for fail-closing.
+    ) -> ExpiredExamAnswerKeyJobClaim | None:
+        """Claim an expired RUNNING job for retry or terminal failure.
 
         The row stays locked until the caller's transaction commits, so the
-        fail-close transition is atomic with this selection.
+        new lease and its attempt decision are atomic with the selection.
         """
         stmt = (
             select(ExamAnswerKeyEnrichmentJobModel)
@@ -388,9 +389,19 @@ class PostgreSQLExamAnswerKeyEnrichmentJobRepository(
         model.locked_by = worker_id
         model.locked_until = now + lease_ttl
         model.updated_at = now
+        is_import = model.source_kind in (
+            ExamAnswerKeySourceKind.DOCX_IMPORT.value,
+            ExamAnswerKeySourceKind.DIGIEXAM_IMPORT.value,
+        )
+        import_retry_exhausted = is_import and model.attempts >= model.max_attempts
+        if is_import and not import_retry_exhausted:
+            model.attempts = model.attempts + 1
         await self._session.flush()
         await self._session.refresh(model)
-        return ExamAnswerKeyEnrichmentJob.model_validate(model)
+        return ExpiredExamAnswerKeyJobClaim(
+            job=ExamAnswerKeyEnrichmentJob.model_validate(model),
+            import_retry_exhausted=import_retry_exhausted,
+        )
 
     async def heartbeat(
         self,

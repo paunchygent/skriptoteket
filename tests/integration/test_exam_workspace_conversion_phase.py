@@ -153,6 +153,12 @@ async def test_a_reclaimed_job_writes_its_phase_again_with_the_new_start_time(
         job_id, _ = await _queue_and_claim(session, actor, world, now)
         await world.progress.phase(worker_id=WORKER, job_id=job_id, phase=ConversionPhase.READING)
 
+        # The reclaimer retries this import, so raise its cap before the lease expires.
+        async with world.uow:
+            stored = await world.jobs.get_by_id_for_update(job_id=job_id)
+            assert stored is not None
+            await world.jobs.update(job=stored.model_copy(update={"max_attempts": 2}))
+
         reclaimed_at = now + _LEASE + timedelta(minutes=1)
         reclaiming = ConversionWorld(session, storage, FixedClock(reclaimed_at))
         # Other tests of this module leave expired running jobs behind; take them until ours.
@@ -165,10 +171,12 @@ async def test_a_reclaimed_job_writes_its_phase_again_with_the_new_start_time(
                     source_kind=ExamAnswerKeySourceKind.DOCX_IMPORT,
                 )
             assert reclaimed is not None
-            if reclaimed.id == job_id:
+            if reclaimed.job.id == job_id:
                 break
         assert reclaimed is not None
-        assert reclaimed.id == job_id and reclaimed.locked_by == "second-worker"
+        assert reclaimed.job.id == job_id and reclaimed.job.locked_by == "second-worker"
+        assert reclaimed.job.attempts == 2
+        assert reclaimed.import_retry_exhausted is False
 
         # The first worker lost the lease; the second reports reading again.
         await reclaiming.progress.phase(

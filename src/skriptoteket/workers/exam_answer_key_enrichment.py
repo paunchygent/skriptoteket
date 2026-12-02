@@ -78,9 +78,9 @@ async def process_next_answer_key_enrichment_job(
 ) -> bool:
     """Advance the enrichment lane by one step; report whether one step ran.
 
-    Each invocation first fail-closes at most one RUNNING job whose worker
-    lease expired (a crashed worker; no retry), then claims and processes at
-    most one queued job.
+    Each invocation first recovers at most one RUNNING job whose worker
+    lease expired. If no expired job is recovered, it claims and processes
+    at most one queued job.
     """
 
     async with container(scope=Scope.REQUEST) as request:
@@ -107,9 +107,10 @@ async def process_next_answer_key_enrichment_job(
                 )
         if expired is not None:
             logger.warning(
-                "Answer-key enrichment job fail-closed after worker lease expiry",
+                "Answer-key enrichment job processed after worker lease expiry",
                 job_id=str(expired.id),
                 worker_id=worker_id,
+                status=expired.status.value,
             )
             return True
         uow = await request.get(UnitOfWorkProtocol)

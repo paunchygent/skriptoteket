@@ -201,6 +201,20 @@ class ProcessExamWorkspaceDocxJobHandler:
                 _job_failure("unexpected_error", type(error).__name__, observed),
             )
 
+    async def fail_expired(
+        self, *, job: ExamAnswerKeyEnrichmentJob, reason: str
+    ) -> ExamAnswerKeyEnrichmentJob:
+        """Fail-close one DOCX import whose expired lease reached the attempt cap.
+
+        The import is not re-run: the job fails with ``reason`` and records a
+        lease-expired diagnostic.
+        """
+        return await self._fail(
+            job,
+            reason,
+            _job_failure("worker_lease_expired", "enrichment_worker_lease_expired"),
+        )
+
     def _owns(
         self, current: ExamAnswerKeyEnrichmentJob | None, claimed: ExamAnswerKeyEnrichmentJob
     ) -> bool:

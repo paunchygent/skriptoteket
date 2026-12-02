@@ -25,6 +25,7 @@ from skriptoteket.application.curated_apps.exam_answer_key_enrichment import (
     ExamAnswerKeyEnrichmentJob,
     ExamAnswerKeySourceKind,
     ExamWorkspaceConversionJobView,
+    ExpiredExamAnswerKeyJobClaim,
 )
 from skriptoteket.domain.curated_apps.exam_conversion.digiexam_answer_key_llm_contracts import (
     StructuredLLMProviderProfile,
@@ -112,8 +113,8 @@ class ExamAnswerKeyEnrichmentJobRepositoryProtocol(Protocol):
         now: datetime,
         lease_ttl: timedelta,
         source_kind: ExamAnswerKeySourceKind | None = None,
-    ) -> ExamAnswerKeyEnrichmentJob | None:
-        """Take one RUNNING job whose worker lease expired, for fail-closing."""
+    ) -> ExpiredExamAnswerKeyJobClaim | None:
+        """Claim one expired RUNNING job for retry or terminal failure."""
         ...
 
     async def heartbeat(
