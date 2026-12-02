@@ -14,7 +14,7 @@
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { LEASE_LOST_COPY } from "./useExamWorkspaceSaveStatus";
+import { AUTOSAVE_FAILURE_COPY, LEASE_LOST_COPY } from "./useExamWorkspaceSaveStatus";
 import { mountHeader } from "./ExamWorkspaceHeader.specSupport";
 
 const LINE = '[data-ui="save-status-line"]';
@@ -40,13 +40,31 @@ describe("ExamWorkspaceHeader save state", () => {
     wrapper.unmount();
   });
 
-  it("shows Inte sparat with the failure reason and retries the save from its action", async () => {
-    const reason = "Provet sparades inte: frågor som fortfarande konverteras går inte att ändra.";
-    const wrapper = mountHeader({ saveState: "unsaved", saveText: "Inte sparat", saveTitle: reason });
+  it("shows Inte sparat with a failed store's reason and retries the save from its action", async () => {
+    const wrapper = mountHeader({
+      saveState: "unsaved",
+      saveText: "Inte sparat",
+      saveTitle: AUTOSAVE_FAILURE_COPY,
+      saveRetryable: true,
+    });
     expect(wrapper.get(LINE).text()).toBe("Inte sparat");
-    expect(wrapper.get(FAILED).text()).toContain(reason);
+    expect(wrapper.get(FAILED).text()).toContain(AUTOSAVE_FAILURE_COPY);
     await wrapper.get(ACTION).trigger("click");
     expect(wrapper.emitted("retrySave")).toHaveLength(1);
+    wrapper.unmount();
+  });
+
+  it("shows a refusal's reason with no action, since a retry cannot succeed until the field is fixed", () => {
+    const reason = "Provet sparades inte: frågor som fortfarande konverteras går inte att ändra.";
+    const wrapper = mountHeader({
+      saveState: "unsaved",
+      saveText: "Inte sparat",
+      saveTitle: reason,
+      saveRetryable: false,
+    });
+    expect(wrapper.get(LINE).text()).toBe("Inte sparat");
+    expect(wrapper.get(FAILED).text()).toContain(reason);
+    expect(wrapper.find(ACTION).exists()).toBe(false);
     wrapper.unmount();
   });
 

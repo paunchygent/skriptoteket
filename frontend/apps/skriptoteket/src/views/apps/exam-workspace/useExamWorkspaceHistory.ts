@@ -427,6 +427,7 @@ export function useExamWorkspaceHistory(deps: ExamWorkspaceHistoryDeps) {
     resetSteps,
     /** Clear the active attempt and the unresolved pieces: a new exam owns new intent. */
     resetUnconfirmed: () => storeHandler.resetUnconfirmed(),
+    saveRetryable: status.saveRetryable,
     saveStatus: status.saveStatus,
     saveText: status.saveText,
     /** The step's document; a working copy that differs from it is a pending edit. */

@@ -186,6 +186,7 @@ describe("one computed save status", () => {
       state: "unsaved",
       detail: "Ändringarna kunde inte sparas. Vi försöker igen automatiskt.",
     });
+    expect(history.saveRetryable.value).toBe(true);
     // The header's failed notice shows the reason, so no toast is sent.
     expect(useToastStore().toasts).toHaveLength(0);
 

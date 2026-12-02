@@ -128,6 +128,10 @@ describe("ExamWorkspaceView save rules", () => {
     expect(
       wrapper.get('[data-test="exam-workspace-save-state"] [data-save-status="failed"]').text(),
     ).toContain("Fråga 2 har negativa poäng. Ange 0 poäng eller mer.");
+    // A refusal offers no retry: it re-refuses until the field is fixed.
+    expect(
+      wrapper.find('[data-test="exam-workspace-save-state"] [data-ui="system-message-action"]').exists(),
+    ).toBe(false);
     expect(vi.mocked(useToastStore().failure)).not.toHaveBeenCalled();
   });
 

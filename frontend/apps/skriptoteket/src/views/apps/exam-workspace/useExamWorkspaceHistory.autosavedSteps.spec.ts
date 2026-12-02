@@ -215,9 +215,11 @@ describe("autosaved undo steps", () => {
     edit("one", true);
     await history.flush(false);
 
-    expect(useToastStore().toasts.map((toast) => toast.message)).toEqual([
-      "Ändringarna kunde inte sparas. Vi försöker igen automatiskt.",
-    ]);
+    // No toast carries the refusal, and the server's English shape error
+    // never reaches the save status.
+    expect(useToastStore().toasts).toHaveLength(0);
+    expect(JSON.stringify(history.saveStatus.value)).not.toContain("Validation error");
+    expect(history.saveRetryable.value).toBe(false);
   });
 
   it("reports a DataCloneError autosave failure in the save status and keeps the edit owed", async () => {

@@ -146,6 +146,20 @@ export function useExamWorkspaceSaveStatus(deps: ExamWorkspaceSaveStatusDeps) {
   });
 
   /**
+   * True only while the shown `Inte sparat` comes from a failed store, the
+   * one case a retry can succeed. A refusal (a save rule or a server 422)
+   * stays until the teacher fixes the field, and the lease loss is resolved
+   * by taking the exam back, so neither is retryable.
+   */
+  const saveRetryable = computed(
+    () =>
+      saveStatus.value.state === "unsaved" &&
+      saveStatus.value.detail !== LEASE_LOST_COPY &&
+      lastRefusal.value === null &&
+      lastFailure.value,
+  );
+
+  /**
    * The header's status text: `Sparar…`, `Sparat HH:MM` (or the guest form
    * `Sparat i webbläsaren HH:MM` for a guest exam), or `Inte sparat`.
    */
@@ -271,6 +285,7 @@ export function useExamWorkspaceSaveStatus(deps: ExamWorkspaceSaveStatusDeps) {
     noteFailed,
     noteLeaseLost,
     noteRefused,
+    saveRetryable,
     saveStatus,
     saveText,
     scheduleRetry,

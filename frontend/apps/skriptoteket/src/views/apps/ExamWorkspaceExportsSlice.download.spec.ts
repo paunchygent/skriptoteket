@@ -257,6 +257,7 @@ describe("ExamWorkspaceView export download", () => {
     );
     expect(failedSave.exists()).toBe(true);
     expect(failedSave.text()).toContain(AUTOSAVE_FAILURE_COPY);
+    expect(failedSave.find('[data-ui="system-message-action"]').text()).toBe("Försök spara igen");
     expect(page("exam-workspace-export-running")).toBeNull();
     expect(requirePage("exam-workspace-export-qti").attributes("aria-busy")).toBeUndefined();
     expect(requirePage("exam-workspace-export-save-qti").attributes("aria-busy")).toBeUndefined();

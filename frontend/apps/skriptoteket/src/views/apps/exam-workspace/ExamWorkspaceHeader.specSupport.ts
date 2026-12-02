@@ -15,6 +15,7 @@ export function headerProps(overrides: Partial<HeaderProps> = {}): HeaderProps {
     saveState: "saved",
     saveText: "Sparat 14:05",
     saveTitle: null,
+    saveRetryable: false,
     courseLabel: "Kurs",
     total: 3,
     detailsOpen: false,

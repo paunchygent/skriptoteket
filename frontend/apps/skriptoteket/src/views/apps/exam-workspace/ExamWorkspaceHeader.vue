@@ -36,6 +36,8 @@ const props = defineProps<{
   saveText: string;
   /** The status tooltip: the `Inte sparat` reason, or the saved confirmation. */
   saveTitle: string | null;
+  /** True when the failed notice's retry can succeed (a failed store, not a refusal). */
+  saveRetryable: boolean;
   courseLabel: string | null;
   total: number;
   detailsOpen: boolean;
@@ -84,13 +86,17 @@ const saveKind = computed<UiSaveStatusKind>(() => {
  * The shared status labels: `saved` keeps the header's own saved text
  * (`Sparat HH:MM`, guest `Sparat i webbläsaren HH:MM`) and `failedMessage`
  * keeps the `Inte sparat` reason. The saved confirmation tooltip has no
- * place on the shared status, so it is not shown.
+ * place on the shared status, so it is not shown. Only a failed store can
+ * succeed on retry; a refusal (a save rule or a server 422) shows its reason
+ * with no action until the teacher fixes the field, so its action label is
+ * empty and the shared notice renders no action.
  */
 const saveLabels = computed(() => ({
   ...(props.saveState === "saved" ? { saved: props.saveText } : {}),
   ...(saveKind.value === "failed" && props.saveTitle !== null
     ? { failedMessage: props.saveTitle }
     : {}),
+  ...(saveKind.value === "failed" && !props.saveRetryable ? { failedAction: "" } : {}),
 }));
 
 const requestSignIn = useExamWorkspaceSignIn();

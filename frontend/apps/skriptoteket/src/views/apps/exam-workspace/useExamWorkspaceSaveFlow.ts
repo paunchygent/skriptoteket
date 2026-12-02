@@ -68,6 +68,8 @@ export function useExamWorkspaceSaveFlow({
   const saveState = computed(() => editing.history.saveStatus.value.state);
   /** The header's status text: `Sparar…`, `Sparat HH:MM` (guest: `Sparat i webbläsaren HH:MM`), or `Inte sparat`. */
   const saveText = computed(() => editing.history.saveText.value);
+  /** Whether the failed-save notice offers a retry: only a failed store can succeed on retry. */
+  const saveRetryable = computed(() => editing.history.saveRetryable.value);
   /** The status tooltip: the `Inte sparat` reason, or the saved confirmation. */
   const saveTitle = computed(() => {
     const status = editing.history.saveStatus.value;
@@ -159,6 +161,7 @@ export function useExamWorkspaceSaveFlow({
     saveAsTaken,
     saveBeforeExport,
     saveState,
+    saveRetryable,
     saveText,
     saveTitle,
   };
