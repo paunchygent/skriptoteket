@@ -115,7 +115,10 @@ Relationships:
   border-radius: var(--huleedu-radius-md); color: var(--huleedu-navy); cursor: pointer;
   font-size: var(--huleedu-type-action-label-size); font-weight: var(--huleedu-type-action-label-weight); line-height: var(--huleedu-type-action-label-leading); white-space: nowrap;
 }
-.xw-cmd svg { width: var(--huleedu-navigation-icon-size); height: var(--huleedu-navigation-icon-size); flex: none; }
+.xw-cmd svg { width: var(--huleedu-workbench-icon-size); height: var(--huleedu-workbench-icon-size); flex: none; }
+@media (max-width: 1279px) {
+  .xw-cmd svg { width: var(--huleedu-navigation-icon-size); height: var(--huleedu-navigation-icon-size); }
+}
 .xw-cmd[aria-pressed="true"], .xw-cmd[aria-expanded="true"] { background: var(--huleedu-action-10); color: var(--huleedu-action); }
 .xw-cmd:focus-visible { outline: var(--huleedu-border-width-2) solid var(--huleedu-action-40); outline-offset: 0; }
 .xw-cmd:disabled, .xw-cmd[aria-disabled="true"] { color: var(--huleedu-navy-30); cursor: not-allowed; }
