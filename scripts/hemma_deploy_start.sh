@@ -127,28 +127,60 @@ script_path="$repo_root/$script_rel"
 run_stamp="$(date +%Y%m%d-%H%M%S)"
 log_path="$repo_dir/.artifacts/hemma-deploy-${run_stamp}.log"
 pid_path="$repo_dir/.artifacts/hemma-deploy-${run_stamp}.pid"
+exit_path="$repo_dir/.artifacts/hemma-deploy-${run_stamp}.exit"
+
+# Reserve the new log name so a same-second repeat launch cannot silently
+# share sidecars with this run; raw worker output is appended below.
+if ! (set -C; : >"$log_path"); then
+  echo "Refusing to launch: could not reserve a new deploy log at $log_path." >&2
+  exit 1
+fi
 
 # The worker is a fixed child: it reads secrets only from the production set
-# this launcher opens it under, and never syncs or re-enters itself.
-nohup agent-secrets run --set skriptoteket-prod -- /bin/bash "$script_path" >"$log_path" 2>&1 </dev/null &
+# this launcher opens it under, and never syncs or re-enters itself. The
+# detached wrapper records the worker's own exit status in the same-stem
+# .exit file (atomically published) and then exits with that status, so the
+# nohup PID in the sibling .pid file identifies the status writer.
+nohup /bin/bash -c '
+  set -euo pipefail
+  status=0
+  agent-secrets run --set skriptoteket-prod -- /bin/bash "$1" || status=$?
+  if ! printf "%s\n" "$status" >"$2.tmp"; then
+    echo "Failed to write deploy exit status to $2.tmp." >&2
+    exit 1
+  fi
+  if ! mv -T -- "$2.tmp" "$2"; then
+    echo "Failed to publish deploy exit status to $2." >&2
+    exit 1
+  fi
+  exit "$status"
+' deploy-status "$script_path" "$exit_path" >>"$log_path" 2>&1 </dev/null &
 pid="$!"
 printf '%s\n' "$pid" >"$pid_path"
 
 sleep 1
 
+# A short successful worker may already have exited: reap the supervisor and
+# only report failure (with the existing log-tail diagnostics) when its
+# status is nonzero; a fast exit 0 still prints the handoff breadcrumbs.
 if ! kill -0 "$pid" 2>/dev/null; then
-  echo "Detached deploy failed to stay alive after launch." >&2
-  echo "Remote log: $log_path" >&2
-  if [[ -f "$log_path" ]]; then
-    tail -n 40 "$log_path" >&2 || true
+  status=0
+  wait "$pid" || status=$?
+  if [[ "$status" -ne 0 ]]; then
+    echo "Detached deploy failed to stay alive after launch." >&2
+    echo "Remote log: $log_path" >&2
+    if [[ -f "$log_path" ]]; then
+      tail -n 40 "$log_path" >&2 || true
+    fi
+    exit "$status"
   fi
-  exit 1
 fi
 
 echo "Detached Hemma deploy handoff succeeded."
 echo "Remote PID: $pid"
 echo "Remote log: $log_path"
 echo "Remote PID file: $pid_path"
+echo "Remote exit file: $exit_path"
 echo "Monitor command: pdm run hemma-deploy-monitor -- $log_path"
 echo "Deploy completion status: follow the remote log or monitor command above."
 EOF
