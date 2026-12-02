@@ -4,8 +4,10 @@
  * Expected behavior:
  *   Each reason renders one SystemMessage with the resolving action and the
  *   remaining glyph-only actions on the file row: a saved unreadable exam
- *   retries the load (failure tone) with download and remove beside it; a
- *   refused draft downloads (info) with remove beside it; an unreadable
+ *   retries the load from the deep link (failure tone) with download and
+ *   remove beside it; the same saved exam in a drawer row carries no
+ *   shared action and no row retry, only download and remove; a refused
+ *   draft downloads (info) with remove beside it; an unreadable
  *   draft downloads (failure) with remove beside it; a full Mina filer
  *   removes the browser draft (info) with retry and download beside it.
  *   The message carries no close button; while busy the action and every
@@ -54,6 +56,36 @@ describe("ExamWorkspaceFileNotice", () => {
     expect(remove.attributes("aria-label")).toBe(EXAM_WORKSPACE_FILE_NOTICE_SAVED_REMOVE_NAME);
     expect(remove.text().trim()).toBe("");
     expect(wrapper.find('button[aria-label="Stäng"]').exists()).toBe(false);
+    wrapper.unmount();
+  });
+
+  it("shows the drawer-row saved exam without any retry, only download and remove glyphs", async () => {
+    const wrapper = mount(ExamWorkspaceFileNotice, {
+      props: { busy: false, reason: "saved_unreadable_row" },
+    });
+
+    const message = wrapper.get('[data-test="exam-workspace-file-notice"] [data-ui="system-message"]');
+    expect(message.attributes("role")).toBe("alert");
+    expect(wrapper.get('[data-test="exam-workspace-file-notice-text"]').text()).toBe(
+      EXAM_WORKSPACE_FILE_NOTICE_SAVED_UNREADABLE_COPY,
+    );
+    expect(wrapper.find('[data-ui="system-message-action"]').exists()).toBe(false);
+    expect(wrapper.find('[data-test="exam-workspace-file-notice-retry"]').exists()).toBe(false);
+
+    expect(wrapper.findAll(".notice__rest button").map((button) => button.attributes("data-test"))).toEqual([
+      "exam-workspace-file-notice-download",
+      "exam-workspace-file-notice-remove",
+    ]);
+    const remove = wrapper.get('[data-test="exam-workspace-file-notice-remove"]');
+    expect(remove.attributes("aria-label")).toBe(EXAM_WORKSPACE_FILE_NOTICE_SAVED_REMOVE_NAME);
+    expect(remove.text().trim()).toBe("");
+    expect(wrapper.find('button[aria-label="Stäng"]').exists()).toBe(false);
+
+    await wrapper.get('[data-test="exam-workspace-file-notice-download"]').trigger("click");
+    await wrapper.get('[data-test="exam-workspace-file-notice-remove"]').trigger("click");
+    expect(wrapper.emitted("download")).toHaveLength(1);
+    expect(wrapper.emitted("remove")).toHaveLength(1);
+    expect(wrapper.emitted("retry")).toBeUndefined();
     wrapper.unmount();
   });
 
@@ -127,7 +159,13 @@ describe("ExamWorkspaceFileNotice", () => {
   });
 
   it("disables the action and every glyph button while busy", () => {
-    for (const reason of ["guest_permanent", "guest_vault_full", "saved_unreadable", "guest_unreadable"] as const) {
+    for (const reason of [
+      "guest_permanent",
+      "guest_vault_full",
+      "saved_unreadable",
+      "saved_unreadable_row",
+      "guest_unreadable",
+    ] as const) {
       const wrapper = mount(ExamWorkspaceFileNotice, {
         props: { busy: true, reason },
       });

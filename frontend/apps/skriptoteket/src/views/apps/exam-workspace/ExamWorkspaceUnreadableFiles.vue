@@ -16,8 +16,9 @@
  *   - Rows come from the shared unreadable-files state the surrounding
  *     `ExamWorkspaceDrawers` provides, so a remove from the
  *     saved-unreadable notice reloads these rows too; presentation reuses
- *     `ExamWorkspaceFileNotice` with reason `saved_unreadable` and the row
- *     labels in `examWorkspaceRows`.
+ *     `ExamWorkspaceFileNotice` with reason `saved_unreadable_row` and the
+ *     row labels in `examWorkspaceRows`; rows offer no retry because
+ *     refetching the list never reopens that exam.
  */
 
 import { onMounted } from "vue";
@@ -44,12 +45,6 @@ async function handleRemove(file: ExamWorkspaceUnreadableDocument): Promise<void
   await remove(file);
   emit("count", files.value.length);
 }
-
-/** Retry the load after a failed read, then report the row count again. */
-async function handleRetry(): Promise<void> {
-  await load();
-  emit("count", files.value.length);
-}
 </script>
 
 <template>
@@ -74,11 +69,10 @@ async function handleRetry(): Promise<void> {
             <span>Sparad {{ examWorkspaceSavedAtLabel(file.saved_at) }}</span>
           </span>
           <ExamWorkspaceFileNotice
-            reason="saved_unreadable"
+            reason="saved_unreadable_row"
             :busy="busyIds.has(file.lineage_id)"
             @download="download(file)"
             @remove="handleRemove(file)"
-            @retry="handleRetry"
           />
         </span>
       </div>

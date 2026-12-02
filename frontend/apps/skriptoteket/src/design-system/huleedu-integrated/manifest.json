@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "huleedu-integrated-frontend-design-system",
-  "version": "0.1.62",
+  "version": "0.1.63",
   "compatibility": {
     "tailwind": ">=4.0.0",
     "vue": ">=3.5.0",
@@ -160,7 +160,7 @@
       "id": "system-message",
       "kind": "vue.component",
       "path": "src/vue/components/SystemMessage.vue",
-      "sha256": "ae1e358994ecf73ba58cc70edaca713854cdf87ef5278f89eb9a5c10ddae24ce"
+      "sha256": "a9a4b08c6676670ee53ff1ba13f59ca40104f3fa6d212005cf6c66d728dedf70"
     },
     {
       "id": "toast-host",
@@ -172,7 +172,7 @@
       "id": "toast-queue",
       "kind": "typescript.primitive",
       "path": "src/vue/toastQueue.ts",
-      "sha256": "abfd7a897b1a0dec087878557da6325cd42c323e0b1945d36473265ffd4f4c63"
+      "sha256": "3d8738e0c0edcaa0c9d2ae4ddfe96828791336a7973ca31ff86a27f094c6bf0b"
     },
     {
       "id": "ui-feedback-action",
@@ -202,7 +202,7 @@
       "id": "ui-save-status",
       "kind": "vue.component",
       "path": "src/vue/components/UiSaveStatus.vue",
-      "sha256": "8a74425112a5429f7f04d93fc9c86984579b6d6da54db3cf5edf17708cb05a26"
+      "sha256": "4638652d72562552fbdfa1ce22f903f9e452e5c676194eb48c752a03d4c28150"
     },
     {
       "id": "vue-barrel",

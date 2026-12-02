@@ -48,12 +48,14 @@ const props = withDefaults(
     labels?: Partial<UiSaveStatusLabels>;
     actionDisabled?: boolean;
     retryable?: boolean;
+    compact?: boolean;
   }>(),
   {
     conflictMessage: undefined,
     labels: () => ({}),
     actionDisabled: false,
     retryable: true,
+    compact: false,
   },
 );
 
@@ -64,6 +66,23 @@ const emit = defineEmits<{
 
 const l = computed<UiSaveStatusLabels>(() => ({ ...UI_SAVE_STATUS_LABELS_SV, ...props.labels }));
 
+const conflictCompactText = computed(() =>
+  props.conflictMessage ? `${l.value.conflictTitle} ${props.conflictMessage}` : l.value.conflictTitle,
+);
+
+const lineLabel = computed<string | undefined>(() => {
+  if (!props.compact) {
+    return undefined;
+  }
+  if (props.kind === "saving") {
+    return l.value.saving;
+  }
+  if (props.kind === "saved") {
+    return l.value.saved;
+  }
+  return undefined;
+});
+
 function retrySave(): void {
   if (props.retryable) {
     emit("retry");
@@ -72,11 +91,13 @@ function retrySave(): void {
 </script>
 
 <template>
-  <div class="huleedu-save-status" data-ui="save-status">
+  <div class="huleedu-save-status" :class="{ 'huleedu-save-status--compact': compact }" data-ui="save-status">
     <p
       v-if="kind === 'saving' || kind === 'saved' || kind === 'failed' || $slots.prefix"
       class="huleedu-save-status-line"
       role="status"
+      :title="lineLabel"
+      :aria-label="lineLabel"
       data-ui="save-status-line"
     >
       <slot name="prefix"></slot>
@@ -93,6 +114,8 @@ function retrySave(): void {
       :action-label="l.conflictAction"
       :action-disabled="actionDisabled"
       :dismissible="false"
+      :compact="compact"
+      :compact-text="conflictCompactText"
       data-save-status="conflict"
       @action="emit('reload')"
     >
@@ -106,6 +129,8 @@ function retrySave(): void {
       :action-label="retryable ? l.failedAction : undefined"
       :action-disabled="actionDisabled"
       :dismissible="false"
+      :compact="compact"
+      :compact-text="l.failedMessage"
       data-save-status="failed"
       @action="retrySave"
     >
@@ -138,5 +163,30 @@ function retrySave(): void {
 
 .huleedu-save-status-detail {
   display: block;
+}
+
+/* Compact single-line mode for a fixed-height toolbar: the status line and
+   the notice sit side by side and the notice text truncates. */
+.huleedu-save-status--compact {
+  min-width: 0;
+  flex-direction: row;
+  align-items: center;
+}
+
+.huleedu-save-status--compact > .huleedu-system-message {
+  flex: 1;
+  min-width: 0;
+}
+
+.huleedu-save-status--compact > .huleedu-save-status-line {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.huleedu-save-status--compact .huleedu-save-status-detail {
+  display: inline;
+  margin-inline-start: var(--huleedu-space-1);
 }
 </style>
