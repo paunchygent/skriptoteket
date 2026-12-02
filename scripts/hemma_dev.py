@@ -140,6 +140,9 @@ PROOF_FIXTURE: tuple[str, ...] = (
 PNPM = "/home/paunchygent/.local/bin/pnpm"
 BUILD_FRONTEND_DEPENDENCIES: tuple[str, ...] = (PNPM, "install", "--frozen-lockfile")
 BUILD_IMAGES: tuple[str, ...] = (*COMPOSE, "--profile", "build-only", "build", "web", "runner")
+RUNNER_IMAGE = "skriptoteket-dev-runner:latest"
+RUNNER_IMAGE_INSPECT: tuple[str, ...] = ("docker", "image", "inspect", RUNNER_IMAGE)
+BUILD_RUNNER_IMAGE: tuple[str, ...] = (*COMPOSE, "--profile", "build-only", "build", "runner")
 STOP_STACK: tuple[str, ...] = (*COMPOSE, "stop")
 RESET_STACK: tuple[str, ...] = (*COMPOSE, "down", "--volumes", "--remove-orphans")
 NETWORK_CHECK: tuple[str, ...] = (
@@ -233,8 +236,19 @@ class Lifecycle:
         self._run(BUILD_FRONTEND_DEPENDENCIES, cwd=STAGING_CHECKOUT / "frontend")
         self._run(BUILD_IMAGES)
 
+    def ensure_runner_image(self) -> None:
+        """Build the runner image when the staging daemon does not have it.
+
+        The application never builds images; start (and reset through start)
+        recovers a missing runner image through the existing compose build
+        path for the runner only.
+        """
+        if self._host.run(RUNNER_IMAGE_INSPECT, self._env, STAGING_CHECKOUT) != 0:
+            self._run(BUILD_RUNNER_IMAGE)
+
     def start(self) -> None:
         self.preflight()
+        self.ensure_runner_image()
         self._run(DB_UP)
         self._run(DB_UPGRADE)
         self._run(APP_UP)
