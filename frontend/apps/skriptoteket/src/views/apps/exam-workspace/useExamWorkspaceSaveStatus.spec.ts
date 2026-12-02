@@ -6,7 +6,8 @@
  *   försöker igen automatiskt.` A step refused because questions are still
  *   being converted reports its specific message for the dedicated
  *   `CONVERSION_IN_PROGRESS` code (and for a 422 carrying `item_ids`),
- *   never the generic copy; any other failure falls back to it.
+ *   never the generic copy; any other refusal falls back to the exact first
+ *   sentence `Ändringarna kunde inte sparas.` with no retry promise.
  */
 
 import { describe, expect, it } from "vitest";
@@ -49,7 +50,7 @@ describe("save status failure copy", () => {
     expect(refusalReason(exam(), error)).toBe(GUARD_COPY);
   });
 
-  it("falls back to the generic copy for any other failure", () => {
+  it("falls back to the exact first sentence for an unknown 422", () => {
     const error = new ApiError({
       code: "VALIDATION_ERROR",
       message: "Validation error",
@@ -57,7 +58,7 @@ describe("save status failure copy", () => {
       status: 422,
     });
 
-    expect(refusalReason(exam(), error)).toBe(GENERIC_COPY);
+    expect(refusalReason(exam(), error)).toBe("Ändringarna kunde inte sparas.");
   });
 
   it("states the lease reason without promising a retry", () => {

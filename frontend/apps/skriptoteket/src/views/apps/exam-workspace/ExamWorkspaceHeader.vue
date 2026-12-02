@@ -98,6 +98,10 @@ const saveLabels = computed(() => ({
     : {}),
 }));
 
+/** True while the failed notice shows: the wrapper compacts inline on desktop
+ * and carries the full reason as its tooltip and accessible name. */
+const saveFailed = computed(() => props.title !== null && saveKind.value === "failed");
+
 const requestSignIn = useExamWorkspaceSignIn();
 /** Guest controls stay enabled and ask for sign-in; every signed-in user's control runs. */
 const aiMode = useExamWorkspaceAiMode();
@@ -325,16 +329,22 @@ function handleSuggestAll(): void {
         class="ws-limit"
         data-test="ai-daily-limit-note"
       >{{ aiDailyLimitNote }}</span>
-      <span class="ws-status-slot">
-        <UiSaveStatus
-          v-if="title !== null"
-          :kind="saveKind"
-          :labels="saveLabels"
-          :retryable="saveRetryable"
-          data-test="exam-workspace-save-state"
-          @retry="emit('retrySave')"
-        />
-      </span>
+    </div>
+    <div
+      class="ws-status-slot"
+      :class="{ 'ws-status-slot--failed': saveFailed }"
+      :title="saveFailed ? (saveTitle ?? undefined) : undefined"
+      :aria-label="saveFailed ? (saveTitle ?? undefined) : undefined"
+      :role="saveFailed ? 'group' : undefined"
+    >
+      <UiSaveStatus
+        v-if="title !== null"
+        :kind="saveKind"
+        :labels="saveLabels"
+        :retryable="saveRetryable"
+        data-test="exam-workspace-save-state"
+        @retry="emit('retrySave')"
+      />
     </div>
   </div>
 </template>
@@ -364,9 +374,35 @@ function handleSuggestAll(): void {
   font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); color: var(--huleedu-navy-70);
 }
 .ws-tools { display: flex; align-items: center; gap: var(--huleedu-space-2); flex: none; }
-/* The status line is sized for its widest state ("Sparat 14:05"); a failed
-   notice below it may grow the slot, which the staging walk judges. */
-.ws-status-slot { display: flex; align-items: center; flex: none; min-width: 8.5rem; margin-left: var(--huleedu-space-2); }
+/* The status slot sits outside the toolbar as a header sibling: the header's
+   own 16px gap keeps the prior combined toolbar/status spacing (8px toolbar
+   gap + 8px side margin), so no inline margin is needed. The slot is sized
+   for the widest line state ("Sparat 14:05"). */
+.ws-status-slot { display: flex; align-items: center; justify-content: flex-end; flex: 0 1 auto; min-width: 8.5rem; }
+/* The saved/saving line stays right-aligned without changing the row's dimensions. */
+.ws-status-slot :deep(.huleedu-save-status-line) { text-align: right; }
+
+@media (min-width: 768px) {
+  /* Desktop failed status compacts inline in the same 60px row: the 21px
+     "Inte sparat" line beside the notice card, keeping the shared 44px
+     Retry target intact. Only the message text ellipsizes; phone keeps the
+     shared stacked styling in its reserved row. */
+  .ws-status-slot--failed :deep(.huleedu-save-status) {
+    min-width: 0; flex-direction: row; align-items: center; gap: 0;
+  }
+  .ws-status-slot--failed :deep(.huleedu-system-message) { align-items: center; min-width: 0; }
+  .ws-status-slot--failed :deep(.huleedu-system-message-glyph) { margin-block-start: 0; }
+  .ws-status-slot--failed :deep(.huleedu-system-message-body) {
+    display: flex; align-items: center; min-width: 0;
+  }
+  .ws-status-slot--failed :deep(.huleedu-system-message-text) {
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    padding-block: var(--huleedu-space-0-5);
+  }
+  .ws-status-slot--failed :deep(.huleedu-system-message-body > .huleedu-feedback-action) {
+    margin-block-end: 0; flex: none;
+  }
+}
 /* The daily-limit note sits next to the suggest-all button for the page
    session; two lines at most so the toolbar keeps its height. */
 .ws-limit {
@@ -379,11 +415,16 @@ function handleSuggestAll(): void {
   .ws-word { display: none; }
 }
 @media (max-width: 767px) {
-  .ws-head { height: 52px; }
+  /* Permanent two-row status layout: the 52px command row, then a fixed 9rem
+     status row (the measured 76px no-action notice plus room for wrapped copy
+     and its action). The slot wrapper is always rendered and never varies
+     with status; long copy scrolls instead of clipping. */
+  .ws-head { height: auto; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 52px 9rem; }
   .ws-tools { flex: 1; justify-content: flex-end; }
   .ws-limit { max-width: 9rem; }
-  /* Glyph only on a phone; the text stays for assistive technology and the tooltip. */
-  .ws-status-slot { width: auto; margin-left: 0; }
-  .ws-status__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ws-status-slot {
+    grid-column: 1 / -1; min-width: 0; width: 100%; height: 9rem; margin: 0;
+    display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; overflow-y: auto;
+  }
 }
 </style>

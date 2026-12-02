@@ -71,7 +71,9 @@ export type ExamWorkspaceSaveStatusDeps = {
 /**
  * The refusal reason for the status tooltip: the save rule's Swedish copy
  * when the draft itself is refused, the guard's own message when a step
- * changes a placeholder still being converted, else the generic failure copy.
+ * changes a placeholder still being converted, else the exact first sentence
+ * `Ändringarna kunde inte sparas.` with no retry promise (a refusal schedules
+ * no retry, so the generic autosave copy's second sentence must not show here).
  * The guard is told apart by its dedicated `CONVERSION_IN_PROGRESS` code
  * (`ErrorCode` on the server); a 422 carrying `item_ids` is the same refusal.
  */
@@ -83,7 +85,7 @@ export function refusalReason(snapshot: NativeExamDocument, error: unknown): str
   if (isApiError(error) && (error.code === "CONVERSION_IN_PROGRESS" || hasItemIds(error.details))) {
     return error.message;
   }
-  return AUTOSAVE_FAILURE_COPY;
+  return "Ändringarna kunde inte sparas.";
 }
 
 function hasItemIds(details: unknown): boolean {
