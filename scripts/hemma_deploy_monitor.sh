@@ -5,6 +5,7 @@
 set -euo pipefail
 
 SSH_HOST="${SKRIPTOTEKET_HEMMA_HOST:-hemma}"
+SSH_HOST_GIVEN=0
 REMOTE_REPO_DIR="${SKRIPTOTEKET_HEMMA_REPO_DIR:-/home/paunchygent/apps/skriptoteket}"
 REMOTE_LOG_PATH=""
 
@@ -24,6 +25,7 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --host)
       SSH_HOST="$2"
+      SSH_HOST_GIVEN=1
       shift 2
       ;;
     --repo-dir)
@@ -46,7 +48,15 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-ssh "$SSH_HOST" /bin/bash -s -- "$REMOTE_REPO_DIR" "$REMOTE_LOG_PATH" <<'EOF'
+# On Hemma itself (hostname paunchygent-server, no explicit --host),
+# ssh back to Hemma is refused, so run the worker heredoc locally.
+if [[ "$SSH_HOST_GIVEN" -eq 0 && "$(hostname)" == "paunchygent-server" ]]; then
+  RUNNER=(/bin/bash -s -- "$REMOTE_REPO_DIR" "$REMOTE_LOG_PATH")
+else
+  RUNNER=(ssh "$SSH_HOST" /bin/bash -s -- "$REMOTE_REPO_DIR" "$REMOTE_LOG_PATH")
+fi
+
+"${RUNNER[@]}" <<'EOF'
 set -euo pipefail
 
 repo_dir="$1"
