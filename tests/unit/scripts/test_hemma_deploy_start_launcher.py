@@ -73,7 +73,9 @@ def _git(cwd: Path, *args: str) -> None:
 
 def _make_checkout(tmp_path: Path, *, tracked: tuple[str, ...], branch: str) -> Path:
     """Create an origin with the tracked workers and a clone of it, with every
-    worker file present in the clone (untracked ones only on disk)."""
+    worker file present in the clone (untracked ones only on disk). Tracked
+    workers exit promptly with $HEMMA_DEPLOY_FAKE_EXIT only when that variable
+    is set; otherwise they sleep so the existing handoff coverage is unchanged."""
     origin = tmp_path / "origin"
     origin.mkdir()
     _git(origin, "init", "-q", "-b", "main")
@@ -81,7 +83,12 @@ def _make_checkout(tmp_path: Path, *, tracked: tuple[str, ...], branch: str) -> 
     for script_name in SCRIPTS:
         if script_name in tracked:
             (origin / "scripts" / script_name).write_text(
-                f'#!/usr/bin/env bash\nprintf "worker\\0{script_name}\\0\\0" >>"$CALLS"\nsleep 2\n',
+                "#!/usr/bin/env bash\n"
+                f'printf "worker\\0{script_name}\\0\\0" >>"$CALLS"\n'
+                'if [[ -n "${HEMMA_DEPLOY_FAKE_EXIT:-}" ]]; then\n'
+                '  exit "$HEMMA_DEPLOY_FAKE_EXIT"\n'
+                "fi\n"
+                "sleep 2\n",
                 encoding="utf-8",
             )
     (origin / "README").write_text("origin\n", encoding="utf-8")
@@ -107,6 +114,7 @@ def _run_launcher(
     tracked: tuple[str, ...] = SCRIPTS,
     ssh_target: Callable[[Path], Path] | None = None,
     ahead_of_origin: bool = False,
+    extra_env: dict[str, str] | None = None,
 ) -> tuple[subprocess.CompletedProcess[str], list[list[str]], Path]:
     """Run hemma_deploy_start.sh with ssh mapping the fixed production path to
     a synthetic checkout (or to `ssh_target` inside it)."""
@@ -146,6 +154,8 @@ def _run_launcher(
     env["SSH_TARGET"] = str(target)
     # The removed override must be ignored: the ssh stub exits 93 on any other path.
     env["SKRIPTOTEKET_HEMMA_REPO_DIR"] = str(tmp_path / "elsewhere")
+    if extra_env:
+        env.update(extra_env)
     result = subprocess.run(
         [
             "bash",
@@ -256,3 +266,49 @@ def test_start_script_refuses_checkout_that_is_not_its_git_root(tmp_path: Path) 
     assert "is not the root of its Git worktree" in result.stderr
     assert not any(call[:2] in (["git", "fetch"], ["git", "pull"]) for call in calls)
     assert not any(call[0] in {"agent-secrets", "worker"} for call in calls)
+
+
+@pytest.mark.parametrize(("fake_exit", "recorded_exit"), [("0", "0\n"), ("37", "37\n")])
+def test_start_script_publishes_worker_exit_status_before_supervisor_exit(
+    tmp_path: Path, fake_exit: str, recorded_exit: str
+) -> None:
+    """The detached wrapper records the fake worker's own exit status as the
+    canonical decimal in the same-stem .exit file, available when the launcher
+    itself exits, alongside the existing .pid and raw .log sidecars. The
+    launcher reports handoff only: it exits 0 with the PID/log/monitor
+    breadcrumbs whether the fast worker recorded success or failure; the
+    recorded .exit stays the deploy verdict the monitor reads."""
+    result, calls, checkout = _run_launcher(
+        tmp_path, extra_env={"HEMMA_DEPLOY_FAKE_EXIT": fake_exit}
+    )
+
+    assert result.returncode == 0, result.stderr + result.stdout
+    assert "Detached Hemma deploy handoff succeeded." in result.stdout
+    assert "Remote PID:" in result.stdout
+    assert "Remote log:" in result.stdout
+    assert "Monitor command:" in result.stdout
+    agent_index = next(i for i, call in enumerate(calls) if call[0] == "agent-secrets")
+    worker_index = next(i for i, call in enumerate(calls) if call[0] == "worker")
+    assert agent_index < worker_index
+    assert calls[agent_index][1:] == [
+        "run",
+        "--set",
+        "skriptoteket-prod",
+        "--",
+        "/bin/bash",
+        str(checkout.resolve() / "scripts" / "hemma_deploy_and_verify_seating_export.sh"),
+    ]
+    assert calls[worker_index] == ["worker", "hemma_deploy_and_verify_seating_export.sh"]
+
+    artifacts = checkout / ".artifacts"
+    logs = sorted(artifacts.glob("hemma-deploy-*.log"))
+    assert len(logs) == 1
+    stem = logs[0].name[: -len(".log")]
+    pid_path = artifacts / f"{stem}.pid"
+    exit_path = artifacts / f"{stem}.exit"
+    assert pid_path.is_file()
+    assert exit_path.is_file()
+    assert not list(artifacts.glob(f"{stem}.exit.tmp"))
+    assert exit_path.read_text(encoding="utf-8") == recorded_exit
+    pid_text = pid_path.read_text(encoding="utf-8").strip()
+    assert pid_text.isdigit()

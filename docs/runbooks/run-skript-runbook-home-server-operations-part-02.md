@@ -389,7 +389,9 @@ or, for a specific log path printed by `pdm run hemma-deploy`:
 pdm run hemma-deploy-monitor -- /home/paunchygent/apps/skriptoteket/.artifacts/hemma-deploy-YYYYMMDD-HHMMSS.log
 ```
 
-The monitor is best-effort only. It replays the existing milestone/failure
-lines from the authoritative raw remote log, then follows new output and
-filters it to the existing `==>` milestone lines plus obvious failure patterns.
-It is not a second source of deploy truth.
+The monitor's log display is best-effort. It replays milestone and failure
+lines from the authoritative raw remote log, then follows new output with the
+same filter. The monitor exits with the deploy's recorded exit status: `0` on
+success, non-zero on failure. If the deploy supervisor is gone without a
+recorded status, the monitor reports an error instead of inferring a result
+from the log.

@@ -7,11 +7,15 @@ owners:
   - kind: service
     id: skriptoteket
 created: '2026-12-02'
-status: ready
+status: done
 lead_role: implementation-specialist
 closeout_review:
   record: inline
-  status: not_started
+  status: approved
+  reviewer: ruthless-reviewer
+  decided_at: '2026-12-02T11:29:05Z'
+  approval_protocol: agent-overseer:approved-review-closeout
+  approval_evidence: 'TASK-SKRIPT-REP-0084#closeout'
 task_kind: repository
 acceptance_criteria:
   - The monitor exits 0 when the deploy succeeds and non-zero when it fails, using the deploy's own exit status (pid/exit file).
@@ -50,3 +54,10 @@ Do not change deploy steps, milestone wording, or the `agent-secrets run --set s
 | D1  | Completion is derived from the deploy's own exit status via the pid/exit file, not from matching log text. |
 | D2  | The monitor exits 0 on deploy success and non-zero on deploy failure.                                      |
 | D3  | A focused test on a short fake deploy log proves both exit paths without running a real deploy.            |
+
+## Closeout
+
+- **Initial review:** `ruthless-reviewer` (`6d973ea0-5599-474e-af88-7483c57c49a6`) returned `changes_requested` on `3da94fb34` at 2026-12-02 11:22:52 UTC. The high finding was that SSH omits the empty log argument, so the monitor aborted instead of selecting the newest log and reporting its status. The medium finding was that an early worker failure made the launcher return the deploy result and suppress its handoff details.
+- **Repairs:** `a413824cb` makes the monitor's log argument optional on the remote side and tests newest-log selection without a positional log. The launcher reports handoff success if the supervisor is live or has published an exit file, without reading the deploy result. The runbook distinguishes the best-effort log display from the recorded result. The parent admitted the launcher repair and runbook update on this commit.
+- **Rereview:** `ruthless-reviewer` (`734d15d5-f3af-41e2-86d0-a2afed80fd95`) returned `approved` for the high repair on `a413824cb` at 2026-12-02 11:29:05 UTC. The reviewer used loopback OpenSSH to verify newest-log selection and exit codes `0` and `37` with the same `passed.` log line. The parent approved local landing.
+- **Validation:** 28 focused monitor, launcher and secrets-boundary tests passed. ShellCheck and scoped docs validation passed. No production deploy ran.
