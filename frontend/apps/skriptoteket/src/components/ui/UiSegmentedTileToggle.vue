@@ -90,7 +90,7 @@ function optionIcon(option: UiSegmentedTileToggleOption): Component | null {
       <component
         :is="optionIcon(option)"
         v-if="option.icon"
-        :size="22"
+        class="size-(--huleedu-workbench-icon-size)"
         aria-hidden="true"
       />
       {{ option.label }}

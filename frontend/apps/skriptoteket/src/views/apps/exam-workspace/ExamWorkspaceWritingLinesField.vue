@@ -218,7 +218,6 @@ onBeforeUnmount(() => {
         >
           <UiGlyph
             meaning="decrement"
-            :size="16"
           />
         </button>
         <span
@@ -237,7 +236,6 @@ onBeforeUnmount(() => {
         >
           <UiGlyph
             meaning="add"
-            :size="16"
           />
         </button>
       </span>
@@ -265,7 +263,6 @@ onBeforeUnmount(() => {
           >
             <UiGlyph
               meaning="copy"
-              :size="16"
             />
             Alla fritextfrågor
           </button>
@@ -281,7 +278,6 @@ onBeforeUnmount(() => {
               <div class="xw-pop__ok">
                 <UiGlyph
                   meaning="completed"
-                  :size="18"
                 />
                 <div>
                   <h3>Samma skrivyta för alla fritextfrågor</h3>

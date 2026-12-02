@@ -288,7 +288,7 @@ defineExpose({ commit, focusFirst });
       >
         <UiGlyph
           meaning="delete"
-          :size="16"
+          class="size-(--huleedu-workbench-icon-size)"
         />
       </button>
     </div>
@@ -303,7 +303,7 @@ defineExpose({ commit, focusFirst });
     >
       <UiGlyph
         meaning="add"
-        :size="16"
+        class="size-(--huleedu-workbench-icon-size)"
       />
     </button>
   </div>

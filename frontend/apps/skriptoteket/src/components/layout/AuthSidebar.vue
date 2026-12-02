@@ -159,7 +159,7 @@ watch(
       >
         <UiGlyph
           meaning="close"
-          :size="20"
+          class="size-(--huleedu-navigation-icon-size)"
         />
       </button>
     </div>
@@ -175,7 +175,7 @@ watch(
       >
         <UiGlyph
           :meaning="link.glyph"
-          :size="20"
+          class="size-(--huleedu-navigation-icon-size)"
         />
         <span class="sidebar-nav-label">{{ link.label }}</span>
       </RouterLink>
@@ -194,7 +194,7 @@ watch(
         >
           <UiGlyph
             :meaning="link.glyph"
-            :size="20"
+            class="size-(--huleedu-navigation-icon-size)"
           />
           <span class="sidebar-nav-label">{{ link.label }}</span>
         </RouterLink>
@@ -213,7 +213,7 @@ watch(
       >
         <UiGlyph
           meaning="help"
-          :size="20"
+          class="size-(--huleedu-navigation-icon-size)"
         />
         <span class="sidebar-nav-label">Hjälp</span>
       </button>
@@ -225,7 +225,7 @@ watch(
       >
         <UiGlyph
           meaning="focus-mode"
-          :size="20"
+          class="size-(--huleedu-navigation-icon-size)"
         />
         <span class="sidebar-nav-label">{{ isFocusMode ? "Avsluta fokusläge" : "Aktivera fokusläge" }}</span>
       </button>
@@ -237,7 +237,7 @@ watch(
       >
         <UiGlyph
           meaning="log-out"
-          :size="20"
+          class="size-(--huleedu-navigation-icon-size)"
         />
         <span class="sidebar-nav-label">{{ logoutInProgress ? "Loggar ut…" : "Logga ut" }}</span>
       </button>

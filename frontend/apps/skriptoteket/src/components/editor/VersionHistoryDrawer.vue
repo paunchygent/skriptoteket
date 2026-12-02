@@ -150,7 +150,7 @@ function checkpointKindLabel(kind: EditorWorkingCopyCheckpointSummary["kind"]): 
             <template #leading>
               <UiGlyph
                 meaning="close"
-                :size="16"
+                class="size-(--huleedu-workbench-icon-size)"
               />
             </template>
           </UiDenseActionButton>

@@ -5,7 +5,7 @@ import { useRoute, useRouter } from "vue-router";
 import { apiGet, apiPost, isApiError } from "../../api/client";
 import type { components } from "../../api/openapi";
 import { useToast } from "../../composables/useToast";
-import { SystemMessage, UiDenseActionButton, UiDenseStatusPill, UiLoadFailed, UiLoadingLine } from "../../components/ui";
+import { SystemMessage, UiDenseActionButton, UiDenseStatusPill, UiGlyph, UiLoadFailed, UiLoadingLine } from "../../components/ui";
 
 type SuggestionDetailResponse = components["schemas"]["SuggestionDetailResponse"];
 type SuggestionDetail = components["schemas"]["SuggestionDetail"];
@@ -192,10 +192,14 @@ const showDecisionFields = computed(() => decision.value === "accept");
       </div>
       <button
         type="button"
-        class="btn-inline-cancel"
+        class="btn-inline-cancel gap-2"
         @click="router.back()"
       >
-        ← Tillbaka
+        <UiGlyph
+          meaning="back"
+          class="size-(--huleedu-workbench-icon-size)"
+        />
+        Tillbaka
       </button>
     </div>
 

@@ -145,6 +145,7 @@ Relationships:
 @media (pointer: coarse) {
   .xw-cmd { height: var(--huleedu-action-control-height); }
   .xw-tool { min-width: var(--huleedu-action-control-height); height: var(--huleedu-action-control-height); }
+  .xw-tool:not(.xw-tool--word) svg { width: var(--huleedu-navigation-icon-size); height: var(--huleedu-navigation-icon-size); }
 }
 /* The toolbar scrolls sideways when the editor is narrower than its tools; groups and tools never shrink, wrap or drop.
    The bar's block padding gives the 2px focus ring room inside the vertical clip. */
@@ -198,7 +199,7 @@ Relationships:
 .xw-pop p { margin: 0; font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight); line-height: var(--huleedu-type-body-leading); color: var(--huleedu-navy-80); }
 .xw-pop p + p { margin-top: var(--huleedu-space-1); color: var(--huleedu-navy-60); font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); }
 .xw-pop__ok { display: flex; gap: var(--huleedu-space-2); align-items: flex-start; }
-.xw-pop__ok svg { width: 18px; height: 18px; color: var(--huleedu-success); flex: none; margin-top: var(--huleedu-space-0-5); }
+.xw-pop__ok svg { width: var(--huleedu-workbench-icon-size); height: var(--huleedu-workbench-icon-size); color: var(--huleedu-success); flex: none; margin-top: var(--huleedu-space-0-5); }
 .xw-pop__acts { display: flex; justify-content: flex-end; gap: var(--huleedu-space-2); margin-top: var(--huleedu-space-4); }
 .xw-answer-criteria { display: grid; gap: var(--huleedu-space-1-5); min-width: 0; }
 .xw-answer-criterion {

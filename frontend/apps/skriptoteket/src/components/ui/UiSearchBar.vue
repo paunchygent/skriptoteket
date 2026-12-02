@@ -86,7 +86,7 @@ function onSubmit(): void {
       >
         <UiGlyph
           meaning="search"
-          :size="16"
+          class="size-(--huleedu-workbench-icon-size)"
           :stroke-width="2.5"
         />
       </UiDenseIconButton>

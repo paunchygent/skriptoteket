@@ -58,7 +58,7 @@ defineExpose({
     <template #trailing>
       <UiGlyph
         meaning="open-list"
-        :size="12"
+        class="size-(--huleedu-workbench-icon-size)"
         :stroke-width="2.5"
       />
     </template>

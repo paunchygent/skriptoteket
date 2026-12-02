@@ -72,7 +72,7 @@ const showPreview = ref(false);
           <template #leading>
             <UiGlyph
               :meaning="showPreview ? 'edit' : 'preview'"
-              :size="14"
+              class="size-(--huleedu-workbench-icon-size)"
             />
           </template>
         </UiDenseActionButton>
@@ -109,7 +109,7 @@ const showPreview = ref(false);
         <template #leading>
           <UiGlyph
             meaning="close"
-            :size="16"
+            class="size-(--huleedu-workbench-icon-size)"
           />
         </template>
       </UiDenseActionButton>
@@ -137,7 +137,7 @@ const showPreview = ref(false);
         >
           <UiGlyph
             :meaning="showPreview ? 'edit' : 'preview'"
-            :size="12"
+            class="size-(--huleedu-workbench-icon-size)"
           />
         </button>
       </div>

@@ -87,7 +87,7 @@ function handleFix(blocker: ExamWorkspaceBlockerEntry): void {
   >
     <b><UiGlyph
       meaning="status-failure"
-      :size="16"
+      class="size-(--huleedu-navigation-icon-size)"
     />Kan inte exporteras ännu</b>
     <AiDailyLimitNote
       v-if="limitReached && hasAiControl"

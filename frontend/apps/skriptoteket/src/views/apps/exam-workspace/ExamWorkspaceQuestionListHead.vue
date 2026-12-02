@@ -65,7 +65,7 @@ defineExpose({ focusCollapse });
     >
       <UiGlyph
         meaning="back"
-        :size="20"
+        class="size-(--huleedu-navigation-icon-size)"
       />Tillbaka
     </button>
     <h2
@@ -91,7 +91,6 @@ defineExpose({ focusCollapse });
       >
         <UiGlyph
           meaning="toggle-sidebar"
-          :size="16"
         />
       </button>
       <button
@@ -108,7 +107,6 @@ defineExpose({ focusCollapse });
       >
         <UiGlyph
           meaning="add"
-          :size="16"
         />
       </button>
       <button
@@ -123,7 +121,6 @@ defineExpose({ focusCollapse });
       >
         <UiGlyph
           :meaning="marking ? 'checkbox-on' : 'checkbox-off'"
-          :size="16"
         />
       </button>
     </div>

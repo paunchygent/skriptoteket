@@ -209,7 +209,7 @@ function modeOptionMetadata(option: UiSegmentedToggleOption): ModeMetadata {
       >
         <UiGlyph
           meaning="close"
-          :size="16"
+          class="size-(--huleedu-workbench-icon-size)"
           :stroke-width="2.5"
         />
       </UiDenseIconButton>
@@ -285,7 +285,7 @@ function modeOptionMetadata(option: UiSegmentedToggleOption): ModeMetadata {
           >
             <UiGlyph
               meaning="close"
-              :size="16"
+              class="size-(--huleedu-workbench-icon-size)"
               :stroke-width="2.5"
             />
           </UiDenseIconButton>
@@ -307,15 +307,13 @@ function modeOptionMetadata(option: UiSegmentedToggleOption): ModeMetadata {
             <UiGlyph
               v-if="modeOptionMetadata(option).glyph"
               :meaning="modeOptionMetadata(option).glyph!"
-              :size="18"
               :stroke-width="2.25"
-              class="shrink-0"
+              class="size-(--huleedu-navigation-icon-size) shrink-0"
             />
             <component
               :is="modeOptionMetadata(option).icon"
               v-else
-              :size="18"
-              class="shrink-0"
+              class="size-(--huleedu-navigation-icon-size) shrink-0"
             />
             <span class="min-w-0 flex-1">
               <span class="block text-action-label">
@@ -328,16 +326,15 @@ function modeOptionMetadata(option: UiSegmentedToggleOption): ModeMetadata {
             <UiGlyph
               v-if="modeValue === option.value"
               meaning="selected"
-              :size="16"
+              class="size-(--huleedu-workbench-icon-size)"
               :stroke-width="2.5"
               aria-hidden="true"
             />
             <UiGlyph
               v-else
               meaning="more-actions"
-              :size="14"
+              class="size-(--huleedu-workbench-icon-size) text-navy/35"
               :stroke-width="2.5"
-              class="text-navy/35"
               aria-hidden="true"
             />
           </button>

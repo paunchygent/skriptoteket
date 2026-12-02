@@ -108,7 +108,7 @@ function handleSeatClick(): void {
       >
         <component
           :is="markerIconByKind[marker.kind]"
-          :size="12"
+          class="size-(--huleedu-workbench-icon-size)"
         />
       </span>
     </div>

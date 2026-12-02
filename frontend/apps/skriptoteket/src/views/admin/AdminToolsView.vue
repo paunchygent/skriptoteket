@@ -216,7 +216,7 @@ onMounted(() => {
               >
                 <UiGlyph
                   meaning="edit"
-                  :size="16"
+                  class="size-(--huleedu-workbench-icon-size)"
                 />
               </RouterLink>
             </div>
@@ -310,7 +310,7 @@ onMounted(() => {
                 >
                   <UiGlyph
                     meaning="edit"
-                    :size="16"
+                    class="size-(--huleedu-workbench-icon-size)"
                   />
                 </RouterLink>
               </div>

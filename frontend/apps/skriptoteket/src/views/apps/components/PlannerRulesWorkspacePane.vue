@@ -211,7 +211,7 @@ watch(mapView, (nextValue) => {
       >
         <UiGlyph
           meaning="info"
-          :size="16"
+          class="size-(--huleedu-workbench-icon-size)"
           :stroke-width="2.5"
         />
         <span>Reglerna gäller hela klassen.</span>
@@ -231,8 +231,7 @@ watch(mapView, (nextValue) => {
         >
           <component
             :is="tool.icon"
-            :size="18"
-            class="shrink-0"
+            class="shrink-0 size-(--huleedu-workbench-icon-size)"
           />
           <span class="min-w-0 flex-1">
             <span class="block text-list-item-title">{{ tool.label }}</span>
@@ -308,7 +307,7 @@ watch(mapView, (nextValue) => {
           {{ phoneStudentCountLabel }}
           <UiGlyph
             :meaning="phoneStudentListOpen ? 'collapse' : 'expand'"
-            :size="15"
+            class="size-(--huleedu-workbench-icon-size)"
             :stroke-width="2.5"
           />
         </span>

@@ -186,7 +186,7 @@ function formatDate(value: string | null | undefined): string {
               <template #leading>
                 <UiGlyph
                   meaning="more-actions"
-                  :size="16"
+                  class="size-(--huleedu-workbench-icon-size)"
                 />
               </template>
             </UiDenseActionButton>
@@ -209,7 +209,7 @@ function formatDate(value: string | null | undefined): string {
                 >
                   <UiGlyph
                     meaning="download"
-                    :size="16"
+                    class="size-(--huleedu-workbench-icon-size)"
                   />
                   Ladda ned
                 </button>
@@ -224,7 +224,7 @@ function formatDate(value: string | null | undefined): string {
                 >
                   <UiGlyph
                     meaning="delete"
-                    :size="16"
+                    class="size-(--huleedu-workbench-icon-size)"
                   />
                   Ta bort
                 </button>
@@ -239,7 +239,7 @@ function formatDate(value: string | null | undefined): string {
                 >
                   <UiGlyph
                     meaning="restore"
-                    :size="16"
+                    class="size-(--huleedu-workbench-icon-size)"
                   />
                   Återställ
                 </button>
@@ -277,7 +277,7 @@ function formatDate(value: string | null | undefined): string {
                 <template #leading>
                   <UiGlyph
                     meaning="download"
-                    :size="14"
+                    class="size-(--huleedu-workbench-icon-size)"
                   />
                 </template>
               </UiDenseActionButton>

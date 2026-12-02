@@ -106,7 +106,7 @@ const { message: actionError, dismiss: dismissActionError } = useDismissibleMess
       >
         <UiGlyph
           meaning="download"
-          :size="16"
+          class="size-(--huleedu-workbench-icon-size)"
           :stroke-width="2.5"
         />
         Ladda ned
@@ -120,7 +120,7 @@ const { message: actionError, dismiss: dismissActionError } = useDismissibleMess
       >
         <UiGlyph
           meaning="save-to-files"
-          :size="16"
+          class="size-(--huleedu-workbench-icon-size)"
           :stroke-width="2.25"
         />
         Spara i Mina filer

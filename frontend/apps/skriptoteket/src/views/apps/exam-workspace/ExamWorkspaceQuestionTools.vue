@@ -39,7 +39,6 @@ const emit = defineEmits<{ toggleImport: []; toggleReviewed: [] }>();
   >
     <UiGlyph
       meaning="file-import"
-      :size="16"
     /><span class="tools__word">Import</span>
   </button>
   <button
@@ -55,7 +54,6 @@ const emit = defineEmits<{ toggleImport: []; toggleReviewed: [] }>();
   >
     <UiGlyph
       meaning="confirm"
-      :size="16"
     />
   </button>
 </template>

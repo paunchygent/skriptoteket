@@ -194,7 +194,6 @@ function handleSuggestAll(): void {
             >
               <UiGlyph
                 meaning="edit"
-                :size="16"
               />
             </button>
           </template>
@@ -227,7 +226,6 @@ function handleSuggestAll(): void {
         >
           <UiGlyph
             meaning="info"
-            :size="20"
           /><span class="ws-word">Uppgifter</span>
         </button>
         <span class="xw-toolsep" />
@@ -243,7 +241,6 @@ function handleSuggestAll(): void {
       >
         <UiGlyph
           meaning="file-new"
-          :size="20"
         /><span class="ws-word">Nytt prov</span>
       </button>
       <button
@@ -257,7 +254,6 @@ function handleSuggestAll(): void {
       >
         <UiGlyph
           meaning="open-files"
-          :size="20"
         /><span class="ws-word">Öppna</span>
       </button>
       <button
@@ -272,7 +268,6 @@ function handleSuggestAll(): void {
       >
         <UiGlyph
           meaning="copy"
-          :size="20"
         /><span class="ws-word">Spara som</span>
       </button>
       <slot name="export" />
@@ -286,7 +281,6 @@ function handleSuggestAll(): void {
       >
         <UiGlyph
           meaning="file-import"
-          :size="20"
         /><span class="ws-word">Importera</span>
       </button>
       <template v-if="!isPhone && !isGuest">
@@ -302,7 +296,6 @@ function handleSuggestAll(): void {
         >
           <UiGlyph
             meaning="preview"
-            :size="20"
           /><span class="ws-word">PDF</span>
         </button>
       </template>
@@ -321,7 +314,7 @@ function handleSuggestAll(): void {
         <template #leading>
           <UiGlyph
             meaning="ai-assist"
-            :size="20"
+            class="size-(--huleedu-workbench-icon-size)"
           />
         </template>
       </UiDenseActionButton>

@@ -88,7 +88,7 @@ function numericInputValue(event: Event): number {
         >
           <UiGlyph
             meaning="audio-file"
-            class="h-5 w-5 text-navy"
+            class="size-(--huleedu-workbench-icon-size) text-navy"
             aria-hidden="true"
           />
           <span class="min-w-0">
@@ -108,7 +108,7 @@ function numericInputValue(event: Event): number {
             <template #leading>
               <UiGlyph
                 meaning="close"
-                class="h-4 w-4"
+                class="size-(--huleedu-workbench-icon-size)"
                 aria-hidden="true"
               />
             </template>
@@ -129,7 +129,7 @@ function numericInputValue(event: Event): number {
           >
           <UiGlyph
             meaning="upload"
-            class="h-5 w-5 text-action"
+            class="size-(--huleedu-workbench-icon-size) text-action"
             aria-hidden="true"
           />
           <span class="min-w-0 text-action-label text-navy">
@@ -148,7 +148,7 @@ function numericInputValue(event: Event): number {
         >
           <UiGlyph
             meaning="completed"
-            class="h-3 w-3"
+            class="size-(--huleedu-workbench-icon-size)"
             aria-hidden="true"
           />
           Filen är vald
@@ -279,7 +279,7 @@ function numericInputValue(event: Event): number {
         >
           <UiGlyph
             meaning="start"
-            class="h-4 w-4"
+            class="size-(--huleedu-workbench-icon-size)"
             aria-hidden="true"
           />
           Starta transkribering

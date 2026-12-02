@@ -128,7 +128,7 @@ function selectItem(id: string, disabled?: boolean): void {
       <template #leading>
         <UiGlyph
           meaning="open-list"
-          :size="12"
+          class="size-(--huleedu-workbench-icon-size)"
           :stroke-width="2.5"
         />
       </template>

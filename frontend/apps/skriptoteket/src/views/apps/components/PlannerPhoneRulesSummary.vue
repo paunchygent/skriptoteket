@@ -107,7 +107,7 @@ function fixedSeatRuleHeading(rule: FixedSeatRule): string {
       </span>
       <UiGlyph
         :meaning="isExpanded ? 'collapse' : 'expand'"
-        :size="15"
+        class="size-(--huleedu-workbench-icon-size)"
         :stroke-width="2.5"
       />
     </button>
@@ -125,8 +125,7 @@ function fixedSeatRuleHeading(rule: FixedSeatRule): string {
         data-test="phone-rules-active-row-fixed-seat"
       >
         <IconLock
-          :size="18"
-          class="planner-phone-rules-active-icon"
+          class="planner-phone-rules-active-icon size-(--huleedu-workbench-icon-size)"
         />
         <div class="min-w-0 flex-1">
           <p class="planner-phone-rules-active-label">
@@ -146,7 +145,7 @@ function fixedSeatRuleHeading(rule: FixedSeatRule): string {
           >
             <UiGlyph
               meaning="edit"
-              :size="14"
+              class="size-(--huleedu-navigation-icon-size)"
               :stroke-width="2.5"
             />
           </UiDenseIconButton>
@@ -160,7 +159,7 @@ function fixedSeatRuleHeading(rule: FixedSeatRule): string {
           >
             <UiGlyph
               meaning="delete"
-              :size="14"
+              class="size-(--huleedu-navigation-icon-size)"
               :stroke-width="2.5"
             />
           </UiDenseIconButton>
@@ -174,8 +173,7 @@ function fixedSeatRuleHeading(rule: FixedSeatRule): string {
         data-test="phone-rules-active-row-near-teacher"
       >
         <IconTeacherAnchor
-          :size="18"
-          class="planner-phone-rules-active-icon"
+          class="planner-phone-rules-active-icon size-(--huleedu-workbench-icon-size)"
         />
         <div class="min-w-0 flex-1">
           <p class="planner-phone-rules-active-label">
@@ -195,7 +193,7 @@ function fixedSeatRuleHeading(rule: FixedSeatRule): string {
           >
             <UiGlyph
               meaning="edit"
-              :size="14"
+              class="size-(--huleedu-navigation-icon-size)"
               :stroke-width="2.5"
             />
           </UiDenseIconButton>
@@ -209,7 +207,7 @@ function fixedSeatRuleHeading(rule: FixedSeatRule): string {
           >
             <UiGlyph
               meaning="delete"
-              :size="14"
+              class="size-(--huleedu-navigation-icon-size)"
               :stroke-width="2.5"
             />
           </UiDenseIconButton>
@@ -225,13 +223,11 @@ function fixedSeatRuleHeading(rule: FixedSeatRule): string {
       >
         <IconKeepNear
           v-if="rule.kind === 'keep_near'"
-          :size="18"
-          class="planner-phone-rules-active-icon"
+          class="planner-phone-rules-active-icon size-(--huleedu-workbench-icon-size)"
         />
         <IconKeepApart
           v-else
-          :size="18"
-          class="planner-phone-rules-active-icon"
+          class="planner-phone-rules-active-icon size-(--huleedu-workbench-icon-size)"
         />
         <div class="min-w-0 flex-1">
           <p class="planner-phone-rules-active-label">
@@ -251,7 +247,7 @@ function fixedSeatRuleHeading(rule: FixedSeatRule): string {
           >
             <UiGlyph
               meaning="edit"
-              :size="14"
+              class="size-(--huleedu-navigation-icon-size)"
               :stroke-width="2.5"
             />
           </UiDenseIconButton>
@@ -265,7 +261,7 @@ function fixedSeatRuleHeading(rule: FixedSeatRule): string {
           >
             <UiGlyph
               meaning="delete"
-              :size="14"
+              class="size-(--huleedu-navigation-icon-size)"
               :stroke-width="2.5"
             />
           </UiDenseIconButton>

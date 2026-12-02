@@ -2,6 +2,7 @@
 import { computed, toRef } from "vue";
 
 import type { CatalogItem } from "../../types/catalog";
+import { UiGlyph } from "../ui/shared";
 import { useEqualHeightGrid } from "../../composables/useEqualHeightGrid";
 import CatalogItemCard from "../catalog/CatalogItemCard.vue";
 import SectionHeader from "./SectionHeader.vue";
@@ -37,9 +38,13 @@ function handleFavoriteToggled(payload: { id: string; isFavorite: boolean }): vo
       <template #action>
         <RouterLink
           to="/browse?favorites=true"
-          class="uppercase text-navy/70 hover:text-action font-[var(--huleedu-link-weight)]"
+          class="inline-flex items-center gap-2 uppercase text-navy/70 hover:text-action font-[var(--huleedu-link-weight)]"
         >
-          Visa alla →
+          Visa alla
+          <UiGlyph
+            meaning="continue"
+            class="size-(--huleedu-navigation-icon-size)"
+          />
         </RouterLink>
       </template>
     </SectionHeader>

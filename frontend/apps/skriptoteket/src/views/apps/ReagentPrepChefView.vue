@@ -4,7 +4,7 @@ import { useRoute } from "vue-router";
 
 import { apiGet, isApiError } from "../../api/client";
 import VaultPickerModal from "../../components/vault/VaultPickerModal.vue";
-import { SystemMessage, UiDenseActionButton, UiLoadFailed, UiLoadingLine } from "../../components/ui";
+import { SystemMessage, UiDenseActionButton, UiGlyph, UiLoadFailed, UiLoadingLine } from "../../components/ui";
 import { useToast } from "../../composables/useToast";
 import { useDismissibleMessage } from "../../composables/useDismissibleMessage";
 import { useReagentPrepChefDefaults } from "../../composables/reagentPrepChef/useReagentPrepChefDefaults";
@@ -281,9 +281,13 @@ onMounted(() => {
     <div class="flex items-center gap-3 text-supporting text-navy/70">
       <RouterLink
         to="/browse"
-        class="underline hover:text-action"
+        class="inline-flex items-center gap-2 underline hover:text-action"
       >
-        ← Tillbaka till katalog
+        <UiGlyph
+          meaning="back"
+          class="size-(--huleedu-navigation-icon-size)"
+        />
+        Tillbaka till katalog
       </RouterLink>
       <span class="px-2 py-1 rounded-[var(--huleedu-radius-sm)] border border-navy/20 bg-panel uppercase text-workbench-control">
         Kurerad app

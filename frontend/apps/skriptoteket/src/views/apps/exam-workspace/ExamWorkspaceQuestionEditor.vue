@@ -241,7 +241,7 @@ const keyLine = computed<{ ai: boolean; aiLead: boolean; lead: string; facit: st
     >
       <UiGlyph
         meaning="info"
-        :size="16"
+        class="size-(--huleedu-workbench-icon-size)"
       />Kontrollera frågetypen.
     </p>
 
@@ -280,11 +280,10 @@ const keyLine = computed<{ ai: boolean; aiLead: boolean; lead: string; facit: st
       >
         <UiGlyph
           meaning="instruction"
-          :size="16"
+          class="size-(--huleedu-workbench-icon-size)"
         /><span class="pref__title">Instruktion till fråga {{ parent.label }}</span><span class="pref__excerpt">{{ parent.text }}</span><UiGlyph
           meaning="open-list"
-          :size="16"
-          class="pref__chevron"
+          class="size-(--huleedu-workbench-icon-size) pref__chevron"
         />
       </button>
       <div
@@ -403,7 +402,7 @@ const keyLine = computed<{ ai: boolean; aiLead: boolean; lead: string; facit: st
     >
       <UiGlyph
         :meaning="keyLine.ai ? 'ai-assist' : 'document'"
-        :size="16"
+        class="size-(--huleedu-workbench-icon-size)"
         :class="{ 'xw-ai': keyLine.ai }"
       />
       <span

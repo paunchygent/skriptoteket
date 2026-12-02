@@ -140,7 +140,7 @@ function buildSummaryLine(summary: ClassroomPlannerGuestSnapshotSummary | null):
         >
           <UiGlyph
             meaning="delete"
-            :size="14"
+            class="size-(--huleedu-navigation-icon-size)"
             :stroke-width="2.5"
             aria-hidden="true"
           />

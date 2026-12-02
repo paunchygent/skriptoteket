@@ -10,6 +10,7 @@
 import type { Component } from "vue";
 
 import RoomSeatToken from "./RoomSeatToken.vue";
+import { UiGlyph } from "../../../components/ui/shared";
 import { IconKeepApart, IconKeepNear, IconLock, IconTeacherAnchor } from "../../../components/icons";
 import type { Seat, Student } from "../classroomPlannerTypes";
 import type { SmartRuleMarkerKind, SmartRuleSymbolMarker } from "../classroomPlannerSeatRuleMarkers";
@@ -130,7 +131,7 @@ function onDragStart(event: DragEvent): void {
       >
         <component
           :is="markerIconByKind[marker.kind]"
-          :size="12"
+          class="size-(--huleedu-workbench-icon-size)"
         />
       </span>
     </div>
@@ -142,7 +143,7 @@ function onDragStart(event: DragEvent): void {
       :aria-label="fixedSeatTitle ?? 'Fast plats'"
       :data-test="`seat-fixed-lock-${seat.id}`"
     >
-      <IconLock :size="13" />
+      <IconLock class="size-(--huleedu-workbench-icon-size)" />
     </span>
 
     <div
@@ -169,7 +170,11 @@ function onDragStart(event: DragEvent): void {
       :aria-label="`Ta bort ${student.display_name} från plats`"
       @click.stop="emit('student-removed', student.id)"
     >
-      ×
+      <UiGlyph
+        meaning="close"
+        class="size-(--huleedu-workbench-icon-size)"
+        aria-hidden="true"
+      />
     </button>
   </div>
 </template>

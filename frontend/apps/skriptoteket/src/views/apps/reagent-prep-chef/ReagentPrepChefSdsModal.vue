@@ -58,7 +58,7 @@ useDialogFocus(dialog, {
           >
             <UiGlyph
               meaning="close"
-              :size="16"
+              class="size-(--huleedu-workbench-icon-size)"
               :stroke-width="2.5"
             />
           </UiDenseIconButton>

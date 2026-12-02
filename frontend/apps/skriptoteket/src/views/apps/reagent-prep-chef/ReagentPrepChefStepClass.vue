@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { ReagentPrepChefFieldErrors, ReagentPrepChefFormState } from "./types";
 
+import { UiGlyph } from "../../../components/ui";
+
 type Props = {
   derivedGroups: number | null;
   derivedTotalVolumeMl: number | null;
@@ -142,7 +144,11 @@ const emit = defineEmits<{
           class="btn-ghost"
           @click="emit('back')"
         >
-          ← Tillbaka
+          <UiGlyph
+            meaning="back"
+            class="size-(--huleedu-workbench-icon-size)"
+          />
+          Tillbaka
         </button>
         <button
           type="button"
@@ -150,7 +156,11 @@ const emit = defineEmits<{
           :disabled="Boolean(props.fieldErrors.studentCount || props.fieldErrors.studentsPerGroup || props.fieldErrors.volPerGroupMl || props.fieldErrors.safetyFactor)"
           @click="emit('next')"
         >
-          Fortsätt →
+          Fortsätt
+          <UiGlyph
+            meaning="continue"
+            class="size-(--huleedu-workbench-icon-size)"
+          />
         </button>
       </div>
     </div>

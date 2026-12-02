@@ -234,7 +234,7 @@ async function expandFromGlyph(): Promise<void> {
         >
           <UiGlyph
             meaning="expand"
-            :size="20"
+            class="size-(--huleedu-navigation-icon-size)"
           />
         </button>
       </div>

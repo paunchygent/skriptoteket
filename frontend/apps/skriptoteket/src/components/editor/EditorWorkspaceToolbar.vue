@@ -297,9 +297,8 @@ function formatDateTime(value: string | number): string {
       >
         <UiGlyph
           meaning="ai-assist"
-          :size="16"
           :stroke-width="1.5"
-          class="h-4 w-4"
+          class="size-(--huleedu-workbench-icon-size)"
           aria-hidden="true"
         />
       </UiDenseIconButton>
@@ -329,8 +328,8 @@ function formatDateTime(value: string | number): string {
         >
           <UiGlyph
             meaning="undo"
-            :size="16"
             :stroke-width="2.5"
+            class="size-(--huleedu-workbench-icon-size)"
           />
         </UiDenseIconButton>
 
@@ -342,8 +341,8 @@ function formatDateTime(value: string | number): string {
         >
           <UiGlyph
             meaning="redo"
-            :size="16"
             :stroke-width="2.5"
+            class="size-(--huleedu-workbench-icon-size)"
           />
         </UiDenseIconButton>
 

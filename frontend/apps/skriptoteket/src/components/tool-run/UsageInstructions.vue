@@ -3,6 +3,7 @@ import { computed, ref, watch } from "vue";
 
 import type { components } from "../../api/openapi";
 import { apiPost } from "../../api/client";
+import { UiGlyph } from "../ui/shared";
 import UiMarkdown from "../ui/UiMarkdown.vue";
 
 type MarkUsageInstructionsSeenResponse =
@@ -147,12 +148,11 @@ watch(
       <span class="text-nested-title uppercase text-navy">
         Så här gör du
       </span>
-      <span
-        class="font-mono text-navy/60 transition-transform"
+      <UiGlyph
+        meaning="open-list"
+        class="size-(--huleedu-workbench-icon-size) text-navy/60 transition-transform"
         :class="{ 'rotate-180': isOpen }"
-      >
-        ▾
-      </span>
+      />
     </button>
 
     <Transition

@@ -77,7 +77,7 @@ function onInput(event: Event): void {
         >
           <UiGlyph
             :meaning="isVisible ? 'hide-password' : 'show-password'"
-            :size="16"
+            class="size-(--huleedu-workbench-icon-size)"
           />
         </UiDenseIconButton>
       </div>

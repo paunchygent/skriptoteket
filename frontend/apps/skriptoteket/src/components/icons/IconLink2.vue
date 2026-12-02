@@ -7,15 +7,10 @@
  */
 
 import { Link2 } from "@lucide/vue";
-
-defineProps<{
-  size?: number;
-}>();
 </script>
 
 <template>
   <Link2
-    :size="size ?? 24"
     :stroke-width="2.25"
     aria-hidden="true"
   />

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-import { denseMenuItemClass, UiDenseActionButton } from "../ui";
+import { denseMenuItemClass, UiDenseActionButton, UiGlyph } from "../ui";
 
 type WorkflowAction = "submit_review" | "publish" | "request_changes" | "rollback";
 
@@ -82,7 +82,12 @@ onBeforeUnmount(() => {
       has-popup="menu"
       @click="toggleMenu"
     >
-      <template #trailing>▾</template>
+      <template #trailing>
+        <UiGlyph
+          meaning="open-list"
+          class="size-(--huleedu-workbench-icon-size)"
+        />
+      </template>
     </UiDenseActionButton>
 
     <div

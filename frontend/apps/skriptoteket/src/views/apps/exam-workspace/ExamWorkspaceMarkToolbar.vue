@@ -140,7 +140,6 @@ function handlePictureFile(): void {
         >
           <UiGlyph
             meaning="undo"
-            :size="16"
           />
         </button>
         <button
@@ -155,7 +154,6 @@ function handlePictureFile(): void {
         >
           <UiGlyph
             meaning="redo"
-            :size="16"
           />
         </button>
       </div>
@@ -180,7 +178,6 @@ function handlePictureFile(): void {
       >
         <UiGlyph
           :meaning="mark"
-          :size="16"
         />
       </button>
     </div>
@@ -203,7 +200,6 @@ function handlePictureFile(): void {
         >
           <UiGlyph
             meaning="gap-tool"
-            :size="16"
           />
         </button>
         <button
@@ -217,7 +213,6 @@ function handlePictureFile(): void {
         >
           <UiGlyph
             meaning="empty-gap"
-            :size="16"
           />
         </button>
       </div>
@@ -243,7 +238,6 @@ function handlePictureFile(): void {
         >
           <UiGlyph
             :meaning="HEADING_MEANINGS[level]"
-            :size="16"
           />
         </button>
       </div>
@@ -265,7 +259,6 @@ function handlePictureFile(): void {
         >
           <UiGlyph
             :meaning="pictureBusy ? 'busy' : 'add-picture'"
-            :size="16"
             :class="{ 'xw-spin': pictureBusy }"
           />
         </button>

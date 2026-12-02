@@ -90,7 +90,7 @@ onUnmounted(() => {
         >
           <UiGlyph
             meaning="close"
-            :size="14"
+            class="size-(--huleedu-workbench-icon-size)"
             :stroke-width="2.5"
           />
         </UiDenseIconButton>

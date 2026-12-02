@@ -15,7 +15,7 @@ import { computed, onMounted, ref } from "vue";
 
 import { apiGet, isApiError, resolveProtectedApiUrl } from "../api/client";
 import type { components } from "../api/openapi";
-import { UiLoadFailed, UiLoadingLine } from "../components/ui";
+import { UiGlyph, UiLoadFailed, UiLoadingLine } from "../components/ui";
 
 type ListMyRunsResponse = components["schemas"]["ListMyRunsResponse"];
 type MyRunItem = components["schemas"]["MyRunItem"];
@@ -213,9 +213,13 @@ onMounted(() => {
               <td class="text-right whitespace-nowrap">
                 <RouterLink
                   :to="{ name: 'my-runs-detail', params: { runId: run.run_id } }"
-                  class="action-link"
+                  class="action-link inline-flex items-center gap-2"
                 >
-                  till körning →
+                  till körning
+                  <UiGlyph
+                    meaning="continue"
+                    class="size-(--huleedu-navigation-icon-size)"
+                  />
                 </RouterLink>
               </td>
             </tr>

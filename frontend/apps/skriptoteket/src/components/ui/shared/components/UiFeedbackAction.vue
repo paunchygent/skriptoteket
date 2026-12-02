@@ -66,8 +66,8 @@ withDefaults(
 
 .huleedu-feedback-action-face :deep(svg) {
   flex: none;
-  width: var(--huleedu-navigation-icon-size);
-  height: var(--huleedu-navigation-icon-size);
+  width: var(--huleedu-workbench-icon-size);
+  height: var(--huleedu-workbench-icon-size);
 }
 
 .huleedu-feedback-action--quiet > .huleedu-feedback-action-face {

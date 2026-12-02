@@ -62,7 +62,7 @@ const emit = defineEmits<{
       >
         <UiGlyph
           meaning="document"
-          :size="16"
+          class="size-(--huleedu-workbench-icon-size)"
           :stroke-width="2.25"
         />
         {{ file.name }}
@@ -78,7 +78,7 @@ const emit = defineEmits<{
       >
         <UiGlyph
           meaning="code-file"
-          :size="16"
+          class="size-(--huleedu-workbench-icon-size)"
           :stroke-width="2.25"
         />
         {{ file.name }}
@@ -94,7 +94,7 @@ const emit = defineEmits<{
       >
         <UiGlyph
           meaning="image-file"
-          :size="16"
+          class="size-(--huleedu-workbench-icon-size)"
           :stroke-width="2.25"
         />
         {{ file.name }}
@@ -120,7 +120,7 @@ const emit = defineEmits<{
         >
           <UiGlyph
             meaning="document"
-            :size="16"
+            class="size-(--huleedu-workbench-icon-size)"
             :stroke-width="2.25"
           />
           <strong>{{ index + 1 }}. {{ file.name }}</strong>
@@ -135,8 +135,8 @@ const emit = defineEmits<{
               <template #leading>
                 <UiGlyph
                   meaning="move-up"
+                  class="size-(--huleedu-workbench-icon-size)"
                   :stroke-width="2.5"
-                  :size="14"
                 />
               </template>
             </UiDenseActionButton>
@@ -150,8 +150,8 @@ const emit = defineEmits<{
               <template #leading>
                 <UiGlyph
                   meaning="move-down"
+                  class="size-(--huleedu-workbench-icon-size)"
                   :stroke-width="2.5"
-                  :size="14"
                 />
               </template>
             </UiDenseActionButton>
@@ -165,7 +165,7 @@ const emit = defineEmits<{
               <template #leading>
                 <UiGlyph
                   meaning="delete"
-                  :size="14"
+                  class="size-(--huleedu-workbench-icon-size)"
                   :stroke-width="2.5"
                 />
               </template>
@@ -182,7 +182,7 @@ const emit = defineEmits<{
         >
           <UiGlyph
             meaning="document"
-            :size="16"
+            class="size-(--huleedu-workbench-icon-size)"
             :stroke-width="2.25"
           />
           <strong>{{ index + 1 }}. {{ file.name }}</strong>
@@ -197,8 +197,8 @@ const emit = defineEmits<{
               <template #leading>
                 <UiGlyph
                   meaning="move-up"
+                  class="size-(--huleedu-workbench-icon-size)"
                   :stroke-width="2.5"
-                  :size="14"
                 />
               </template>
             </UiDenseActionButton>
@@ -212,8 +212,8 @@ const emit = defineEmits<{
               <template #leading>
                 <UiGlyph
                   meaning="move-down"
+                  class="size-(--huleedu-workbench-icon-size)"
                   :stroke-width="2.5"
-                  :size="14"
                 />
               </template>
             </UiDenseActionButton>
@@ -227,7 +227,7 @@ const emit = defineEmits<{
               <template #leading>
                 <UiGlyph
                   meaning="delete"
-                  :size="14"
+                  class="size-(--huleedu-workbench-icon-size)"
                   :stroke-width="2.5"
                 />
               </template>
@@ -242,7 +242,7 @@ const emit = defineEmits<{
       >
         <UiGlyph
           meaning="document"
-          :size="16"
+          class="size-(--huleedu-workbench-icon-size)"
           :stroke-width="2.25"
         />
         <strong>{{ singleFileSourceName }}</strong>

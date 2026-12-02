@@ -65,7 +65,6 @@ const emit = defineEmits<{
     >
       <UiGlyph
         :meaning="props.controls.suggest.busy ? 'busy' : 'ai-assist'"
-        :size="16"
         class="xw-ai"
         :class="{ 'xw-spin': props.controls.suggest.busy }"
       />
@@ -82,7 +81,6 @@ const emit = defineEmits<{
     >
       <UiGlyph
         :meaning="AI_KEY_UNDO_GLYPH"
-        :size="16"
         class="xw-ai"
       />
     </button>
@@ -98,7 +96,6 @@ const emit = defineEmits<{
     >
       <UiGlyph
         meaning="convert-type"
-        :size="16"
         class="xw-ai"
       />
       <span class="qai__name">{{ props.controls.convert.typeName }}</span>

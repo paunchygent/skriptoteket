@@ -49,7 +49,7 @@ const isCompact = computed(() => props.density === "compact");
       <template #leading>
         <UiGlyph
           meaning="settings"
-          :size="isCompact ? 14 : 16"
+          class="size-(--huleedu-workbench-icon-size)"
           :stroke-width="2.5"
         />
       </template>

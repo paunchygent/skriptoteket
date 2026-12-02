@@ -61,7 +61,7 @@ const emit = defineEmits<{
       <template #leading>
         <UiGlyph
           meaning="configure"
-          :size="14"
+          class="size-(--huleedu-workbench-icon-size)"
           :stroke-width="2.5"
         />
       </template>

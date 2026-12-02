@@ -4,7 +4,7 @@ import { useRoute, useRouter } from "vue-router";
 
 import { apiGet, apiPost, isApiError } from "../api/client";
 import type { components } from "../api/openapi";
-import { UiLoadFailed, UiLoadingLine } from "../components/ui";
+import { UiGlyph, UiLoadFailed, UiLoadingLine } from "../components/ui";
 import { RunResultPanel } from "../components/run-results";
 import { useToolFileRefs } from "../composables/tools/useToolFileRefs";
 
@@ -198,9 +198,13 @@ onUnmounted(() => {
   <div class="max-w-3xl space-y-6">
     <RouterLink
       to="/my-runs"
-      class="font-[var(--huleedu-link-weight)] text-navy/70 underline hover:text-action"
+      class="inline-flex items-center gap-2 font-[var(--huleedu-link-weight)] text-navy/70 underline hover:text-action"
     >
-      ← Tillbaka
+      <UiGlyph
+        meaning="back"
+        class="size-(--huleedu-navigation-icon-size)"
+      />
+      Tillbaka
     </RouterLink>
 
     <div class="space-y-2">

@@ -181,7 +181,7 @@ function handleTickPointsInput(event: Event): void {
       data-test="exam-workspace-points-part-ordering"
     ><UiGlyph
       meaning="info"
-      :size="16"
+      class="size-(--huleedu-workbench-icon-size)"
     />{{ PART_ORDERING_POINTS_NOTE }}</span>
     <span
       v-if="sourcePointsHint !== null"
@@ -195,7 +195,7 @@ function handleTickPointsInput(event: Event): void {
       data-test="exam-workspace-points-hint"
     ><UiGlyph
       meaning="blocker"
-      :size="16"
+      class="size-(--huleedu-workbench-icon-size)"
     />{{ NEGATIVE_POINTS_GUIDANCE }}</span>
     <span
       v-else-if="pointsMissing && !converting"
@@ -204,7 +204,7 @@ function handleTickPointsInput(event: Event): void {
       data-test="exam-workspace-points-missing"
     ><UiGlyph
       meaning="blocker"
-      :size="16"
+      class="size-(--huleedu-workbench-icon-size)"
     />Saknas</span>
     <span
       v-else-if="pointsEstimated && !converting"
@@ -213,7 +213,7 @@ function handleTickPointsInput(event: Event): void {
       data-test="exam-workspace-points-estimated"
     ><UiGlyph
       meaning="info"
-      :size="16"
+      class="size-(--huleedu-workbench-icon-size)"
     />Uppskattad utifrån avsnittets totalpoäng</span>
   </div>
 </template>

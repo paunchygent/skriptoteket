@@ -118,7 +118,7 @@ function checklistHeading(entry: ExamWorkspaceExportChecklistEntry): string {
     >
       <UiGlyph
         meaning="info"
-        :size="16"
+        class="size-(--huleedu-workbench-icon-size)"
       />{{ QTI_ZERO_POINTS_NOTE }}
     </p>
   </section>
@@ -163,7 +163,7 @@ function checklistHeading(entry: ExamWorkspaceExportChecklistEntry): string {
       <template #leading>
         <UiGlyph
           :meaning="exportingTarget ? 'busy' : destination === 'files' ? 'save-to-files' : 'download'"
-          :size="20"
+          class="size-(--huleedu-workbench-icon-size)"
         />
       </template>
     </UiDenseActionButton>
@@ -177,7 +177,7 @@ function checklistHeading(entry: ExamWorkspaceExportChecklistEntry): string {
     >
       <UiGlyph
         meaning="status-warning"
-        :size="16"
+        class="size-(--huleedu-navigation-icon-size)"
       />{{ notice }}
     </SystemMessage>
     <SystemMessage
@@ -190,7 +190,7 @@ function checklistHeading(entry: ExamWorkspaceExportChecklistEntry): string {
     >
       <UiGlyph
         meaning="status-success"
-        :size="16"
+        class="size-(--huleedu-navigation-icon-size)"
       />{{ result }}
     </SystemMessage>
   </section>
@@ -203,7 +203,7 @@ function checklistHeading(entry: ExamWorkspaceExportChecklistEntry): string {
     <h3>
       <UiGlyph
         meaning="export-checklist"
-        :size="16"
+        class="size-(--huleedu-navigation-icon-size)"
       />Det här tappar Exam.net vid import
     </h3>
     <ul class="checklist">

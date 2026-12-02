@@ -155,7 +155,7 @@ const fixedSeatActionLabel = computed(() => {
         <template #leading>
           <component
             :is="tool.icon"
-            :size="16"
+            class="size-(--huleedu-workbench-icon-size)"
           />
         </template>
       </UiDenseActionButton>
@@ -200,7 +200,7 @@ const fixedSeatActionLabel = computed(() => {
                 >
                   <UiGlyph
                     meaning="remove-item"
-                    :size="12"
+                    class="size-(--huleedu-workbench-icon-size)"
                     :stroke-width="2.5"
                   />
                 </button>
@@ -253,7 +253,7 @@ const fixedSeatActionLabel = computed(() => {
                 class="flex h-5 items-center justify-center text-action"
                 data-test="rules-fixed-seat-pending-link"
               >
-                <IconLink2 :size="14" />
+                <IconLink2 class="size-(--huleedu-workbench-icon-size)" />
               </span>
 
               <span

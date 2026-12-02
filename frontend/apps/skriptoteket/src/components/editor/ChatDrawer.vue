@@ -198,9 +198,8 @@ const assistantActivity = computed(() => {
           <template #leading>
             <UiGlyph
               meaning="ai-assist"
-              :size="20"
               :stroke-width="1.5"
-              class="h-5 w-5"
+              class="size-(--huleedu-workbench-icon-size)"
               aria-hidden="true"
             />
           </template>

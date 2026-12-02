@@ -4,6 +4,7 @@ import { computed } from "vue";
 import {
   SystemMessage,
   UiDenseActionButton,
+  UiGlyph,
   UiLoadFailed,
   UiLoadingLine,
   UiSaveStatus,
@@ -286,7 +287,11 @@ const emit = defineEmits<{
             class="btn-ghost"
             @click="emit('back')"
           >
-            ← Tillbaka
+            <UiGlyph
+              meaning="back"
+              class="size-(--huleedu-workbench-icon-size)"
+            />
+            Tillbaka
           </button>
           <UiDenseActionButton
             label="Exportera underlag (PDF)"

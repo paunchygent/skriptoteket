@@ -4,7 +4,7 @@
  *     Provide an icon-only dense action button with dense or touch geometry.
  *
  * Relationships:
- *     - Wraps UiDenseActionButton.
+ *     - Delegates glyph sizing to UiDenseActionButton through the size and icon-only props.
  *     - Reuses the shared dense-action primitive contract.
  */
 

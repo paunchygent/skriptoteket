@@ -2,6 +2,7 @@
 import { computed } from "vue";
 
 import { useAuthStore } from "../../stores/auth";
+import { UiGlyph } from "../ui/shared";
 import { getHelpIndexItems, type HelpIndexItem } from "./helpTopicCatalog";
 import { useHelp } from "./useHelp";
 
@@ -93,7 +94,10 @@ const authenticatedIndexSections = computed(() =>
                 <span class="text-list-item-title text-navy">{{ item.title }}</span>
                 <span class="text-supporting text-navy/60">{{ item.description }}</span>
               </span>
-              <span class="text-navy/40">→</span>
+              <UiGlyph
+                meaning="continue"
+                class="shrink-0 size-(--huleedu-navigation-icon-size) text-navy/40"
+              />
             </button>
           </li>
         </ul>
@@ -118,7 +122,10 @@ const authenticatedIndexSections = computed(() =>
             @click="showTopic(item.topic)"
           >
             <span class="text-list-item-title text-navy">{{ item.title }}</span>
-            <span class="text-navy/40">→</span>
+            <UiGlyph
+              meaning="continue"
+              class="shrink-0 size-(--huleedu-navigation-icon-size) text-navy/40"
+            />
           </button>
         </li>
       </ul>

@@ -60,7 +60,7 @@ function handleRemove(value: string): void {
         >
           <UiGlyph
             meaning="remove-item"
-            :size="14"
+            class="size-(--huleedu-workbench-icon-size)"
           />
         </button>
       </li>

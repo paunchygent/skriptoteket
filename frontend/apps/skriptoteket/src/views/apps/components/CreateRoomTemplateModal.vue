@@ -229,7 +229,7 @@ async function confirmDeleteTemplate(): Promise<void> {
           >
             <UiGlyph
               meaning="close"
-              :size="14"
+              class="size-(--huleedu-workbench-icon-size)"
             />
           </UiDenseIconButton>
         </div>
@@ -305,7 +305,7 @@ async function confirmDeleteTemplate(): Promise<void> {
             >
               <UiGlyph
                 meaning="delete"
-                :size="14"
+                class="size-(--huleedu-navigation-icon-size)"
                 :stroke-width="2.5"
                 aria-hidden="true"
               />
@@ -320,7 +320,7 @@ async function confirmDeleteTemplate(): Promise<void> {
             >
               <UiGlyph
                 meaning="close"
-                :size="14"
+                class="size-(--huleedu-workbench-icon-size)"
                 :stroke-width="2.5"
               />
               <span>Avbryt</span>
@@ -338,7 +338,7 @@ async function confirmDeleteTemplate(): Promise<void> {
               <template #leading>
                 <UiGlyph
                   meaning="save"
-                  :size="14"
+                  class="size-(--huleedu-workbench-icon-size)"
                   :stroke-width="2.5"
                 />
               </template>

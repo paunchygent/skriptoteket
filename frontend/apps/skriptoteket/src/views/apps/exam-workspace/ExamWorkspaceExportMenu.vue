@@ -121,12 +121,10 @@ function choose(action: () => void): void {
   >
     <UiGlyph
       :meaning="exportingTarget ? 'busy' : 'download'"
-      :size="20"
       :class="{ 'xw-spin': exportingTarget }"
     /><span class="ex-word">Exportera</span><UiGlyph
       class="ex-word"
       meaning="open-list"
-      :size="16"
     />
   </button>
   <ExamWorkspaceMenu
@@ -166,7 +164,7 @@ function choose(action: () => void): void {
         >{{ format.use }}</span></span>
         <small v-if="savedExports[format.target]"><UiGlyph
           meaning="save-to-files"
-          :size="14"
+          class="size-(--huleedu-workbench-icon-size)"
         />I Mina filer {{ savedExports[format.target] }}</small>
         <small
           v-if="format.target === 'qti' && zeroPoints"
@@ -188,8 +186,8 @@ function choose(action: () => void): void {
         >
           <UiGlyph
             :meaning="isDownloadRunning(format.target) ? 'busy' : 'download'"
-            :size="16"
             :class="{ 'xw-spin': isDownloadRunning(format.target) }"
+            class="size-(--huleedu-workbench-icon-size)"
           />
         </button>
         <button
@@ -206,8 +204,8 @@ function choose(action: () => void): void {
         >
           <UiGlyph
             :meaning="isSaveRunning(format.target) ? 'busy' : 'save-to-files'"
-            :size="16"
             :class="{ 'xw-spin': isSaveRunning(format.target) }"
+            class="size-(--huleedu-workbench-icon-size)"
           />
         </button>
       </span>

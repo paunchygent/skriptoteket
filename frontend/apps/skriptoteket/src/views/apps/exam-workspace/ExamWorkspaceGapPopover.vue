@@ -422,7 +422,7 @@ onMounted(() => {
           >
             <UiGlyph
               meaning="move-up"
-              :size="16"
+              class="size-(--huleedu-workbench-icon-size)"
             />
           </button>
           <button
@@ -436,7 +436,7 @@ onMounted(() => {
           >
             <UiGlyph
               meaning="move-down"
-              :size="16"
+              class="size-(--huleedu-workbench-icon-size)"
             />
           </button>
           <button
@@ -451,7 +451,7 @@ onMounted(() => {
           >
             <UiGlyph
               meaning="delete"
-              :size="16"
+              class="size-(--huleedu-workbench-icon-size)"
             />
           </button>
         </div>
@@ -473,7 +473,7 @@ onMounted(() => {
         >
           <UiGlyph
             meaning="add"
-            :size="16"
+            class="size-(--huleedu-workbench-icon-size)"
           />
         </button>
       </div>

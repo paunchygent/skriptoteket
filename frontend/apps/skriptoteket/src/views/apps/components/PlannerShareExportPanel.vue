@@ -261,14 +261,14 @@ onUnmounted(() => {
       <template #leading>
         <UiGlyph
           meaning="share-link"
-          :size="14"
+          class="size-(--huleedu-workbench-icon-size)"
           :stroke-width="2.25"
         />
       </template>
       <template #trailing>
         <UiGlyph
           meaning="open-list"
-          :size="12"
+          class="size-(--huleedu-workbench-icon-size)"
           :stroke-width="2.5"
         />
       </template>
@@ -287,7 +287,7 @@ onUnmounted(() => {
       <span class="inline-flex items-center gap-2">
         <UiGlyph
           meaning="share-link"
-          :size="15"
+          class="size-(--huleedu-workbench-icon-size)"
           :stroke-width="2.25"
         />
         Dela länk
@@ -312,7 +312,7 @@ onUnmounted(() => {
     >
       <UiGlyph
         meaning="share-link"
-        :size="16"
+        class="size-(--huleedu-workbench-icon-size)"
         :stroke-width="2.25"
       />
       <span>Dela länk</span>
@@ -377,7 +377,7 @@ onUnmounted(() => {
         >
           <UiGlyph
             meaning="close"
-            :size="14"
+            class="size-(--huleedu-workbench-icon-size)"
             :stroke-width="2.5"
           />
         </UiDenseIconButton>

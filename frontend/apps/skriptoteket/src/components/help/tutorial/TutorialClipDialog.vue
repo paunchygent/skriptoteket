@@ -218,7 +218,7 @@ onBeforeUnmount(() => {
             >
               <UiGlyph
                 meaning="close"
-                :size="20"
+                class="size-(--huleedu-navigation-icon-size)"
               />
             </UiDenseIconButton>
           </header>

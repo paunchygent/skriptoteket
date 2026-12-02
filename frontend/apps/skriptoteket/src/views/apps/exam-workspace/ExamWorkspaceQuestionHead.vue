@@ -244,10 +244,10 @@ function chooseMore(action: "up" | "down" | "remove"): void {
       <UiGlyph
         v-if="unbuilt"
         meaning="blocker"
-        :size="16"
+        class="size-(--huleedu-workbench-icon-size)"
       /><span class="qhead__kindtext">{{ typeLabel }}</span><UiGlyph
         meaning="open-list"
-        :size="16"
+        class="size-(--huleedu-workbench-icon-size)"
       />
     </button>
     <div class="qhead__tools">
@@ -269,7 +269,6 @@ function chooseMore(action: "up" | "down" | "remove"): void {
         >
           <UiGlyph
             meaning="more-actions"
-            :size="16"
           />
         </button>
       </span>
@@ -299,7 +298,7 @@ function chooseMore(action: "up" | "down" | "remove"): void {
         <UiGlyph
           v-if="option.checked"
           meaning="selected"
-          :size="20"
+          class="size-(--huleedu-navigation-icon-size)"
         /><span
           v-else
           class="xw-mi__pad"
@@ -309,7 +308,7 @@ function chooseMore(action: "up" | "down" | "remove"): void {
           data-test="exam-workspace-type-suggested"
         ><UiGlyph
           meaning="convert-type"
-          :size="12"
+          class="size-(--huleedu-workbench-icon-size)"
         />Förslag</span>
       </button>
     </ExamWorkspaceMenu>
@@ -338,7 +337,7 @@ function chooseMore(action: "up" | "down" | "remove"): void {
         >
           <UiGlyph
             meaning="move-up"
-            :size="20"
+            class="size-(--huleedu-navigation-icon-size)"
           /><span class="xw-grow">Flytta upp</span>
         </button>
         <button
@@ -351,7 +350,7 @@ function chooseMore(action: "up" | "down" | "remove"): void {
         >
           <UiGlyph
             meaning="move-down"
-            :size="20"
+            class="size-(--huleedu-navigation-icon-size)"
           /><span class="xw-grow">Flytta ned</span>
         </button>
         <div class="xw-mdiv" />
@@ -365,7 +364,7 @@ function chooseMore(action: "up" | "down" | "remove"): void {
       >
         <UiGlyph
           meaning="open-detail"
-          :size="20"
+          class="size-(--huleedu-navigation-icon-size)"
         /><span class="xw-grow">Flytta till…</span>
       </button>
       <button
@@ -377,7 +376,7 @@ function chooseMore(action: "up" | "down" | "remove"): void {
       >
         <UiGlyph
           meaning="delete"
-          :size="20"
+          class="size-(--huleedu-navigation-icon-size)"
         /><span class="xw-grow">{{ child ? "Ta bort deluppgiften" : "Ta bort frågan" }}</span>
       </button>
     </ExamWorkspaceMenu>
@@ -415,7 +414,7 @@ function chooseMore(action: "up" | "down" | "remove"): void {
   >
     <UiGlyph
       meaning="blocker"
-      :size="16"
+      class="size-(--huleedu-workbench-icon-size)"
     />Frågan kunde inte konverteras och visas som i provfilen. Välj typ eller markera den som granskad.
   </p>
 </template>
