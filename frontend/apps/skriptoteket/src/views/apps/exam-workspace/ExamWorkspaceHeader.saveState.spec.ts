@@ -14,6 +14,7 @@
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it } from "vitest";
 
+import { UiSaveStatus } from "../../../components/ui";
 import { AUTOSAVE_FAILURE_COPY, LEASE_LOST_COPY } from "./useExamWorkspaceSaveStatus";
 import { mountHeader } from "./ExamWorkspaceHeader.specSupport";
 
@@ -49,6 +50,7 @@ describe("ExamWorkspaceHeader save state", () => {
     });
     expect(wrapper.get(LINE).text()).toBe("Inte sparat");
     expect(wrapper.get(FAILED).text()).toContain(AUTOSAVE_FAILURE_COPY);
+    expect(wrapper.findComponent(UiSaveStatus).props("retryable")).toBe(true);
     await wrapper.get(ACTION).trigger("click");
     expect(wrapper.emitted("retrySave")).toHaveLength(1);
     wrapper.unmount();
@@ -65,6 +67,7 @@ describe("ExamWorkspaceHeader save state", () => {
     expect(wrapper.get(LINE).text()).toBe("Inte sparat");
     expect(wrapper.get(FAILED).text()).toContain(reason);
     expect(wrapper.find(ACTION).exists()).toBe(false);
+    expect(wrapper.findComponent(UiSaveStatus).props("retryable")).toBe(false);
     wrapper.unmount();
   });
 

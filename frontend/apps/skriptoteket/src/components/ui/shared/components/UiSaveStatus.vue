@@ -30,9 +30,8 @@ export const UI_SAVE_STATUS_LABELS_SV: UiSaveStatusLabels = {
  * Relationships:
  *     - Sparar…/Sparat stays visible at every width including desktop
  *       (Olof, 1 Dec 2026); the status line is never visually hidden.
- *     - Conflict and failed save render through SystemMessage with one
- *       action each (reload, retry). Neither can be closed: each stays until
- *       the state resolves, because its action is the only way to resolve it.
+ *     - Conflict offers reload. A failed save offers retry unless retrying
+ *       cannot fix the refusal. Both notices remain until the state resolves.
  *     - App state and language stay with the consumer: draft kind and
  *       conflict detail come in as props, translations through the labels
  *       prop merged over the Swedish defaults.
@@ -48,11 +47,13 @@ const props = withDefaults(
     conflictMessage?: string;
     labels?: Partial<UiSaveStatusLabels>;
     actionDisabled?: boolean;
+    retryable?: boolean;
   }>(),
   {
     conflictMessage: undefined,
     labels: () => ({}),
     actionDisabled: false,
+    retryable: true,
   },
 );
 
@@ -62,6 +63,12 @@ const emit = defineEmits<{
 }>();
 
 const l = computed<UiSaveStatusLabels>(() => ({ ...UI_SAVE_STATUS_LABELS_SV, ...props.labels }));
+
+function retrySave(): void {
+  if (props.retryable) {
+    emit("retry");
+  }
+}
 </script>
 
 <template>
@@ -96,11 +103,11 @@ const l = computed<UiSaveStatusLabels>(() => ({ ...UI_SAVE_STATUS_LABELS_SV, ...
       v-if="kind === 'failed'"
       :key="'failed'"
       tone="warning"
-      :action-label="l.failedAction"
+      :action-label="retryable ? l.failedAction : undefined"
       :action-disabled="actionDisabled"
       :dismissible="false"
       data-save-status="failed"
-      @action="emit('retry')"
+      @action="retrySave"
     >
       {{ l.failedMessage }}
     </SystemMessage>

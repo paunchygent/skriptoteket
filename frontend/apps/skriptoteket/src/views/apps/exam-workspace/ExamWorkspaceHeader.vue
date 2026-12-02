@@ -86,17 +86,16 @@ const saveKind = computed<UiSaveStatusKind>(() => {
  * The shared status labels: `saved` keeps the header's own saved text
  * (`Sparat HH:MM`, guest `Sparat i webbläsaren HH:MM`) and `failedMessage`
  * keeps the `Inte sparat` reason. The saved confirmation tooltip has no
- * place on the shared status, so it is not shown. Only a failed store can
- * succeed on retry; a refusal (a save rule or a server 422) shows its reason
- * with no action until the teacher fixes the field, so its action label is
- * empty and the shared notice renders no action.
+ * place on the shared status, so it is not shown. Whether the failed
+ * notice offers a retry is `saveRetryable` (see the template): only a failed
+ * store can succeed on retry, while a refusal (a save rule or a server 422)
+ * shows its reason with no action until the teacher fixes the field.
  */
 const saveLabels = computed(() => ({
   ...(props.saveState === "saved" ? { saved: props.saveText } : {}),
   ...(saveKind.value === "failed" && props.saveTitle !== null
     ? { failedMessage: props.saveTitle }
     : {}),
-  ...(saveKind.value === "failed" && !props.saveRetryable ? { failedAction: "" } : {}),
 }));
 
 const requestSignIn = useExamWorkspaceSignIn();
@@ -331,6 +330,7 @@ function handleSuggestAll(): void {
           v-if="title !== null"
           :kind="saveKind"
           :labels="saveLabels"
+          :retryable="saveRetryable"
           data-test="exam-workspace-save-state"
           @retry="emit('retrySave')"
         />

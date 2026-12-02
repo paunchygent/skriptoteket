@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "huleedu-integrated-frontend-design-system",
-  "version": "0.1.60",
+  "version": "0.1.62",
   "compatibility": {
     "tailwind": ">=4.0.0",
     "vue": ">=3.5.0",
@@ -58,7 +58,7 @@
       "id": "ui-glyphs",
       "kind": "typescript.primitive",
       "path": "src/vue/uiGlyphs.ts",
-      "sha256": "f490dffcbf71a6160780b9fe366d2af80b268e8833218e37a40575c511ff37ef"
+      "sha256": "95050a5d29e355c273a07893c74a8e85de475940ddb264585b9629121d04a7e1"
     },
     {
       "id": "ui-dense-action-button",
@@ -202,7 +202,7 @@
       "id": "ui-save-status",
       "kind": "vue.component",
       "path": "src/vue/components/UiSaveStatus.vue",
-      "sha256": "bf80ca887823804b2d37fda6bf6b9bae3c751c7bb83cb08b840c23dd4e81d7e4"
+      "sha256": "8a74425112a5429f7f04d93fc9c86984579b6d6da54db3cf5edf17708cb05a26"
     },
     {
       "id": "vue-barrel",
