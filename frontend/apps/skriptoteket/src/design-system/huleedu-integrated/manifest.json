@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "huleedu-integrated-frontend-design-system",
-  "version": "0.1.58",
+  "version": "0.1.59",
   "compatibility": {
     "tailwind": ">=4.0.0",
     "vue": ">=3.5.0",
@@ -52,7 +52,7 @@
       "id": "dense-tool-primitives",
       "kind": "typescript.primitive",
       "path": "src/vue/denseToolPrimitives.ts",
-      "sha256": "af0eb310340cf64051e3742803d60bacbc67dd371666de3a6d4f58715419da67"
+      "sha256": "b8b85a77d96a8973f4bc598325bbe56f133be6eb5769d9a88d8e20b3189a2a8e"
     },
     {
       "id": "ui-glyphs",
@@ -83,6 +83,12 @@
       "kind": "vue.component",
       "path": "src/vue/components/UiDenseSpinner.vue",
       "sha256": "2983c161ba5f5ca3ae8f7b7953bda788ebd361c3a82edcc73ed017ef1b123eee"
+    },
+    {
+      "id": "ui-progress-bar",
+      "kind": "vue.component",
+      "path": "src/vue/components/UiProgressBar.vue",
+      "sha256": "236346388032cec1bf530fde53606b4f7fc4632964b0292402695e5b32464ac9"
     },
     {
       "id": "ui-segmented-toggle",
@@ -166,7 +172,7 @@
       "id": "vue-barrel",
       "kind": "typescript.barrel",
       "path": "src/vue/index.ts",
-      "sha256": "f746a480527162055fd35a72538b01f891220d85628808dc00d17215a1b2306c"
+      "sha256": "38d5ade3df49ddc565b527a6c35ef1c9b6be2c3785c8c99966aec497f04221ff"
     },
     {
       "id": "theme-head",

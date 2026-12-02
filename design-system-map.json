@@ -18,6 +18,7 @@
     "ui-dense-status-pill": "frontend/apps/skriptoteket/src/components/ui/shared/components/UiDenseStatusPill.vue",
     "ui-glyph": "frontend/apps/skriptoteket/src/components/ui/shared/components/UiGlyph.vue",
     "ui-glyphs": "frontend/apps/skriptoteket/src/components/ui/shared/uiGlyphs.ts",
+    "ui-progress-bar": "frontend/apps/skriptoteket/src/components/ui/shared/components/UiProgressBar.vue",
     "ui-segmented-toggle": "frontend/apps/skriptoteket/src/components/ui/shared/components/UiSegmentedToggle.vue",
     "ui-symbol": "frontend/apps/skriptoteket/src/components/ui/shared/components/UiSymbol.vue",
     "ui-theme-sample-controls": "frontend/apps/skriptoteket/src/components/ui/shared/components/ThemeSampleControls.vue",
@@ -150,5 +151,5 @@
       }
     ]
   },
-  "version": "0.1.58"
+  "version": "0.1.59"
 }

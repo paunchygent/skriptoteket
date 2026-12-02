@@ -19,7 +19,7 @@
 
 import { computed } from "vue";
 
-import { UiGlyph } from "../../../components/ui";
+import { UiGlyph, UiProgressBar } from "../../../components/ui";
 
 const props = defineProps<{
   message: string;
@@ -64,18 +64,13 @@ const isWorking = computed(() => props.isConverting || props.isImporting);
         data-test="exam-workspace-conversion-elapsed"
       >{{ elapsed }}</span>
     </div>
-    <div
+    <UiProgressBar
       v-if="progress"
-      class="prog__bar"
-      role="progressbar"
-      aria-label="AI-svar mottagna"
-      aria-valuemin="0"
-      :aria-valuemax="progress.total"
-      :aria-valuenow="progress.received"
+      :value="progress.received"
+      :max="progress.total"
+      label="AI-svar mottagna"
       data-test="exam-workspace-conversion-progress"
-    >
-      <i :style="{ width: `${(100 * progress.received) / progress.total}%` }" />
-    </div>
+    />
     <button
       v-if="isConverting && error"
       type="button"
@@ -110,8 +105,6 @@ const isWorking = computed(() => props.isConverting || props.isImporting);
 .prog__message--full { overflow: visible; white-space: normal; overflow-wrap: anywhere; }
 /* The clock slot is always in the row and sized for its widest value, so the message never reflows when it appears. */
 .prog__elapsed { flex: none; width: 5ch; text-align: right; font-variant-numeric: tabular-nums; }
-.prog__bar { height: 6px; overflow: hidden; border-radius: var(--huleedu-radius-md); border: var(--huleedu-border-width) solid var(--huleedu-surface-divider); background: var(--huleedu-navy-02); }
-.prog__bar > i { display: block; height: 100%; background: var(--huleedu-action); }
 .prog small { font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); }
 .prog__retry { justify-self: start; }
 </style>

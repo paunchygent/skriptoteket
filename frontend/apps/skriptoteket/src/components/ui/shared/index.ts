@@ -15,6 +15,7 @@ export { default as UiDenseActionButton } from "./components/UiDenseActionButton
 export { default as UiDenseIconButton } from "./components/UiDenseIconButton.vue";
 export { default as UiDenseSpinner } from "./components/UiDenseSpinner.vue";
 export { default as UiDenseStatusPill } from "./components/UiDenseStatusPill.vue";
+export { default as UiProgressBar } from "./components/UiProgressBar.vue";
 export { default as UiSegmentedToggle } from "./components/UiSegmentedToggle.vue";
 export { default as UiGlyph } from "./components/UiGlyph.vue";
 export { default as UiSymbol } from "./components/UiSymbol.vue";
