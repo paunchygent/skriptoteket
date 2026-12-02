@@ -65,7 +65,8 @@ describe("a failed prerequisite store (F2)", () => {
     expect(api.changeExamWorkspaceItemType).not.toHaveBeenCalled();
     expect(editing.workspaceDocument.value!.title).toBe("Lärarens osparade text");
     expect(editing.workspaceDocument.value!.items[0]!.kind).toBe("free_text");
-    expect(toast.failure).toHaveBeenCalledOnce();
+    // The header's failed save notice reports the failure; no toast is sent.
+    expect(toast.failure).not.toHaveBeenCalled();
   });
 
   it("does not undo past a pending edit it could not store", async () => {

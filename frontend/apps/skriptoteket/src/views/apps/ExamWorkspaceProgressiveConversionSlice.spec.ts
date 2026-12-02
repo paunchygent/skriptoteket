@@ -72,7 +72,7 @@ describe("Exam workspace progressive conversion", () => {
     expect(bar.attributes("aria-valuenow")).toBe("2");
     expect(bar.attributes("aria-valuemax")).toBe("3");
     expect.soft(block.text()).not.toContain("Klara frågor går att redigera direkt.");
-    expect(block.find(".xw-spin").exists()).toBe(true);
+    expect(block.attributes("data-ui")).toBe("progress-panel");
   });
 
   it("opens the first batch for editing, marks converting questions and fills them as batches arrive", async () => {

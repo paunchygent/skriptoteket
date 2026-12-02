@@ -220,7 +220,7 @@ describe("autosaved undo steps", () => {
     ]);
   });
 
-  it("reports a DataCloneError autosave failure as a toast and keeps the edit owed", async () => {
+  it("reports a DataCloneError autosave failure in the save status and keeps the edit owed", async () => {
     const shared: ExamWorkspaceSharedStore = {
       ...serverExamWorkspaceStore.shared,
       storeExamWorkspaceUndoStep: vi.fn<ExamWorkspaceSharedStore["storeExamWorkspaceUndoStep"]>(),
@@ -238,9 +238,11 @@ describe("autosaved undo steps", () => {
     edit("one", true);
     await flushPromises();
 
-    expect(useToastStore().toasts.map((toast) => toast.message)).toEqual([
-      "Ändringarna kunde inte sparas. Vi försöker igen automatiskt.",
-    ]);
+    expect(history.saveStatus.value).toEqual({
+      state: "unsaved",
+      detail: "Ändringarna kunde inte sparas. Vi försöker igen automatiskt.",
+    });
+    expect(useToastStore().toasts).toHaveLength(0);
 
     await expect(history.flush(false)).resolves.toBe(true);
     expect(apiMocks.storeExamWorkspaceUndoStep.mock.calls.at(-1)?.[1].document.title).toBe(
