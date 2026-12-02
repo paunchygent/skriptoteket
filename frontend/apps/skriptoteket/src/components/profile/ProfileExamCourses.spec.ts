@@ -142,13 +142,62 @@ it("restores the last saved list and school forms and shows a failed save with r
   await failedNotice.get('[data-ui="system-message-action"]').trigger("click");
   await flushPromises();
   expect(updateExamCourses).toHaveBeenCalledTimes(2);
+  expect(updateExamCourses).toHaveBeenNthCalledWith(2, { school_forms: ["gymnasiet"], course_keys: [] });
   expect(wrapper.get('[data-test="profile-courses-status"]').text()).toBe("Sparat");
   expect(wrapper.find('[data-save-status="failed"]').exists()).toBe(false);
+  expect(wrapper.findAll("ol li")).toHaveLength(0);
+  expect(wrapper.find('[data-test="profile-course-SVESVE01"]').exists()).toBe(false);
+  expect(failure).not.toHaveBeenCalled();
+  wrapper.unmount();
+});
+
+it("replaces the failed retry target when a new edit fails", async () => {
+  const wrapper = await mountCourses({ school_forms: ["gymnasiet"], course_keys: ["SVESVE01"] });
+  updateExamCourses.mockRejectedValueOnce(new Error("Network unavailable"));
 
   await wrapper.get('[aria-label="Ta bort Svenska 1"]').trigger("click");
   await flushPromises();
-  expect(updateExamCourses).toHaveBeenLastCalledWith({ school_forms: ["gymnasiet"], course_keys: [] });
-  expect(wrapper.findAll("ol li")).toHaveLength(0);
+  expect(wrapper.find('[data-save-status="failed"]').exists()).toBe(true);
+  expect(updateExamCourses).toHaveBeenCalledTimes(1);
+  expect(updateExamCourses).toHaveBeenNthCalledWith(1, { school_forms: ["gymnasiet"], course_keys: [] });
+
+  updateExamCourses.mockRejectedValueOnce(new Error("Network unavailable"));
+  await wrapper.get('[data-test="profile-school-form-gymnasiet"] input').setValue(false);
+  await flushPromises();
+
+  expect(updateExamCourses).toHaveBeenCalledTimes(2);
+  expect(updateExamCourses).toHaveBeenNthCalledWith(2, { school_forms: [], course_keys: ["SVESVE01"] });
+  expect(wrapper.find('[data-save-status="failed"]').exists()).toBe(true);
+
+  await wrapper.get('[data-save-status="failed"]').get('[data-ui="system-message-action"]').trigger("click");
+  await flushPromises();
+
+  expect(updateExamCourses).toHaveBeenCalledTimes(3);
+  expect(updateExamCourses).toHaveBeenNthCalledWith(3, { school_forms: [], course_keys: ["SVESVE01"] });
+  expect(wrapper.get('[data-test="profile-courses-status"]').text()).toBe("Sparat");
+  expect(wrapper.find('[data-save-status="failed"]').exists()).toBe(false);
+  expect(wrapper.findAll("ol li").map((row) => row.text())).toEqual([expect.stringContaining("Svenska 1")]);
+  expect((wrapper.get('[data-test="profile-school-form-gymnasiet"] input').element as HTMLInputElement).checked).toBe(false);
+  wrapper.unmount();
+});
+
+it("offers no retry when the save is refused with 422", async () => {
+  const { ApiError } = await import("../../api/client");
+  const wrapper = await mountCourses({ school_forms: ["gymnasiet"], course_keys: ["SVESVE01"] });
+  updateExamCourses.mockRejectedValueOnce(
+    new ApiError({ code: "VALIDATION_ERROR", message: "Okänd kurs.", status: 422 }),
+  );
+
+  await wrapper.get('[aria-label="Ta bort Svenska 1"]').trigger("click");
+  await flushPromises();
+
+  expect(updateExamCourses).toHaveBeenCalledTimes(1);
+  expect(wrapper.findAll("ol li").map((row) => row.text())).toEqual([expect.stringContaining("Svenska 1")]);
+  expect((wrapper.get('[data-test="profile-school-form-gymnasiet"] input').element as HTMLInputElement).checked).toBe(true);
+  expect(wrapper.get('[data-test="profile-courses-status"]').text()).toContain("Inte sparat");
+  expect(wrapper.find('[data-save-status="failed"]').exists()).toBe(true);
+  expect(wrapper.find('[data-ui="system-message-action"]').exists()).toBe(false);
+  expect(wrapper.get('[data-save-status="failed"]').text()).not.toContain("Försök spara igen");
   expect(failure).not.toHaveBeenCalled();
   wrapper.unmount();
 });

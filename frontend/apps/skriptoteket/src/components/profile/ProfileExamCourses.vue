@@ -6,12 +6,15 @@
  * keys. The catalog key is the only stored identity; each row resolves its
  * name, code and school form from the committed catalog. Choosing a course
  * adds it, and every change replaces the whole value at once. Saves run one
- * at a time; a failed save restores the last saved value.
+ * at a time; a failed save restores the last saved value and keeps the sent
+ * value as the retry target.
  */
 import { computed, ref, watch } from "vue";
 
 import type { ExamCourse } from "../../api/examWorkspace";
+import { isApiError } from "../../api/client";
 import type { components } from "../../api/openapi";
+import { SupersededAuthSessionError } from "../../stores/auth";
 import {
   EXAM_COURSE_SCHOOL_FORMS,
   type ExamCourseSchoolForm,
@@ -41,11 +44,16 @@ const schoolFormLabels: Record<ExamCourseSchoolForm, string> = {
 const draftSchoolForms = ref<ExamCourseSchoolForm[]>([]);
 const draftCourseKeys = ref<string[]>([]);
 const saveState = ref<"idle" | "saving" | "saved" | "failed">("idle");
+/** The exact value the failed request sent; null when no retry is offered. */
+const failedAttempt = ref<ExamCourses | null>(null);
 let lastSaved: ExamCourses = { school_forms: [], course_keys: [] };
 let isSaving = false;
 let hasUnsavedChange = false;
+let retryRequested = false;
 let hasLocalChange = false;
 const isCatalogRetrying = ref(false);
+
+const saveRetryable = computed(() => failedAttempt.value !== null);
 
 const saveKind = computed<UiSaveStatusKind>(() =>
   saveState.value === "idle" ? "none" : saveState.value,
@@ -89,18 +97,18 @@ function toggleSchoolForm(form: ExamCourseSchoolForm): void {
   draftSchoolForms.value = draftSchoolForms.value.includes(form)
     ? draftSchoolForms.value.filter((existing) => existing !== form)
     : [...draftSchoolForms.value, form];
-  void save();
+  requestSave();
 }
 
 function chooseCourse(key: string | null): void {
   if (key === null || draftCourseKeys.value.includes(key)) return;
   draftCourseKeys.value = [...draftCourseKeys.value, key];
-  void save();
+  requestSave();
 }
 
 function removeCourse(key: string): void {
   draftCourseKeys.value = draftCourseKeys.value.filter((existing) => existing !== key);
-  void save();
+  requestSave();
 }
 
 /** Re-runs the catalog fetch after a load failure; the catalog watcher has no retry. */
@@ -119,31 +127,108 @@ async function retryCatalogLoad(): Promise<void> {
   }
 }
 
-/** Saves the current draft; a change made during a save is saved after it. */
-async function save(): Promise<void> {
+/** A 4xx HTTP response is a refusal, except transient 408/429; 5xx and
+ * network errors can retry. A superseded session cannot retry against the
+ * old session. */
+function isSaveRetryable(error: unknown): boolean {
+  if (error instanceof SupersededAuthSessionError) return false;
+  if (isApiError(error)) {
+    if (error.status === 408 || error.status === 429) return true;
+    if (error.status >= 400 && error.status < 500) return false;
+    return true;
+  }
+  return true;
+}
+
+function snapshotDraft(): ExamCourses {
+  return {
+    school_forms: EXAM_COURSE_SCHOOL_FORMS.filter((form) =>
+      draftSchoolForms.value.includes(form),
+    ),
+    course_keys: [...draftCourseKeys.value],
+  };
+}
+
+/** Queues a normal edit; a new real edit clears the failed retry target. */
+function requestSave(): void {
   hasLocalChange = true;
+  failedAttempt.value = null;
   hasUnsavedChange = true;
+  void pump();
+}
+
+/** Guarded retry of the failed snapshot through the same serial loop. */
+function retryFailedSave(): void {
+  if (isSaving || failedAttempt.value === null) return;
+  retryRequested = true;
+  void pump();
+}
+
+/**
+ * Serial request loop for normal edits and retries. A normal edit sends the
+ * current draft; a change made during a save runs after it. A failed normal
+ * save discards queued unsent edits, rolls back and keeps the sent value as
+ * the retry target. Retry resends its snapshot without touching the visible
+ * draft; a newer normal edit keeps its draft and its turn.
+ */
+async function pump(): Promise<void> {
   if (isSaving) return;
   isSaving = true;
   saveState.value = "saving";
   try {
-    while (hasUnsavedChange) {
-      hasUnsavedChange = false;
-      const value: ExamCourses = {
-        school_forms: EXAM_COURSE_SCHOOL_FORMS.filter((form) =>
-          draftSchoolForms.value.includes(form),
-        ),
-        course_keys: [...draftCourseKeys.value],
-      };
-      await updateExamCourses(value);
-      lastSaved = value;
-      setRegisteredCourseKeys(value.course_keys);
+    while (hasUnsavedChange || retryRequested) {
+      if (hasUnsavedChange) {
+        hasUnsavedChange = false;
+        const value = snapshotDraft();
+        try {
+          await updateExamCourses(value);
+          lastSaved = value;
+          setRegisteredCourseKeys(value.course_keys);
+          if (!hasUnsavedChange && !retryRequested) {
+            saveState.value = "saved";
+          }
+        } catch (error) {
+          hasUnsavedChange = false;
+          retryRequested = false;
+          applyValue(lastSaved);
+          failedAttempt.value = isSaveRetryable(error)
+            ? { school_forms: [...value.school_forms], course_keys: [...value.course_keys] }
+            : null;
+          saveState.value = "failed";
+          return;
+        }
+      } else {
+        retryRequested = false;
+        const attempt = failedAttempt.value;
+        if (attempt === null) {
+          continue;
+        }
+        const payload: ExamCourses = {
+          school_forms: [...attempt.school_forms],
+          course_keys: [...attempt.course_keys],
+        };
+        try {
+          await updateExamCourses(payload);
+          lastSaved = payload;
+          setRegisteredCourseKeys(payload.course_keys);
+          failedAttempt.value = null;
+          if (!hasUnsavedChange && !retryRequested) {
+            applyValue(payload);
+            saveState.value = "saved";
+          }
+        } catch (error) {
+          if (hasUnsavedChange) {
+            continue;
+          }
+          failedAttempt.value = isSaveRetryable(error) ? payload : null;
+          saveState.value = "failed";
+          return;
+        }
+      }
     }
-    saveState.value = "saved";
-  } catch {
-    hasUnsavedChange = false;
-    applyValue(lastSaved);
-    saveState.value = "failed";
+    if (saveState.value === "saving") {
+      saveState.value = "saved";
+    }
   } finally {
     isSaving = false;
   }
@@ -194,9 +279,10 @@ async function save(): Promise<void> {
       </div>
       <UiSaveStatus
         :kind="saveKind"
+        :retryable="saveRetryable"
         class="courses-status"
         data-test="profile-courses-status"
-        @retry="save"
+        @retry="retryFailedSave"
       />
     </div>
 

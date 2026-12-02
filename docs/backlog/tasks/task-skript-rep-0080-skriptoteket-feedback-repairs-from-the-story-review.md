@@ -40,7 +40,7 @@ Profile course removal -> failed save -> rollback -> Retry -> the removal is sen
 
 ## Validation
 
-Focused component tests for each change, including the retry payload; a staging walk of the three paths at desktop and phone.
+Run focused component tests for each change, including an assertion on the profile retry payload, and the governed merge check. Olof waived the separate staging walk on 2 Dec 2026: “No separate walk step: just push to prod.”
 
 ## Stop Conditions
 

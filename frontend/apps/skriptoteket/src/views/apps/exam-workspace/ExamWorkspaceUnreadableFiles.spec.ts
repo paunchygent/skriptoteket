@@ -239,20 +239,28 @@ describe("ExamWorkspaceUnreadableFiles", () => {
   });
 });
 
-describe("ExamWorkspaceUnreadableFiles retry", () => {
-  it("reloads the rows through the notice retry action and reports the count again", async () => {
+describe("ExamWorkspaceUnreadableFiles row actions", () => {
+  it("offers download and remove without any retry on each row", async () => {
+    downloadMock.mockResolvedValueOnce({
+      blob: new Blob(["provdokument"]),
+      contentType: "application/zip",
+      filename: "Prov.provdokument.zip",
+    });
     const wrapper = await mountRows([buildRow()]);
-    expect(listMock).toHaveBeenCalledTimes(1);
 
     const row = wrapper.get(rowTestId("lineage-1"));
-    const action = row.get('[data-ui="system-message-action"]');
-    expect(action.text()).toBe("Försök igen");
+    expect(row.find('[data-ui="system-message-action"]').exists()).toBe(false);
+    expect(row.find('[data-test="exam-workspace-file-notice-retry"]').exists()).toBe(false);
+    expect(row.findAll(".notice__rest button").map((button) => button.attributes("aria-label"))).toEqual([
+      EXAM_WORKSPACE_FILE_NOTICE_DOWNLOAD_NAME,
+      EXAM_WORKSPACE_FILE_NOTICE_SAVED_REMOVE_NAME,
+    ]);
 
-    await action.trigger("click");
+    await row.get('[data-test="exam-workspace-file-notice-download"]').trigger("click");
     await flushPromises();
 
-    expect(listMock).toHaveBeenCalledTimes(2);
-    expect(wrapper.emitted("count")?.at(-1)).toEqual([1]);
+    expect(downloadMock).toHaveBeenCalledTimes(1);
+    expect(listMock).toHaveBeenCalledTimes(1);
     wrapper.unmount();
   });
 });
