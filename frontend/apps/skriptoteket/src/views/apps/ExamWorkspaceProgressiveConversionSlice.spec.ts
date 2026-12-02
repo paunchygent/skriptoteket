@@ -96,6 +96,10 @@ describe("Exam workspace progressive conversion", () => {
     await tick();
 
     expect(view.get('[data-test="exam-workspace-conversion-status"]').text()).toContain("AI-svar mottagna för 3 av 3 frågor.");
+    const progressedBar = view.get('[data-test="exam-workspace-conversion-status"] [role="progressbar"]');
+    expect(progressedBar.attributes("aria-label")).toBe("AI-svar mottagna");
+    expect(progressedBar.attributes("aria-valuemax")).toBe("3");
+    expect(progressedBar.attributes("aria-valuenow")).toBe("3");
     expect(convertingNoticeShown(view)).toBe(false);
     expectEditable(view, true);
     expect(await pointsOf(view, "item_002")).toBe("22");

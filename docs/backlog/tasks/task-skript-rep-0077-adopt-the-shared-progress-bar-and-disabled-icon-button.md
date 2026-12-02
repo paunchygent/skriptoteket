@@ -7,10 +7,14 @@ owners:
   - kind: service
     id: skriptoteket
 created: '2026-12-01'
-status: proposed
+status: done
 closeout_review:
   record: inline
-  status: not_started
+  status: approved
+  reviewer: 'user'
+  decided_at: '2026-12-01'
+  approval_protocol: agent-planning:user-closure-gate
+  approval_evidence: 'Olof waived independent review; the orchestrator accepted the real Exam staging walk plus the mounted transcript progress proof without enabling or paying for the audio lane.'
 task_kind: repository
 acceptance_criteria:
   - Adopt the released shared progress bar and disabled icon button with design-system sync, replacing the local conversion progress bar implementations without changing their status semantics.
@@ -30,7 +34,7 @@ Adopt the released shared progress bar and disabled icon button from the shared 
 
 ## Core Vertical And Performance
 
-Conversion progress renders through the shared components with unchanged status semantics; no behavior change.
+The Exam workspace and transcript conversion render their existing determinate progress through the shared bar. Existing consumers of the shared icon button receive its disabled presentation from the same package release. Conversion status, labels, range and controls keep their current behavior.
 
 ## Validation
 
@@ -48,4 +52,10 @@ Conversion progress renders through the shared components with unchanged status 
 | --- | --------------------------------------------------------------------------------------------------------------------------------- |
 | T1  | Green fill uses the existing pine/teal progress token; the task adds no colour.                                                   |
 | T2  | Adoption runs only through `design-system sync` from the released package version; no hand copies and no status-semantics change. |
-| T3  | This scaffold decides no implementation; the implementing task records versions, files, and walks.                                |
+| T3  | The Exam workspace keeps its received/total range; transcript upload keeps its percent. The shared bar changes neither status.    |
+
+## Closeout
+
+- Synced `huleedu-integrated` 0.1.59; the shared control sources match the package byte for byte. `pdm run design-system-validate` and frontend typecheck passed.
+- Staging `fcdc63e34` showed the Exam bar at 0, 4, 15, 21, 24 and 27 of 28 received AI responses in the existing pine/teal fill, then saved all 28 questions. Walk readings: HuleEdu retained session `01a230b3-f455-7904-9b11-fcb02288d5cc`, `evidence/walks/a8dad5c1-4427-46f8-bec5-87048cfc4b34/readings.md`.
+- On staging the home audio card was unavailable. The direct audio route opened, but no staging-safe submission lane was established. The mounted transcript panel showed 42.4 out of 100 with adjacent `42 %` copy and no determinate bar during the server job. The orchestrator accepted that split proof on 1 Dec 2026; no audio was submitted. The two focused progress suites and the related transcript shell suite passed (21 tests).

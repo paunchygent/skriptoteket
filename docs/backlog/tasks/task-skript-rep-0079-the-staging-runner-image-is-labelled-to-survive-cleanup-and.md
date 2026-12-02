@@ -7,11 +7,14 @@ owners:
   - kind: service
     id: skriptoteket
 created: '2026-12-01'
-status: ready
+status: done
 lead_role: implementation-specialist
 closeout_review:
   record: inline
-  status: not_started
+  status: approved
+  reviewer: Independent ruthless reviewer, invocation 48329658-659c-41e0-9882-8ce301591fa8
+  decided_at: '2026-12-01T23:30:41+00:00'
+  approval_evidence: HuleEdu retained root 01a231e8-5b8c-7e30-a085-399513822520 evidence/reviews/TASK-HULE-REP-0277-fb11052e6.md, TASK-SKRIPT-REP-0079 verdict approved with no findings.
 task_kind: repository
 acceptance_criteria:
   - The staging runner image carries the on-demand cleanup label and a staging test run builds a missing runner image first
@@ -27,7 +30,7 @@ Finding (1 Dec 2026, HuleEdu security orchestrator session): Skriptoteket test r
 Outcome:
 
 - **Label.** The staging runner build in `compose.hemma-dev.yaml` (`runner.build`) carries the label `huleedu.staging-cleanup.keep=on-demand`. The production build from `Dockerfile.runner` does not get the label.
-- **Rebuild at the test-run boundary.** Where staging starts a test run, a missing runner image is built before the run, through the existing lifecycle build. A runner image removed while staging is already up is then recovered on the next test run.
+- **Rebuild at staging start.** `Lifecycle.start()` (used by `reset()`) builds a missing runner image through the existing lifecycle build path for the runner only; the application never builds images. The on-demand label prevents removal while staging is up.
 
 Non-goals: production images; the HuleEdu cleanup policy (TASK-HULE-REP-0277).
 
@@ -50,7 +53,16 @@ After a staging rebuild, the runner image carries the label, and HuleEdu's read-
 
 ## Decided Contract Terms
 
-| ID     | Decided contract term                                                                                                                 |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 0079-1 | The on-demand label is `huleedu.staging-cleanup.keep=on-demand`, applied only to the staging runner build (orchestrator, 1 Dec 2026). |
-| 0079-2 | A missing runner image is built at the test-run boundary (orchestrator, 1 Dec 2026).                                                  |
+| ID     | Decided contract term                                                                                                                                                                                 |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0079-1 | The on-demand label is `huleedu.staging-cleanup.keep=on-demand`, applied only to the staging runner build (orchestrator, 1 Dec 2026).                                                                 |
+| 0079-2 | A missing runner image is built by the staging lifecycle start (and reset); the application never builds images. The on-demand label prevents removal while staging is up (orchestrator, 1 Dec 2026). |
+
+## Closeout
+
+Review `TASK-HULE-REP-0277-fb11052e6.md` (2026-12-01T23:30:41Z, invocation
+`48329658-659c-41e0-9882-8ce301591fa8`, held in the HuleEdu retained root
+`01a231e8-5b8c-7e30-a085-399513822520` under `evidence/reviews/`) gives
+TASK-SKRIPT-REP-0079 an `approved` verdict with no findings at blocker or high.
+Delivered in commits `39b860230` (staging runner label) and `6b7add2b6` (missing
+image rebuilt at start). No open findings in scope.

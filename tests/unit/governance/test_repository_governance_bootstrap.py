@@ -175,6 +175,7 @@ def test_design_system_validation_runs_automatically_on_protected_paths() -> Non
         "ui-dense-icon-button": f"{shared_vue}/components/UiDenseIconButton.vue",
         "ui-dense-status-pill": f"{shared_vue}/components/UiDenseStatusPill.vue",
         "ui-dense-spinner": f"{shared_vue}/components/UiDenseSpinner.vue",
+        "ui-progress-bar": f"{shared_vue}/components/UiProgressBar.vue",
         "ui-segmented-toggle": f"{shared_vue}/components/UiSegmentedToggle.vue",
         "system-message": f"{shared_vue}/components/SystemMessage.vue",
         "toast-host": f"{shared_vue}/components/ToastHost.vue",
