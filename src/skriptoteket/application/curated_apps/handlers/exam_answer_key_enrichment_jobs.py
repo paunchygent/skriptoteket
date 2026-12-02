@@ -119,36 +119,43 @@ class ProcessExamAnswerKeyEnrichmentJobHandler:
         lease_ttl: timedelta,
         source_kind: ExamAnswerKeySourceKind | None = None,
     ) -> ExamAnswerKeyEnrichmentJob | None:
-        """Fail-close one RUNNING job whose worker lease expired.
+        """Fail-close or retry one RUNNING job whose worker lease expired.
 
-        A crashed worker leaves its job RUNNING past the lease TTL; there is
-        no retry, so the job fails closed.
+        An expired import below the cap retries on its own lane and spends
+        one attempt. An import at the cap fails without running again.
+        Workspace and content-tags jobs fail without retrying.
         """
 
         async with self._uow:
-            job = await self._enrichment_jobs.claim_next_expired(
+            claim = await self._enrichment_jobs.claim_next_expired(
                 worker_id=worker_id,
                 now=now,
                 lease_ttl=lease_ttl,
                 source_kind=source_kind,
             )
-            if job is None:
+            if claim is None:
                 return None
+            job = claim.job
+            import_retry_exhausted = claim.import_retry_exhausted
         match job.source_kind:
             case ExamAnswerKeySourceKind.CONTENT_TAGS:
                 return await self._content_tags_handler.fail(
                     job=job, last_error="enrichment_worker_lease_expired"
                 )
             case ExamAnswerKeySourceKind.DIGIEXAM_IMPORT:
-                return await self._digiexam_handler.handle(
-                    job=job,
-                    fallback_reason="Importen avbröts. Försök importera DigiExam-exporten igen.",
-                )
+                if import_retry_exhausted:
+                    return await self._digiexam_handler.handle(
+                        job=job,
+                        fallback_reason=(
+                            "Importen avbröts. Försök importera DigiExam-exporten igen."
+                        ),
+                    )
+                return await self._digiexam_handler.handle(job=job)
             case ExamAnswerKeySourceKind.DOCX_IMPORT:
-                return await self._docx_handler.handle(
-                    job=job,
-                    fallback_reason="Konverteringen avbröts. Kontrollera innehållet i provet.",
-                )
+                reason = "Konverteringen avbröts. Kontrollera innehållet i provet."
+                if import_retry_exhausted:
+                    return await self._docx_handler.fail_expired(job=job, reason=reason)
+                return await self._docx_handler.handle(job=job, fallback_reason=reason)
             case ExamAnswerKeySourceKind.WORKSPACE:
                 return await self._workspace_lane.fail(
                     job=job, last_error="enrichment_worker_lease_expired"

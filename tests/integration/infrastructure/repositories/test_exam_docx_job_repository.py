@@ -34,6 +34,7 @@ pytestmark = [
 _NOW = datetime(2026, 10, 10, 12, tzinfo=UTC)
 _TTL = timedelta(seconds=30)
 _DOCX = b"PK\x03\x04temporary-docx-bytes"
+_DXE = b"temporary-dxe-bytes"
 
 
 def _job(
@@ -50,6 +51,7 @@ def _job(
         status=ExamAnswerKeyEnrichmentJobStatus.QUEUED,
         input_filename="quiz.docx",
         source_docx=_DOCX if source_kind is ExamAnswerKeySourceKind.DOCX_IMPORT else None,
+        source_dxe=_DXE if source_kind is ExamAnswerKeySourceKind.DIGIEXAM_IMPORT else None,
         workspace_lineage_id=lineage_id or uuid4(),
         workspace_document_revision=1,
         available_at=now,
@@ -235,11 +237,80 @@ async def test_docx_only_reap_leaves_workspace_expired_and_default_reap_still_cl
         lease_ttl=_TTL,
         source_kind=ExamAnswerKeySourceKind.DOCX_IMPORT,
     )
-    assert reaped is not None and reaped.id == imported.id
-    assert reaped.attempts == 1 and reaped.locked_by == "docx-reaper"
-    assert reaped.source_docx == _DOCX
+    assert reaped is not None and reaped.job.id == imported.id
+    assert reaped.job.attempts == 1 and reaped.job.locked_by == "docx-reaper"
+    assert reaped.job.source_docx == _DOCX
+    assert reaped.import_retry_exhausted is True
     default_reap = await jobs.claim_next_expired(worker_id="reaper", now=_NOW, lease_ttl=_TTL)
-    assert default_reap is not None and default_reap.id == workspace.id
+    assert default_reap is not None and default_reap.job.id == workspace.id
+    assert default_reap.job.attempts == 1
+    assert default_reap.import_retry_exhausted is False
+
+
+@pytest.mark.parametrize(
+    "source_kind",
+    [ExamAnswerKeySourceKind.DOCX_IMPORT, ExamAnswerKeySourceKind.DIGIEXAM_IMPORT],
+)
+async def test_expired_import_lease_counts_one_attempt_until_the_cap(
+    db_session: AsyncSession,
+    source_kind: ExamAnswerKeySourceKind,
+) -> None:
+    """An expired import lease retries once below the cap and fail-closes at it."""
+    jobs = PostgreSQLExamAnswerKeyEnrichmentJobRepository(db_session)
+    below_cap = _job(source_kind=source_kind, now=_NOW - _TTL).model_copy(
+        update={
+            "status": ExamAnswerKeyEnrichmentJobStatus.RUNNING,
+            "attempts": 1,
+            "max_attempts": 2,
+            "locked_by": "expired-worker",
+            "locked_until": _NOW - timedelta(seconds=1),
+        }
+    )
+    capped = _job(source_kind=source_kind).model_copy(
+        update={
+            "status": ExamAnswerKeyEnrichmentJobStatus.RUNNING,
+            "attempts": 2,
+            "max_attempts": 2,
+            "locked_by": "expired-worker",
+            "locked_until": _NOW - timedelta(seconds=1),
+        }
+    )
+    await jobs.create(job=below_cap)
+    await jobs.create(job=capped)
+
+    first = await jobs.claim_next_expired(
+        worker_id="reaper", now=_NOW, lease_ttl=_TTL, source_kind=source_kind
+    )
+    assert first is not None and first.job.id == below_cap.id
+    assert first.job.attempts == 2 and first.job.locked_by == "reaper"
+    assert first.job.locked_until == _NOW + _TTL
+    assert first.import_retry_exhausted is False
+    if source_kind is ExamAnswerKeySourceKind.DOCX_IMPORT:
+        assert first.job.source_docx == _DOCX
+    else:
+        assert first.job.source_dxe == _DXE
+
+    second = await jobs.claim_next_expired(
+        worker_id="reaper", now=_NOW, lease_ttl=_TTL, source_kind=source_kind
+    )
+    assert second is not None and second.job.id == capped.id
+    assert second.job.attempts == 2 and second.job.locked_by == "reaper"
+    assert second.import_retry_exhausted is True
+
+    assert (
+        await jobs.claim_next_expired(
+            worker_id="reaper", now=_NOW, lease_ttl=_TTL, source_kind=source_kind
+        )
+        is None
+    )
+
+    later = _NOW + _TTL + timedelta(seconds=1)
+    renewed = await jobs.claim_next_expired(worker_id="other-reaper", now=later, lease_ttl=_TTL)
+    assert renewed is not None and renewed.job.id == below_cap.id
+    assert renewed.job.attempts == 2 and renewed.job.locked_by == "other-reaper"
+    assert renewed.import_retry_exhausted is True
+    stored = await jobs.get_by_id(job_id=below_cap.id)
+    assert stored is not None and stored.attempts == 2
 
 
 @pytest.mark.parametrize("expired", [False, True])
@@ -267,15 +338,33 @@ async def test_locked_row_is_skipped_by_another_claim_or_reaper(
     assert locked is not None
     async with session_factory() as contender:
         competing_jobs = PostgreSQLExamAnswerKeyEnrichmentJobRepository(contender)
-        claim = competing_jobs.claim_next_expired if expired else competing_jobs.claim_next
-        claimed = await claim(
-            worker_id="contender",
-            now=_NOW,
-            lease_ttl=_TTL,
-            source_kind=ExamAnswerKeySourceKind.DOCX_IMPORT,
-        )
-        assert claimed is not None and claimed.id == second.id
-        assert await claim(worker_id="contender", now=_NOW, lease_ttl=_TTL) is None
+        if expired:
+            reclaimed = await competing_jobs.claim_next_expired(
+                worker_id="contender",
+                now=_NOW,
+                lease_ttl=_TTL,
+                source_kind=ExamAnswerKeySourceKind.DOCX_IMPORT,
+            )
+            assert reclaimed is not None and reclaimed.job.id == second.id
+            assert reclaimed.import_retry_exhausted is True
+            assert (
+                await competing_jobs.claim_next_expired(
+                    worker_id="contender", now=_NOW, lease_ttl=_TTL
+                )
+                is None
+            )
+        else:
+            claimed = await competing_jobs.claim_next(
+                worker_id="contender",
+                now=_NOW,
+                lease_ttl=_TTL,
+                source_kind=ExamAnswerKeySourceKind.DOCX_IMPORT,
+            )
+            assert claimed is not None and claimed.id == second.id
+            assert (
+                await competing_jobs.claim_next(worker_id="contender", now=_NOW, lease_ttl=_TTL)
+                is None
+            )
 
 
 async def test_completion_lock_refreshes_cached_ownership_and_fences_stale_worker(
@@ -295,7 +384,9 @@ async def test_completion_lock_refreshes_cached_ownership_and_fences_stale_worke
         reaped = await PostgreSQLExamAnswerKeyEnrichmentJobRepository(reaper).claim_next_expired(
             worker_id="new-worker", now=later, lease_ttl=_TTL
         )
-        assert reaped is not None and reaped.id == queued.id
+        assert reaped is not None and reaped.job.id == queued.id
+        assert reaped.job.attempts == 1
+        assert reaped.import_retry_exhausted is True
         await reaper.commit()
     assert cached_model.locked_by == "old-worker"
     live = await jobs.get_by_id_for_update(job_id=queued.id)

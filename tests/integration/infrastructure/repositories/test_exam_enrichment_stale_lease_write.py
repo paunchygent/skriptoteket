@@ -73,10 +73,12 @@ async def test_stale_slot_cannot_overwrite_job_the_reaper_failed(
                 lease_ttl=timedelta(minutes=1),
                 source_kind=ExamAnswerKeySourceKind.WORKSPACE,
             )
-            assert adopted is not None and adopted.id == job.id
+            assert adopted is not None and adopted.job.id == job.id
+            assert adopted.job.attempts == job.attempts
+            assert adopted.import_retry_exhausted is False
             await reaper.update(
                 job=finish_enrichment_job(
-                    job=adopted,
+                    job=adopted.job,
                     status=ExamAnswerKeyEnrichmentJobStatus.FAILED,
                     now=_NOW,
                     last_error=_REAPER_ERROR,

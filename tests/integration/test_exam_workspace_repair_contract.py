@@ -1,6 +1,6 @@
 """Real PostgreSQL/filesystem regressions for save, abandonment and trash."""
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from unittest.mock import AsyncMock, Mock
 from uuid import uuid4
@@ -10,6 +10,10 @@ from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from skriptoteket.application.curated_apps.exam_answer_key_enrichment import (
+    ExamAnswerKeyEnrichmentJobStatus,
+    ExamAnswerKeySourceKind,
+)
 from skriptoteket.application.curated_apps.exam_workspace_history import (
     StoreExamWorkspaceUndoStepRequest,
 )
@@ -33,6 +37,7 @@ from skriptoteket.infrastructure.vault.local_vault_storage import LocalVaultStor
 from skriptoteket.protocols.exam_workspace import ChunkedSource, DocxExamChunkerProtocol
 from tests.fixtures.time_fixtures import FixedClock
 from tests.integration.exam_workspace_conversion_support import (
+    SETTINGS,
     WORKER,
     ConversionWorld,
     Ids,
@@ -256,3 +261,93 @@ async def test_real_docx_failure_wrapper_rolls_back_abandonment_if_job_update_fa
         unchanged_job = await world.jobs.get_by_id(job_id=job.id)
         assert unchanged_job is not None
         assert unchanged_job.status == job.status
+
+
+async def test_capped_docx_fail_expired_at_vault_quota_preserves_partial(
+    session_factory: async_sessionmaker[AsyncSession],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A capped DOCX lease at vault quota still fails with the expired message."""
+    actor = await create_owner(session_factory)
+    # A fixed earlier clock keeps peer RUNNING jobs (seeded at the real now)
+    # unexpired at this test's recovery time: the global expired-claim query
+    # only sees this test's job.
+    base = datetime(2026, 1, 1, tzinfo=UTC)
+    storage = LocalVaultStorage(vault_root=tmp_path)
+    async with session_factory() as session:
+        world = ConversionWorld(session, storage, FixedClock(base))
+        job, lineage = await running_exam(world, actor, base)
+        assert job.attempts == job.max_attempts == 1
+        head_before = await world.vault_files.get_document_head(
+            user_id=actor.id, document_lineage_id=lineage
+        )
+        assert head_before is not None
+        blob_before = await storage.read_file(user_id=actor.id, file_id=head_before.id)
+        history_before = await world.store.get_history(actor=actor, lineage_id=lineage)
+        usage_before = await PostgreSQLUserVaultUsageRepository(session).get(user_id=actor.id)
+        assert usage_before is not None and usage_before.bytes_total > 0
+        used_bytes = usage_before.bytes_total
+    monkeypatch.setattr(SETTINGS, "VAULT_MAX_TOTAL_BYTES", used_bytes)
+    message = "Konverteringen avbröts. Kontrollera innehållet i provet."
+    recovery_time = base + timedelta(minutes=16)
+    clock = FixedClock(recovery_time)
+    async with session_factory() as session:
+        world = ConversionWorld(session, storage, clock)
+        async with world.uow:
+            claim = await world.jobs.claim_next_expired(
+                worker_id="recovery-capped-quota",
+                now=recovery_time,
+                lease_ttl=timedelta(minutes=15),
+                source_kind=ExamAnswerKeySourceKind.DOCX_IMPORT,
+            )
+        assert claim is not None and claim.job.id == job.id
+        assert claim.import_retry_exhausted
+        assert claim.job.attempts == job.attempts
+        pipeline = AsyncMock(spec=DocxConversionPipeline)
+        chunker = Mock(spec=DocxExamChunkerProtocol)
+        handler = ProcessExamWorkspaceDocxJobHandler(
+            jobs=world.jobs,
+            chunker=chunker,
+            pipeline=pipeline,
+            progress=world.progress,
+            store=world.store,
+            users=PostgreSQLUserRepository(session),
+            uow=world.uow,
+            clock=clock,
+            id_generator=Ids(),
+        )
+        failed = await handler.fail_expired(job=claim.job, reason=message)
+        assert failed.status is ExamAnswerKeyEnrichmentJobStatus.FAILED
+        assert failed.attempts == job.attempts
+        assert failed.source_docx is None
+        chunker.chunk.assert_not_called()
+        pipeline.convert.assert_not_awaited()
+        status = await world.status.handle(actor=actor, job_id=job.id)
+        assert status.state == "failed"
+        assert status.error_message == message
+        async with world.uow:
+            later = await world.jobs.claim_next_expired(
+                worker_id="recovery-capped-quota-later",
+                now=recovery_time + timedelta(minutes=16),
+                lease_ttl=timedelta(minutes=15),
+                source_kind=ExamAnswerKeySourceKind.DOCX_IMPORT,
+            )
+        assert later is None
+    async with session_factory() as session:
+        world = ConversionWorld(session, storage, clock)
+        head_after = await world.vault_files.get_document_head(
+            user_id=actor.id, document_lineage_id=lineage
+        )
+        assert head_after is not None
+        assert head_after == head_before
+        assert await storage.read_file(user_id=actor.id, file_id=head_after.id) == blob_before
+        assert await world.store.get_history(actor=actor, lineage_id=lineage) == history_before
+        assert (
+            await PostgreSQLUserVaultUsageRepository(session).get(user_id=actor.id) == usage_before
+        )
+        persisted = await world.jobs.get_by_id(job_id=job.id)
+        assert persisted is not None
+        assert persisted.status is ExamAnswerKeyEnrichmentJobStatus.FAILED
+        assert persisted.attempts == job.attempts
+        assert persisted.source_docx is None

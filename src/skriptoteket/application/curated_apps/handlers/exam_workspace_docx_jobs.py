@@ -23,7 +23,7 @@ from skriptoteket.domain.curated_apps.exam_workspace.docx_ai_contracts import Do
 from skriptoteket.domain.curated_apps.exam_workspace.import_file_format import (
     import_origin_kind,
 )
-from skriptoteket.domain.errors import DomainError
+from skriptoteket.domain.errors import DomainError, ErrorCode
 from skriptoteket.domain.llm_door import (
     AiDailyLimit,
     AiDailyLimitReached,
@@ -201,6 +201,20 @@ class ProcessExamWorkspaceDocxJobHandler:
                 _job_failure("unexpected_error", type(error).__name__, observed),
             )
 
+    async def fail_expired(
+        self, *, job: ExamAnswerKeyEnrichmentJob, reason: str
+    ) -> ExamAnswerKeyEnrichmentJob:
+        """Fail-close one DOCX import whose expired lease reached the attempt cap.
+
+        The import is not re-run: the job fails with ``reason`` and records a
+        lease-expired diagnostic.
+        """
+        return await self._fail(
+            job,
+            reason,
+            _job_failure("worker_lease_expired", "enrichment_worker_lease_expired"),
+        )
+
     def _owns(
         self, current: ExamAnswerKeyEnrichmentJob | None, claimed: ExamAnswerKeyEnrichmentJob
     ) -> bool:
@@ -236,7 +250,21 @@ class ProcessExamWorkspaceDocxJobHandler:
             if ai_limit is not None:
                 current = current.model_copy(update={"ai_limit": ai_limit})
             if job.locked_by is not None:
-                await self._progress.abandon(worker_id=job.locked_by, job_id=job.id, reason=message)
+                try:
+                    await self._progress.abandon(
+                        worker_id=job.locked_by, job_id=job.id, reason=message
+                    )
+                except DomainError as error:
+                    if (
+                        error.code is not ErrorCode.VALIDATION_ERROR
+                        or error.details.get("reason") != "vault_full"
+                    ):
+                        raise
+                    logger.warning(
+                        "DOCX conversion abandonment skipped: vault full",
+                        job_id=str(job.id),
+                        reason="vault_full",
+                    )
             finished = finish_enrichment_job(
                 job=current,
                 status=ExamAnswerKeyEnrichmentJobStatus.FAILED,

@@ -158,8 +158,15 @@ async def test_claimed_job_runs_only_on_its_own_lane(
     lanes.by_kind(kind).handle.assert_awaited_once_with(job=job)
 
 
-@pytest.mark.parametrize("kind", _ALL_KINDS)
-async def test_expired_job_fails_closed_only_on_its_own_lane(
+_DOCX_LEASE_EXPIRED = "Konverteringen avbröts. Kontrollera innehållet i provet."
+_DIGIEXAM_LEASE_EXPIRED = "Importen avbröts. Försök importera DigiExam-exporten igen."
+
+
+@pytest.mark.parametrize(
+    "kind",
+    [ExamAnswerKeySourceKind.WORKSPACE, ExamAnswerKeySourceKind.CONTENT_TAGS],
+)
+async def test_expired_non_import_fails_closed_only_on_its_own_lane(
     kind: ExamAnswerKeySourceKind, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     lanes = _Lanes()
@@ -172,6 +179,92 @@ async def test_expired_job_fails_closed_only_on_its_own_lane(
     assert lanes.called_kinds() == {kind}
     (call,) = lanes.by_kind(kind).mock_calls
     assert call.kwargs["job"].id == job.id
+
+
+@pytest.mark.parametrize("attempts,max_attempts", [(0, 1), (1, 2)])
+async def test_expired_docx_below_cap_retries_through_handle(
+    attempts: int, max_attempts: int, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    lanes = _Lanes()
+    handler, jobs = _handler(lanes=lanes, monkeypatch=monkeypatch)
+    job = _running_job(ExamAnswerKeySourceKind.DOCX_IMPORT).model_copy(
+        update={"attempts": attempts, "max_attempts": max_attempts}
+    )
+    await jobs.create(job=job)
+
+    await handler.fail_next_expired(worker_id="reaper", now=_NOW, lease_ttl=timedelta(minutes=15))
+
+    assert lanes.called_kinds() == {ExamAnswerKeySourceKind.DOCX_IMPORT}
+    (call,) = lanes.docx.handle.mock_calls
+    assert call.kwargs["job"].id == job.id
+    assert call.kwargs["job"].attempts == attempts + 1
+    assert call.kwargs["fallback_reason"] == _DOCX_LEASE_EXPIRED
+    lanes.docx.fail_expired.assert_not_awaited()
+    assert jobs.jobs[job.id].attempts == attempts + 1
+
+
+@pytest.mark.parametrize("attempts,max_attempts", [(1, 1), (2, 2)])
+async def test_expired_docx_at_cap_fails_without_conversion(
+    attempts: int, max_attempts: int, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    lanes = _Lanes()
+    handler, jobs = _handler(lanes=lanes, monkeypatch=monkeypatch)
+    job = _running_job(ExamAnswerKeySourceKind.DOCX_IMPORT).model_copy(
+        update={"attempts": attempts, "max_attempts": max_attempts}
+    )
+    await jobs.create(job=job)
+
+    await handler.fail_next_expired(worker_id="reaper", now=_NOW, lease_ttl=timedelta(minutes=15))
+
+    assert lanes.called_kinds() == {ExamAnswerKeySourceKind.DOCX_IMPORT}
+    (call,) = lanes.docx.fail_expired.mock_calls
+    assert call.kwargs["job"].id == job.id
+    assert call.kwargs["job"].attempts == attempts
+    assert call.kwargs["reason"] == _DOCX_LEASE_EXPIRED
+    lanes.docx.handle.assert_not_awaited()
+    assert jobs.jobs[job.id].attempts == attempts
+
+
+@pytest.mark.parametrize("attempts,max_attempts", [(0, 1), (1, 2)])
+async def test_expired_digiexam_below_cap_runs_normal_handler(
+    attempts: int, max_attempts: int, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    lanes = _Lanes()
+    handler, jobs = _handler(lanes=lanes, monkeypatch=monkeypatch)
+    job = _running_job(ExamAnswerKeySourceKind.DIGIEXAM_IMPORT).model_copy(
+        update={"attempts": attempts, "max_attempts": max_attempts}
+    )
+    await jobs.create(job=job)
+
+    await handler.fail_next_expired(worker_id="reaper", now=_NOW, lease_ttl=timedelta(minutes=15))
+
+    assert lanes.called_kinds() == {ExamAnswerKeySourceKind.DIGIEXAM_IMPORT}
+    (call,) = lanes.digiexam.handle.mock_calls
+    assert call.kwargs["job"].id == job.id
+    assert call.kwargs["job"].attempts == attempts + 1
+    assert "fallback_reason" not in call.kwargs
+    assert jobs.jobs[job.id].attempts == attempts + 1
+
+
+@pytest.mark.parametrize("attempts,max_attempts", [(1, 1), (2, 2)])
+async def test_expired_digiexam_at_cap_fails_through_fallback_handler(
+    attempts: int, max_attempts: int, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    lanes = _Lanes()
+    handler, jobs = _handler(lanes=lanes, monkeypatch=monkeypatch)
+    job = _running_job(ExamAnswerKeySourceKind.DIGIEXAM_IMPORT).model_copy(
+        update={"attempts": attempts, "max_attempts": max_attempts}
+    )
+    await jobs.create(job=job)
+
+    await handler.fail_next_expired(worker_id="reaper", now=_NOW, lease_ttl=timedelta(minutes=15))
+
+    assert lanes.called_kinds() == {ExamAnswerKeySourceKind.DIGIEXAM_IMPORT}
+    (call,) = lanes.digiexam.handle.mock_calls
+    assert call.kwargs["job"].id == job.id
+    assert call.kwargs["job"].attempts == attempts
+    assert call.kwargs["fallback_reason"] == _DIGIEXAM_LEASE_EXPIRED
+    assert jobs.jobs[job.id].attempts == attempts
 
 
 async def test_unrecognised_source_kind_is_rejected_without_reaching_any_lane(
