@@ -23,7 +23,7 @@ from skriptoteket.domain.curated_apps.exam_workspace.docx_ai_contracts import Do
 from skriptoteket.domain.curated_apps.exam_workspace.import_file_format import (
     import_origin_kind,
 )
-from skriptoteket.domain.errors import DomainError
+from skriptoteket.domain.errors import DomainError, ErrorCode
 from skriptoteket.domain.llm_door import (
     AiDailyLimit,
     AiDailyLimitReached,
@@ -250,7 +250,21 @@ class ProcessExamWorkspaceDocxJobHandler:
             if ai_limit is not None:
                 current = current.model_copy(update={"ai_limit": ai_limit})
             if job.locked_by is not None:
-                await self._progress.abandon(worker_id=job.locked_by, job_id=job.id, reason=message)
+                try:
+                    await self._progress.abandon(
+                        worker_id=job.locked_by, job_id=job.id, reason=message
+                    )
+                except DomainError as error:
+                    if (
+                        error.code is not ErrorCode.VALIDATION_ERROR
+                        or error.details.get("reason") != "vault_full"
+                    ):
+                        raise
+                    logger.warning(
+                        "DOCX conversion abandonment skipped: vault full",
+                        job_id=str(job.id),
+                        reason="vault_full",
+                    )
             finished = finish_enrichment_job(
                 job=current,
                 status=ExamAnswerKeyEnrichmentJobStatus.FAILED,
