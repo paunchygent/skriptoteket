@@ -9,7 +9,7 @@
  *   running conversion is a `UiProgressPanel` with the named phases and the
  *   received-questions bar, a conversion whose status poll failed is a
  *   `UiLoadFailed` with the existing retry, and a settled import failure is
- *   a `SystemMessage` with the guidance the teacher acts on.
+ *   a dismissible `SystemMessage` with the guidance the teacher acts on.
  *
  * Relationships:
  *   - Rendered by `ExamWorkspaceOpenDrawer`, which owns the import intents;
@@ -20,6 +20,7 @@ import { computed } from "vue";
 
 import type { ExamWorkspaceConversionStatus as ConversionStatusState } from "../../../api/examWorkspace";
 import { SystemMessage, UiLoadFailed, UiLoadingLine, UiProgressPanel } from "../../../components/ui";
+import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 import { CONVERSION_PHASE_COPY } from "./examWorkspaceConversionStatusPoll";
 
 const props = defineProps<{
@@ -41,6 +42,11 @@ const emit = defineEmits<{ retry: [] }>();
 const showRetry = computed(() => props.isConverting && props.error !== null);
 /** The upload wait names no phase: it has no steps. */
 const showUploadWait = computed(() => !props.isConverting && props.isImporting);
+
+/** A settled import failure, until the teacher closes it; a new failure shows again. */
+const { message: failureNotice, dismiss: dismissFailure } = useDismissibleMessage(() =>
+  showRetry.value || showUploadWait.value || props.isConverting ? null : props.message,
+);
 
 const PHASE_ORDER = Object.keys(CONVERSION_PHASE_COPY) as (keyof typeof CONVERSION_PHASE_COPY)[];
 const steps = computed(() => Object.values(CONVERSION_PHASE_COPY));
@@ -83,11 +89,12 @@ const upload = computed(() =>
     data-test="exam-workspace-conversion-status"
   />
   <SystemMessage
-    v-else
+    v-else-if="failureNotice"
+    :model-value="failureNotice"
     tone="failure"
-    :dismissible="false"
     data-test="exam-workspace-conversion-status"
+    @dismiss="dismissFailure"
   >
-    {{ message }}
+    {{ failureNotice }}
   </SystemMessage>
 </template>

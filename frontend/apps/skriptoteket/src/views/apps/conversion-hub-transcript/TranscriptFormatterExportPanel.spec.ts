@@ -98,7 +98,7 @@ describe("TranscriptFormatterExportPanel", () => {
     );
   });
 
-  it("renders failures through a non-dismissible failure message", () => {
+  it("renders failures through a dismissible failure message that shows again on a new failure", async () => {
     const actionFailed = mountPanel({
       actionStates: {
         transcript_txt: { download: "failed", save: "idle", savedFilename: null },
@@ -108,7 +108,19 @@ describe("TranscriptFormatterExportPanel", () => {
       "[data-test='transcript-formatter-export-state'] [data-ui='system-message']",
     );
     expect(actionFailure.text()).toContain("Det gick inte att hämta filen.");
-    expect(actionFailure.find("[data-ui='system-message-dismiss']").exists()).toBe(false);
+    expect(actionFailure.attributes("role")).toBe("alert");
+
+    await actionFailure.get("[data-ui='system-message-dismiss']").trigger("click");
+    expect(actionFailed.find("[data-test='transcript-formatter-export-failure']").exists()).toBe(false);
+
+    await actionFailed.setProps({
+      actionStates: {
+        transcript_txt: { download: "idle", save: "failed", savedFilename: null },
+      },
+    });
+    expect(actionFailed.get("[data-test='transcript-formatter-export-failure']").text()).toContain(
+      "Det gick inte att spara filen.",
+    );
 
     const exportFailed = mountPanel({ status: "failed" });
     expect(

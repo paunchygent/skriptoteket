@@ -15,6 +15,7 @@ import { computed, ref } from "vue";
 
 import { UiGlyph } from "../../../components/ui/shared";
 import { SystemMessage, UiLoadingLine } from "../../../components/ui";
+import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 
 import type {
   ConversionHubTranscriptFormatterArtifactRef,
@@ -98,6 +99,9 @@ function failureMessage(): string | null {
   return null;
 }
 
+/** The failed command's message until the teacher closes it; a new failure shows again. */
+const { message: failureNotice, dismiss: dismissFailure } = useDismissibleMessage(() => failureMessage());
+
 function stateMessage(): string {
   if (selectedActionState.value?.save === "succeeded") {
     return selectedActionState.value.savedFilename
@@ -172,11 +176,13 @@ function stateMessage(): string {
         :label="waitingLabel() ?? ''"
       />
       <SystemMessage
-        v-else-if="failureMessage()"
+        v-else-if="failureNotice"
+        :model-value="failureNotice"
         tone="failure"
-        :dismissible="false"
+        data-test="transcript-formatter-export-failure"
+        @dismiss="dismissFailure"
       >
-        {{ failureMessage() }}
+        {{ failureNotice }}
       </SystemMessage>
       <p
         v-else

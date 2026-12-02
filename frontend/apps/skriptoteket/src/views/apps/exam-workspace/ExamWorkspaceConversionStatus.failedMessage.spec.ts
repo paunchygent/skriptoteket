@@ -4,7 +4,8 @@
  * Expected behavior:
  *   The status block maps the conversion state to the shared feedback
  *   components. A settled import failure shows its whole guidance message
- *   in a failure SystemMessage with no dismiss and no retry. A running
+ *   in a failure SystemMessage with no retry; closing it hides it until a
+ *   new failure arrives. A running
  *   conversion shows the progress panel titled "Provet konverteras" with the
  *   four phase steps and the current phase marked. While the count is known
  *   the panel bars the received questions with their caption and the elapsed
@@ -47,14 +48,20 @@ function mountStatus(
 }
 
 describe("ExamWorkspaceConversionStatus failure message", () => {
-  it("shows a settled import failure's whole message with no dismiss and no retry", () => {
+  it("shows a settled import failure's whole message with no retry, and closes it until a new failure", async () => {
     const wrapper = mountStatus({ message: FAILURE });
     const status = wrapper.get(STATUS);
 
     expect(status.text()).toContain(FAILURE);
     expect(status.attributes("data-ui")).toBe("system-message");
-    expect(status.find('[data-ui="system-message-dismiss"]').exists()).toBe(false);
+    expect(status.attributes("role")).toBe("alert");
     expect(status.find('[data-ui="load-failed-retry"]').exists()).toBe(false);
+
+    await status.get('[data-ui="system-message-dismiss"]').trigger("click");
+    expect(wrapper.find(STATUS).exists()).toBe(false);
+
+    await wrapper.setProps({ message: "Provfilen kunde inte läsas." });
+    expect(wrapper.get(STATUS).text()).toContain("Provfilen kunde inte läsas.");
     wrapper.unmount();
   });
 });
