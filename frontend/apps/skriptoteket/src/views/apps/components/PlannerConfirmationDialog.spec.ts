@@ -44,4 +44,28 @@ describe("PlannerConfirmationDialog", () => {
     expect(wrapper.emitted("dismiss-error")).toEqual([[]]);
     wrapper.unmount();
   });
+
+  it("shows the shared busy confirm action with its busy label while submitting", async () => {
+    const wrapper = mount(PlannerConfirmationDialog, {
+      props: {
+        eyebrow: "Klass",
+        title: "Ta bort klass?",
+        message: "Bekräfta borttagningen.",
+        confirmLabel: "Ta bort",
+        isSubmitting: true,
+      },
+    });
+
+    const confirm = wrapper.get('[data-test="confirm-dialog-confirm"]');
+    expect(confirm.text()).toBe("Ta bort");
+    expect(confirm.attributes("aria-label")).toBe("Arbetar...");
+    expect(confirm.attributes("disabled")).toBeDefined();
+    expect(
+      wrapper.find('[data-test="confirm-dialog-confirm"] [data-ui="dense-spinner"]').exists(),
+    ).toBe(true);
+
+    await confirm.trigger("click");
+    expect(wrapper.emitted("confirm")).toBeUndefined();
+    wrapper.unmount();
+  });
 });

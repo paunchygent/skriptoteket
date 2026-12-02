@@ -174,7 +174,7 @@ describe("ExamWorkspaceView reopen slice", () => {
     expect(wrapper.find('[data-test="exam-workspace-title"]').text()).toBe(
       "NO-prov HT25",
     );
-    expect(wrapper.find('[data-test="exam-workspace-save-state"]').text()).toBe("Sparar …");
+    expect(wrapper.find('[data-test="exam-workspace-save-state"]').text()).toBe("Sparar…");
   });
 
   it("restores the address to the open exam when the named exam fails to open", async () => {

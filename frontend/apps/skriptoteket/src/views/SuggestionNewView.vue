@@ -13,7 +13,7 @@ import { apiGet, apiPost, isApiError } from "../api/client";
 import type { components } from "../api/openapi";
 import { useToast } from "../composables/useToast";
 import MicroHelp from "../components/help/MicroHelp.vue";
-import { SystemMessage } from "../components/ui";
+import { SystemMessage, UiDenseActionButton, UiLoadFailed, UiLoadingLine } from "../components/ui";
 
 type ProfessionItem = components["schemas"]["ProfessionItem"];
 type CategoryItem = components["schemas"]["CategoryItem"];
@@ -126,23 +126,21 @@ onMounted(() => {
       <p class="page-description">Kom med ett förslag på ett nytt verktyg som du skulle vilja skapa själv eller tillsammans med Skriptotekets admins.</p>
     </header>
 
-    <div
+    <UiLoadingLine
       v-if="isLoading"
-      class="expand-left-40 p-4 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-supporting text-navy/70"
-    >
-      Laddar formulär...
-    </div>
+      label="Laddar formulär"
+    />
+
+    <UiLoadFailed
+      v-else-if="loadErrorMessage"
+      :message="loadErrorMessage"
+      @retry="loadTaxonomy"
+    />
 
     <div
       v-else
       class="space-y-4"
     >
-      <SystemMessage
-        v-model="loadErrorMessage"
-        tone="failure"
-        dismissible
-      />
-
       <form
         class="expand-left-40 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel p-panel-inset-phone md:p-panel-inset-tablet lg:p-panel-inset-desktop space-y-field-gap"
         @submit.prevent="submit"
@@ -246,13 +244,13 @@ onMounted(() => {
         </div>
 
         <div class="flex items-center gap-workbench-control-gap">
-          <button
+          <UiDenseActionButton
             type="submit"
-            class="btn-cta"
+            label="Skicka förslag"
+            :busy="isSubmitting"
+            busy-label="Skickar"
             :disabled="isSubmitting"
-          >
-            {{ isSubmitting ? "Skickar..." : "Skicka förslag" }}
-          </button>
+          />
 
           <button
             type="button"

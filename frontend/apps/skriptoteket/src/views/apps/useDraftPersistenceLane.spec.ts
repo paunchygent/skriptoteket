@@ -250,4 +250,48 @@ describe("useDraftPersistenceLane", () => {
     expect(applyCommittedWorkspace).not.toHaveBeenCalled();
     expect(applyAcknowledgement).not.toHaveBeenCalled();
   });
+
+  it("clears a failed draft save and flushes it to saved on retry", async () => {
+    vi.useFakeTimers();
+    const persistDraft = vi.fn()
+      .mockRejectedValueOnce(new Error("nätfel"))
+      .mockResolvedValueOnce(createWorkspaceResponse(5));
+    const applyCommittedWorkspace = vi.fn();
+    const lane = useDraftPersistenceLane({
+      canSchedule: () => true,
+      getSessionToken: () => 0,
+      normalizeErrorMessage: (_error, fallback) => fallback,
+      persistDraft,
+      serializePatch: () => ({
+        expected_revision: 4,
+        smart_enabled: false,
+        use_history: false,
+        grouping_seating_distance_enabled: false,
+        groups: [],
+        group_assignments: [],
+        seat_assignments: [],
+      }),
+      applyCommittedWorkspace,
+      applyAcknowledgement: vi.fn(),
+    });
+
+    lane.resetBoundDraft("draft-1");
+    lane.markDirty();
+    await vi.advanceTimersByTimeAsync(900);
+
+    expect(lane.status.value).toBe("error");
+    expect(lane.message.value).toBe("Kunde inte spara utkastet.");
+    expect(lane.hasPendingChanges.value).toBe(true);
+
+    lane.clearSaveError();
+    expect(lane.status.value).toBe("saving");
+    expect(lane.message.value).toBeNull();
+
+    await lane.flushPendingChanges();
+
+    expect(persistDraft).toHaveBeenCalledTimes(2);
+    expect(applyCommittedWorkspace).toHaveBeenCalledWith(createWorkspaceResponse(5));
+    expect(lane.status.value).toBe("saved");
+    expect(lane.hasPendingChanges.value).toBe(false);
+  });
 });

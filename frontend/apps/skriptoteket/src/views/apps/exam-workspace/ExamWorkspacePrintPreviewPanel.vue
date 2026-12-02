@@ -16,7 +16,7 @@
 
 import { computed, nextTick, ref, watch } from "vue";
 
-import { UiGlyph } from "../../../components/ui";
+import { UiGlyph, UiLoadingLine } from "../../../components/ui";
 import ExamWorkspaceColumnHandle from "./ExamWorkspaceColumnHandle.vue";
 
 const props = withDefaults(
@@ -46,11 +46,13 @@ const emit = defineEmits<{
 
 const scrollArea = ref<HTMLElement | null>(null);
 
+/** The loading line label while a render runs: what the panel waits for. */
+const loadingLabel = computed(() =>
+  props.pages.length > 0 ? "Uppdaterar förhandsgranskningen" : "Skapar förhandsgranskning",
+);
+
 /** The one status line under the panel's head, or null when the pages speak for themselves. */
 const status = computed(() => {
-  if (props.loading) {
-    return props.pages.length > 0 ? "Uppdaterar …" : "Skapar förhandsgranskning …";
-  }
   if (props.blocked) {
     return props.pages.length > 0
       ? "Förhandsgranskningen visar den senaste utskriften."
@@ -108,8 +110,13 @@ watch(
         ref="scrollArea"
         class="pp__body"
       >
+        <UiLoadingLine
+          v-if="loading"
+          :label="loadingLabel"
+          data-test="exam-workspace-print-preview-status"
+        />
         <p
-          v-if="status"
+          v-if="!loading && status"
           class="pp__status"
           role="status"
           data-test="exam-workspace-print-preview-status"

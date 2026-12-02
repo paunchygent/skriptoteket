@@ -7,6 +7,7 @@
 
 import { RouterLinkStub, flushPromises, mount } from "@vue/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { ref, type Ref } from "vue";
 
 import { UiGlyph } from "../components/ui/shared";
 import HomeView from "./HomeView.vue";
@@ -19,7 +20,7 @@ const homeMocks = vi.hoisted(() => ({
   },
   dashboard: {
     loadDashboard: vi.fn(),
-    dashboardError: null,
+    dashboardError: null as Ref<string | null> | null,
     favorites: [],
     recentNonFavorites: [],
     isToggling: false,
@@ -402,5 +403,30 @@ describe("HomeView", () => {
     expect(adminLedgers.text()).toContain("Föreslå verktyg");
     expect(adminLedgers.text()).toContain("Att granska");
     expect(adminLedgers.text()).toContain("Granska och publicera verktyg.");
+  });
+});
+
+describe("HomeView dashboard feedback", () => {
+  it("retries the dashboard load from the failure notice action", async () => {
+    const dashboardError = ref<string | null>("Nätverksfel");
+    homeMocks.dashboard.dashboardError = dashboardError;
+    try {
+      const wrapper = await mountAuthenticatedHomeView();
+      await flushPromises();
+      homeMocks.dashboard.loadDashboard.mockClear();
+
+      const notice = wrapper.get('[data-ui="system-message"]');
+      expect(notice.text()).toContain("Nätverksfel");
+      expect(notice.attributes("role")).toBe("alert");
+
+      await notice.get('[data-ui="system-message-action"]').trigger("click");
+      await flushPromises();
+
+      expect(homeMocks.dashboard.loadDashboard).toHaveBeenCalledTimes(1);
+      expect(dashboardError.value).toBeNull();
+      wrapper.unmount();
+    } finally {
+      homeMocks.dashboard.dashboardError = null;
+    }
   });
 });

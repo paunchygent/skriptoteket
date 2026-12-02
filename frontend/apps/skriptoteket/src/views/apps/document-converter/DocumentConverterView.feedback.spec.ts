@@ -3,6 +3,7 @@ import { flushPromises, mount, type VueWrapper } from "@vue/test-utils";
 import { createPinia, setActivePinia } from "pinia";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { UiLoadingLine } from "../../../components/ui";
 import DocumentConverterView from "./DocumentConverterView.vue";
 
 const fileApi = vi.hoisted(() => ({
@@ -57,7 +58,7 @@ describe("DocumentConverterView feedback selection", () => {
 
   it("announces an unsupported replacement file instead of the existing conversion progress", async () => {
     wrapper = await startConversion();
-    expect(wrapper.get('[role="status"]').text()).toBe("Startar konverteringen...");
+    expect(wrapper.findComponent(UiLoadingLine).props("label")).toBe("Startar konverteringen");
 
     await selectUpload(wrapper, "lektion.exe");
 
@@ -65,16 +66,33 @@ describe("DocumentConverterView feedback selection", () => {
     expect(alert.text()).toBe("Filformatet stöds inte. Välj HTML, DOCX, Markdown eller PDF.");
     expect(alert.attributes("aria-live")).toBe("assertive");
     expect(alert.attributes("aria-atomic")).toBe("true");
-    expect(wrapper.text()).not.toContain("Startar konverteringen...");
+    expect(wrapper.find('[data-ui="loading-line"]').exists()).toBe(false);
   });
 
   it("announces ordinary conversion progress politely without an alert", async () => {
     wrapper = await startConversion();
 
-    const status = wrapper.get('[role="status"]');
-    expect(status.text()).toBe("Startar konverteringen...");
-    expect(status.attributes("aria-live")).toBe("polite");
-    expect(status.attributes("aria-atomic")).toBe("true");
+    const line = wrapper.get('[data-ui="loading-line"]');
+    expect(line.attributes("role")).toBe("status");
+    expect(wrapper.findComponent(UiLoadingLine).props("label")).toBe("Startar konverteringen");
     expect(wrapper.find('[role="alert"]').exists()).toBe(false);
+  });
+
+  it("loads the file sources again through the shared load failure retry", async () => {
+    vi.mocked(fileApi.listDocumentConverterSingleFileRoutes).mockRejectedValueOnce(
+      new Error("network"),
+    );
+    const localWrapper = mount(DocumentConverterView);
+    wrapper = localWrapper;
+    await localWrapper.get('[data-test="document-converter-mode-single"]').trigger("click");
+    await flushPromises();
+
+    const failed = localWrapper.get('[data-ui="load-failed"]');
+    expect(failed.attributes("role")).toBe("alert");
+    expect(failed.text()).toContain("Det gick inte att ladda filkällorna.");
+    await localWrapper.get('[data-ui="load-failed-retry"]').trigger("click");
+    await flushPromises();
+    expect(localWrapper.find('[data-ui="load-failed"]').exists()).toBe(false);
+    expect(fileApi.listDocumentConverterSingleFileRoutes).toHaveBeenCalledTimes(2);
   });
 });

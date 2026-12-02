@@ -19,8 +19,12 @@
 
 import { computed, onMounted, ref, watch } from "vue";
 
-import type { ExamListOrdering, ExamWorkspaceDocumentSummary } from "../../../api/examWorkspace";
-import { UiGlyph } from "../../../components/ui";
+import type {
+  ExamListOrdering,
+  ExamWorkspaceConversionStatus as ConversionStatusState,
+  ExamWorkspaceDocumentSummary,
+} from "../../../api/examWorkspace";
+import { UiGlyph, SystemMessage, UiLoadFailed } from "../../../components/ui";
 import { useToast } from "../../../composables/useToast";
 import ExamCourseCombobox from "./ExamCourseCombobox.vue";
 import ExamWorkspaceConversionStatus from "./ExamWorkspaceConversionStatus.vue";
@@ -34,6 +38,7 @@ import { isGuestImportFile, useExamWorkspaceOpenBlocking } from "./useExamWorksp
 import { aiDailyLimitFor } from "../../../composables/aiDailyLimit";
 import { useExamCourseCatalog } from "./useExamCourseCatalog";
 import { useInjectedExamWorkspaceStore } from "./examWorkspaceStore";
+import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 
 const props = defineProps<{
   documents: ExamWorkspaceDocumentSummary[];
@@ -61,6 +66,8 @@ const props = defineProps<{
   isConverting: boolean;
   /** The import request is pending and no status exists yet: the upload wait. */
   isImporting: boolean;
+  /** The conversion's current phase; null while no status names one. */
+  conversionPhase?: ConversionStatusState["phase"];
   notes: string[];
   /** The formats the open exam saved in Mina filer this session, e.g. "QTI". */
   currentExports: string[];
@@ -79,7 +86,7 @@ const emit = defineEmits<{
 
 const store = useInjectedExamWorkspaceStore();
 const requestSignIn = useExamWorkspaceSignIn();
-const { courses, courseByKey, registeredCourseKeys, error: courseCatalogError } = useExamCourseCatalog(store.shared);
+const { courses, courseByKey, registeredCourseKeys, error: courseCatalogError, isLoading: courseCatalogLoading, reloadCatalog: reloadCourseCatalog } = useExamCourseCatalog(store.shared);
 /** Guest import stays visible and asks for sign-in; every signed-in user may import Word and PDF. */
 const isGuest = computed(() => store.teacher === null);
 /** PDF import is the Word import path: it shows wherever the Word import shows. */
@@ -106,6 +113,9 @@ const { openBlocked, blockedReason } = useExamWorkspaceOpenBlocking({
   saveState: () => props.saveState,
   isOpenBlockedByOtherOperation: () => props.isOpenBlockedByOtherOperation,
 });
+const { message: sourceFileMessage, dismiss: dismissSourceFile } = useDismissibleMessage(
+  () => props.sourceFileError,
+);
 /** Unreadable saved exams reported by the rows below, so the empty hint hides when they exist. */
 const unreadableCount = ref(0);
 const toast = useToast();
@@ -189,13 +199,13 @@ function openEntry(entry: ExamWorkspaceDocumentSummary): void {
         :disabled="importBlocked"
       />
     </template>
-    <p
+    <UiLoadFailed
       v-if="courseCatalogError"
-      class="xw-errline"
-      role="status"
-    >
-      {{ courseCatalogError }}
-    </p>
+      :message="courseCatalogError"
+      :retry-disabled="courseCatalogLoading"
+      data-test="exam-workspace-import-catalog-error"
+      @retry="reloadCourseCatalog"
+    />
     <ExamWorkspaceConversionStatus
       v-if="conversionMessage"
       :message="conversionMessage"
@@ -204,6 +214,7 @@ function openEntry(entry: ExamWorkspaceDocumentSummary): void {
       :progress="conversionProgress"
       :is-converting="isConverting"
       :is-importing="isImporting"
+      :phase="conversionPhase ?? null"
       @retry="emit('retryConversion')"
     />
     <div
@@ -263,18 +274,21 @@ function openEntry(entry: ExamWorkspaceDocumentSummary): void {
         data-test="ai-daily-limit-note"
       >{{ aiDailyLimitNote }}</small>
     </div>
-    <p
-      v-if="sourceFileError"
-      class="xw-errline"
+    <SystemMessage
+      :model-value="sourceFileMessage"
+      class="conv-msg"
+      tone="failure"
+      dismissible
       data-test="exam-workspace-source-file-error"
+      @dismiss="dismissSourceFile"
     >
       <UiGlyph
         meaning="blocker"
         :size="16"
-      />{{ sourceFileError }}
-    </p>
+      />{{ sourceFileMessage }}
+    </SystemMessage>
     <p
-      v-else-if="blockedReason"
+      v-if="!sourceFileMessage && blockedReason"
       class="xw-hint"
       data-test="exam-workspace-open-dirty-hint"
     >
@@ -400,6 +414,7 @@ function openEntry(entry: ExamWorkspaceDocumentSummary): void {
   font-size: var(--huleedu-type-section-title-size); font-weight: var(--huleedu-type-section-title-weight); line-height: var(--huleedu-type-title-leading);
 }
 .sect .sect__first { margin-top: 0; }
+.conv-msg { margin: var(--huleedu-space-1-5) 0 0; }
 .sect > * + .prog, .sect > * + .drop { margin-top: var(--huleedu-space-3); }
 .drop {
   display: flex; flex-direction: column; align-items: center; gap: var(--huleedu-space-2); padding: var(--huleedu-space-5) var(--huleedu-space-3);

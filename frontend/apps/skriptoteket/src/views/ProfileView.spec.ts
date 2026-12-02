@@ -90,3 +90,33 @@ describe("ProfileView reload continuity", () => {
     wrapper.unmount();
   });
 });
+
+describe("ProfileView feedback", () => {
+  it("names the profile load on the shared loading line", () => {
+    const initial = deferred();
+    mocks.load.mockReturnValueOnce(initial.promise);
+    const wrapper = mountProfile();
+
+    expect(wrapper.find('[data-ui="loading-line"]').exists()).toBe(true);
+    initial.resolve();
+    wrapper.unmount();
+  });
+
+  it("retries the profile load from the shared failure line", async () => {
+    mocks.load.mockRejectedValueOnce(new Error("Nätverksfel"));
+    const wrapper = mountProfile();
+    await flushPromises();
+
+    const failure = wrapper.get('[data-ui="load-failed"]');
+    expect(failure.attributes("role")).toBe("alert");
+    expect(failure.text()).toContain("Nätverksfel");
+
+    await wrapper.get('[data-ui="load-failed-retry"]').trigger("click");
+    await flushPromises();
+
+    expect(mocks.load).toHaveBeenCalledTimes(2);
+    expect(wrapper.find('[data-ui="load-failed"]').exists()).toBe(false);
+    expect(wrapper.find("h2").exists()).toBe(true);
+    wrapper.unmount();
+  });
+});

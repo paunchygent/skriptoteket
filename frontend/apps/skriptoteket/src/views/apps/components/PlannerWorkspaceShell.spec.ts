@@ -26,7 +26,12 @@ describe("PlannerWorkspaceShell", () => {
 
   it("announces authenticated conflicts and reloads the active workspace from the recovery action", async () => {
     const message = "Utkastet har ändrats i en annan flik.";
+    Object.assign(stateMocks.plannerState, {
+      draftPersistenceStatus: "conflict",
+      smartRulePersistenceStatus: "idle",
+    });
     stateMocks.plannerState.plannerConflictMessage = message;
+    stateMocks.plannerState.plannerStatusMessage = message;
     const wrapper = mount(PlannerWorkspaceShell, {
       props: { workspaceSummary: buildWorkspaceSummary() },
       global: {
@@ -38,17 +43,87 @@ describe("PlannerWorkspaceShell", () => {
       },
     });
 
-    const announcement = wrapper.findAll('[role="status"]').find(
-      (candidate) => candidate.text().includes(message),
-    );
-    expect(announcement, "conflict feedback must be announced").toBeDefined();
-    const reload = wrapper.findAll("button").find(
-      (candidate) => candidate.text() === "Ladda om utkast",
-    );
-    expect(reload).toBeDefined();
-    await reload!.trigger("click");
+    const conflict = wrapper.get('[data-save-status="conflict"]');
+    expect(conflict.text()).toContain(message);
+    await conflict.get('[data-ui="system-message-action"]').trigger("click");
     expect(stateMocks.plannerState.reloadActiveWorkspace).toHaveBeenCalledExactlyOnceWith();
     wrapper.unmount();
+    Object.assign(stateMocks.plannerState, {
+      draftPersistenceStatus: undefined,
+      smartRulePersistenceStatus: undefined,
+    });
+    stateMocks.plannerState.plannerStatusMessage = null;
+  });
+
+  it("shows the shared saving and saved states in the top panel", async () => {
+    Object.assign(stateMocks.plannerState, {
+      draftPersistenceStatus: "saving",
+      smartRulePersistenceStatus: "idle",
+    });
+    const wrapper = mount(PlannerWorkspaceShell, {
+      props: { workspaceSummary: buildWorkspaceSummary() },
+      global: {
+        stubs: {
+          PlannerOverviewWorkspacePane: true,
+          PlannerMetadataDrawer: true,
+          PlannerHistoryDrawer: true,
+        },
+      },
+    });
+
+    expect(wrapper.get('[data-ui="save-status-line"]').text()).toContain("Sparar");
+    expect(wrapper.find('[data-save-status="conflict"]').exists()).toBe(false);
+    expect(wrapper.find('[data-save-status="failed"]').exists()).toBe(false);
+
+    Object.assign(stateMocks.plannerState, { draftPersistenceStatus: "saved" });
+    await wrapper.vm.$nextTick();
+    expect(wrapper.get('[data-ui="save-status-line"]').text()).toContain("Sparat");
+
+    wrapper.unmount();
+    Object.assign(stateMocks.plannerState, {
+      draftPersistenceStatus: undefined,
+      smartRulePersistenceStatus: undefined,
+    });
+  });
+
+  it("shows the failed save with the existing message and retries it through the state", async () => {
+    Object.assign(stateMocks.plannerState, {
+      draftPersistenceStatus: "error",
+      smartRulePersistenceStatus: "idle",
+    });
+    stateMocks.plannerState.plannerStatusMessage = "Kunde inte spara utkastet.";
+    stateMocks.plannerState.retryFailedSave.mockImplementationOnce(async () => {
+      Object.assign(stateMocks.plannerState, { draftPersistenceStatus: "saved" });
+      stateMocks.plannerState.plannerStatusMessage = null;
+    });
+    const wrapper = mount(PlannerWorkspaceShell, {
+      props: { workspaceSummary: buildWorkspaceSummary() },
+      global: {
+        stubs: {
+          PlannerOverviewWorkspacePane: true,
+          PlannerMetadataDrawer: true,
+          PlannerHistoryDrawer: true,
+        },
+      },
+    });
+
+    const failed = wrapper.get('[data-save-status="failed"]');
+    expect(failed.text()).toContain("Kunde inte spara utkastet.");
+    expect(failed.get('[data-ui="system-message-action"]').attributes("disabled")).toBeUndefined();
+    expect(wrapper.find('[data-save-status="conflict"]').exists()).toBe(false);
+
+    await failed.get('[data-ui="system-message-action"]').trigger("click");
+    expect(stateMocks.plannerState.retryFailedSave).toHaveBeenCalledExactlyOnceWith();
+    await wrapper.vm.$nextTick();
+    expect(wrapper.get('[data-ui="save-status-line"]').text()).toContain("Sparat");
+    expect(wrapper.find('[data-save-status="failed"]').exists()).toBe(false);
+
+    wrapper.unmount();
+    Object.assign(stateMocks.plannerState, {
+      draftPersistenceStatus: undefined,
+      smartRulePersistenceStatus: undefined,
+    });
+    stateMocks.plannerState.plannerStatusMessage = null;
   });
 
   it.each([

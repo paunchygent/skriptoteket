@@ -2,12 +2,12 @@
  * Exam workspace save status (TASK-SKRIPT-40-04-14, items 6 and 9).
  *
  * Expected behavior:
- *   The status is one computed value: `Sparar …` while an edit is pending
+ *   The status is one computed value: `Sparar…` while an edit is pending
  *   or being stored, `Sparat HH:MM` once the confirmed snapshot equals the
  *   copy in front of the teacher, and `Inte sparat` with the reason when a
  *   store failed or was refused. A keystroke typed while a store is in
  *   flight stays in the copy when the response arrives, the status reads
- *   `Sparar …` until the newer copy is stored, and never `Sparat` before
+ *   `Sparar…` until the newer copy is stored, and never `Sparat` before
  *   that. After a network or server failure the pending edit stays, the
  *   status shows `Inte sparat`, and the store is retried after 5 s and on
  *   the next edit. A refused store shows `Inte sparat` with the save rule's
@@ -186,7 +186,9 @@ describe("one computed save status", () => {
       state: "unsaved",
       detail: "Ändringarna kunde inte sparas. Vi försöker igen automatiskt.",
     });
-    expect(useToastStore().toasts).toHaveLength(1);
+    expect(history.saveRetryable.value).toBe(true);
+    // The header's failed notice shows the reason, so no toast is sent.
+    expect(useToastStore().toasts).toHaveLength(0);
 
     await vi.advanceTimersByTimeAsync(EXAM_WORKSPACE_SAVE_RETRY_MS - 1);
     await flushPromises();
@@ -196,8 +198,8 @@ describe("one computed save status", () => {
     await flushPromises();
     expect(apiMocks.storeExamWorkspaceUndoStep).toHaveBeenCalledTimes(2);
     expect(history.saveStatus.value.state).toBe("saved");
-    // The retry succeeds quietly: no second toast for the same outage.
-    expect(useToastStore().toasts).toHaveLength(1);
+    // The retry succeeds quietly.
+    expect(useToastStore().toasts).toHaveLength(0);
   });
 
   it("stores at once on the next edit after a failed store", async () => {
@@ -289,8 +291,8 @@ describe("one computed save status", () => {
 
     expect(guest.history.saveText.value).toMatch(/^Sparat i webbläsaren \d{2}:\d{2}$/);
 
-    // Sparar … and Inte sparat stay the same for a guest exam.
+    // Sparar… and Inte sparat stay the same for a guest exam.
     guest.edit("two");
-    expect(guest.history.saveText.value).toBe("Sparar …");
+    expect(guest.history.saveText.value).toBe("Sparar…");
   });
 });

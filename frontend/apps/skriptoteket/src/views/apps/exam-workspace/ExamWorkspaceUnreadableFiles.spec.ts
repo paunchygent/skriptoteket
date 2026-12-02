@@ -231,10 +231,28 @@ describe("ExamWorkspaceUnreadableFiles", () => {
     for (const lineageId of ["lineage-1", "lineage-2"]) {
       const row = wrapper.get(rowTestId(lineageId));
       expect(row.element.children).toHaveLength(2);
-      expect(row.get('[data-test="exam-workspace-file-notice"]').classes()).toContain(
-        "xw-notice--stack",
-      );
+      const notice = row.get('[data-test="exam-workspace-file-notice"]');
+      expect(notice.find('[data-ui="system-message"]').exists()).toBe(true);
+      expect(notice.get(".notice__rest").element.children.length).toBeGreaterThan(0);
     }
+    wrapper.unmount();
+  });
+});
+
+describe("ExamWorkspaceUnreadableFiles retry", () => {
+  it("reloads the rows through the notice retry action and reports the count again", async () => {
+    const wrapper = await mountRows([buildRow()]);
+    expect(listMock).toHaveBeenCalledTimes(1);
+
+    const row = wrapper.get(rowTestId("lineage-1"));
+    const action = row.get('[data-ui="system-message-action"]');
+    expect(action.text()).toBe("Försök igen");
+
+    await action.trigger("click");
+    await flushPromises();
+
+    expect(listMock).toHaveBeenCalledTimes(2);
+    expect(wrapper.emitted("count")?.at(-1)).toEqual([1]);
     wrapper.unmount();
   });
 });

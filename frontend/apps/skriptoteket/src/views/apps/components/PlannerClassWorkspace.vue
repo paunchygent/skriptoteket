@@ -25,6 +25,7 @@ import {
   resolvePlannerWorkspaceDisabledReasons,
 } from "../plannerWorkspacePrerequisites";
 import { useHelp } from "../../../components/help/useHelp";
+import { UiLoadingLine } from "../../../components/ui";
 import PlannerDesktopOverviewSetupPanel from "./PlannerDesktopOverviewSetupPanel.vue";
 import PlannerOverviewDistributionPanel from "./PlannerOverviewDistributionPanel.vue";
 import PlannerPhoneOverviewSetupPanel from "./PlannerPhoneOverviewSetupPanel.vue";
@@ -90,6 +91,9 @@ const emit = defineEmits<{
 }>();
 
 const workspaceMode = ref<"overview" | "grouping" | "seating" | "rules">("overview");
+const transitionLoadingLabel = computed(() => {
+  return (props.transitionLabel ?? "Laddar planeringen").replace(/\.\.\.$/, "");
+});
 
 // Keep the global help panel aware that we are in overview mode.
 const { setHelpContext, clearHelpContext } = useHelp();
@@ -217,12 +221,10 @@ function selectWorkspaceMode(value: string): void {
       @exit="emit('exit-app')"
     />
 
-    <div
+    <UiLoadingLine
       v-if="transitionLabel || isLoadingWorkspace"
-      class="border border-navy bg-panel px-4 py-12 text-center text-sm font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy"
-    >
-      {{ transitionLabel ?? "Laddar planeringen..." }}
-    </div>
+      :label="transitionLoadingLabel"
+    />
 
     <template v-else>
       <div

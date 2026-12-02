@@ -9,7 +9,7 @@
 
 import { computed, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
-import { SystemMessage, UiDenseSpinner } from "../components/ui";
+import { UiLoadFailed, UiLoadingLine } from "../components/ui";
 
 import { apiGet, isApiError } from "../api/client";
 import type { components } from "../api/openapi";
@@ -125,18 +125,15 @@ const hasContent = computed(() => tools.value.length > 0 || curatedApps.value.le
       Verktyg för {{ profession.label.toLowerCase() }}
     </p>
 
-    <div
+    <UiLoadingLine
       v-if="isLoading"
-      class="flex items-center gap-3 p-4 text-navy/60"
-    >
-      <UiDenseSpinner :size="16" />
-      <span>Laddar...</span>
-    </div>
+      label="Laddar verktyg"
+    />
 
-    <SystemMessage
+    <UiLoadFailed
       v-else-if="errorMessage"
-      :model-value="errorMessage"
-      tone="failure"
+      :message="errorMessage"
+      @retry="fetchTools"
     />
 
     <div

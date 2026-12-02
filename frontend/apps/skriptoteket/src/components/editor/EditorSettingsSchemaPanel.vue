@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { json } from "@codemirror/lang-json";
-import { UiDenseActionButton, UiDenseSpinner } from "../ui";
+import { UiDenseActionButton, UiLoadingLine } from "../ui";
 import { computed, defineAsyncComponent, ref } from "vue";
 import type { components } from "../../api/openapi";
 
@@ -134,10 +134,7 @@ function handleInsertSettingsExample(): void {
             />
           </template>
           <template #fallback>
-            <div class="h-full w-full flex items-center justify-center gap-3 text-supporting text-navy/70">
-              <UiDenseSpinner :size="16" />
-              <span>Laddar JSON-redigerare...</span>
-            </div>
+            <UiLoadingLine label="Laddar JSON-redigerare" />
           </template>
         </Suspense>
       </div>

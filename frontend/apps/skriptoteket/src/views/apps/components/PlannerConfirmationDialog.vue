@@ -6,9 +6,10 @@
  * Klassrumskartan without relying on browser-native confirm dialogs.
  */
 
-import { SystemMessage } from "../../../components/ui";
+import { SystemMessage, UiDenseActionButton } from "../../../components/ui";
+import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 
-defineProps<{
+const props = defineProps<{
   eyebrow: string;
   title: string;
   message: string;
@@ -17,11 +18,19 @@ defineProps<{
   errorMessage?: string | null;
 }>();
 
+const { message: dismissibleErrorMessage, dismiss: dismissLocalError } =
+  useDismissibleMessage(() => props.errorMessage ?? null);
+
 const emit = defineEmits<{
   (e: "cancel"): void;
   (e: "confirm"): void;
   (e: "dismiss-error"): void;
 }>();
+
+function onDismissError(): void {
+  dismissLocalError();
+  emit("dismiss-error");
+}
 </script>
 
 <template>
@@ -55,12 +64,11 @@ const emit = defineEmits<{
         </div>
 
         <SystemMessage
-          v-if="errorMessage"
           class="mt-4"
-          :model-value="errorMessage ?? null"
+          :model-value="dismissibleErrorMessage"
           tone="failure"
           dismissible
-          @update:model-value="emit('dismiss-error')"
+          @dismiss="onDismissError"
         />
 
         <div class="mt-6 flex flex-wrap items-center justify-end gap-2 border-t border-navy/15 pt-4">
@@ -72,15 +80,15 @@ const emit = defineEmits<{
           >
             Avbryt
           </button>
-          <button
-            type="button"
-            class="btn-primary"
-            :disabled="isSubmitting"
+          <UiDenseActionButton
+            :label="confirmLabel"
+            busy-label="Arbetar..."
+            :busy="isSubmitting === true"
+            :disabled="isSubmitting === true"
+            tone="primary"
             data-test="confirm-dialog-confirm"
             @click="emit('confirm')"
-          >
-            {{ isSubmitting ? "Arbetar..." : confirmLabel }}
-          </button>
+          />
         </div>
       </div>
     </div>

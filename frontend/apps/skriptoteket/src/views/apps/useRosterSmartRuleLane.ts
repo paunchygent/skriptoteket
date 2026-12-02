@@ -123,6 +123,14 @@ export function useRosterSmartRuleLane(options: UseRosterSmartRuleLaneOptions) {
     message.value = null;
   }
 
+  function clearSaveError(): void {
+    if (status.value !== "error") {
+      return;
+    }
+    message.value = null;
+    status.value = hasPendingChanges.value ? "saving" : "idle";
+  }
+
   function resolveResult(): RosterSmartRuleLaneResult {
     if (status.value === "conflict") {
       return {
@@ -269,6 +277,7 @@ export function useRosterSmartRuleLane(options: UseRosterSmartRuleLaneOptions) {
     applyHydratedRules,
     failHydration,
     discardPendingChanges,
+    clearSaveError,
     markDirty,
     waitForIdle,
     flushPendingChanges,

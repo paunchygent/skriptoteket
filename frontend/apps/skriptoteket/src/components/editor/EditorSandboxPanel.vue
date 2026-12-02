@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { defineAsyncComponent } from "vue";
-import { UiDenseSpinner } from "../ui";
+import { UiLoadingLine } from "../ui";
 import type { components } from "../../api/openapi";
 import type { BundleFiles } from "../../composables/editor/bundleFiles";
 
@@ -93,18 +93,7 @@ const emit = defineEmits<{
           </div>
         </template>
         <template #fallback>
-          <div
-            class="panel-inset p-4 text-supporting text-navy/70"
-            :class="[
-              props.variant === 'mode'
-                ? 'flex-1 min-h-0 flex items-center justify-center gap-3'
-                : 'flex items-center gap-3',
-            ]"
-            data-editor-state="test-loading"
-          >
-            <UiDenseSpinner :size="16" />
-            <span>Laddar testkörning...</span>
-          </div>
+          <UiLoadingLine label="Laddar testkörning" />
         </template>
       </Suspense>
       <div

@@ -4,8 +4,8 @@
  *
  * Expected behavior:
  *   A stored draft whose documents are not all current renders the shared
- *   file notice with the older-format sentence and glyph-only download and
- *   remove actions instead of the editor. Download saves one zip with
+ *   file notice with the older-format sentence, a download action and a
+ *   glyph-only remove action instead of the editor. Download saves one zip with
  *   draft.json and every stored picture unchanged and keeps the record;
  *   remove deletes the record and its pictures, clears the document address
  *   and shows the normal empty guest start. A current draft still opens in
@@ -157,27 +157,24 @@ describe("ExamWorkspaceGuestHost unreadable drafts", () => {
     vi.mocked(triggerBrowserDownload).mockClear();
   });
 
-  it("shows the older-format notice with glyph download and remove instead of the editor", async () => {
+  it("shows the older-format failure with a download action and a remove glyph instead of the editor", async () => {
     const seated = seatUnreadableDraft();
     const wrapper = mount(ExamWorkspaceGuestHost, {
       global: { plugins: [createPinia()] },
     });
     await flushPromises();
 
+    const message = wrapper.get('[data-test="exam-workspace-file-notice"] [data-ui="system-message"]');
+    expect(message.attributes("role")).toBe("alert");
     expect(wrapper.get('[data-test="exam-workspace-file-notice-text"]').text()).toBe(
       EXAM_WORKSPACE_FILE_NOTICE_GUEST_UNREADABLE_COPY,
     );
-    const buttons = wrapper.findAll("button");
+    const action = wrapper.get('[data-ui="system-message-action"]');
+    expect(action.text()).toBe(EXAM_WORKSPACE_FILE_NOTICE_DOWNLOAD_NAME);
+    const buttons = wrapper.findAll(".notice__rest button");
     expect(buttons.map((button) => button.attributes("data-test"))).toEqual([
-      "exam-workspace-file-notice-download",
       "exam-workspace-file-notice-remove",
     ]);
-    for (const button of buttons) {
-      expect(button.text().trim()).toBe("");
-    }
-    const download = wrapper.get('[data-test="exam-workspace-file-notice-download"]');
-    expect(download.attributes("title")).toBe(EXAM_WORKSPACE_FILE_NOTICE_DOWNLOAD_NAME);
-    expect(download.attributes("aria-label")).toBe(EXAM_WORKSPACE_FILE_NOTICE_DOWNLOAD_NAME);
     const remove = wrapper.get('[data-test="exam-workspace-file-notice-remove"]');
     expect(remove.attributes("title")).toBe(EXAM_WORKSPACE_FILE_NOTICE_GUEST_REMOVE_NAME);
     expect(remove.attributes("aria-label")).toBe(EXAM_WORKSPACE_FILE_NOTICE_GUEST_REMOVE_NAME);
@@ -198,7 +195,7 @@ describe("ExamWorkspaceGuestHost unreadable drafts", () => {
     await flushPromises();
     await equipStoredPictureBytes();
 
-    await wrapper.get('[data-test="exam-workspace-file-notice-download"]').trigger("click");
+    await wrapper.get('[data-ui="system-message-action"]').trigger("click");
     // The click handler awaits FileReader macrotasks; wait for the download.
     await vi.waitFor(() => {
       expect(vi.mocked(triggerBrowserDownload)).toHaveBeenCalledTimes(1);
@@ -304,7 +301,7 @@ describe("ExamWorkspaceGuestHost unreadable drafts", () => {
     await flushPromises();
 
     expect(wrapper.find('[data-test="exam-workspace-file-notice"]').exists()).toBe(false);
-    expect(wrapper.find("[data-test='exam-workspace-guest-browser-notice']").text()).toBe(
+    expect(wrapper.find("[data-test='exam-workspace-guest-browser-notice']").text()).toContain(
       GUEST_BROWSER_ONLY_NOTICE,
     );
     expect(wrapper.find("[data-test='exam-workspace-view-stub']").exists()).toBe(true);
@@ -319,7 +316,7 @@ describe("ExamWorkspaceGuestHost unreadable drafts", () => {
     });
     await flushPromises();
 
-    expect(wrapper.find("[data-test='exam-workspace-guest-browser-notice']").text()).toBe(
+    expect(wrapper.find("[data-test='exam-workspace-guest-browser-notice']").text()).toContain(
       GUEST_BROWSER_ONLY_NOTICE,
     );
     expect(wrapper.find("[data-test='exam-workspace-view-stub']").exists()).toBe(true);

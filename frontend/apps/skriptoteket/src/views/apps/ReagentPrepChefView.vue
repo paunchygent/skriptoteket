@@ -4,8 +4,9 @@ import { useRoute } from "vue-router";
 
 import { apiGet, isApiError } from "../../api/client";
 import VaultPickerModal from "../../components/vault/VaultPickerModal.vue";
-import { SystemMessage, UiDenseActionButton } from "../../components/ui";
+import { SystemMessage, UiDenseActionButton, UiLoadFailed, UiLoadingLine } from "../../components/ui";
 import { useToast } from "../../composables/useToast";
+import { useDismissibleMessage } from "../../composables/useDismissibleMessage";
 import { useReagentPrepChefDefaults } from "../../composables/reagentPrepChef/useReagentPrepChefDefaults";
 import { useReagentPrepChefForm } from "../../composables/reagentPrepChef/useReagentPrepChefForm";
 import { useReagentPrepChefPrep } from "../../composables/reagentPrepChef/useReagentPrepChefPrep";
@@ -41,6 +42,10 @@ const isLoading = ref(true);
 const errorMessage = ref<string | null>(null);
 const actionErrorMessage = ref<string | null>(null);
 const step = ref<StepId>("reagent");
+
+const { message: safetyNoticeKey, dismiss: dismissSafetyNotice } = useDismissibleMessage(
+  () => "reagent-prep-chef-safety-notice",
+);
 
 const {
   form,
@@ -125,6 +130,9 @@ const {
   riskWarnings,
   isRiskLoading,
   isRiskSaving,
+  riskSaveErrorMessage,
+  riskActionErrorMessage,
+  riskConflictMessage,
   isRiskExporting,
   isSavingRiskPdfToVault,
   lastSavedRiskPdfVaultRef,
@@ -135,6 +143,7 @@ const {
   missingRiskContextMessage,
   canExportRisk,
   loadRiskDraft,
+  saveRiskDraft,
   updateRiskMeasures,
   exportRiskPdf,
   saveRiskPdfToVault,
@@ -306,19 +315,24 @@ onMounted(() => {
       </p>
     </header>
 
-    <SystemMessage v-if="isLoading">
-      Laddar...
-    </SystemMessage>
+    <UiLoadingLine
+      v-if="isLoading"
+      label="Laddar appen"
+    />
 
-    <SystemMessage
+    <UiLoadFailed
       v-else-if="errorMessage"
-      tone="failure"
-    >
-      {{ errorMessage }}
-    </SystemMessage>
+      :message="errorMessage"
+      @retry="load"
+    />
 
     <template v-else>
-      <SystemMessage class="space-y-2">
+      <SystemMessage
+        v-if="safetyNoticeKey"
+        class="space-y-2"
+        dismissible
+        @dismiss="dismissSafetyNotice"
+      >
         <p class="text-nested-title">Säkerhet</p>
         <p>
           Den här appen ger endast råd för ämnen i listan. Om ämnet saknas: konsultera alltid SDS och lokala rutiner.
@@ -419,6 +433,7 @@ onMounted(() => {
         v-model:risk-context="riskContext"
         v-model:risk-overrides="riskOverrides"
         v-model:risk-measures-draft="riskMeasuresDraft"
+        v-model:risk-action-error-message="riskActionErrorMessage"
         :risk-draft="riskDraft"
         :risk-warnings="riskWarnings"
         :is-risk-loading="isRiskLoading"
@@ -427,9 +442,12 @@ onMounted(() => {
         :is-saving-risk-pdf-to-vault="isSavingRiskPdfToVault"
         :last-saved-risk-pdf-vault-ref="lastSavedRiskPdfVaultRef"
         :risk-error-message="riskErrorMessage"
+        :risk-save-error-message="riskSaveErrorMessage"
+        :risk-conflict-message="riskConflictMessage"
         :missing-risk-context-message="missingRiskContextMessage"
         :can-export-risk="canExportRisk"
         @refresh="loadRiskDraft"
+        @retry-save="saveRiskDraft"
         @open-sds="openSds"
         @update-measures="updateRiskMeasures"
         @back="goTo('result')"

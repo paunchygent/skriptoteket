@@ -10,10 +10,29 @@
 export { default as SystemMessage } from "./components/SystemMessage.vue";
 export type { SystemMessageTone } from "./components/SystemMessage.vue";
 export { default as ToastHost } from "./components/ToastHost.vue";
-export type { ToastItem, ToastPlacement, ToastVariant } from "./components/ToastHost.vue";
+export type {
+  ToastAction,
+  ToastItem,
+  ToastPlacement,
+  ToastVariant,
+} from "./components/ToastHost.vue";
+export { TOAST_DURATION_MS, TOAST_MAX, createToastQueue } from "./toastQueue";
+export type {
+  ToastActionHandler,
+  ToastQueue,
+  ToastQueueOptions,
+  ToastShowOptions,
+} from "./toastQueue";
 export { default as UiDenseActionButton } from "./components/UiDenseActionButton.vue";
 export { default as UiDenseIconButton } from "./components/UiDenseIconButton.vue";
 export { default as UiDenseSpinner } from "./components/UiDenseSpinner.vue";
+export { default as UiFeedbackAction } from "./components/UiFeedbackAction.vue";
+export { default as UiLoadFailed } from "./components/UiLoadFailed.vue";
+export { default as UiLoadingLine } from "./components/UiLoadingLine.vue";
+export { default as UiProgressPanel } from "./components/UiProgressPanel.vue";
+export type { UiProgressPanelUpload } from "./components/UiProgressPanel.vue";
+export { default as UiSaveStatus, UI_SAVE_STATUS_LABELS_SV } from "./components/UiSaveStatus.vue";
+export type { UiSaveStatusKind, UiSaveStatusLabels } from "./components/UiSaveStatus.vue";
 export { default as UiDenseStatusPill } from "./components/UiDenseStatusPill.vue";
 export { default as UiProgressBar } from "./components/UiProgressBar.vue";
 export { default as UiSegmentedToggle } from "./components/UiSegmentedToggle.vue";

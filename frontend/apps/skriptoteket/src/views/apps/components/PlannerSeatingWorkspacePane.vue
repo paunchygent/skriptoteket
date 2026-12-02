@@ -11,6 +11,7 @@
 import { computed, ref } from "vue";
 
 import { IconStudents } from "../../../components/icons";
+import { UiLoadFailed } from "../../../components/ui";
 import { UiGlyph } from "../../../components/ui/shared";
 import { buildSmartRuleMarkersByStudentId } from "../classroomPlannerSmartRulePresentation";
 import { getRoomSurfaceMetrics } from "../roomFixturePresentation";
@@ -112,25 +113,12 @@ function setVisibleSeatingCanvasViewportSize(size: RoomViewportSize): void {
 
 <template>
   <div class="flex min-h-0 flex-1 flex-col gap-3">
-    <div
+    <UiLoadFailed
       v-if="plannerState.smartRuleHydrationStatus === 'error'"
-      class="border border-warning/50 bg-warning/10 px-4 py-3 text-supporting text-navy"
+      :message="plannerState.smartRuleHydrationMessage ?? ''"
       data-test="seating-smart-hydration-error"
-    >
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <p>
-          {{ plannerState.smartRuleHydrationMessage }}
-        </p>
-        <button
-          type="button"
-          class="btn-inline-cancel"
-          data-test="seating-smart-retry-hydration"
-          @click="void plannerState.retrySmartRuleHydration()"
-        >
-          Försök igen
-        </button>
-      </div>
-    </div>
+      @retry="void plannerState.retrySmartRuleHydration()"
+    />
 
     <div
       class="planner-phone-seating-workspace"

@@ -131,7 +131,7 @@ describe("ExamWorkspaceView export blockers", () => {
     expect(apiMocks.storeExamWorkspaceUndoStep.mock.invocationCallOrder[0]!).toBeLessThan(
       exportApiMocks.downloadExamWorkspaceExport.mock.invocationCallOrder[0]!,
     );
-    expect(requirePage("exam-workspace-export-menu-result").text()).toBe("QTI-paketet är skapat.");
+    expect(requirePage("exam-workspace-export-menu-result").text()).toContain("QTI-paketet är skapat.");
   });
 
   it("removes question 2's empty choice in place, and its row leads to that choice", async () => {
@@ -295,7 +295,7 @@ describe("ExamWorkspaceView export blockers", () => {
     await openExportDrawer(wrapper);
     expect(wrapper.get('[data-test="exam-workspace-blocker-item_005"]').text()).toBe("Fråga 5: poäng saknas");
     expect(wrapper.get('[data-test="exam-workspace-export-run"]').attributes("disabled")).toBeDefined();
-    expect(wrapper.get('[data-test="exam-workspace-export-notice"]').text()).toBe(
+    expect(wrapper.get('[data-test="exam-workspace-export-notice"]').text()).toContain(
       "Filen kan inte skapas ännu. Åtgärda frågorna i listan och exportera igen.",
     );
   });
@@ -355,9 +355,11 @@ describe("ExamWorkspaceView export blockers", () => {
         // One row per question, even when the server gave it two reasons.
         expect(blockerText(itemId)).toBe(row);
       }
-      expect(notice).toBe("Filen kan inte skapas ännu. Åtgärda frågorna i listan och exportera igen.");
+      expect(notice).toContain("Filen kan inte skapas ännu. Åtgärda frågorna i listan och exportera igen.");
       expect(notice).not.toContain("Försök igen");
-      expect(useToastStore().warning).toHaveBeenCalledWith(notice);
+      expect(useToastStore().warning).toHaveBeenCalledWith(
+        "Filen kan inte skapas ännu. Åtgärda frågorna i listan och exportera igen.",
+      );
       expect(useToastStore().failure).not.toHaveBeenCalled();
       expect(downloadMocks.triggerBrowserDownload).not.toHaveBeenCalled();
     },

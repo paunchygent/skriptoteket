@@ -45,7 +45,8 @@ vi.mock("../../api/examWorkspace", async () => ({
 }));
 
 const LOOKUP_ERROR = '[data-test="exam-workspace-enrichment-lookup-error"]';
-const LOOKUP_RETRY = '[data-test="exam-workspace-enrichment-lookup-retry"]';
+const LOOKUP_RETRY =
+  '[data-test="exam-workspace-enrichment"] [data-ui="system-message-action"]';
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
@@ -78,7 +79,7 @@ describe("ExamWorkspaceView failed lost-job lookup", () => {
     expect(wrapper.find('[data-test="exam-workspace-enrichment-message"]').text()).toBe(
       "1 facitförslag har lagts in på frågorna.",
     );
-    expect(wrapper.get('[data-test="exam-workspace-save-state"]').text()).toContain("Sparar …");
+    expect(wrapper.get('[data-test="exam-workspace-save-state"]').text()).toContain("Sparar…");
     expect(wrapper.find(LOOKUP_ERROR).exists()).toBe(false);
     expect(wrapper.find(LOOKUP_RETRY).exists()).toBe(false);
   });

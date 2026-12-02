@@ -259,18 +259,17 @@ function numericInputValue(event: Event): number {
         <h2 class="text-section-title text-navy">
           3. Starta
         </h2>
-        <button
-          type="button"
-          class="btn-ghost"
+        <UiDenseActionButton
+          label="Avbryt"
+          :busy="abortState.status === 'pending'"
+          busy-label="Avbryter"
           :class="isRunning ? undefined : 'invisible pointer-events-none'"
-          data-test="transcript-cancel"
           :aria-hidden="isRunning ? undefined : 'true'"
-          :disabled="!isRunning || abortState.status === 'pending'"
           :tabindex="isRunning ? 0 : -1"
+          data-test="transcript-cancel"
+          :disabled="!isRunning || abortState.status === 'pending'"
           @click="emit('cancelTranscript')"
-        >
-          {{ abortState.status === "pending" ? "Avbryter" : "Avbryt" }}
-        </button>
+        />
         <button
           type="button"
           class="btn-ghost"

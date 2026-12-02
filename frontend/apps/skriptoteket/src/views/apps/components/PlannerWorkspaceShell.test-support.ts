@@ -87,6 +87,7 @@ type PlannerStateMock = {
   setDraftUseHistoryEnabled: ReturnType<typeof vi.fn>;
   setDraftGroupingSeatingDistanceEnabled: ReturnType<typeof vi.fn>;
   reloadActiveWorkspace: ReturnType<typeof vi.fn>;
+  retryFailedSave: ReturnType<typeof vi.fn>;
   undoGroupingDraft: ReturnType<typeof vi.fn>;
   redoGroupingDraft: ReturnType<typeof vi.fn>;
   runGroupingShuffle: ReturnType<typeof vi.fn>;
@@ -186,6 +187,7 @@ export const stateMocks = {
     setDraftUseHistoryEnabled: vi.fn(),
     setDraftGroupingSeatingDistanceEnabled: vi.fn(),
     reloadActiveWorkspace: vi.fn(),
+    retryFailedSave: vi.fn(),
     undoGroupingDraft: vi.fn(),
     redoGroupingDraft: vi.fn(),
     runGroupingShuffle: vi.fn(),
@@ -285,6 +287,7 @@ export function resetPlannerState(): void {
   toastMocks.success.mockReset();
   toastMocks.warning.mockReset();
   stateMocks.plannerState.reloadActiveWorkspace.mockReset();
+  stateMocks.plannerState.retryFailedSave.mockReset();
   stateMocks.plannerState.plannerConflictMessage = null;
   stateMocks.plannerState.undoGroupingDraft.mockReset();
   stateMocks.plannerState.redoGroupingDraft.mockReset();

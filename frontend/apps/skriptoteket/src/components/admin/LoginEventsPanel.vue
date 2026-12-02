@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import type { LoginEvent } from "../../composables/admin/useAdminUsers";
-import { SystemMessage, UiDenseStatusPill } from "../ui";
+import { UiDenseStatusPill, UiLoadFailed, UiLoadingLine } from "../ui";
 
 const props = defineProps<{
   events: LoginEvent[];
   isLoading: boolean;
   errorMessage: string | null;
+}>();
+
+const emit = defineEmits<{
+  retry: [];
 }>();
 
 function formatDateTime(value: string): string {
@@ -29,16 +33,14 @@ function statusLabel(event: LoginEvent): string {
       <span class="panel-subtitle">Senaste 90 dagar</span>
     </header>
 
-    <div
+    <UiLoadingLine
       v-if="isLoading"
-      class="panel-state"
-    >
-      Laddar login events…
-    </div>
-    <SystemMessage
+      label="Laddar inloggningar"
+    />
+    <UiLoadFailed
       v-else-if="errorMessage"
-      :model-value="errorMessage"
-      tone="failure"
+      :message="errorMessage"
+      @retry="emit('retry')"
     />
     <div
       v-else-if="props.events.length === 0"

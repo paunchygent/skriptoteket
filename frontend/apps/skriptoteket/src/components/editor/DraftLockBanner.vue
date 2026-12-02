@@ -2,6 +2,7 @@
 import { computed } from "vue";
 
 import type { DraftLockState } from "../../composables/editor/useDraftLock";
+import { SystemMessage, UiLoadingLine } from "../ui";
 
 type DraftLockBannerProps = {
   state: DraftLockState;
@@ -16,19 +17,13 @@ const props = defineProps<DraftLockBannerProps>();
 const emit = defineEmits<{ (event: "force"): void }>();
 
 const isVisible = computed(() => props.state !== "inactive");
+const isAcquiring = computed(() => props.state === "acquiring");
 const canForceTakeover = computed(() => props.state === "locked" && props.canForce);
 
-const variantClass = computed(() => {
-  switch (props.state) {
-    case "owner":
-      return "border-success bg-success/10 text-success";
-    case "locked":
-      return "border-warning bg-warning/10 text-warning";
-    case "acquiring":
-      return "border-navy/30 bg-canvas/40 text-navy/70";
-    default:
-      return "border-navy/30 bg-canvas/40 text-navy/70";
-  }
+const tone = computed(() => {
+  if (props.state === "locked") return "warning";
+  if (props.state === "owner") return "success";
+  return "info";
 });
 
 const fallbackMessage = computed(() => {
@@ -59,36 +54,26 @@ const expiresLabel = computed(() => {
 });
 
 const messageText = computed(() => props.message ?? fallbackMessage.value);
+
+const forceActionLabel = computed(() => (props.isBusy ? "Tar över..." : "Ta över lås"));
 </script>
 
 <template>
-  <div
-    v-if="isVisible && messageText"
-    class="flex flex-col gap-3 border p-3 text-supporting"
-    :class="variantClass"
+  <UiLoadingLine
+    v-if="isVisible && isAcquiring"
+    label="Säkrar redigeringslås"
+  />
+  <SystemMessage
+    v-else-if="isVisible && messageText"
+    :tone="tone"
+    :dismissible="false"
+    :action-label="canForceTakeover ? forceActionLabel : undefined"
+    :action-disabled="isBusy"
+    @action="emit('force')"
   >
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <div class="space-y-1">
-        <p class="text-supporting">
-          {{ messageText }}
-        </p>
-        <p
-          v-if="expiresLabel && state === 'locked'"
-          class="text-helper opacity-80"
-        >
-          Låset går ut {{ expiresLabel }}.
-        </p>
-      </div>
-
-      <button
-        v-if="canForceTakeover"
-        type="button"
-        class="btn-cta"
-        :disabled="isBusy"
-        @click="emit('force')"
-      >
-        {{ isBusy ? "Tar över..." : "Ta över lås" }}
-      </button>
-    </div>
-  </div>
+    <p>{{ messageText }}</p>
+    <p v-if="expiresLabel && state === 'locked'">
+      Låset går ut {{ expiresLabel }}.
+    </p>
+  </SystemMessage>
 </template>

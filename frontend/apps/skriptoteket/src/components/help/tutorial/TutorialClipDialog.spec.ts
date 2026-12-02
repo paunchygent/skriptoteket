@@ -116,8 +116,27 @@ describe("TutorialClipDialog", () => {
 
     const error = query("[data-test='tutorial-clip-error']");
     expect(error?.getAttribute("role")).toBe("alert");
-    expect(error?.textContent?.trim()).toBe("Klippet kunde inte laddas just nu.");
+    expect(error?.textContent).toContain("Klippet kunde inte laddas just nu.");
+    expect(query("[data-ui='load-failed-retry']")?.textContent).toContain("Försök igen");
     expect(video?.getAttribute("poster")).toBe("/static/media/klassrumskartan/klass.jpg");
+  });
+
+  it("reloads the video source when the load error is retried", async () => {
+    await mountDialog();
+    const before = query<HTMLVideoElement>("[data-test='tutorial-clip-video']");
+    before?.dispatchEvent(new Event("error"));
+    await nextTick();
+    expect(query("[data-test='tutorial-clip-error']")).not.toBeNull();
+    expect(query("[data-test='tutorial-clip-play']")).toBeNull();
+
+    query<HTMLButtonElement>("[data-ui='load-failed-retry']")?.click();
+    await nextTick();
+
+    expect(query("[data-test='tutorial-clip-error']")).toBeNull();
+    expect(query("[data-test='tutorial-clip-play']")).not.toBeNull();
+    expect(query<HTMLVideoElement>("[data-test='tutorial-clip-video']")?.getAttribute("src")).toBe(
+      "/static/media/klassrumskartan/klass.mp4",
+    );
   });
 
   it("closes on Escape without letting the event reach other document listeners", async () => {

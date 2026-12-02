@@ -67,7 +67,7 @@ async function showSavedDocuments(wrapper: ViewWrapper) {
   }
   expect(wrapper.find('[data-test="exam-workspace-saved-documents"]').exists()).toBe(true);
 }
-/** The header's save state: "Sparar …" while an edit is pending, otherwise "Sparat …". */
+/** The header's save state: "Sparar…" while an edit is pending, otherwise "Sparat …". */
 function saveState(wrapper: ViewWrapper): string {
   return wrapper.get('[data-test="exam-workspace-save-state"]').text();
 }
@@ -93,7 +93,7 @@ describe("ExamWorkspaceView metadata", () => {
     expect(saveState(wrapper)).toBe("Sparat");
     await openMetadata(wrapper);
     await wrapper.get('[data-test="exam-workspace-metadata-title"]').setValue("Vattnets kretslopp – slutprov");
-    expect(saveState(wrapper)).toBe("Sparar …");
+    expect(saveState(wrapper)).toBe("Sparar…");
     expect(api.storeExamWorkspaceUndoStep).not.toHaveBeenCalled();
     expect(rename).not.toHaveBeenCalled();
     await saveDocument(wrapper);
@@ -169,7 +169,7 @@ describe("ExamWorkspaceView metadata", () => {
     await flushPromises();
     expect(useToastStore().failure).toHaveBeenCalledWith(message);
     await openMetadata(wrapper);
-    expect(wrapper.get('[data-test="exam-workspace-metadata-name-error"]').text()).toBe(message);
+    expect(wrapper.get('[data-test="exam-workspace-metadata-name-error"]').text()).toContain(message);
     expect(wrapper.get<HTMLInputElement>('[data-test="exam-workspace-metadata-name"]').element.value)
       .toBe("Upptaget namn");
     rename.mockResolvedValueOnce({ file: { name: "Upptaget namn.provdokument.zip" } });

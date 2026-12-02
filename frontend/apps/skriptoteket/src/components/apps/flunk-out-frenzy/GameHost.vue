@@ -10,6 +10,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 
 import { loadGameRuntime } from "./game/core/loadGameRuntime";
+import { UiLoadFailed } from "../../ui";
 import {
   createInitialHudSnapshot,
   type RuntimeCommand,
@@ -66,6 +67,12 @@ declare global {
     __FOF_DEBUG__?: FlunkOutFrenzyDebugHandle;
   }
 }
+
+const bootErrorMessage = computed(() =>
+  runtimeError.value
+    ? `Spelmotorn kunde inte starta: ${runtimeError.value}`
+    : "Spelmotorn kunde inte starta.",
+);
 
 const statusLabel = computed(() => {
   if (runtimeError.value) {
@@ -259,10 +266,12 @@ defineExpose<GameHostApi>({
       <div
         v-if="runtimeError"
         data-test="runtime-error"
-        class="fof-host__message fof-host__message--error"
+        class="fof-host__load-failed"
       >
-        <p>Spelmotorn kunde inte starta</p>
-        <span>{{ runtimeError }}</span>
+        <UiLoadFailed
+          :message="bootErrorMessage"
+          @retry="void startGame()"
+        />
       </div>
 
       <div
@@ -391,10 +400,20 @@ defineExpose<GameHostApi>({
   border-color: rgba(255, 243, 221, 0.1);
 }
 
-.fof-host__message--error {
-  background:
-    linear-gradient(180deg, rgba(76, 17, 26, 0.9), rgba(38, 11, 16, 0.92));
-  border-color: rgba(255, 162, 176, 0.34);
+.fof-host__load-failed {
+  position: absolute;
+  left: 50%;
+  bottom: 11.5%;
+  z-index: 2;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 1.5rem);
+  max-height: calc(100% - 3rem);
+  overflow-y: auto;
+  border-radius: 1rem;
+  background: var(--huleedu-canvas);
+  border: 1px solid rgba(20, 27, 22, 0.16);
+  pointer-events: auto;
 }
 
 .fof-host__message p,

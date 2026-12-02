@@ -11,13 +11,26 @@ describe("HelpTopicLoadError", () => {
     help.showTopic("login");
     const wrapper = mount(HelpTopicLoadError);
     try {
-      const failure = wrapper.get('[role="alert"]');
-      expect(failure.text()).not.toBe("");
-      expect(failure.attributes("aria-live")).toBe("assertive");
-      expect(failure.attributes("aria-atomic")).toBe("true");
+      const failure = wrapper.get('[data-ui="load-failed"]');
+      expect(failure.attributes("role")).toBe("alert");
+      expect(failure.text()).toContain("Hjälpavsnittet kunde inte laddas.");
+      expect(wrapper.get('a[href="#help-index"]').text()).toContain("Till hjälpindex");
       await wrapper.get('a[href="#help-index"]').trigger("click");
       expect(help.activeTopic.value).toBeNull();
       expect(help.isOpen.value).toBe(true);
+    } finally {
+      wrapper.unmount();
+      help.close({ restoreFocus: false });
+    }
+  });
+
+  it("requests a fresh load when the retry action is used", async () => {
+    const help = useHelp();
+    help.isOpen.value = true;
+    const wrapper = mount(HelpTopicLoadError);
+    try {
+      await wrapper.get('[data-ui="load-failed-retry"]').trigger("click");
+      expect(wrapper.emitted("retry")).toHaveLength(1);
     } finally {
       wrapper.unmount();
       help.close({ restoreFocus: false });

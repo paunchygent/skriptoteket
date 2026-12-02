@@ -124,10 +124,14 @@ describe("ExamWorkspaceView save rules", () => {
 
     // The refused draft never reaches the server; it is held with its reason.
     expect(apiMocks.storeExamWorkspaceUndoStep).not.toHaveBeenCalled();
-    expect(wrapper.get('[data-test="exam-workspace-save-state"]').text()).toBe("Inte sparat");
-    expect(wrapper.get('[data-test="exam-workspace-save-state"]').attributes("title")).toBe(
-      "Fråga 2 har negativa poäng. Ange 0 poäng eller mer.",
-    );
+    expect(wrapper.get('[data-test="exam-workspace-save-state"]').text()).toContain("Inte sparat");
+    expect(
+      wrapper.get('[data-test="exam-workspace-save-state"] [data-save-status="failed"]').text(),
+    ).toContain("Fråga 2 har negativa poäng. Ange 0 poäng eller mer.");
+    // A refusal offers no retry: it re-refuses until the field is fixed.
+    expect(
+      wrapper.find('[data-test="exam-workspace-save-state"] [data-ui="system-message-action"]').exists(),
+    ).toBe(false);
     expect(vi.mocked(useToastStore().failure)).not.toHaveBeenCalled();
   });
 

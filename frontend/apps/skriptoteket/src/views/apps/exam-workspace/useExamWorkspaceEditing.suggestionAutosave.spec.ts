@@ -5,7 +5,7 @@
  * Expected behavior:
  *   A facit suggestion that changes the open copy is stored like typing after
  *   the 900 ms pause, with no further teacher edit: the header leaves
- *   "Sparar …" for the saved state and the server holds the suggestion. A
+ *   "Sparar…" for the saved state and the server holds the suggestion. A
  *   suggestion that changes nothing, and one requested for another exam
  *   opening, schedule no store. An arrival a save read without runs again on
  *   its response, and that replay schedules the store which keeps it. A gap's

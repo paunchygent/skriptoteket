@@ -3,14 +3,13 @@
  * Exam workspace import status block.
  *
  * Domain purpose:
- *   Show the one import or conversion in flight in the Öppna drawer: its
- *   message (the upload wait, the phase, or the failure), the time spent in
- *   the phase, the question count bar and the retry. While work runs, the
- *   message and the clock own stable slots, so a longer phase text or a
- *   changing count never moves the clock or changes the row's height; text
- *   that does not fit is cut with an ellipsis and its full text stays in the
- *   tooltip. A failed import's message wraps and is shown in full, because it
- *   tells the teacher what to do next.
+ *   Show the one import or conversion in flight in the Öppna drawer. This
+ *   component holds only the mapping from the exam conversion state to the
+ *   shared feedback components: the upload wait is a `UiLoadingLine`, a
+ *   running conversion is a `UiProgressPanel` with the named phases and the
+ *   received-questions bar, a conversion whose status poll failed is a
+ *   `UiLoadFailed` with the existing retry, and a settled import failure is
+ *   a dismissible `SystemMessage` with the guidance the teacher acts on.
  *
  * Relationships:
  *   - Rendered by `ExamWorkspaceOpenDrawer`, which owns the import intents;
@@ -19,7 +18,10 @@
 
 import { computed } from "vue";
 
-import { UiGlyph, UiProgressBar } from "../../../components/ui";
+import type { ExamWorkspaceConversionStatus as ConversionStatusState } from "../../../api/examWorkspace";
+import { SystemMessage, UiLoadFailed, UiLoadingLine, UiProgressPanel } from "../../../components/ui";
+import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
+import { CONVERSION_PHASE_COPY } from "./examWorkspaceConversionStatusPoll";
 
 const props = defineProps<{
   message: string;
@@ -30,81 +32,69 @@ const props = defineProps<{
   isConverting: boolean;
   /** The import request is pending: the file is on its way and no status exists yet. */
   isImporting: boolean;
+  /** The conversion's current phase; null while no status names one. */
+  phase: ConversionStatusState["phase"];
 }>();
 
 const emit = defineEmits<{ retry: [] }>();
 
-/** The upload wait and the conversion both keep the busy glyph spinning. */
-const isWorking = computed(() => props.isConverting || props.isImporting);
+/** The conversion failed while its status poll kept running: the retry polls again now. */
+const showRetry = computed(() => props.isConverting && props.error !== null);
+/** The upload wait names no phase: it has no steps. */
+const showUploadWait = computed(() => !props.isConverting && props.isImporting);
+
+/** A settled import failure, until the teacher closes it; a new failure shows again. */
+const { message: failureNotice, dismiss: dismissFailure } = useDismissibleMessage(() =>
+  showRetry.value || showUploadWait.value || props.isConverting ? null : props.message,
+);
+
+const PHASE_ORDER = Object.keys(CONVERSION_PHASE_COPY) as (keyof typeof CONVERSION_PHASE_COPY)[];
+const steps = computed(() => Object.values(CONVERSION_PHASE_COPY));
+const currentStep = computed(() =>
+  props.phase === null ? null : PHASE_ORDER.indexOf(props.phase),
+);
+
+/** The received-questions bar, only while converting with a known count. */
+const upload = computed(() =>
+  props.progress === null
+    ? null
+    : {
+        label: "AI-svar mottagna",
+        value: props.progress.received,
+        max: props.progress.total,
+        caption: `AI-svar mottagna för ${props.progress.received} av ${props.progress.total} frågor.`,
+        ...(props.elapsed === null ? {} : { meta: props.elapsed }),
+      },
+);
 </script>
 
 <template>
-  <div
-    class="prog"
-    role="status"
-    aria-live="polite"
+  <UiLoadFailed
+    v-if="showRetry"
+    :message="error ?? message"
     data-test="exam-workspace-conversion-status"
+    @retry="emit('retry')"
+  />
+  <UiLoadingLine
+    v-else-if="showUploadWait"
+    :label="message"
+    data-test="exam-workspace-conversion-status"
+  />
+  <UiProgressPanel
+    v-else-if="isConverting"
+    title="Provet konverteras"
+    :steps="steps"
+    :current-step="currentStep"
+    :upload="upload"
+    data-test="exam-workspace-conversion-status"
+  />
+  <SystemMessage
+    v-else-if="failureNotice"
+    :model-value="failureNotice"
+    tone="failure"
+    data-test="exam-workspace-conversion-status"
+    @dismiss="dismissFailure"
   >
-    <div class="prog__line">
-      <UiGlyph
-        v-if="isWorking"
-        meaning="busy"
-        :size="16"
-        class="xw-spin prog__glyph"
-      />
-      <span
-        class="prog__message"
-        :class="{ 'prog__message--full': !isWorking }"
-        :title="isWorking ? message : undefined"
-        data-test="exam-workspace-conversion-message"
-      >{{ message }}</span>
-      <span
-        class="prog__elapsed xw-muted"
-        aria-hidden="true"
-        data-test="exam-workspace-conversion-elapsed"
-      >{{ elapsed }}</span>
-    </div>
-    <UiProgressBar
-      v-if="progress"
-      :value="progress.received"
-      :max="progress.total"
-      label="AI-svar mottagna"
-      data-test="exam-workspace-conversion-progress"
-    />
-    <button
-      v-if="isConverting && error"
-      type="button"
-      class="xw-btn xw-btn--compact prog__retry"
-      data-test="exam-workspace-conversion-retry"
-      @click="emit('retry')"
-    >
-      <UiGlyph
-        meaning="retry"
-        :size="16"
-      />Försök igen
-    </button>
-    <small
-      v-else-if="!isWorking"
-      class="xw-muted"
-    >Välj provfilen igen för att försöka på nytt.</small>
-  </div>
+    {{ failureNotice }}
+  </SystemMessage>
 </template>
-
-<style scoped>
-/* The single track is minmax(0, 1fr): an implicit auto track would size to the nowrap message's full width and push the clock past the drawer. */
-.prog {
-  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--huleedu-space-2); padding: var(--huleedu-space-3) var(--huleedu-space-4);
-  border: var(--huleedu-border-width) solid var(--huleedu-panel-border); border-radius: var(--huleedu-panel-radius); background: var(--huleedu-surface-content);
-  font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight);
-}
-.prog__line { display: flex; align-items: center; gap: var(--huleedu-space-2); }
-.prog__glyph { flex: none; }
-/* While work runs, the message takes the row's remaining width and never wraps, so the row keeps one line's height. */
-.prog__message { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* A failed import is a settled state: its message wraps in full, since the guidance is what the teacher acts on. */
-.prog__message--full { overflow: visible; white-space: normal; overflow-wrap: anywhere; }
-/* The clock slot is always in the row and sized for its widest value, so the message never reflows when it appears. */
-.prog__elapsed { flex: none; width: 5ch; text-align: right; font-variant-numeric: tabular-nums; }
-.prog small { font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); }
-.prog__retry { justify-self: start; }
-</style>

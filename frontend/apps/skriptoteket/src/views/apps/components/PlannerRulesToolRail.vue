@@ -21,8 +21,9 @@ import {
   IconLock,
   IconTeacherAnchor,
 } from "../../../components/icons";
-import { UiDenseActionButton } from "../../../components/ui";
+import { SystemMessage, UiDenseActionButton } from "../../../components/ui";
 import { UiGlyph } from "../../../components/ui/shared";
+import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 import type { SeatingSmartTool } from "../classroomPlannerTypes";
 
 const props = withDefaults(defineProps<{
@@ -51,6 +52,9 @@ const props = withDefaults(defineProps<{
   canCommitPendingFixedSeatRule: false,
   feedbackMessage: null,
 });
+
+const { message: dismissibleFeedbackMessage, dismiss: dismissFeedbackMessage } =
+  useDismissibleMessage(() => props.feedbackMessage);
 
 const emit = defineEmits<{
   (e: "select-tool", tool: SeatingSmartTool): void;
@@ -164,13 +168,14 @@ const fixedSeatActionLabel = computed(() => {
             {{ `${pendingHeading} · ${pendingSelectionLabel}` }}
           </p>
 
-          <div
-            v-if="feedbackMessage"
-            class="mt-2 border border-warning/30 bg-warning/10 px-2.5 py-2 text-supporting text-warning"
+          <SystemMessage
+            :model-value="dismissibleFeedbackMessage"
+            tone="warning"
+            dismissible
+            class="mt-2"
             data-test="rules-feedback"
-          >
-            {{ feedbackMessage }}
-          </div>
+            @dismiss="dismissFeedbackMessage"
+          />
 
           <div
             class="mt-2 space-y-2"
@@ -217,13 +222,14 @@ const fixedSeatActionLabel = computed(() => {
             {{ fixedSeatHeading }}
           </p>
 
-          <div
-            v-if="feedbackMessage"
-            class="mt-2 border border-warning/30 bg-warning/10 px-2.5 py-2 text-supporting text-warning"
+          <SystemMessage
+            :model-value="dismissibleFeedbackMessage"
+            tone="warning"
+            dismissible
+            class="mt-2"
             data-test="rules-feedback"
-          >
-            {{ feedbackMessage }}
-          </div>
+            @dismiss="dismissFeedbackMessage"
+          />
 
           <div
             class="mt-2 space-y-2"

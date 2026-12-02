@@ -243,4 +243,33 @@ describe("GameHost", () => {
     expect(wrapper.emitted("bootError")?.at(-1)?.[0]).toBe("WebGL init failed.");
     expect(wrapper.find("[data-test='runtime-renderer-canvas']").exists()).toBe(false);
   });
+
+  it("re-attempts the boot when the load failure is retried", async () => {
+    const runtime = new FakeRuntime();
+    const runtimeFactory = vi.fn((_options) =>
+      runtimeFactory.mock.calls.length === 1
+        ? Promise.reject(new Error("WebGL init failed."))
+        : Promise.resolve(runtime),
+    );
+    const wrapper = mount(GameHost, {
+      props: {
+        title: "Flunk-Out Frenzy",
+        runtimeFactory,
+      },
+    });
+
+    const api = wrapper.vm as unknown as GameHostApi;
+    await api.startGame();
+
+    await vi.waitFor(() => {
+      expect(wrapper.get("[data-test='runtime-error']").text()).toContain("WebGL init failed.");
+    });
+
+    await wrapper.get('[data-ui="load-failed-retry"]').trigger("click");
+    await waitForRuntime(wrapper);
+
+    expect(runtimeFactory).toHaveBeenCalledTimes(2);
+    expect(wrapper.get("[data-test='runtime-renderer-canvas']").element.tagName).toBe("CANVAS");
+    expect(wrapper.find("[data-test='runtime-error']").exists()).toBe(false);
+  });
 });

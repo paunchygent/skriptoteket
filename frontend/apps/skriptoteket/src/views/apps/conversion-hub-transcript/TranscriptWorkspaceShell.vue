@@ -11,6 +11,9 @@
  *   - Receives runtime state from `useTranscriptGatewayRuntime`.
  */
 
+import { computed } from "vue";
+
+import { SystemMessage, UiLoadFailed, UiProgressPanel } from "../../../components/ui";
 import { UiGlyph } from "../../../components/ui/shared";
 
 import type {
@@ -26,13 +29,17 @@ import type {
 } from "./useTranscriptGatewayRuntime";
 import type { TranscriptSourceFileSelection } from "./useTranscriptSourceFile";
 import TranscriptCompletedWorkspace from "./TranscriptCompletedWorkspace.vue";
-import TranscriptProgressPanel from "./TranscriptProgressPanel.vue";
 import type { FormatterArtifactActionStates } from "./transcriptFormatterArtifactActions";
+import {
+  TRANSCRIPT_PROGRESS_STEPS,
+  transcriptProgressStepIndex,
+  transcriptProgressUpload,
+} from "./transcriptProgressDisplay";
 
 type TranscriptFormatterRequestedArtifact =
   ConversionHubTranscriptFormatterArtifactRef["requested_artifact"];
 
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   abortState: TranscriptAbortState;
   canSaveTranscript: boolean;
   currentJob: SirConvertTranscriptJob | null;
@@ -70,11 +77,18 @@ withDefaults(defineProps<{
 const emit = defineEmits<{
   downloadFormatterArtifact: [requestedArtifact: TranscriptFormatterRequestedArtifact];
   filesDropped: [files: File[]];
-  saveFormatterArtifact: [requestedArtifact: TranscriptFormatterRequestedArtifact];
+  retry: [];
   saveTranscript: [];
+  saveFormatterArtifact: [requestedArtifact: TranscriptFormatterRequestedArtifact];
   speakerOverlayChanged: [label: string, displayName: string];
+  speakerOverlayRetry: [];
   transcriptFileSelected: [file: File];
 }>();
+
+const progressCurrentStep = computed(() => transcriptProgressStepIndex(props.currentJob));
+const progressUpload = computed(() =>
+  transcriptProgressUpload(props.currentJob, props.uploadState),
+);
 
 function firstFile(fileList: FileList | null): File | null {
   const [file] = Array.from(fileList ?? []);
@@ -129,22 +143,37 @@ function handleDrop(event: DragEvent): void {
     </header>
 
     <div class="flex min-h-0 flex-1 px-4 pb-4">
-      <TranscriptProgressPanel
-        v-if="runtimeStatus === 'running'"
-        :abort-state="abortState"
-        :current-job="currentJob"
-        :upload-state="uploadState"
-      />
-
       <div
-        v-else-if="runtimeStatus === 'failed'"
-        class="grid min-h-0 w-full flex-1 place-items-center border border-dashed border-error/45 bg-error/5 px-6 py-6 text-center"
-        data-test="transcript-failed-surface"
+        v-if="runtimeStatus === 'running'"
+        class="grid min-h-0 w-full flex-1 place-items-center bg-canvas px-4 py-6"
+        data-test="transcript-running-surface"
       >
-        <p class="text-supporting text-navy">
-          {{ errorMessage ?? "Det gick inte att skapa transkriptet. Försök igen." }}
-        </p>
+        <UiProgressPanel
+          title="Vi skapar ditt transkript"
+          subtitle="Transkriptet visas här när arbetet är klart."
+          :steps="[...TRANSCRIPT_PROGRESS_STEPS]"
+          :current-step="progressCurrentStep"
+          :upload="progressUpload"
+        >
+          <SystemMessage
+            v-if="abortState.message"
+            tone="warning"
+            role="status"
+            aria-live="polite"
+            :dismissible="false"
+            data-test="transcript-abort-state"
+          >
+            {{ abortState.message }}
+          </SystemMessage>
+        </UiProgressPanel>
       </div>
+
+      <UiLoadFailed
+        v-else-if="runtimeStatus === 'failed'"
+        :message="errorMessage ?? 'Det gick inte att skapa transkriptet. Försök igen.'"
+        data-test="transcript-failed-surface"
+        @retry="emit('retry')"
+      />
 
       <div
         v-else-if="runtimeStatus === 'canceled'"
@@ -177,6 +206,7 @@ function handleDrop(event: DragEvent): void {
         @speaker-overlay-changed="
           (label, displayName) => emit('speakerOverlayChanged', label, displayName)
         "
+        @speaker-overlay-retry="emit('speakerOverlayRetry')"
       />
 
       <label

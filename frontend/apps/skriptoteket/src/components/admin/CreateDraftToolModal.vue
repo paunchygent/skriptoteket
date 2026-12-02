@@ -2,7 +2,7 @@
 import { ref } from "vue";
 
 import { useDialogFocus } from "../../composables/useDialogFocus";
-import { SystemMessage, UiDenseIconButton } from "../ui";
+import { SystemMessage, UiDenseActionButton, UiDenseIconButton } from "../ui";
 
 type CreateDraftToolModalProps = {
   isOpen: boolean;
@@ -115,14 +115,14 @@ useDialogFocus(dialog, {
             >
               Avbryt
             </button>
-            <button
-              type="button"
-              class="btn-primary"
+            <UiDenseActionButton
+              label="Skapa"
+              busy-label="Skapar..."
+              tone="primary"
+              :busy="isSubmitting"
               :disabled="isSubmitting"
               @click="emit('submit')"
-            >
-              {{ isSubmitting ? "Skapar..." : "Skapa" }}
-            </button>
+            />
           </div>
         </div>
       </div>

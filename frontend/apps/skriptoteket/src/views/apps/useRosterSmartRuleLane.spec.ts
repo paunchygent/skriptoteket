@@ -182,4 +182,45 @@ describe("useRosterSmartRuleLane", () => {
 
     expect(applyCommittedRules).not.toHaveBeenCalled();
   });
+
+  it("clears a failed smart-rule save and flushes it to saved on retry", async () => {
+    vi.useFakeTimers();
+    const persistSmartRules = vi.fn()
+      .mockRejectedValueOnce(new Error("nätfel"))
+      .mockResolvedValueOnce(createSmartRulesResponse(1, ["s1"]));
+    const applyCommittedRules = vi.fn();
+    const lane = useRosterSmartRuleLane({
+      canSchedule: () => true,
+      getSessionToken: () => 0,
+      normalizeErrorMessage: (_error, fallback) => fallback,
+      persistSmartRules,
+      serializePatch: () => ({
+        expected_revision: 0,
+        seating_preferences: [{ student_id: "s1", near_teacher: true }],
+        relationship_rules: [],
+        fixed_seat_rules: [],
+      }),
+      applyCommittedRules,
+      applyAcknowledgement: vi.fn(),
+    });
+
+    lane.bindRoster("roster-1");
+    lane.markDirty();
+    await vi.advanceTimersByTimeAsync(900);
+
+    expect(lane.status.value).toBe("error");
+    expect(lane.message.value).toBe("Kunde inte spara smarta regler.");
+    expect(lane.hasPendingChanges.value).toBe(true);
+
+    lane.clearSaveError();
+    expect(lane.status.value).toBe("saving");
+    expect(lane.message.value).toBeNull();
+
+    await lane.flushPendingChanges();
+
+    expect(persistSmartRules).toHaveBeenCalledTimes(2);
+    expect(applyCommittedRules).toHaveBeenCalledWith(createSmartRulesResponse(1, ["s1"]));
+    expect(lane.status.value).toBe("saved");
+    expect(lane.hasPendingChanges.value).toBe(false);
+  });
 });

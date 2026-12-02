@@ -97,4 +97,25 @@ describe("ToolRunActions", () => {
 
     wrapper.unmount();
   });
+
+  it("forwards dismissal of the conversion error to the parent-owned message", async () => {
+    const wrapper = mount(ToolRunActions, {
+      props: {
+        actions: [{
+          action_id: "confirm", label: "Confirm", kind: "form",
+          fields: [{ name: "amount", kind: "integer", label: "Amount" }],
+        }],
+        idBase: "dismiss-action",
+        errorMessage: "Ogiltigt heltal: Amount",
+      },
+      global: { stubs: { UiActionFieldRenderer: true } },
+    });
+
+    const alert = wrapper.get('[role="alert"]');
+    expect(alert.text()).toContain("Ogiltigt heltal");
+
+    await alert.get('button[aria-label="Stäng"]').trigger("click");
+    expect(wrapper.emitted("update:errorMessage")).toEqual([[null]]);
+    wrapper.unmount();
+  });
 });

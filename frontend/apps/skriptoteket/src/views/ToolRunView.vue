@@ -12,8 +12,9 @@ import ToolRunControlBar from "../components/tool-run/ToolRunControlBar.vue";
 import UsageInstructions from "../components/tool-run/UsageInstructions.vue";
 import ToolRunSettingsPanel from "../components/tool-run/ToolRunSettingsPanel.vue";
 import ToolRunStepIndicator from "../components/tool-run/ToolRunStepIndicator.vue";
-import { SystemMessage, UiDenseSpinner, UiDenseStatusPill } from "../components/ui";
+import { SystemMessage, UiDenseStatusPill, UiLoadFailed, UiLoadingLine } from "../components/ui";
 import UiCollapse from "../components/ui/UiCollapse.vue";
+import { useDismissibleMessage } from "../composables/useDismissibleMessage";
 import { useToolRun, type StepResult } from "../composables/tools/useToolRun";
 import { useToolSettings } from "../composables/tools/useToolSettings";
 
@@ -74,6 +75,10 @@ const isSettingsOpen = ref(false);
 
 const selectedStepRun = ref<StepResult | null>(null);
 const displayedRun = computed(() => selectedStepRun.value?.run ?? currentRun.value);
+
+const { message: errorSummaryKey, dismiss: dismissErrorSummary } = useDismissibleMessage(
+  () => displayedRun.value?.error_summary ?? null,
+);
 
 const allSteps = computed<StepResult[]>(() => {
   const steps = [...completedSteps.value];
@@ -223,18 +228,15 @@ watch(hasSettingsSchema, (hasSchema) => {
       </p>
     </div>
 
-    <div
+    <UiLoadingLine
       v-if="isLoadingTool"
-      class="p-4 border border-navy/20 bg-panel text-navy/70 text-supporting"
-    >
-      Laddar...
-    </div>
+      label="Laddar verktyget"
+    />
 
-    <SystemMessage
+    <UiLoadFailed
       v-else-if="errorMessage && !tool"
-      v-model="errorMessage"
-      tone="failure"
-      dismissible
+      :message="errorMessage"
+      @retry="loadTool"
     />
 
     <!-- UNIFIED TOOL CARD -->
@@ -333,9 +335,11 @@ watch(hasSettingsSchema, (hasSchema) => {
 
       <!-- Running state -->
       <UiCollapse :open="showRunningState">
-        <div class="px-4 py-3 flex items-center gap-2 text-navy/70 text-supporting">
-          <UiDenseSpinner :size="16" />
-          <span>{{ displayedRun?.status === "queued" ? "Köar..." : "Kör..." }}</span>
+        <div class="px-4 py-3">
+          <UiLoadingLine
+            v-if="showRunningState"
+            :label="displayedRun?.status === 'queued' ? 'Väntar på att köra' : 'Kör verktyget'"
+          />
         </div>
       </UiCollapse>
 
@@ -368,14 +372,15 @@ watch(hasSettingsSchema, (hasSchema) => {
             </span>
           </div>
 
-          <!-- Error summary -->
-          <div
-            v-if="displayedRun.error_summary"
-            class="text-supporting text-error"
+          <SystemMessage
+            v-if="errorSummaryKey"
+            tone="failure"
+            dismissible
+            @dismiss="dismissErrorSummary"
           >
-            <p class="text-supporting">Ett fel uppstod</p>
-            <pre class="mt-1 whitespace-pre-wrap font-mono text-supporting">{{ displayedRun.error_summary }}</pre>
-          </div>
+            <p class="text-nested-title">Ett fel uppstod</p>
+            <pre class="mt-2 whitespace-pre-wrap font-mono text-helper">{{ displayedRun?.error_summary }}</pre>
+          </SystemMessage>
 
           <!-- Outputs -->
           <div

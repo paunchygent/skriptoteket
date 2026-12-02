@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { RouterLink } from "vue-router";
 import CreateDraftToolModal from "../../components/admin/CreateDraftToolModal.vue";
-import { SystemMessage, UiDenseSpinner } from "../../components/ui";
+import { SystemMessage, UiLoadFailed, UiLoadingLine } from "../../components/ui";
 import { useCreateDraftToolModal } from "../../composables/admin/useCreateDraftToolModal";
 import { useEditorHub } from "../../composables/editor/useEditorHub";
 
@@ -21,6 +21,8 @@ const {
   redirectError,
   isRedirecting,
   openTool,
+  retryMyToolsLoad,
+  retrySearchLoad,
 } = useEditorHub();
 
 const createDraftToolModal = useCreateDraftToolModal();
@@ -97,19 +99,16 @@ async function createDraftTool(): Promise<void> {
                 Sökresultat
               </div>
 
-              <SystemMessage
+              <UiLoadFailed
                 v-if="searchErrorMessage"
-                :model-value="searchErrorMessage"
-                tone="failure"
+                :message="searchErrorMessage"
+                @retry="retrySearchLoad"
               />
 
-              <div
+              <UiLoadingLine
                 v-else-if="isSearchLoading"
-                class="flex items-center gap-2 text-navy/60 text-helper-dense"
-              >
-                <UiDenseSpinner />
-                <span>Laddar…</span>
-              </div>
+                label="Söker verktyg"
+              />
 
               <div
                 v-else-if="toolSearch.results.length === 0"
@@ -172,13 +171,10 @@ async function createDraftTool(): Promise<void> {
       aria-atomic="true"
     />
 
-    <div
+    <UiLoadingLine
       v-if="isRedirecting"
-      class="flex items-center gap-[var(--huleedu-space-3)] p-[var(--huleedu-space-4)] rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-navy/70 text-supporting"
-    >
-      <UiDenseSpinner :size="16" />
-      <span>Öppnar senaste verktyg…</span>
-    </div>
+      label="Öppnar senaste verktyg"
+    />
 
     <div
       v-else
@@ -250,20 +246,17 @@ async function createDraftTool(): Promise<void> {
           </template>
         </header>
 
-        <SystemMessage
-          v-model="myToolsError"
-          tone="failure"
-          dismissible
-        />
-
-        <div
+        <UiLoadingLine
           v-if="isLoadingMyTools"
           data-testid="editor-hub-my-tools-loading"
-          class="flex items-center gap-[var(--huleedu-space-3)] p-[var(--huleedu-space-4)] border border-navy/20 bg-canvas text-navy/70 text-supporting"
-        >
-          <UiDenseSpinner :size="16" />
-          <span>Laddar…</span>
-        </div>
+          label="Laddar verktyg"
+        />
+
+        <UiLoadFailed
+          v-else-if="myToolsError"
+          :message="myToolsError"
+          @retry="retryMyToolsLoad"
+        />
 
         <div
           v-else-if="sortedMyTools.length === 0"

@@ -3,7 +3,7 @@ import { computed } from "vue";
 
 import CatalogItemCard from "../components/catalog/CatalogItemCard.vue";
 import UiSearchBar from "../components/ui/UiSearchBar.vue";
-import { SystemMessage, UiDenseSpinner } from "../components/ui";
+import { UiLoadFailed, UiLoadingLine } from "../components/ui";
 import { useCatalogFilters } from "../composables/useCatalogFilters";
 import { useFavorites } from "../composables/useFavorites";
 
@@ -23,6 +23,7 @@ const {
   setFavoritesOnly,
   setCuratedOnly,
   clearFilters,
+  retryCatalogLoad,
 } = useCatalogFilters();
 
 const { toggleFavorite, isToggling } = useFavorites();
@@ -114,13 +115,10 @@ async function handleFavoriteToggled(payload: { id: string; isFavorite: boolean 
             <h4 class="text-caps-label uppercase text-navy/70">
               Yrkesgrupper
             </h4>
-            <div
+            <UiLoadingLine
               v-if="professions.length === 0 && isLoading"
-              class="flex items-center gap-2 text-supporting text-navy/60"
-            >
-              <UiDenseSpinner />
-              <span>Laddar...</span>
-            </div>
+              label="Laddar yrkesgrupper"
+            />
             <div
               v-else
               class="grid gap-2"
@@ -147,13 +145,10 @@ async function handleFavoriteToggled(payload: { id: string; isFavorite: boolean 
             <h4 class="text-caps-label uppercase text-navy/70">
               Kategorier
             </h4>
-            <div
+            <UiLoadingLine
               v-if="categories.length === 0 && isLoading"
-              class="flex items-center gap-2 text-supporting text-navy/60"
-            >
-              <UiDenseSpinner />
-              <span>Laddar...</span>
-            </div>
+              label="Laddar kategorier"
+            />
             <div
               v-else
               class="grid gap-2"
@@ -189,18 +184,15 @@ async function handleFavoriteToggled(payload: { id: string; isFavorite: boolean 
       </aside>
 
       <section class="space-y-4">
-        <div
+        <UiLoadingLine
           v-if="isLoading"
-          class="flex items-center gap-3 p-4 text-navy/60"
-        >
-          <UiDenseSpinner :size="16" />
-          <span>Laddar...</span>
-        </div>
+          label="Laddar katalogen"
+        />
 
-        <SystemMessage
+        <UiLoadFailed
           v-else-if="errorMessage"
-          :model-value="errorMessage"
-          tone="failure"
+          :message="errorMessage"
+          @retry="retryCatalogLoad"
         />
 
         <div

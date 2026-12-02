@@ -32,17 +32,22 @@ describe("CuratedAppHostSurface", () => {
       shouldBlock: true,
     });
 
-    expect(wrapper.get('[role="status"]').text()).toBe("Laddar...");
-    expect(wrapper.find('[role="alert"]').exists()).toBe(false);
+    expect(wrapper.get('[data-ui="loading-line"]').attributes("role")).toBe("status");
+    expect(wrapper.find('[data-ui="load-failed"]').exists()).toBe(false);
     expect(wrapper.find("main").exists()).toBe(false);
-    expect(wrapper.findAll('[role="status"]')).toHaveLength(1);
 
     await wrapper.setProps({ isLoading: false });
-    const alert = wrapper.get('[role="alert"]');
-    expect(alert.text()).toBe("Appen kunde inte öppnas");
-    expect(alert.attributes("aria-live")).toBe("assertive");
-    expect(alert.attributes("aria-atomic")).toBe("true");
+    const failure = wrapper.get('[data-ui="load-failed"]');
+    expect(failure.attributes("role")).toBe("alert");
+    expect(failure.text()).toContain("Appen kunde inte öppnas");
     expect(wrapper.find("main").exists()).toBe(false);
+  });
+
+  it("emits retry from the load-failure line", async () => {
+    const wrapper = mountSurface({ errorMessage: "Appen kunde inte öppnas" });
+
+    await wrapper.get('[data-ui="load-failed-retry"]').trigger("click");
+    expect(wrapper.emitted("retry")).toEqual([[]]);
   });
 
   it("announces the blocked state instead of mounting either app view", () => {
@@ -50,6 +55,15 @@ describe("CuratedAppHostSurface", () => {
     expect(wrapper.get('[role="status"]').text()).toContain("anpassad vy");
     expect(wrapper.find("main").exists()).toBe(false);
     expect(wrapper.find('[role="alert"]').exists()).toBe(false);
+  });
+
+  it("dismisses the blocked-app notice with the close button", async () => {
+    const wrapper = mountSurface({ shouldBlock: true });
+    const notice = wrapper.get('[role="status"]');
+    expect(notice.text()).toContain("anpassad vy");
+    await notice.get('button[aria-label="Stäng"]').trigger("click");
+    expect(wrapper.find('[role="status"]').exists()).toBe(false);
+    expect(wrapper.text()).not.toContain("anpassad vy");
   });
 
   it("mounts the selected host with its props after loading resolves", async () => {

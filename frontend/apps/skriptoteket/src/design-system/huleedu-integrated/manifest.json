@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "huleedu-integrated-frontend-design-system",
-  "version": "0.1.59",
+  "version": "0.1.62",
   "compatibility": {
     "tailwind": ">=4.0.0",
     "vue": ">=3.5.0",
@@ -16,7 +16,7 @@
       "id": "tokens",
       "kind": "css.tokens",
       "path": "src/css/huleedu-design-tokens.css",
-      "sha256": "ae89e8cc0baa482cd9359090c690ba518ec0ecde19269d662958165bccd022e1"
+      "sha256": "8f12ca3fa82552bf94e998eab665eb6bf8794511966dbb3cdd2dd342eeb2777d"
     },
     {
       "id": "tailwind-theme",
@@ -58,7 +58,7 @@
       "id": "ui-glyphs",
       "kind": "typescript.primitive",
       "path": "src/vue/uiGlyphs.ts",
-      "sha256": "f490dffcbf71a6160780b9fe366d2af80b268e8833218e37a40575c511ff37ef"
+      "sha256": "95050a5d29e355c273a07893c74a8e85de475940ddb264585b9629121d04a7e1"
     },
     {
       "id": "ui-dense-action-button",
@@ -160,19 +160,55 @@
       "id": "system-message",
       "kind": "vue.component",
       "path": "src/vue/components/SystemMessage.vue",
-      "sha256": "584e353add9ad6853ba1d683a6c52b7ca7eb53dea669ffba51e5ea1b4a19260f"
+      "sha256": "ae1e358994ecf73ba58cc70edaca713854cdf87ef5278f89eb9a5c10ddae24ce"
     },
     {
       "id": "toast-host",
       "kind": "vue.component",
       "path": "src/vue/components/ToastHost.vue",
-      "sha256": "a6ed0a8f011d694cff37cdd17c7819fda2e6c72152361a9aa06c21b9226fd79d"
+      "sha256": "074770e1096c7bb28ba49dfaa61c1ec887807d2708d18b861340a77257a26744"
+    },
+    {
+      "id": "toast-queue",
+      "kind": "typescript.primitive",
+      "path": "src/vue/toastQueue.ts",
+      "sha256": "abfd7a897b1a0dec087878557da6325cd42c323e0b1945d36473265ffd4f4c63"
+    },
+    {
+      "id": "ui-feedback-action",
+      "kind": "vue.component",
+      "path": "src/vue/components/UiFeedbackAction.vue",
+      "sha256": "558d665ad686103a1ad1511f3a666835ab39d655156367ad782350bb1305aac7"
+    },
+    {
+      "id": "ui-load-failed",
+      "kind": "vue.component",
+      "path": "src/vue/components/UiLoadFailed.vue",
+      "sha256": "3cc10ec16ec9001a60f7b04de41619cfb1c78cc34127114b476a96f3fa8a47bd"
+    },
+    {
+      "id": "ui-loading-line",
+      "kind": "vue.component",
+      "path": "src/vue/components/UiLoadingLine.vue",
+      "sha256": "d6af4b453e81410bb1425fddd5d39c7c9ae034b71452b3a1c8014c35e43b2400"
+    },
+    {
+      "id": "ui-progress-panel",
+      "kind": "vue.component",
+      "path": "src/vue/components/UiProgressPanel.vue",
+      "sha256": "8e6ff69c65991016696bf90dbfd8e0a55f7c82b6fa53a468c4191f798a8ec93b"
+    },
+    {
+      "id": "ui-save-status",
+      "kind": "vue.component",
+      "path": "src/vue/components/UiSaveStatus.vue",
+      "sha256": "8a74425112a5429f7f04d93fc9c86984579b6d6da54db3cf5edf17708cb05a26"
     },
     {
       "id": "vue-barrel",
       "kind": "typescript.barrel",
       "path": "src/vue/index.ts",
-      "sha256": "38d5ade3df49ddc565b527a6c35ef1c9b6be2c3785c8c99966aec497f04221ff"
+      "sha256": "b6b94df1835e10ebec238f0bc061efaaaf8ce6b3344bb6ef1293b7093a7a8f21"
     },
     {
       "id": "theme-head",
@@ -200,7 +236,7 @@
     "Run the shared design-system validator; configure stylesheet, palette-scan-roots and component-directory in tool.repository-governance.design-system so it also checks shared CSS import order, default Tailwind palette leakage and the adopted component directory.",
     "Use @reference to access shared theme utilities inside scoped Vue style blocks.",
     "Reject broad runtime adoption when copied files drift from manifest digests.",
-    "Install the @lucide/vue 1.47.0 peer dependency before syncing UiGlyph, uiGlyphs.ts, UiSymbol, UiDenseSpinner, UiDenseActionButton, UiDenseIconButton, ToastHost, or the Vue barrel.",
+    "Install the @lucide/vue 1.47.0 peer dependency before syncing UiGlyph, uiGlyphs.ts, UiSymbol, UiDenseSpinner, UiDenseActionButton, UiDenseIconButton, ToastHost, SystemMessage, UiLoadFailed, UiSaveStatus, or the Vue barrel.",
     "Keep app-specific store and API orchestration outside this resource package."
   ]
 }

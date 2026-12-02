@@ -36,6 +36,7 @@ import {
   Download,
   EllipsisVertical,
   Eraser,
+  ExternalLink,
   Eye,
   EyeOff,
   FileArchive,
@@ -66,7 +67,9 @@ import {
   List,
   ListChecks,
   LoaderCircle,
+  LogIn,
   LogOut,
+  Mail,
   Maximize2,
   Menu,
   Minus,
@@ -132,7 +135,10 @@ export type UiGlyphNavigationMeaning =
   | "nav-my-tools"
   | "nav-suggest-tool"
   | "nav-review-suggestions"
-  | "nav-users";
+  | "nav-users"
+  | "sign-in"
+  | "external-link"
+  | "e-mail";
 
 export type UiGlyphActionMeaning =
   | "upload"
@@ -291,6 +297,9 @@ const navigationGlyphs: Record<UiGlyphNavigationMeaning, UiGlyphSource> = {
   "nav-suggest-tool": lucide(Lightbulb),
   "nav-review-suggestions": lucide(ClipboardCheck),
   "nav-users": lucide(Users),
+  "sign-in": lucide(LogIn),
+  "external-link": lucide(ExternalLink),
+  "e-mail": lucide(Mail),
 };
 
 const actionGlyphs: Record<UiGlyphActionMeaning, UiGlyphSource> = {

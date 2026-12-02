@@ -1,4 +1,4 @@
-import { flushPromises, shallowMount, type VueWrapper } from "@vue/test-utils";
+import { flushPromises, mount, shallowMount, type VueWrapper } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ref } from "vue";
 
@@ -159,5 +159,69 @@ describe("EditorHubView tool discovery", () => {
     expect(mocks.replace).not.toHaveBeenCalled();
     expect(mocks.apiGet).toHaveBeenLastCalledWith("/api/v1/my-tools");
     expect(JSON.parse(localStorage.getItem(recentsKey)!)).toHaveLength(2);
+  });
+});
+
+describe("EditorHubView feedback", () => {
+  const feedbackWrappers: Array<ReturnType<typeof mount>> = [];
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    localStorage.clear();
+    mocks.query = { pick: "1" };
+    mocks.hasAtLeastRole.mockReturnValue(false);
+    mocks.apiGet.mockImplementation((path: string) => path === "/api/v1/my-tools"
+      ? Promise.resolve({ tools }) : Promise.resolve({}));
+  });
+
+  afterEach(() => {
+    feedbackWrappers.forEach((wrapper) => wrapper.unmount());
+    feedbackWrappers.length = 0;
+  });
+
+  function mountFull() {
+    const wrapper = mount(EditorHubView, {
+      global: { stubs: { RouterLink: { template: "<a><slot /></a>" } } },
+    });
+    feedbackWrappers.push(wrapper);
+    return wrapper;
+  }
+
+  it("retries my-tools from the shared failure line", async () => {
+    mocks.apiGet.mockRejectedValueOnce(new Error("Nätverksfel"));
+    const wrapper = mountFull();
+    await flushPromises();
+
+    const failure = wrapper.get('[data-ui="load-failed"]');
+    expect(failure.text()).toContain("Nätverksfel");
+
+    await wrapper.get('[data-ui="load-failed-retry"]').trigger("click");
+    await flushPromises();
+
+    expect(mocks.apiGet).toHaveBeenCalledTimes(2);
+    expect(wrapper.find('[data-ui="load-failed"]').exists()).toBe(false);
+    wrapper.unmount();
+  });
+
+  it("retries a failed search from the shared failure line", async () => {
+    mocks.apiGet.mockRejectedValueOnce(new Error("Nätverksfel"));
+    const wrapper = mountFull();
+    await flushPromises();
+
+    const input = wrapper.get('[data-testid="editor-hub-search-input"]');
+    await input.trigger("focus");
+    await input.setValue("algebra");
+    await flushPromises();
+
+    const failures = wrapper.findAll('[data-ui="load-failed"]');
+    expect(failures.length).toBeGreaterThanOrEqual(1);
+
+    await failures[0]!.get('[data-ui="load-failed-retry"]').trigger("click");
+    await flushPromises();
+
+    expect(mocks.apiGet).toHaveBeenCalledTimes(2);
+    expect(wrapper.find('[data-ui="load-failed"]').exists()).toBe(false);
+    expect(wrapper.text()).toContain("Algebra");
+    wrapper.unmount();
   });
 });

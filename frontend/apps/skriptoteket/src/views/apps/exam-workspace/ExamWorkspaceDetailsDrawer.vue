@@ -27,12 +27,13 @@ import type {
   NativeExamDocument,
   NativeExamHeader,
 } from "../../../api/examWorkspace";
-import { UiGlyph } from "../../../components/ui";
+import { UiDenseActionButton, UiGlyph, SystemMessage, UiLoadFailed } from "../../../components/ui";
 import ExamCourseCombobox from "./ExamCourseCombobox.vue";
 import { GUEST_AI_SIGN_IN } from "./examWorkspaceGuestCopy";
 import { useExamWorkspaceSignIn } from "./examWorkspaceSignIn";
 import { useExamCourseCatalog } from "./useExamCourseCatalog";
 import { useInjectedExamWorkspaceStore } from "./examWorkspaceStore";
+import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 import { useExamWorkspaceMyCourses } from "./useExamWorkspaceMyCourses";
 import { PENDING_SAVE_COPY } from "./useExamWorkspaceSaveStatus";
 import type { ExamWorkspaceRenameFailure } from "./useExamWorkspaceRename";
@@ -72,7 +73,7 @@ const aiMode = useExamWorkspaceAiMode();
 const isGuest = computed(() => aiMode.value === "guest");
 /** The door's daily limit disables the content button for the page session. */
 const { note: aiDailyLimitNote, reached: limitReached } = aiDailyLimitFor("small");
-const { courses, courseByKey, error: catalogError } = useExamCourseCatalog(store.shared);
+const { courses, courseByKey, error: catalogError, isLoading: catalogLoading, reloadCatalog } = useExamCourseCatalog(store.shared);
 const myCourses = useExamWorkspaceMyCourses(store.shared);
 
 const courseKey = computed(() => props.document.header.course?.key ?? null);
@@ -91,6 +92,13 @@ const stem = ref(props.renameFailure?.stem ?? currentStem.value);
 const renaming = ref(false);
 const renameError = computed(() =>
   props.renameFailure?.stem === stem.value ? props.renameFailure.message : null,
+);
+const { message: renameMessage, dismiss: dismissRename } = useDismissibleMessage(
+  () => renameError.value,
+);
+/** The title guidance, dismissible until the title changes again. */
+const { message: titleMessage, dismiss: dismissTitle } = useDismissibleMessage(() =>
+  props.document.title.trim() ? null : "missing-title",
 );
 const canRename = computed(
   () => !props.disabled && !renaming.value && stem.value.trim().length > 0 && stem.value !== currentStem.value,
@@ -125,19 +133,25 @@ async function rename(): Promise<void> {
 // Centralt innehåll for the chosen course.
 const content = ref<ExamCourseContent | null>(null);
 const contentError = ref(false);
+
+/** Load the central content for the chosen course; the retry calls it again. */
+async function loadContent(): Promise<void> {
+  const key = courseKey.value;
+  content.value = null;
+  contentError.value = false;
+  const teacher = store.teacher;
+  if (!key || !teacher) return;
+  try {
+    const response = await teacher.getExamCourseContent(key);
+    if (courseKey.value === key) content.value = response;
+  } catch {
+    if (courseKey.value === key) contentError.value = true;
+  }
+}
 watch(
   courseKey,
-  async (key) => {
-    content.value = null;
-    contentError.value = false;
-    const teacher = store.teacher;
-    if (!key || !teacher) return;
-    try {
-      const response = await teacher.getExamCourseContent(key);
-      if (courseKey.value === key) content.value = response;
-    } catch {
-      if (courseKey.value === key) contentError.value = true;
-    }
+  () => {
+    void loadContent();
   },
   { immediate: true },
 );
@@ -202,20 +216,24 @@ function cites(entryId: string): string | null {
       :value="document.title"
       :disabled="disabled"
       :aria-invalid="!document.title.trim() || undefined"
-      :aria-describedby="!document.title.trim() ? `${id}-title-guidance` : undefined"
+      :aria-describedby="titleMessage ? `${id}-title-guidance` : undefined"
       data-test="exam-workspace-metadata-title"
       @input="emit('update:title', ($event.target as HTMLInputElement).value)"
     >
-    <p
-      v-if="!document.title.trim()"
+    <SystemMessage
+      v-if="titleMessage"
       :id="`${id}-title-guidance`"
-      class="xw-errline"
+      class="msg"
+      tone="failure"
+      dismissible
+      data-test="exam-workspace-metadata-title-guidance"
+      @dismiss="dismissTitle"
     >
       <UiGlyph
         meaning="blocker"
         :size="16"
       />Skriv en titel innan du exporterar provet.
-    </p>
+    </SystemMessage>
   </section>
 
   <form
@@ -233,7 +251,7 @@ function cites(entryId: string): string | null {
         class="xw-input"
         :disabled="disabled || renaming"
         :aria-invalid="!!renameError || undefined"
-        :aria-describedby="renameError ? `${id}-name-error` : undefined"
+        :aria-describedby="renameMessage ? `${id}-name-error` : undefined"
         data-test="exam-workspace-metadata-name"
       >
       <button
@@ -245,18 +263,20 @@ function cites(entryId: string): string | null {
         Byt namn
       </button>
     </div>
-    <p
-      v-if="renameError"
+    <SystemMessage
       :id="`${id}-name-error`"
-      role="alert"
-      class="xw-errline"
+      :model-value="renameMessage"
+      class="msg"
+      tone="failure"
+      dismissible
       data-test="exam-workspace-metadata-name-error"
+      @dismiss="dismissRename"
     >
       <UiGlyph
         meaning="blocker"
         :size="16"
-      />{{ renameError }}
-    </p>
+      />{{ renameMessage }}
+    </SystemMessage>
   </form>
 
   <section class="sect">
@@ -271,13 +291,13 @@ function cites(entryId: string): string | null {
       :hint="document.header.course_hint"
       @update:model-value="chooseCourse"
     />
-    <p
+    <UiLoadFailed
       v-if="catalogError"
-      role="alert"
-      class="xw-errline"
-    >
-      {{ catalogError }}
-    </p>
+      :message="catalogError"
+      :retry-disabled="catalogLoading"
+      data-test="exam-workspace-course-catalog-error"
+      @retry="reloadCatalog"
+    />
     <div
       v-if="selectedCourse"
       class="coursefoot"
@@ -327,21 +347,22 @@ function cites(entryId: string): string | null {
   >
     <h3>
       <span class="xw-grow">Centralt innehåll</span>
-      <button
-        type="button"
-        class="xw-btn xw-btn--compact"
+      <UiDenseActionButton
+        label="Föreslå innehåll"
+        :busy="contentBusy"
         :disabled="isGuest ? disabled : (!content || contentBusy || suggestBlocked !== null || disabled || limitReached)"
         :title="limitReached ? (aiDailyLimitNote ?? undefined) : suggestBlocked ?? undefined"
         :aria-describedby="limitReached ? contentLimitNoteId : undefined"
         data-test="exam-workspace-content-suggest"
         @click="handleSuggestContent"
       >
-        <UiGlyph
-          :meaning="contentBusy ? 'busy' : 'ai-assist'"
-          :size="16"
-          :class="{ 'xw-spin': contentBusy }"
-        />Föreslå innehåll
-      </button>
+        <template #leading>
+          <UiGlyph
+            meaning="ai-assist"
+            :size="16"
+          />
+        </template>
+      </UiDenseActionButton>
     </h3>
     <AiDailyLimitNote
       v-if="limitReached"
@@ -356,12 +377,12 @@ function cites(entryId: string): string | null {
         :size="16"
       />Välj en kurs för att se kursens centrala innehåll.
     </p>
-    <p
+    <UiLoadFailed
       v-else-if="contentError"
-      class="xw-errline"
-    >
-      Kursens centrala innehåll kunde inte hämtas.
-    </p>
+      message="Kursens centrala innehåll kunde inte hämtas."
+      data-test="exam-workspace-content-error"
+      @retry="loadContent"
+    />
     <template v-else-if="content">
       <p
         v-if="suggestBlocked && courseKey"
@@ -427,6 +448,7 @@ function cites(entryId: string): string | null {
 }
 .sect__row { display: flex; gap: var(--huleedu-space-2); }
 .sect__row .xw-input { flex: 1; min-width: 0; }
+.msg { margin: var(--huleedu-space-1-5) 0 0; }
 .coursefoot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--huleedu-space-3); margin-top: var(--huleedu-space-1-5); }
 .checklist { border: var(--huleedu-border-width) solid var(--huleedu-panel-border); border-radius: var(--huleedu-panel-radius); background: var(--huleedu-surface-content); }
 .checklist--busy { opacity: 0.5; }

@@ -11,9 +11,36 @@ const isLoading = ref(false);
 const error = ref<string | null>(null);
 let preferenceRevision = 0;
 let observedAuth: ReturnType<typeof useAuthStore> | null = null;
+let activeShared: ExamWorkspaceSharedStore | null = null;
 let identityScope: EffectScope | null = null;
 
+/** Fetch the catalog for the current actor; a retry clears the error first. */
+function fetchCatalog(): void {
+  const auth = observedAuth;
+  const shared = activeShared;
+  if (auth === null || shared === null || auth.user === null) {
+    return;
+  }
+  isLoading.value = true;
+  error.value = null;
+  const requestSession = auth.captureSession();
+  const requestPreferenceRevision = preferenceRevision;
+  void shared.getExamCourseCatalog().then((response) => {
+    if (!auth.isCurrentSession(requestSession)) return;
+    courses.value = response.courses;
+    if (preferenceRevision === requestPreferenceRevision) {
+      registeredCourseKeys.value = response.registered_course_keys;
+    }
+  }).catch(() => {
+    if (!auth.isCurrentSession(requestSession)) return;
+    error.value = "Det gick inte att hämta kurserna. Ladda om sidan och försök igen.";
+  }).finally(() => {
+    if (auth.isCurrentSession(requestSession)) isLoading.value = false;
+  });
+}
+
 function bindActor(auth: ReturnType<typeof useAuthStore>, shared: ExamWorkspaceSharedStore): void {
+  activeShared = shared;
   if (observedAuth === auth) return;
   identityScope?.stop();
   observedAuth = auth;
@@ -25,22 +52,7 @@ function bindActor(auth: ReturnType<typeof useAuthStore>, shared: ExamWorkspaceS
     error.value = null;
     isLoading.value = false;
     if (auth.user === null) return;
-
-    isLoading.value = true;
-    const requestSession = auth.captureSession();
-    const requestPreferenceRevision = preferenceRevision;
-    void shared.getExamCourseCatalog().then((response) => {
-      if (!auth.isCurrentSession(requestSession)) return;
-      courses.value = response.courses;
-      if (preferenceRevision === requestPreferenceRevision) {
-        registeredCourseKeys.value = response.registered_course_keys;
-      }
-    }).catch(() => {
-      if (!auth.isCurrentSession(requestSession)) return;
-      error.value = "Det gick inte att hämta kurserna. Ladda om sidan och försök igen.";
-    }).finally(() => {
-      if (auth.isCurrentSession(requestSession)) isLoading.value = false;
-    });
+    fetchCatalog();
   }, { immediate: true, flush: "sync" }));
 }
 
@@ -90,5 +102,5 @@ export function useExamCourseCatalog(shared: ExamWorkspaceSharedStore) {
     registeredCourseKeys.value = [...keys];
   }
 
-  return { courses, registeredCourseKeys, isLoading, error, courseByKey, setRegisteredCourseKeys };
+  return { courses, registeredCourseKeys, isLoading, error, courseByKey, setRegisteredCourseKeys, reloadCatalog: fetchCatalog };
 }

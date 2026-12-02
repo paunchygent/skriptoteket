@@ -4,7 +4,7 @@ import EditorWorkspacePanel from "./EditorWorkspacePanel.vue";
 import ScriptEditorAiPanel from "./ScriptEditorAiPanel.vue";
 import WorkflowActionModal from "./WorkflowActionModal.vue";
 import WorkingCopyRestorePrompt from "./WorkingCopyRestorePrompt.vue";
-import { SystemMessage, UiDenseSpinner } from "../ui";
+import { SystemMessage, UiLoadFailed, UiLoadingLine } from "../ui";
 import { useScriptEditorPageState } from "../../composables/editor/useScriptEditorPageState";
 import { isVirtualFileId } from "../../composables/editor/virtualFiles";
 
@@ -13,6 +13,7 @@ const {
   renderError,
   draftLockError,
   isLoading,
+  loadEditor,
   editor,
   isRestorePromptOpen,
   restoreDiffItems,
@@ -126,7 +127,7 @@ const {
   showWorkflowNoteField,
   workflowError,
   submitReviewBlockedItems,
-  confirmButtonClass,
+  confirmButtonTone,
   closeWorkflowModal,
   openEditorHelp,
   submitWorkflowAction,
@@ -153,21 +154,17 @@ const {
     />
 
     <!-- Loading state -->
-    <div
+    <UiLoadingLine
       v-if="isLoading"
-      class="flex items-center gap-3 p-4 border border-navy/20 bg-panel text-helper text-navy/70"
-    >
-      <UiDenseSpinner :size="16" />
-      <span>Laddar editorn...</span>
-    </div>
+      label="Laddar editorn"
+    />
 
     <!-- Error state -->
-    <div
+    <UiLoadFailed
       v-else-if="!editor"
-      class="p-4 border border-navy/20 bg-panel text-supporting text-navy/70"
-    >
-      Det gick inte att ladda editorn.
-    </div>
+      :message="errorMessage ?? 'Det gick inte att ladda editorn.'"
+      @retry="loadEditor"
+    />
 
     <!-- Main content -->
     <template v-else>
@@ -340,7 +337,7 @@ const {
     blocked-intro="Följande behöver vara klart innan du kan begära publicering:"
     blocked-help-label="Öppna hjälp"
     :is-submitting="isWorkflowSubmitting"
-    :confirm-button-class="confirmButtonClass"
+    :confirm-button-tone="confirmButtonTone"
     @close="closeWorkflowModal"
     @help="openEditorHelp"
     @submit="submitWorkflowAction"

@@ -2,6 +2,7 @@
 import { computed } from "vue";
 
 import type { EditorChatMessage } from "../../composables/editor/chat/editorChatTypes";
+import { useDismissibleMessage } from "../../composables/useDismissibleMessage";
 import ChatComposer from "./ChatComposer.vue";
 import ChatMessageList from "./ChatMessageList.vue";
 import { SystemMessage, UiDenseActionButton, UiGlyph } from "../ui";
@@ -42,14 +43,37 @@ const emit = defineEmits<{
   (event: "requestEditOps", message: string): void;
 }>();
 
+const { message: chatErrorMessage, dismiss: dismissChatError } = useDismissibleMessage(() => props.error);
+const { message: editOpsErrorMessage, dismiss: dismissEditOpsError } = useDismissibleMessage(
+  () => props.editOpsError,
+);
+const { message: editOpsDisabledMessage, dismiss: dismissEditOpsDisabled } = useDismissibleMessage(
+  () => props.editOpsDisabledMessage,
+);
+
+function handleChatErrorDismiss(): void {
+  dismissChatError();
+  emit("clearError");
+}
+
+function handleEditOpsErrorDismiss(): void {
+  dismissEditOpsError();
+  emit("clearEditOpsError");
+}
+
+function handleEditOpsDisabledDismiss(): void {
+  dismissEditOpsDisabled();
+  emit("clearEditOpsDisabled");
+}
+
 const isColumnVariant = computed(() => props.variant === "column");
 const isRailOnlyOnMobile = computed(() => isColumnVariant.value && props.isCollapsed);
 
 const hasStatusPanel = computed(
   () =>
-    Boolean(props.error) ||
-    Boolean(props.editOpsError) ||
-    Boolean(props.editOpsDisabledMessage),
+    Boolean(chatErrorMessage.value) ||
+    Boolean(editOpsErrorMessage.value) ||
+    Boolean(editOpsDisabledMessage.value),
 );
 
 const assistantActivity = computed(() => {
@@ -120,28 +144,25 @@ const assistantActivity = computed(() => {
             class="shrink-0 border-b border-navy/20 px-3 py-2 space-y-2"
           >
             <SystemMessage
-              v-if="error"
-              :model-value="error"
+              :model-value="chatErrorMessage"
               tone="failure"
               dismissible
-              @update:model-value="emit('clearError')"
+              @dismiss="handleChatErrorDismiss"
             />
             <SystemMessage
-              v-if="props.editOpsError"
-              :model-value="props.editOpsError"
+              :model-value="editOpsErrorMessage"
               tone="failure"
               dismissible
-              @update:model-value="emit('clearEditOpsError')"
+              @dismiss="handleEditOpsErrorDismiss"
             />
             <SystemMessage
-              v-if="props.editOpsDisabledMessage"
-              :model-value="props.editOpsDisabledMessage"
+              :model-value="editOpsDisabledMessage"
               tone="warning"
               dismissible
               role="status"
               aria-live="polite"
               aria-atomic="true"
-              @update:model-value="emit('clearEditOpsDisabled')"
+              @dismiss="handleEditOpsDisabledDismiss"
             />
           </div>
 

@@ -310,6 +310,15 @@ const useAuthenticatedClassroomStateStore = defineStore("classroom-state", () =>
     randomizeGroups: mutationActions.randomizeGroups,
   });
 
+  async function retryFailedSave(): Promise<void> {
+    draftLane.clearSaveError();
+    smartRuleLane.clearSaveError();
+    await Promise.all([
+      draftLane.flushPendingChanges(),
+      smartRuleLane.flushPendingChanges(),
+    ]);
+  }
+
   return {
     draft,
     roster,
@@ -383,6 +392,7 @@ const useAuthenticatedClassroomStateStore = defineStore("classroom-state", () =>
     startNewSeatingDraft: lifecycle.startNewSeatingDraft,
     loadWorkspace: lifecycle.loadWorkspace,
     reloadActiveWorkspace: lifecycle.reloadActiveWorkspace,
+    retryFailedSave,
     activateGroupingHistoryDraft: lifecycle.activateGroupingHistoryDraft,
     deleteGroupingHistoryDraft: lifecycle.deleteGroupingHistoryDraft,
     activateSeatingHistoryDraft: lifecycle.activateSeatingHistoryDraft,

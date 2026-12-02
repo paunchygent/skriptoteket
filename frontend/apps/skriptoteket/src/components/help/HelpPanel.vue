@@ -36,7 +36,14 @@ const routeTopic = computed(() => {
   }
   return resolveHelpTopic(route.name, helpContext.value);
 });
-const activeTopicComponent = computed(() => resolveHelpTopicComponent(activeTopic.value));
+const topicAttempt = ref(0);
+const activeTopicComponent = computed(() =>
+  resolveHelpTopicComponent(activeTopic.value, topicAttempt.value),
+);
+
+function retryActiveTopic(): void {
+  topicAttempt.value += 1;
+}
 
 function syncToRoute(): void {
   if (routeTopic.value) {
@@ -89,6 +96,10 @@ watch(entryRequest, () => {
   if (isOpen.value) {
     void focusPanel();
   }
+});
+
+watch(activeTopic, () => {
+  topicAttempt.value = 0;
 });
 
 watch(
@@ -149,6 +160,7 @@ watch(
           <component
             :is="activeTopicComponent"
             v-else-if="activeTopicComponent"
+            @retry="retryActiveTopic"
           />
           <HelpIndex v-else />
         </div>

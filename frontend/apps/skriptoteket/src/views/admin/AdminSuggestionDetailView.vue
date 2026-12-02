@@ -5,7 +5,7 @@ import { useRoute, useRouter } from "vue-router";
 import { apiGet, apiPost, isApiError } from "../../api/client";
 import type { components } from "../../api/openapi";
 import { useToast } from "../../composables/useToast";
-import { SystemMessage, UiDenseStatusPill } from "../../components/ui";
+import { SystemMessage, UiDenseActionButton, UiDenseStatusPill, UiLoadFailed, UiLoadingLine } from "../../components/ui";
 
 type SuggestionDetailResponse = components["schemas"]["SuggestionDetailResponse"];
 type SuggestionDetail = components["schemas"]["SuggestionDetail"];
@@ -199,18 +199,15 @@ const showDecisionFields = computed(() => decision.value === "accept");
       </button>
     </div>
 
-    <div
+    <UiLoadingLine
       v-if="isLoading"
-      class="p-4 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-supporting text-navy/70"
-    >
-      Laddar...
-    </div>
+      label="Laddar förslaget"
+    />
 
-    <SystemMessage
+    <UiLoadFailed
       v-else-if="loadErrorMessage"
-      v-model="loadErrorMessage"
-      tone="failure"
-      dismissible
+      :message="loadErrorMessage"
+      @retry="load"
     />
 
     <div
@@ -442,14 +439,13 @@ const showDecisionFields = computed(() => decision.value === "accept");
         </div>
 
         <div class="flex items-center gap-workbench-control-gap">
-          <button
-            type="button"
-            class="btn-cta"
+          <UiDenseActionButton
+            label="Spara beslut"
+            :busy="isSubmitting"
+            busy-label="Sparar"
             :disabled="isSubmitting"
             @click="submitDecision"
-          >
-            {{ isSubmitting ? "Sparar..." : "Spara beslut" }}
-          </button>
+          />
 
           <button
             type="button"

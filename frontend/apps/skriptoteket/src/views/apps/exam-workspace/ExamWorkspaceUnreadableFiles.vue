@@ -44,6 +44,12 @@ async function handleRemove(file: ExamWorkspaceUnreadableDocument): Promise<void
   await remove(file);
   emit("count", files.value.length);
 }
+
+/** Retry the load after a failed read, then report the row count again. */
+async function handleRetry(): Promise<void> {
+  await load();
+  emit("count", files.value.length);
+}
 </script>
 
 <template>
@@ -69,10 +75,10 @@ async function handleRemove(file: ExamWorkspaceUnreadableDocument): Promise<void
           </span>
           <ExamWorkspaceFileNotice
             reason="saved_unreadable"
-            class="xw-notice--stack"
             :busy="busyIds.has(file.lineage_id)"
             @download="download(file)"
             @remove="handleRemove(file)"
+            @retry="handleRetry"
           />
         </span>
       </div>

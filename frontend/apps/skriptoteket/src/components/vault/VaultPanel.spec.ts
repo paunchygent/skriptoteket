@@ -94,6 +94,60 @@ describe("VaultPanel", () => {
     vaultMocks.refs.restoreFile.mockClear();
   });
 
+  it("shows the shared loading line on the initial load", () => {
+    if (!vaultMocks.refs) {
+      throw new Error("Vault refs were not initialized.");
+    }
+    vaultMocks.refs.isLoading.value = true;
+
+    const wrapper = mount(VaultPanel, {
+      props: {
+        mode: "manage",
+      },
+      global: {
+        stubs: {
+          UiSearchBar: {
+            template: "<div data-test='vault-search-stub' />",
+          },
+        },
+      },
+    });
+
+    expect(wrapper.find('[data-ui="loading-line"]').exists()).toBe(true);
+    expect(wrapper.find('[data-ui="load-failed"]').exists()).toBe(false);
+    expect(wrapper.text()).not.toContain("Du har inga sparade filer ännu.");
+    wrapper.unmount();
+  });
+
+  it("shows the load failure with retry and hides the empty state until it succeeds", async () => {
+    if (!vaultMocks.refs) {
+      throw new Error("Vault refs were not initialized.");
+    }
+    vaultMocks.refs.errorMessage.value = "Det gick inte att ladda Mina filer.";
+
+    const wrapper = mount(VaultPanel, {
+      props: {
+        mode: "manage",
+      },
+      global: {
+        stubs: {
+          UiSearchBar: {
+            template: "<div data-test='vault-search-stub' />",
+          },
+        },
+      },
+    });
+
+    const failure = wrapper.get('[data-ui="load-failed"]');
+    expect(failure.text()).toContain("Det gick inte att ladda Mina filer.");
+    expect(wrapper.text()).not.toContain("Du har inga sparade filer ännu.");
+
+    vaultMocks.refs.refresh.mockClear();
+    await wrapper.get('[data-ui="load-failed-retry"]').trigger("click");
+    expect(vaultMocks.refs.refresh).toHaveBeenCalledTimes(1);
+    wrapper.unmount();
+  });
+
   it("keeps rendered files visible while a refresh is in progress", () => {
     if (!vaultMocks.refs) {
       throw new Error("Vault refs were not initialized.");
@@ -124,8 +178,44 @@ describe("VaultPanel", () => {
       },
     });
 
-    expect(wrapper.text()).not.toContain("Laddar Mina filer…");
+    expect(wrapper.text()).not.toContain("Laddar Mina filer");
     expect(wrapper.text()).toContain("lektion.pdf");
     expect(wrapper.find('[aria-busy="true"]').exists()).toBe(true);
+    wrapper.unmount();
+  });
+
+  it("dismisses the picker selection error", async () => {
+    if (!vaultMocks.refs) {
+      throw new Error("Vault refs were not initialized.");
+    }
+    vaultMocks.refs.files.value = [
+      { id: "a", ref: "vault:a", name: "a.txt", bytes: 10, created_at: "2026-03-29T12:00:00Z", source_label: null, is_missing_on_disk: false },
+      { id: "b", ref: "vault:b", name: "b.txt", bytes: 10, created_at: "2026-03-29T12:00:00Z", source_label: null, is_missing_on_disk: false },
+      { id: "c", ref: "vault:c", name: "c.txt", bytes: 10, created_at: "2026-03-29T12:00:00Z", source_label: null, is_missing_on_disk: false },
+    ];
+
+    const wrapper = mount(VaultPanel, {
+      props: {
+        mode: "picker",
+        modelValue: ["vault:a", "vault:b"],
+        maxSelected: 2,
+      },
+      global: {
+        stubs: {
+          UiSearchBar: {
+            template: "<div data-test='vault-search-stub' />",
+          },
+        },
+      },
+    });
+
+    await wrapper.get("#vault-file-select-c").setValue(true);
+
+    const box = wrapper.get('[role="alert"]');
+    expect(box.text()).toContain("Du kan välja max 2 filer.");
+
+    await box.get('button[aria-label="Stäng"]').trigger("click");
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false);
+    wrapper.unmount();
   });
 });

@@ -127,4 +127,27 @@ describe("PlannerRulesWorkspacePane rule tools", () => {
     expect(stateMocks.plannerState.setActiveSeatingSmartTool).toHaveBeenCalledWith("near_teacher");
     expect(stateMocks.plannerState.beginNearTeacherEdit).not.toHaveBeenCalled();
   });
+
+  it("shows the shared load-failure line and retries smart-rule hydration", async () => {
+    stateMocks.plannerState.smartRuleHydrationStatus = "error";
+    stateMocks.plannerState.smartRuleHydrationMessage = "Kunde inte ladda smarta regler.";
+
+    const wrapper = mount(PlannerRulesWorkspacePane, {
+      global: {
+        stubs: {
+          PlannerRulesMapCanvas: {
+            template: "<div data-test='rules-map-canvas-stub' />",
+          },
+        },
+      },
+    });
+
+    const failed = wrapper.get('[data-test="rules-smart-hydration-error"]');
+    expect(failed.attributes("data-ui")).toBe("load-failed");
+    expect(failed.attributes("role")).toBe("alert");
+    expect(failed.text()).toContain("Kunde inte ladda smarta regler.");
+
+    await wrapper.get('[data-ui="load-failed-retry"]').trigger("click");
+    expect(stateMocks.plannerState.retrySmartRuleHydration).toHaveBeenCalledTimes(1);
+  });
 });

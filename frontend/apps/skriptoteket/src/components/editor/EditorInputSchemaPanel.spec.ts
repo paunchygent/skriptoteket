@@ -2,6 +2,7 @@ import { mount } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import EditorInputSchemaPanel from "./EditorInputSchemaPanel.vue";
+import { mountWithContext } from "../../test/utils";
 
 function mountPanel(isReadOnly = false) {
   return mount(EditorInputSchemaPanel, {
@@ -54,5 +55,38 @@ describe("EditorInputSchemaPanel shared actions", () => {
     await buttonWithText(wrapper, "Visa").trigger("click");
     expect(buttonWithText(wrapper, "Dölj").attributes("aria-expanded")).toBe("true");
     wrapper.unmount();
+  });
+});
+
+describe("EditorInputSchemaPanel feedback", () => {
+  it("renders the editor wait as the shared loading line", async () => {
+    vi.useFakeTimers();
+    try {
+      const wrapper = mountWithContext(EditorInputSchemaPanel, {
+        props: {
+          inputSchemaText: "",
+          inputSchemaError: null,
+          schemaIssues: [],
+          isReadOnly: false,
+        },
+        global: {
+          stubs: {
+            CodeMirrorEditor: {
+              template: "<div />",
+              async setup() {
+                await new Promise(() => {});
+              },
+            },
+          },
+        },
+      });
+
+      expect(wrapper.find('[data-ui="loading-line"]').exists()).toBe(true);
+      await vi.advanceTimersByTimeAsync(300);
+      expect(wrapper.find('[data-ui="loading-line"]').text()).toContain("Laddar JSON-redigerare");
+      wrapper.unmount();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

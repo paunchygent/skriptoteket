@@ -8,6 +8,7 @@
 
 import { afterEach, describe, expect, it } from "vitest";
 
+import { UiLoadingLine } from "../../../components/ui";
 import { buildWorkspaceSummary, buildRosters, buildTemplates, mountWorkspace } from "./PlannerClassWorkspace.specSupport";
 
 describe("PlannerClassWorkspace overview", () => {
@@ -101,6 +102,21 @@ describe("PlannerClassWorkspace overview", () => {
     expect(wrapper.emitted("delete-current-template")).toEqual([[]]);
   });
 
+
+  it("shows the shared loading line with the transition label while the workspace loads", () => {
+    const withLabel = mountWorkspace({
+      isLoadingWorkspace: true,
+      transitionLabel: "Byter klass...",
+    });
+
+    expect(withLabel.find('[data-ui="loading-line"]').exists()).toBe(true);
+    expect(withLabel.findComponent(UiLoadingLine).props("label")).toBe("Byter klass");
+    expect(withLabel.find('[data-test="planner-phone-overview-dashboard"]').exists()).toBe(false);
+
+    const withoutLabel = mountWorkspace({ isLoadingWorkspace: true });
+
+    expect(withoutLabel.findComponent(UiLoadingLine).props("label")).toBe("Laddar planeringen");
+  });
 
   it("keeps overview free of duplicate resume cards even when active drafts exist", () => {
     const wrapper = mountWorkspace({

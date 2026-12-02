@@ -6,7 +6,7 @@
  *   One row above every question: the title block (title, pencil and the
  *   plain course and points line), the Uppgifter command that opens Provets
  *   uppgifter, the file commands (Nytt prov, Öppna, Spara som …, Exportera, Importera),
- *   PDF, the AI glyph and the fixed-width autosave status slot (Sparat, Sparar …, Inte sparat). Clicking
+ *   PDF, the AI glyph and the fixed-width autosave status slot (Sparat, Sparar…, Inte sparat). Clicking
  *   the title or the pencil renames the exam in place: Enter or blur commits,
  *   Escape restores. On a phone the title block moves into the shell's top bar
  *   (`#app-topbar-page-slot`).
@@ -20,8 +20,10 @@
 
 import { computed, nextTick, ref } from "vue";
 
-import { UiGlyph } from "../../../components/ui";
+import { UiDenseActionButton, UiGlyph, UiSaveStatus } from "../../../components/ui";
+import type { UiSaveStatusKind } from "../../../components/ui";
 import { GUEST_AI_SIGN_IN } from "./examWorkspaceGuestCopy";
+import { LEASE_LOST_COPY } from "./useExamWorkspaceSaveStatus";
 import { aiDailyLimitFor } from "../../../composables/aiDailyLimit";
 import { useExamWorkspaceSignIn } from "./examWorkspaceSignIn";
 import { useExamWorkspaceAiMode } from "./useExamWorkspaceAiMode";
@@ -34,6 +36,8 @@ const props = defineProps<{
   saveText: string;
   /** The status tooltip: the `Inte sparat` reason, or the saved confirmation. */
   saveTitle: string | null;
+  /** True when the failed notice's retry can succeed (a failed store, not a refusal). */
+  saveRetryable: boolean;
   courseLabel: string | null;
   total: number;
   detailsOpen: boolean;
@@ -60,7 +64,43 @@ const emit = defineEmits<{
   suggestAll: [];
   togglePreview: [];
   renameTitle: [title: string];
+  /** The failed-save notice action: store the pending edit now. */
+  retrySave: [];
 }>();
+
+/**
+ * The shared save status kind: `saving` and `saved` render the line, an
+ * `unsaved` state whose retry can succeed renders the failed notice with
+ * its reason, and an `unsaved` state with the lease reason renders nothing
+ * (kind `none`): retrying cannot succeed while the tab is read-only, and
+ * the lease notice owns that message and its `Ta över` action. The exam
+ * workspace has no server-side draft conflict, so `conflict` is never used.
+ */
+const saveKind = computed<UiSaveStatusKind>(() => {
+  if (props.saveState === "saving") return "saving";
+  if (props.saveState === "saved") return "saved";
+  return props.saveTitle === LEASE_LOST_COPY ? "none" : "failed";
+});
+
+/**
+ * The shared status labels: `saved` keeps the header's own saved text
+ * (`Sparat HH:MM`, guest `Sparat i webbläsaren HH:MM`) and `failedMessage`
+ * keeps the `Inte sparat` reason. The saved confirmation tooltip has no
+ * place on the shared status, so it is not shown. Whether the failed
+ * notice offers a retry is `saveRetryable` (see the template): only a failed
+ * store can succeed on retry, while a refusal (a save rule or a server 422)
+ * shows its reason with no action until the teacher fixes the field.
+ */
+const saveLabels = computed(() => ({
+  ...(props.saveState === "saved" ? { saved: props.saveText } : {}),
+  ...(saveKind.value === "failed" && props.saveTitle !== null
+    ? { failedMessage: props.saveTitle }
+    : {}),
+}));
+
+/** True while the failed notice shows: the wrapper compacts inline on desktop
+ * and carries the full reason as its tooltip and accessible name. */
+const saveFailed = computed(() => props.title !== null && saveKind.value === "failed");
 
 const requestSignIn = useExamWorkspaceSignIn();
 /** Guest controls stay enabled and ask for sign-in; every signed-in user's control runs. */
@@ -265,9 +305,11 @@ function handleSuggestAll(): void {
           /><span class="ws-word">PDF</span>
         </button>
       </template>
-      <button
-        type="button"
-        class="xw-cmd"
+      <UiDenseActionButton
+        icon-only
+        label="Föreslå facit för frågor som saknar facit"
+        :busy="suggestBusy"
+        busy-label="Facitförslagen tas fram …"
         :disabled="suggestDisabled || suggestBusy || limitReached"
         :title="limitReached ? (aiDailyLimitNote ?? undefined) : suggestBusy ? 'Facitförslagen tas fram …' : 'Föreslå facit för frågor som saknar facit'"
         :aria-label="suggestBusy ? 'Facitförslagen tas fram …' : 'Föreslå facit för frågor som saknar facit'"
@@ -275,32 +317,34 @@ function handleSuggestAll(): void {
         data-test="exam-workspace-suggest-all"
         @click="handleSuggestAll"
       >
-        <UiGlyph
-          :meaning="suggestBusy ? 'busy' : 'ai-assist'"
-          :size="20"
-          :class="{ 'xw-spin': suggestBusy }"
-        />
-      </button>
+        <template #leading>
+          <UiGlyph
+            meaning="ai-assist"
+            :size="20"
+          />
+        </template>
+      </UiDenseActionButton>
       <span
         v-if="limitReached"
         class="ws-limit"
         data-test="ai-daily-limit-note"
       >{{ aiDailyLimitNote }}</span>
-      <span class="ws-status-slot">
-        <span
-          v-if="title !== null"
-          class="ws-status"
-          role="status"
-          :title="saveTitle ?? undefined"
-          data-test="exam-workspace-save-state"
-        >
-          <UiGlyph
-            :meaning="saveState === 'saving' ? 'autosave-saving' : saveState === 'unsaved' ? 'blocker' : 'autosave-saved'"
-            :size="20"
-            :class="{ 'xw-spin': saveState === 'saving' }"
-          /><span class="ws-status__text">{{ saveText }}</span>
-        </span>
-      </span>
+    </div>
+    <div
+      class="ws-status-slot"
+      :class="{ 'ws-status-slot--failed': saveFailed }"
+      :title="saveFailed ? (saveTitle ?? undefined) : undefined"
+      :aria-label="saveFailed ? (saveTitle ?? undefined) : undefined"
+      :role="saveFailed ? 'group' : undefined"
+    >
+      <UiSaveStatus
+        v-if="title !== null"
+        :kind="saveKind"
+        :labels="saveLabels"
+        :retryable="saveRetryable"
+        data-test="exam-workspace-save-state"
+        @retry="emit('retrySave')"
+      />
     </div>
   </div>
 </template>
@@ -330,14 +374,35 @@ function handleSuggestAll(): void {
   font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); color: var(--huleedu-navy-70);
 }
 .ws-tools { display: flex; align-items: center; gap: var(--huleedu-space-2); flex: none; }
-/* Sized for its widest state ("Sparat 14:05"), so no state moves a neighbouring control. */
-.ws-status-slot { display: flex; align-items: center; flex: none; width: 8.5rem; margin-left: var(--huleedu-space-2); }
-.ws-status {
-  display: inline-flex; align-items: center; gap: var(--huleedu-space-1-5); min-width: 0; font-size: var(--huleedu-type-supporting-size); font-weight: var(--huleedu-type-supporting-weight); color: var(--huleedu-navy-70);
-  white-space: nowrap;
+/* The status slot sits outside the toolbar as a header sibling: the header's
+   own 16px gap keeps the prior combined toolbar/status spacing (8px toolbar
+   gap + 8px side margin), so no inline margin is needed. The slot is sized
+   for the widest line state ("Sparat 14:05"). */
+.ws-status-slot { display: flex; align-items: center; justify-content: flex-end; flex: 0 1 auto; min-width: 8.5rem; }
+/* The saved/saving line stays right-aligned without changing the row's dimensions. */
+.ws-status-slot :deep(.huleedu-save-status-line) { text-align: right; }
+
+@media (min-width: 768px) {
+  /* Desktop failed status compacts inline in the same 60px row: the 21px
+     "Inte sparat" line beside the notice card, keeping the shared 44px
+     Retry target intact. Only the message text ellipsizes; phone keeps the
+     shared stacked styling in its reserved row. */
+  .ws-status-slot--failed :deep(.huleedu-save-status) {
+    min-width: 0; flex-direction: row; align-items: center; gap: 0;
+  }
+  .ws-status-slot--failed :deep(.huleedu-system-message) { align-items: center; min-width: 0; }
+  .ws-status-slot--failed :deep(.huleedu-system-message-glyph) { margin-block-start: 0; }
+  .ws-status-slot--failed :deep(.huleedu-system-message-body) {
+    display: flex; align-items: center; min-width: 0;
+  }
+  .ws-status-slot--failed :deep(.huleedu-system-message-text) {
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    padding-block: var(--huleedu-space-0-5);
+  }
+  .ws-status-slot--failed :deep(.huleedu-system-message-body > .huleedu-feedback-action) {
+    margin-block-end: 0; flex: none;
+  }
 }
-.ws-status svg { flex: none; }
-.ws-status__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 /* The daily-limit note sits next to the suggest-all button for the page
    session; two lines at most so the toolbar keeps its height. */
 .ws-limit {
@@ -350,11 +415,16 @@ function handleSuggestAll(): void {
   .ws-word { display: none; }
 }
 @media (max-width: 767px) {
-  .ws-head { height: 52px; }
+  /* Permanent two-row status layout: the 52px command row, then a fixed 9rem
+     status row (the measured 76px no-action notice plus room for wrapped copy
+     and its action). The slot wrapper is always rendered and never varies
+     with status; long copy scrolls instead of clipping. */
+  .ws-head { height: auto; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 52px 9rem; }
   .ws-tools { flex: 1; justify-content: flex-end; }
   .ws-limit { max-width: 9rem; }
-  /* Glyph only on a phone; the text stays for assistive technology and the tooltip. */
-  .ws-status-slot { width: auto; margin-left: 0; }
-  .ws-status__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ws-status-slot {
+    grid-column: 1 / -1; min-width: 0; width: 100%; height: 9rem; margin: 0;
+    display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; overflow-y: auto;
+  }
 }
 </style>

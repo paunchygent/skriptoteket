@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { SystemMessage } from "../../../components/ui";
+import { SystemMessage, UiDenseActionButton } from "../../../components/ui";
+import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 import type { ReagentPrepChefPrepSheet } from "./types";
 
 type Props = {
@@ -16,6 +17,13 @@ type Props = {
 };
 
 const props = defineProps<Props>();
+
+const { message: warningsKey, dismiss: dismissWarnings } = useDismissibleMessage(
+  () => props.warnings.join("\n"),
+);
+const { message: actionError, dismiss: dismissActionError } = useDismissibleMessage(
+  () => props.actionErrorMessage,
+);
 
 const emit = defineEmits<{
   (event: "back"): void;
@@ -89,9 +97,11 @@ const emit = defineEmits<{
           </div>
 
           <SystemMessage
-            v-if="props.warnings.length > 0"
+            v-if="warningsKey"
             tone="warning"
             class="space-y-1"
+            dismissible
+            @dismiss="dismissWarnings"
           >
             <p class="text-nested-title">Varningar</p>
             <ul class="list-disc pl-5 space-y-1">
@@ -151,23 +161,24 @@ const emit = defineEmits<{
           ← Ändra indata
         </button>
 
-        <button
-          type="button"
-          class="btn-primary"
+        <UiDenseActionButton
+          label="Exportera PDF"
+          busy-label="Exporterar…"
+          tone="primary"
+          :busy="props.isExporting"
           :disabled="props.isExporting || !props.canExport"
+          reserve-busy-slot
           @click="emit('export')"
-        >
-          {{ props.isExporting ? "Exporterar…" : "Exportera PDF" }}
-        </button>
+        />
 
-        <button
-          type="button"
-          class="btn-ghost"
+        <UiDenseActionButton
+          label="Spara i Mina filer"
+          busy-label="Sparar…"
+          :busy="props.isSavingPdfToVault"
           :disabled="props.isSavingPdfToVault || !props.canExport"
+          reserve-busy-slot
           @click="emit('save')"
-        >
-          {{ props.isSavingPdfToVault ? "Sparar…" : "Spara i Mina filer" }}
-        </button>
+        />
 
         <button
           type="button"
@@ -193,12 +204,12 @@ const emit = defineEmits<{
       </p>
 
       <SystemMessage
-        v-if="props.actionErrorMessage"
+        :model-value="actionError"
         tone="failure"
         class="whitespace-pre-wrap"
-      >
-        {{ props.actionErrorMessage }}
-      </SystemMessage>
+        dismissible
+        @dismiss="dismissActionError"
+      />
     </div>
   </section>
 </template>

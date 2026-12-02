@@ -3,7 +3,7 @@ import { computed, onMounted, ref } from "vue";
 
 import { isApiError } from "../api/client";
 import ProfileDisplay from "../components/profile/ProfileDisplay.vue";
-import { SystemMessage } from "../components/ui";
+import { SystemMessage, UiLoadFailed, UiLoadingLine } from "../components/ui";
 import { useProfile } from "../composables/useProfile";
 import { useAuthStore } from "../stores/auth";
 
@@ -52,6 +52,7 @@ onMounted(() => {
     </header>
 
     <SystemMessage
+      v-if="loadError && profile"
       v-model="loadError"
       tone="failure"
       dismissible
@@ -60,27 +61,21 @@ onMounted(() => {
 
     <div class="profile-stage">
       <Transition name="profile-fade">
-        <div
+        <UiLoadingLine
           v-if="isLoading && !profile"
           key="loading"
-          class="profile-stage-item expand-left-40 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel"
-        >
-          <div class="flex items-center gap-4 border-b border-navy/20 p-4">
-            <div class="h-14 w-14 shrink-0 animate-pulse border border-[var(--huleedu-panel-border)] bg-navy/10" />
-            <div class="flex-1 space-y-2">
-              <div class="h-5 w-32 animate-pulse bg-navy/10" />
-              <div class="h-4 w-48 animate-pulse bg-navy/10" />
-            </div>
-          </div>
-          <div class="divide-y divide-navy/10 p-4">
-            <div class="h-10 animate-pulse bg-navy/5" />
-            <div class="h-10 animate-pulse bg-navy/5" />
-            <div class="h-10 animate-pulse bg-navy/5" />
-          </div>
-        </div>
+          label="Laddar profilen"
+        />
+
+        <UiLoadFailed
+          v-else-if="loadError && !profile"
+          key="error"
+          :message="loadError"
+          @retry="loadProfile"
+        />
 
         <ProfileDisplay
-          v-else-if="profile || !loadError"
+          v-else
           key="content"
           class="profile-stage-item"
           :profile="profile"

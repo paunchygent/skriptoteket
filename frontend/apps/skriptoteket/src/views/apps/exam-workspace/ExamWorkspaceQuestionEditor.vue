@@ -53,7 +53,7 @@ import type {
   NativeExamItemKind,
   NativeExamMatchPair,
 } from "../../../api/examWorkspace";
-import { UiGlyph } from "../../../components/ui";
+import { UiGlyph, UiLoadingLine } from "../../../components/ui";
 import ExamWorkspaceBodyEditor from "./ExamWorkspaceBodyEditor.vue";
 import ExamWorkspaceChoiceField from "./ExamWorkspaceChoiceField.vue";
 import ExamWorkspaceCriteriaField from "./ExamWorkspaceCriteriaField.vue";
@@ -259,18 +259,13 @@ const keyLine = computed<{ ai: boolean; aiLead: boolean; lead: string; facit: st
       @retry="emit('retry', $event)"
     />
 
-    <div
+    <UiLoadingLine
       v-if="converting"
       :id="convertingNoticeId"
-      class="xw-notice qed__notice"
+      label="Frågan konverteras"
+      class="qed__notice"
       data-test="exam-workspace-converting-notice"
-    >
-      <UiGlyph
-        meaning="busy"
-        :size="16"
-        class="xw-spin"
-      /><span>Frågan konverteras fortfarande. Texten från provfilen visas tills den är klar och går inte att ändra under tiden.</span>
-    </div>
+    />
 
     <div
       v-if="parent"

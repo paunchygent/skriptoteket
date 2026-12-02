@@ -196,7 +196,7 @@ describe("ConversionHubTranscriptHost PR-0351 UX", () => {
       transcriptId: "saved_transcript_1",
     });
     expect(wrapper.get("[data-test='transcript-speaker-overlay-state']").text()).toContain(
-      "Namnen är sparade.",
+      "Namnen är sparade",
     );
     expect(wrapper.get("[data-test='transcript-formatter-export-state']").text()).toContain(
       "Välj format och använd en av åtgärderna.",

@@ -223,7 +223,7 @@ const newExam = useExamWorkspaceNewExam({
   store: props.store,
   toast: useToast(),
 });
-const { fixBlocker, gotoBlocker, handleSave, handleSaveAs, openSaveAs, runExport, saveAsOpen, saveAsTaken, saveState, saveText, saveTitle } =
+const { fixBlocker, gotoBlocker, handleSave, handleSaveAs, openSaveAs, runExport, saveAsOpen, saveAsTaken, saveRetryable, saveState, saveText, saveTitle } =
   saveFlow;
 useExamWorkspaceKeyboard({ save: handleSave, undo: history.undo, redo: history.redo, step, listOpen });
 /**
@@ -285,6 +285,7 @@ onMounted(() => void loadSavedDocuments());
       :save-state="saveState"
       :save-text="saveText"
       :save-title="saveTitle"
+      :save-retryable="saveRetryable"
       :course-label="courseLabel"
       :total="total"
       :details-open="drawer === 'details'"
@@ -304,6 +305,7 @@ onMounted(() => void loadSavedDocuments());
       @rename-title="editing.setTitle"
       @suggest-all="enrichment.requestSuggestionsForAll"
       @toggle-preview="togglePreview"
+      @retry-save="handleSave"
     >
       <template #export>
         <ExamWorkspaceExportMenu

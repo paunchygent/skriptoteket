@@ -63,4 +63,26 @@ describe("ReagentPrepChefSettingsPopover", () => {
     expect(wrapper.find('[role="dialog"]').exists()).toBe(false);
     expect(wrapper.emitted("saveDefaults")).toBeUndefined();
   });
+
+  it("marks the settings save and vault actions busy while they run", async () => {
+    const wrapper = mount(ReagentPrepChefSettingsPopover, {
+      props: {
+        ...props,
+        isDefaultsSaving: true,
+        isSavingDefaultsToVault: true,
+        isLoadingDefaultsFromVault: true,
+      },
+      attachTo: document.body,
+    });
+    wrappers.push(wrapper);
+    const trigger = wrapper.get('button[aria-controls="rpc-settings-popover"]');
+
+    await trigger.trigger("click");
+    expect(
+      wrapper
+        .get('[role="dialog"]')
+        .findAll('button[aria-busy="true"]')
+        .map((button) => button.attributes("aria-label")),
+    ).toEqual(["Sparar…", "Sparar…", "Laddar…"]);
+  });
 });

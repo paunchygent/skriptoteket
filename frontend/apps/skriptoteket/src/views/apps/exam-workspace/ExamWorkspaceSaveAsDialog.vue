@@ -17,8 +17,9 @@
 
 import { computed, nextTick, ref, useId, watch } from "vue";
 
-import { UiGlyph } from "../../../components/ui";
+import { UiDenseActionButton, UiGlyph, SystemMessage } from "../../../components/ui";
 import { useDialogFocus } from "../../../composables/useDialogFocus";
+import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 
 const props = defineProps<{
   /** The current file name without its extension. */
@@ -37,6 +38,9 @@ const name = ref(`${props.currentName} (kopia)`);
 
 const taken = computed(() => props.takenName !== null && props.takenName === name.value.trim());
 const canSave = computed(() => !props.busy && name.value.trim().length > 0 && !taken.value);
+const { message: takenMessage, dismiss: dismissTaken } = useDismissibleMessage(() =>
+  taken.value ? name.value : null,
+);
 
 useDialogFocus(frame, {
   modal: () => true,
@@ -90,21 +94,23 @@ function submit(): void {
         class="xw-input"
         :disabled="busy"
         :aria-invalid="taken || undefined"
-        :aria-describedby="taken ? `${id}-error` : `${id}-help`"
+        :aria-describedby="takenMessage ? `${id}-error` : `${id}-help`"
         data-test="exam-workspace-save-as-name"
       >
-      <p
-        v-if="taken"
+      <SystemMessage
+        v-if="takenMessage"
         :id="`${id}-error`"
-        class="xw-errline"
-        role="alert"
+        class="dlg-msg"
+        tone="failure"
+        dismissible
         data-test="exam-workspace-save-as-error"
+        @dismiss="dismissTaken"
       >
         <UiGlyph
           meaning="blocker"
           :size="16"
         />Namnet används redan av en annan fil. Välj ett annat namn.
-      </p>
+      </SystemMessage>
       <p
         v-else
         :id="`${id}-help`"
@@ -120,18 +126,21 @@ function submit(): void {
         >
           Avbryt
         </button>
-        <button
+        <UiDenseActionButton
           type="submit"
-          class="xw-btn xw-btn--primary"
+          label="Spara kopia"
+          tone="primary"
+          :busy="busy"
           :disabled="!canSave"
           data-test="exam-workspace-save-as-submit"
         >
-          <UiGlyph
-            :meaning="busy ? 'busy' : 'save'"
-            :size="20"
-            :class="{ 'xw-spin': busy }"
-          />Spara kopia
-        </button>
+          <template #leading>
+            <UiGlyph
+              meaning="save"
+              :size="20"
+            />
+          </template>
+        </UiDenseActionButton>
       </div>
     </form>
   </div>
@@ -154,6 +163,7 @@ function submit(): void {
 .dialog h2 { margin: 0 0 var(--huleedu-space-2); font-size: var(--huleedu-type-section-title-size); font-weight: var(--huleedu-type-section-title-weight); line-height: var(--huleedu-type-title-leading); }
 .dialog .dialog__label { margin-top: var(--huleedu-space-3); }
 .dialog__help { margin: var(--huleedu-space-2) 0 0; font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); color: var(--huleedu-navy-60); }
+.dlg-msg { margin: var(--huleedu-space-2) 0 0; }
 .dialog__actions { display: flex; justify-content: flex-end; gap: var(--huleedu-workbench-control-gap); margin-top: var(--huleedu-space-6); }
 @media (max-width: 767px) { .dialog { top: 12vh; } }
 </style>

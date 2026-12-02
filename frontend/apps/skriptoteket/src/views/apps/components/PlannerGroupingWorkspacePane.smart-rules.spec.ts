@@ -92,6 +92,21 @@ describe("PlannerGroupingWorkspacePane smart-rule visibility", () => {
     );
   });
 
+  it("shows the shared load-failure line and retries smart-rule hydration", async () => {
+    stateMocks.plannerState.smartRuleHydrationStatus = "error";
+    stateMocks.plannerState.smartRuleHydrationMessage = "Kunde inte ladda smarta regler.";
+
+    const wrapper = mount(PlannerGroupingWorkspacePane);
+
+    const failed = wrapper.get('[data-test="grouping-smart-hydration-error"]');
+    expect(failed.attributes("data-ui")).toBe("load-failed");
+    expect(failed.attributes("role")).toBe("alert");
+    expect(failed.text()).toContain("Kunde inte ladda smarta regler.");
+
+    await wrapper.get('[data-ui="load-failed-retry"]').trigger("click");
+    expect(stateMocks.plannerState.retrySmartRuleHydration).toHaveBeenCalledTimes(1);
+  });
+
   it("keeps the ungrouped pool and board in a bounded desktop split workspace", () => {
     const wrapper = mount(PlannerGroupingWorkspacePane);
     const layoutRow = wrapper.get('[data-test="grouping-layout-lane"]');

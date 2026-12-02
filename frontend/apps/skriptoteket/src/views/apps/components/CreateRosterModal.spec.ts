@@ -3,6 +3,7 @@ import { nextTick } from "vue";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ApiError } from "../../../api/client";
+import type { Roster } from "../classroomPlannerTypes";
 import CreateRosterModal from "./CreateRosterModal.vue";
 
 const clientMocks = vi.hoisted(() => ({
@@ -138,6 +139,100 @@ describe("CreateRosterModal", () => {
     expect(clientMocks.apiPost).not.toHaveBeenCalled();
     expect(clientMocks.apiDelete).not.toHaveBeenCalled();
     wrapper.unmount();
+  });
+
+  it("announces a failed save and hides it on dismissal", async () => {
+    const saveRoster = vi.fn().mockRejectedValue(new Error("Kunde inte spara klasslistan."));
+    const wrapper = mount(CreateRosterModal, { props: { saveRoster } });
+
+    await wrapper.get("input[type='text']").setValue("SA24D");
+    await wrapper.get("textarea").setValue("Ada");
+    const saveButton = wrapper.findAll("button").find((button) => button.text() === "Skapa klasslista");
+    if (!saveButton) {
+      throw new Error("Expected the create save button to be rendered.");
+    }
+    await saveButton.trigger("click");
+    await flushPromises();
+
+    const alert = wrapper.get('[role="alert"]');
+    expect(alert.text()).toContain("Kunde inte spara klasslistan.");
+
+    await alert.get('button[aria-label="Stäng"]').trigger("click");
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false);
+    wrapper.unmount();
+  });
+
+  describe("shared busy button", () => {
+    it("shows the busy import action with its busy label while a file loads", async () => {
+      let resolvePreview!: (preview: unknown) => void;
+      clientMocks.apiPost.mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            resolvePreview = resolve;
+          }),
+      );
+      const wrapper = mount(CreateRosterModal);
+
+      const input = wrapper.get("input[type='file']");
+      Object.defineProperty(input.element, "files", {
+        configurable: true,
+        value: [createImportFile()],
+      });
+      await input.trigger("change");
+      await flushPromises();
+
+      const trigger = wrapper.get("[data-test='roster-modal-import-trigger']");
+      expect(trigger.attributes("aria-label")).toBe("Läser in fil...");
+      expect(trigger.attributes("disabled")).toBeDefined();
+      expect(
+        wrapper.find("[data-test='roster-modal-import-trigger'] [data-ui='dense-spinner']").exists(),
+      ).toBe(true);
+      expect(trigger.text()).toBe("Importera från fil");
+
+      resolvePreview(buildImportPreview());
+      await flushPromises();
+      expect(wrapper.find("[data-test='roster-import-summary']").exists()).toBe(true);
+      wrapper.unmount();
+    });
+
+    it("shows the busy save action with its busy label while saving", async () => {
+      let resolveSave!: (roster: Roster) => void;
+      const saveRoster = vi.fn(
+        (): Promise<Roster> =>
+          new Promise<Roster>((resolve) => {
+            resolveSave = resolve;
+          }),
+      );
+      const wrapper = mount(CreateRosterModal, { props: { saveRoster } });
+
+      await wrapper.get("input[type='text']").setValue("SA24D");
+      await wrapper.get("textarea").setValue("Ada");
+      const saveButton = wrapper
+        .findAll("button")
+        .find((button) => button.text() === "Skapa klasslista");
+      if (!saveButton) {
+        throw new Error("Expected the create save button to be rendered.");
+      }
+      await saveButton.trigger("click");
+      await flushPromises();
+
+      const busyButton = wrapper
+        .findAll("button")
+        .find((button) => button.text() === "Skapa klasslista");
+      if (!busyButton) {
+        throw new Error("Expected the busy save button to keep its label.");
+      }
+      expect(busyButton.attributes("aria-label")).toBe("Sparar...");
+      expect(busyButton.attributes("disabled")).toBeDefined();
+      expect(
+        wrapper.find("button[aria-label='Sparar...'] [data-ui='dense-spinner']").exists(),
+      ).toBe(true);
+
+      resolveSave({ id: "roster-1", name: "SA24D", students: [] });
+      await flushPromises();
+      expect(wrapper.emitted("saved")).toHaveLength(1);
+      wrapper.unmount();
+    });
   });
 
   it("returns focus to import after dismissing its failed-upload announcement", async () => {

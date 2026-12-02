@@ -101,5 +101,6 @@ export function useCuratedAppHost<TApp extends CuratedAppHostMetadata>(
     isLoading,
     publicCapabilitySlug,
     shouldBlock,
+    reload: load,
   };
 }

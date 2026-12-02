@@ -26,6 +26,8 @@ import { onMounted, ref, shallowRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 
 import * as publicExamWorkspaceApi from "../../api/publicExamWorkspace";
+import { SystemMessage } from "../../components/ui";
+import { useDismissibleMessage } from "../../composables/useDismissibleMessage";
 import { useToast } from "../../composables/useToast";
 import { useAuthStore } from "../../stores/auth";
 import { triggerBrowserDownload } from "../../utils/browserDownload";
@@ -74,6 +76,13 @@ const guestStorage = createExamWorkspaceGuestDraftStorage();
 const leaving = ref(false);
 /** The pending edit could not be settled, so the guest view stays mounted. */
 const departureFailed = ref(false);
+const { message: departureKey, dismiss: dismissDepartureError } = useDismissibleMessage(() =>
+  departureFailed.value ? "departure" : null,
+);
+/** The browser-only notice, dismissible until admission changes again. */
+const { message: browserKey, dismiss: dismissBrowserNotice } = useDismissibleMessage(() =>
+  admission.value.kind === "unreadable" ? null : "browser",
+);
 const viewRef = ref<{
   depart: (leave: () => boolean | Promise<boolean>) => Promise<boolean>;
 } | null>(null);
@@ -224,27 +233,31 @@ async function removeUnreadableDraft(): Promise<void> {
     class="guest-host"
     data-test="exam-workspace-guest-host"
   >
-    <div
-      v-if="admission.kind !== 'unreadable'"
-      class="xw-notice notice xw-notice--info"
-      role="status"
+    <SystemMessage
+      v-if="browserKey"
+      class="notice"
+      tone="info"
+      dismissible
       data-test="exam-workspace-guest-browser-notice"
+      @dismiss="dismissBrowserNotice"
     >
       {{ GUEST_BROWSER_ONLY_NOTICE }}
-    </div>
+    </SystemMessage>
     <ExamWorkspaceSignInPrompt
       v-if="limitReached"
       :depart="departThroughView"
       :message="GUEST_LIMIT_SIGN_IN"
     />
-    <p
-      v-if="departureFailed"
-      class="xw-notice notice xw-notice--error"
-      role="status"
+    <SystemMessage
+      v-if="departureKey"
+      class="notice"
+      tone="failure"
+      dismissible
       data-test="exam-workspace-guest-departure-error"
+      @dismiss="dismissDepartureError"
     >
       {{ EXAM_WORKSPACE_DEPARTURE_FAILURE_COPY }}
-    </p>
+    </SystemMessage>
     <ExamWorkspaceFileNotice
       v-if="admission.kind === 'unreadable'"
       reason="guest_unreadable"

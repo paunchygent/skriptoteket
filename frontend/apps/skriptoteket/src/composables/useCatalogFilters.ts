@@ -239,6 +239,10 @@ export function useCatalogFilters() {
     await fetchCatalog(parsed);
   }
 
+  async function retryCatalogLoad(): Promise<void> {
+    await syncFromRoute();
+  }
+
   function toggleProfession(slug: string): void {
     const nextProfessions = toggleSelection(selectedProfessions.value, slug);
     void updateRouteQuery({
@@ -341,5 +345,6 @@ export function useCatalogFilters() {
     setFavoritesOnly,
     setCuratedOnly,
     clearFilters,
+    retryCatalogLoad,
   };
 }

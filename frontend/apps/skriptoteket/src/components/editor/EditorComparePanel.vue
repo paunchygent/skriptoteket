@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { UiDenseActionButton, UiDenseSpinner } from "../ui";
+import { UiDenseActionButton, UiLoadFailed, UiLoadingLine } from "../ui";
 import type { components } from "../../api/openapi";
 
 import {
@@ -38,7 +38,7 @@ const emit = defineEmits<{
   (event: "updateActiveFileId", fileId: EditorFileId): void;
 }>();
 
-const { compareEditor, compareFiles, compareBundleFiles, isLoading, errorMessage } = useEditorCompareData(
+const { compareEditor, compareFiles, compareBundleFiles, isLoading, errorMessage, retry } = useEditorCompareData(
   computed(() => props.compareTarget),
   { workingCopyProvider: props.workingCopyProvider ?? undefined },
 );
@@ -142,22 +142,16 @@ const diffItems = computed<EditorFileDiffItem[]>(() => {
     </div>
 
     <div class="flex-1 min-h-0">
-      <div
+      <UiLoadingLine
         v-if="isLoading"
-        class="h-full w-full flex items-center justify-center gap-3 p-4 panel-inset text-supporting text-navy/70"
-        data-editor-state="diff-loading"
-      >
-        <UiDenseSpinner :size="16" />
-        <span>Laddar diffversion...</span>
-      </div>
+        label="Laddar diffversion"
+      />
 
-      <div
+      <UiLoadFailed
         v-else-if="errorMessage"
-        class="h-full w-full flex items-center justify-center p-4 panel-inset text-supporting text-critical"
-        data-editor-state="diff-error"
-      >
-        {{ errorMessage }}
-      </div>
+        :message="errorMessage"
+        @retry="retry"
+      />
 
       <VirtualFileDiffViewer
         v-else

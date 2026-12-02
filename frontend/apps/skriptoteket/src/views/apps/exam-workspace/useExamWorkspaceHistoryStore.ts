@@ -44,7 +44,6 @@ import type { ComputedRef, Ref } from "vue";
 
 import { isApiError } from "../../../api/client";
 import type { NativeExamDocument } from "../../../api/examWorkspace";
-import { useToast } from "../../../composables/useToast";
 import { sameDocument } from "./examWorkspaceConversionMerge";
 import { diffPieces } from "./examWorkspaceEditPieces";
 import { examWorkspaceSaveRefusalCopy } from "./examWorkspaceItemSaveRules";
@@ -52,11 +51,7 @@ import { mergeRefusedEdit } from "./examWorkspaceRefusedEditMerge";
 import type { FenceToken } from "./examWorkspaceSyncFence";
 import { isEditLeaseHeldError } from "./useExamWorkspaceEditLease";
 import type { ExamWorkspaceHistoryDeps } from "./useExamWorkspaceHistory";
-import {
-  AUTOSAVE_FAILURE_COPY,
-  refusalReason,
-  type StoreOutcome,
-} from "./useExamWorkspaceSaveStatus";
+import { refusalReason, type StoreOutcome } from "./useExamWorkspaceSaveStatus";
 
 export type ExamWorkspaceHistoryStoreDeps = Pick<
   ExamWorkspaceHistoryDeps,
@@ -153,7 +148,6 @@ export function createHistoryStore(
   /** Clear the active attempt and the unresolved pieces: a new exam starts with no intent. */
   resetUnconfirmed: () => void;
 } {
-  const toast = useToast();
   /** The one active store attempt; null once it settles, is refused or is abandoned. */
   const active = shallowRef<ActiveAttempt | null>(null);
   /** Pieces an earlier store may have changed remotely without confirmation. */
@@ -326,7 +320,7 @@ export function createHistoryStore(
       if (isEditLeaseHeldError(error)) {
         // Another tab holds the lease: turn read-only and keep the pending
         // edit visible, with no reload, no toast and no retry scheduled. The
-        // status leaves `Sparar …` for `Inte sparat` with the lease reason
+        // status leaves `Sparar…` for `Inte sparat` with the lease reason
         // while that edit stays unconfirmed.
         clearAttempt(attemptId);
         status.noteLeaseLost();
@@ -335,10 +329,9 @@ export function createHistoryStore(
         clearAttempt(attemptId);
         await deps.onConflict();
       } else if (isApiError(error) && error.status === 422) {
-        // Only the server sees this refusal, so it always toasts.
+        // The header's failed notice carries the refusal reason; no toast.
         clearAttempt(attemptId);
         status.noteRefused(token, refusalReason(document, error));
-        toast.failure(error.code === "VALIDATION_ERROR" ? AUTOSAVE_FAILURE_COPY : error.message);
         return "refused";
       } else {
         // The next store sends the newest working copy, not old snapshots.

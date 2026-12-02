@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { UiLoadFailed } from "../../../components/ui";
+
 defineProps<{
   runtimeBootError: string | null;
   canStart: boolean;
@@ -31,16 +33,10 @@ defineEmits<{
       <p class="fof-runtime-error__title">
         Spelmotorn kunde inte starta
       </p>
-      <p class="fof-runtime-error__body">
-        {{ runtimeBootError }}
-      </p>
-      <button
-        class="fof-action fof-action--primary"
-        type="button"
-        @click="$emit('retry-runtime')"
-      >
-        Försök igen
-      </button>
+      <UiLoadFailed
+        :message="runtimeBootError"
+        @retry="$emit('retry-runtime')"
+      />
     </div>
 
     <div class="fof-keyguide">

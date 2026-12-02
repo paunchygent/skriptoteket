@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
-import { SystemMessage, UiDenseSpinner } from "../components/ui";
+import { UiLoadFailed, UiLoadingLine } from "../components/ui";
 
 import { apiGet, isApiError } from "../api/client";
 import type { components } from "../api/openapi";
@@ -44,18 +44,15 @@ onMounted(() => {
     <h2 class="text-page-title text-navy mb-2">Bläddra verktyg</h2>
     <p class="text-supporting text-navy/60 mb-6">Välj en yrkesgrupp för att se kategorier och verktyg.</p>
 
-    <div
+    <UiLoadingLine
       v-if="isLoading"
-      class="flex items-center gap-3 p-4 text-navy/60"
-    >
-      <UiDenseSpinner :size="16" />
-      <span>Laddar...</span>
-    </div>
+      label="Laddar yrkesgrupper"
+    />
 
-    <SystemMessage
+    <UiLoadFailed
       v-else-if="errorMessage"
-      :model-value="errorMessage"
-      tone="failure"
+      :message="errorMessage"
+      @retry="fetchProfessions"
     />
 
     <ul

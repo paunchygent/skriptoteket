@@ -9,7 +9,8 @@
 
 import type { Component } from "vue";
 
-import { SystemMessage, UiDenseSpinner } from "../components/ui/shared";
+import { SystemMessage, UiLoadFailed, UiLoadingLine } from "../components/ui/shared";
+import { useDismissibleMessage } from "../composables/useDismissibleMessage";
 
 defineProps<{
   errorMessage: string | null;
@@ -20,6 +21,14 @@ defineProps<{
   isLoading: boolean;
   shouldBlock: boolean;
 }>();
+
+const emit = defineEmits<{
+  retry: [];
+}>();
+
+const { message: blockedAppMessage, dismiss: dismissBlockedApp } = useDismissibleMessage(
+  () => "blocked-app",
+);
 </script>
 
 <template>
@@ -27,23 +36,23 @@ defineProps<{
     v-if="isLoading || errorMessage || shouldBlock"
     class="max-w-3xl space-y-6"
   >
-    <SystemMessage v-if="isLoading">
-      <span class="inline-flex items-center gap-2">
-        <UiDenseSpinner />
-        Laddar...
-      </span>
-    </SystemMessage>
+    <UiLoadingLine
+      v-if="isLoading"
+      label="Laddar appen"
+    />
 
-    <SystemMessage
+    <UiLoadFailed
       v-else-if="errorMessage"
-      tone="failure"
-    >
-      {{ errorMessage }}
-    </SystemMessage>
+      :message="errorMessage"
+      @retry="emit('retry')"
+    />
 
     <SystemMessage
-      v-else
+      v-else-if="blockedAppMessage"
+      :model-value="blockedAppMessage"
       tone="warning"
+      dismissible
+      @dismiss="dismissBlockedApp"
     >
       <div class="space-y-2">
         <p class="text-supporting">

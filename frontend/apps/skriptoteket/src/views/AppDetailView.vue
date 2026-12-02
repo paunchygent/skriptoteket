@@ -7,7 +7,8 @@ import type { components } from "../api/openapi";
 import { UiOutputRenderer } from "../components/ui-outputs";
 import ToolRunActions from "../components/tool-run/ToolRunActions.vue";
 import ToolRunArtifacts from "../components/tool-run/ToolRunArtifacts.vue";
-import { SystemMessage, UiDenseSpinner, UiDenseStatusPill } from "../components/ui";
+import { SystemMessage, UiDenseActionButton, UiDenseStatusPill, UiLoadFailed, UiLoadingLine } from "../components/ui";
+import { useDismissibleMessage } from "../composables/useDismissibleMessage";
 import { useToolFileRefs } from "../composables/tools/useToolFileRefs";
 
 type AppDetailResponse = components["schemas"]["AppDetailResponse"];
@@ -43,6 +44,10 @@ const canSubmitActions = computed(() => stateRev.value !== null);
 const outputs = computed<UiOutput[]>(() => run.value?.ui_payload?.outputs ?? []);
 const nextActions = computed<UiFormAction[]>(() => run.value?.ui_payload?.next_actions ?? []);
 const artifacts = computed(() => run.value?.artifacts ?? []);
+
+const { message: errorSummaryKey, dismiss: dismissErrorSummary } = useDismissibleMessage(
+  () => run.value?.error_summary ?? null,
+);
 
 const toolFileRefs = useToolFileRefs();
 const availableFileRefs = toolFileRefs.fileRefs;
@@ -270,17 +275,15 @@ onUnmounted(() => {
       </p>
     </div>
 
-    <div
+    <UiLoadingLine
       v-if="isLoading"
-      class="p-4 border border-navy bg-panel text-navy/70 text-supporting"
-    >
-      Laddar...
-    </div>
+      label="Laddar appen"
+    />
 
-    <SystemMessage
+    <UiLoadFailed
       v-else-if="errorMessage"
-      :model-value="errorMessage"
-      tone="failure"
+      :message="errorMessage"
+      @retry="load"
     />
 
     <template v-else>
@@ -291,21 +294,18 @@ onUnmounted(() => {
         <p class="text-navy/70 text-supporting">
           Starta appen för att se resultat och fortsatta åtgärder.
         </p>
-        <button
-          type="button"
-          class="btn-cta min-w-[100px]"
+        <UiDenseActionButton
+          label="Starta"
+          class="min-w-[100px]"
+          :busy="isSubmittingAction"
           :disabled="isSubmittingAction || !canSubmitActions"
           @click="startApp"
-        >
-          <UiDenseSpinner v-if="isSubmittingAction" />
-          <span v-else>Starta</span>
-        </button>
-        <p
-          v-if="actionErrorMessage"
-          class="text-error text-supporting"
-        >
-          {{ actionErrorMessage }}
-        </p>
+        />
+        <SystemMessage
+          v-model="actionErrorMessage"
+          tone="failure"
+          dismissible
+        />
       </div>
 
       <!-- Unified result card -->
@@ -323,22 +323,21 @@ onUnmounted(() => {
           </div>
 
           <!-- Error summary -->
-          <div
-            v-if="run.error_summary"
-            class="text-supporting text-error"
+          <SystemMessage
+            v-if="errorSummaryKey"
+            tone="failure"
+            dismissible
+            @dismiss="dismissErrorSummary"
           >
-            <p class="text-supporting">Ett fel uppstod</p>
-            <pre class="mt-1 whitespace-pre-wrap font-mono text-supporting">{{ run.error_summary }}</pre>
-          </div>
+            <p class="text-nested-title">Ett fel uppstod</p>
+            <pre class="mt-2 whitespace-pre-wrap font-mono text-helper">{{ run.error_summary }}</pre>
+          </SystemMessage>
 
           <!-- Running state -->
-          <div
+          <UiLoadingLine
             v-if="run.status === 'running' || run.status === 'queued'"
-            class="flex items-center gap-2 text-navy/70 text-supporting"
-          >
-            <UiDenseSpinner :size="16" />
-            <span>{{ run.status === "queued" ? "Köar..." : "Kör..." }}</span>
-          </div>
+            :label="run.status === 'queued' ? 'Väntar på att köra' : 'Kör verktyget'"
+          />
 
           <!-- Outputs -->
           <div

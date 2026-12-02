@@ -16,10 +16,13 @@
  *     styling follows the view's notice pattern. The Mac toolbar session owns
  *     toolbar and header looks, so this keeps the view's own notice styling.
  *   - The lease session (`useExamWorkspaceEditing`) owns the read-only state
- *     and the takeover; this is presentation only.
+ *     and the takeover; this is presentation only. The notice must stay
+ *     until the lease changes, so the SystemMessage carries no close button.
  */
 
 import { computed } from "vue";
+
+import { SystemMessage } from "../../../components/ui";
 
 const props = defineProps<{ waiting: boolean }>();
 
@@ -34,23 +37,15 @@ const noticeText = computed(() =>
 </script>
 
 <template>
-  <div
-    class="xw-notice xw-notice--info ws__bar"
-    role="status"
+  <SystemMessage
+    tone="warning"
+    action-label="Ta över"
+    :action-disabled="waiting"
+    :dismissible="false"
+    class="ws__bar"
     data-test="exam-workspace-edit-lease"
+    @action="emit('takeover')"
   >
-    <span
-      class="xw-grow"
-      data-test="exam-workspace-edit-lease-text"
-    >{{ noticeText }}</span>
-    <button
-      type="button"
-      class="xw-btn xw-btn--compact"
-      :disabled="waiting"
-      data-test="exam-workspace-edit-lease-takeover"
-      @click="emit('takeover')"
-    >
-      Ta över
-    </button>
-  </div>
+    <span data-test="exam-workspace-edit-lease-text">{{ noticeText }}</span>
+  </SystemMessage>
 </template>

@@ -49,7 +49,7 @@ async function openMetadata() {
   await wrapper.get('[data-test="exam-workspace-details"]').trigger("click");
   return wrapper;
 }
-/** The header's save state: "Sparar …" while an edit is pending, otherwise "Sparat …". */
+/** The header's save state: "Sparar…" while an edit is pending, otherwise "Sparat …". */
 function saveState(wrapper: ViewWrapper): string {
   return wrapper.get('[data-test="exam-workspace-save-state"]').text();
 }
@@ -110,7 +110,7 @@ describe("ExamWorkspaceMetadataDrawer course save workflow", () => {
     await drawer.get('button[aria-label*="ensa"]').trigger("click");
     expect(drawer.text()).toContain("Lokalt temaprov");
     expect(drawer.find('[data-test="exam-workspace-metadata-subject"]').exists()).toBe(false);
-    expect(saveState(wrapper)).toBe("Sparar …");
+    expect(saveState(wrapper)).toBe("Sparar…");
     await saveDocument(wrapper);
     expect(saveState(wrapper)).toMatch(/^Sparat /);
     const cleared = api.storeExamWorkspaceUndoStep.mock.calls;

@@ -18,7 +18,7 @@
 
 import { computed } from "vue";
 
-import { UiGlyph } from "../../../components/ui";
+import { SystemMessage } from "../../../components/ui";
 import type { ExamWorkspaceNotice } from "./useExamWorkspaceStructure";
 
 const props = defineProps<{ notice: ExamWorkspaceNotice }>();
@@ -26,34 +26,21 @@ const props = defineProps<{ notice: ExamWorkspaceNotice }>();
 const emit = defineEmits<{ dismiss: [] }>();
 
 const testId = computed(() => (props.notice.kind === "type" ? "exam-workspace-type-notice" : "exam-workspace-delete-notice"));
+const tone = computed(() => (props.notice.kind === "refused" ? "failure" : "info"));
+const text = computed(() =>
+  props.notice.kind === "refused" ? props.notice.text : `${props.notice.text} Ångra återställer det.`,
+);
 </script>
 
 <template>
-  <div
-    class="xw-notice notice"
-    :class="notice.kind === 'refused' ? 'xw-notice--error' : 'xw-notice--info'"
-    role="status"
+  <SystemMessage
+    :model-value="text"
+    :tone="tone"
+    class="notice"
     :data-test="testId"
-  >
-    <UiGlyph
-      :meaning="notice.kind === 'type' ? 'convert-type' : notice.kind === 'refused' ? 'status-warning' : 'info'"
-      :size="16"
-    />
-    <span class="xw-grow">{{ notice.text }}{{ notice.kind === "refused" ? "" : " Ångra återställer det." }}</span>
-    <button
-      type="button"
-      class="xw-rm"
-      aria-label="Stäng meddelandet"
-      title="Stäng"
-      :data-test="`${testId}-close`"
-      @click="emit('dismiss')"
-    >
-      <UiGlyph
-        meaning="close"
-        :size="16"
-      />
-    </button>
-  </div>
+    dismissible
+    @dismiss="emit('dismiss')"
+  />
 </template>
 
 <style scoped>

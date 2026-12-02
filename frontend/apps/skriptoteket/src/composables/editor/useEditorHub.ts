@@ -115,6 +115,18 @@ export function useEditorHub() {
     }
   }
 
+  async function retryMyToolsLoad(): Promise<void> {
+    await loadMyTools();
+  }
+
+  async function retrySearchLoad(): Promise<void> {
+    if (canCreateTool.value) {
+      await ensureAdminToolsLoaded();
+    } else {
+      await loadMyTools();
+    }
+  }
+
   function closeSearch(): void {
     isSearchOpen.value = false;
     searchQuery.value = "";
@@ -216,5 +228,7 @@ export function useEditorHub() {
     redirectError,
     isRedirecting,
     openTool,
+    retryMyToolsLoad,
+    retrySearchLoad,
   };
 }

@@ -3,7 +3,7 @@
  *
  * Domain purpose:
  *   Spara som, the save status the header shows (TASK-SKRIPT-40-04-14, item
- *   6: `Sparar …`, `Sparat HH:MM`, `Inte sparat` with the reason), an export
+ *   6: `Sparar…`, `Sparat HH:MM`, `Inte sparat` with the reason), an export
  *   that stores a pending edit first, and the red export-blocker panel's jump
  *   to a blocking field and its in-place fixes. There is no Spara button:
  *   every stored history step also writes the exam file, so the history's
@@ -66,8 +66,10 @@ export function useExamWorkspaceSaveFlow({
 
   /** The one save status, straight from the history's confirmed snapshots. */
   const saveState = computed(() => editing.history.saveStatus.value.state);
-  /** The header's status text: `Sparar …`, `Sparat HH:MM` (guest: `Sparat i webbläsaren HH:MM`), or `Inte sparat`. */
+  /** The header's status text: `Sparar…`, `Sparat HH:MM` (guest: `Sparat i webbläsaren HH:MM`), or `Inte sparat`. */
   const saveText = computed(() => editing.history.saveText.value);
+  /** Whether the failed-save notice offers a retry: only a failed store can succeed on retry. */
+  const saveRetryable = computed(() => editing.history.saveRetryable.value);
   /** The status tooltip: the `Inte sparat` reason, or the saved confirmation. */
   const saveTitle = computed(() => {
     const status = editing.history.saveStatus.value;
@@ -159,6 +161,7 @@ export function useExamWorkspaceSaveFlow({
     saveAsTaken,
     saveBeforeExport,
     saveState,
+    saveRetryable,
     saveText,
     saveTitle,
   };

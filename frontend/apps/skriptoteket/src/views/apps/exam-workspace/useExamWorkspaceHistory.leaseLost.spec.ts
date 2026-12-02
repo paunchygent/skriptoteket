@@ -3,7 +3,7 @@
  *
  * Expected behavior:
  *   A store that meets 409 `EDIT_LEASE_HELD` with an unconfirmed edit leaves
- *   `Sparar …` for `Inte sparat` with the lease reason, toasts nothing,
+ *   `Sparar…` for `Inte sparat` with the lease reason, toasts nothing,
  *   promises no retry and schedules none while the tab is read-only. After
  *   `Ta över` the status follows the edit's real outcome: a stored edit reads
  *   `Sparat HH:MM`, and opening another exam drops the kept edit so the

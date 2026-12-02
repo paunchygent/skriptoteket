@@ -16,6 +16,7 @@ import type { components } from "../../api/openapi";
 import { isApiError, resolveProtectedApiUrl } from "../../api/client";
 import { useVaultFiles } from "../../composables/vault/useVaultFiles";
 import { useToastStore } from "../../stores/toast";
+import { UiDenseActionButton } from "../ui";
 
 type RunArtifact = components["schemas"]["RunArtifact"];
 type ArtifactEntry = components["schemas"]["ArtifactEntry"];
@@ -120,15 +121,15 @@ async function saveToVault(artifact: RunArtifact | ArtifactEntry): Promise<void>
         <span class="text-helper text-navy/50">
           {{ formatBytes(artifact.bytes) }}
         </span>
-        <button
+        <UiDenseActionButton
           v-if="runId"
-          type="button"
-          class="btn-ghost ml-auto"
+          class="ml-auto"
+          label="Spara i Mina filer"
+          busy-label="Sparar…"
+          :busy="savingIds.has(artifact.artifact_id)"
           :disabled="savingIds.has(artifact.artifact_id)"
           @click="void saveToVault(artifact)"
-        >
-          {{ savingIds.has(artifact.artifact_id) ? "Sparar…" : "Spara i Mina filer" }}
-        </button>
+        />
       </li>
     </ul>
   </div>

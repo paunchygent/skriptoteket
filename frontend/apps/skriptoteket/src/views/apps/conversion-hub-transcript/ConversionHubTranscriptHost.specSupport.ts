@@ -25,6 +25,7 @@ import type {
 } from "../../../api/conversionHubTranscriptSaves";
 import type { TranscriptJson, TranscriptSpeakerControl } from "../../../api/sirConvertGateway";
 import ConversionHubTranscriptHost from "./ConversionHubTranscriptHost.vue";
+import type { TranscriptSourceFileSelection } from "./useTranscriptSourceFile";
 
 const hoistedTranscriptSaveMocks = vi.hoisted(() => ({
   buildSaveTranscriptRequest: vi.fn(() => ({
@@ -115,7 +116,11 @@ function selectedTranscriptFile(): File {
 
 function createSourceState() {
   const file = selectedTranscriptFile();
-  const selectedTranscriptFileRef = ref({ file, name: file.name, sizeLabel: "1,0 kB" });
+  const selectedTranscriptFileRef = ref<TranscriptSourceFileSelection | null>({
+    file,
+    name: file.name,
+    sizeLabel: "1,0 kB",
+  });
   const speakerMode = ref<TranscriptSpeakerControl["mode"]>("known_speaker_count");
   const speakerCount = ref(2);
   const minSpeakers = ref(2);
@@ -289,6 +294,14 @@ export function resetTranscriptHostHarness(): void {
 
 export function mountHost() {
   return mount(ConversionHubTranscriptHost);
+}
+
+export function transcriptHostRuntime() {
+  return runtimeState;
+}
+
+export function transcriptHostSource() {
+  return sourceState;
 }
 
 export async function startSuccessfulTranscript(

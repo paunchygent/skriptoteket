@@ -76,15 +76,12 @@ describe("TranscriptWorkspaceShell PR-0351 UX", () => {
       },
     });
 
-    expect(wrapper.get("[data-test='transcript-progress-title']").text()).toContain(
-      "Vi skapar ditt transkript",
-    );
-    expect(wrapper.get("[data-test='transcript-progress-phase']").text()).toContain(
-      "Hittar talare",
-    );
-    expect(wrapper.find("[data-test='transcript-progress-percent']").exists()).toBe(false);
-    expect(wrapper.find("[data-test='transcript-progress-eta']").exists()).toBe(false);
-    expect(wrapper.find("[data-test='transcript-progress-duration']").exists()).toBe(false);
+    const panel = wrapper.findComponent({ name: "UiProgressPanel" });
+    expect(panel.exists()).toBe(true);
+    expect(panel.props("title")).toBe("Vi skapar ditt transkript");
+    expect(panel.props("subtitle")).toBe("Transkriptet visas här när arbetet är klart.");
+    expect(panel.props("currentStep")).toBe(0);
+    expect(wrapper.text()).toContain("Hittar talare");
     expect(wrapper.text()).not.toContain("18 %");
     expect(wrapper.text()).not.toContain("2:10");
     expect(wrapper.find("[data-test='transcript-result-surface']").exists()).toBe(false);
@@ -164,7 +161,7 @@ describe("TranscriptWorkspaceShell PR-0351 UX", () => {
       "Talare och export",
     );
     expect(wrapper.get("[data-test='transcript-speaker-overlay-state']").text()).toContain(
-      "Namnen är sparade.",
+      "Namnen är sparade",
     );
     expect(wrapper.find("[data-test='transcript-speaker-overlays-save']").exists()).toBe(false);
     expect(wrapper.text()).not.toContain("Talarnamn");

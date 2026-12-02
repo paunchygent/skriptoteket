@@ -148,6 +148,7 @@ function mountHeader(): VueWrapper {
       title: "Prov 1",
       saveState: "saved",
       saveText: "Sparat",
+      saveRetryable: false,
       saveTitle: null,
       courseLabel: null,
       total: 0,

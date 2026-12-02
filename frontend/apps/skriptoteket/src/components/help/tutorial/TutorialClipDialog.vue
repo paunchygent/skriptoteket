@@ -17,7 +17,7 @@
 import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
 
 import UiDenseIconButton from "../../ui/shared/components/UiDenseIconButton.vue";
-import SystemMessage from "../../ui/shared/components/SystemMessage.vue";
+import { UiLoadFailed } from "../../ui";
 import { UiGlyph } from "../../ui/shared";
 import { resolveTutorialMediaUrl, type TutorialClip } from "../../../api/tutorialClips";
 import { formatClipDuration, TUTORIAL_COPY } from "./tutorialCopy";
@@ -37,6 +37,7 @@ const titleId = `tutorial-clip-title-${Math.random().toString(36).slice(2, 10)}`
 const currentClipId = ref<string | null>(null);
 const hasStarted = ref(false);
 const hasLoadError = ref(false);
+const videoReloadKey = ref(0);
 const overlayRef = ref<HTMLElement | null>(null);
 const panelRef = ref<HTMLElement | null>(null);
 const playButtonRef = ref<HTMLButtonElement | null>(null);
@@ -54,6 +55,7 @@ function selectClip(clipId: string): void {
   currentClipId.value = clipId;
   hasStarted.value = false;
   hasLoadError.value = false;
+  videoReloadKey.value += 1;
 }
 
 function play(): void {
@@ -72,6 +74,11 @@ function play(): void {
 function onVideoError(): void {
   hasLoadError.value = true;
   hasStarted.value = false;
+}
+
+function retryClipLoad(): void {
+  hasLoadError.value = false;
+  videoReloadKey.value += 1;
 }
 
 function close(): void {
@@ -218,7 +225,7 @@ onBeforeUnmount(() => {
 
           <div class="relative aspect-video w-full bg-navy">
             <video
-              :key="currentClip.id"
+              :key="`${currentClip.id}:${videoReloadKey}`"
               ref="videoRef"
               class="absolute inset-0 h-full w-full"
               controls
@@ -250,14 +257,13 @@ onBeforeUnmount(() => {
             </button>
             <div
               v-if="hasLoadError"
-              class="absolute inset-x-0 bottom-0"
+              class="absolute inset-0 overflow-y-auto bg-canvas"
             >
-              <SystemMessage
-                tone="failure"
+              <UiLoadFailed
+                :message="TUTORIAL_COPY.loadError"
                 data-test="tutorial-clip-error"
-              >
-                {{ TUTORIAL_COPY.loadError }}
-              </SystemMessage>
+                @retry="retryClipLoad"
+              />
             </div>
           </div>
 

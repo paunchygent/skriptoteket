@@ -31,19 +31,35 @@
  *       `-strong` shades so they reach 3:1 over any frosted backdrop; the
  *       failure glyph and all text keep their base colours.
  *     - `closeLabel` names every close control; the default is Swedish.
+ *     - Emits: `dismiss(id)` when the close control activates; `action(id)`
+ *       when the toast's optional action activates; `pause(id)` when the
+ *       pointer hovers the toast or focus enters it; `resume(id)` when both
+ *       the pointer and focus have left it.
+ *     - Pause/resume: the host only emits; the consumer owns timers. Hover or
+ *       focus emits `pause`; `resume` fires only when neither hover nor focus
+ *       remains on the toast.
+ *     - Timers live in the consumer (the package toastQueue module): success
+ *       and info toasts close after 5 s, warnings after 8 s, and failures
+ *       stay until dismissed.
+ *     - Action: a toast carries at most one optional action
+ *       (`toast.action: { label: string }`), rendered as a quiet
+ *       UiFeedbackAction under the message text.
  */
 
 import { computed } from "vue";
 
 import type { UiGlyphMeaning } from "../uiGlyphs";
+import UiFeedbackAction from "./UiFeedbackAction.vue";
 import UiGlyph from "./UiGlyph.vue";
 
 export type ToastVariant = "info" | "success" | "warning" | "failure";
 export type ToastPlacement = "top" | "bottom";
+export type ToastAction = { label: string };
 export type ToastItem = {
   id: string;
   message: string;
   variant?: ToastVariant;
+  action?: ToastAction;
 };
 
 const props = withDefaults(
@@ -59,7 +75,12 @@ const props = withDefaults(
   },
 );
 
-defineEmits<{ dismiss: [id: string] }>();
+const emit = defineEmits<{
+  dismiss: [id: string];
+  action: [id: string];
+  pause: [id: string];
+  resume: [id: string];
+}>();
 
 const STATUS_GLYPHS: Record<ToastVariant, UiGlyphMeaning> = {
   info: "info",
@@ -79,6 +100,33 @@ const items = computed(() =>
     };
   }),
 );
+
+// Plain sets: they only gate events and never render.
+const hoveredToastIds = new Set<string>();
+const focusedToastIds = new Set<string>();
+
+function onToastMouseEnter(id: string): void {
+  hoveredToastIds.add(id);
+  emit("pause", id);
+}
+
+function onToastMouseLeave(id: string): void {
+  hoveredToastIds.delete(id);
+  if (!focusedToastIds.has(id)) emit("resume", id);
+}
+
+function onToastFocusIn(id: string): void {
+  focusedToastIds.add(id);
+  emit("pause", id);
+}
+
+function onToastFocusOut(id: string, event: FocusEvent): void {
+  const article = event.currentTarget as HTMLElement | null;
+  const next = event.relatedTarget as Node | null;
+  if (article && next && article.contains(next)) return;
+  focusedToastIds.delete(id);
+  if (!hoveredToastIds.has(id)) emit("resume", id);
+}
 </script>
 
 <template>
@@ -95,11 +143,23 @@ const items = computed(() =>
       :class="`huleedu-toast--${toast.variant}`"
       :data-variant="toast.variant"
       :role="toast.role"
+      @mouseenter="onToastMouseEnter(toast.id)"
+      @mouseleave="onToastMouseLeave(toast.id)"
+      @focusin="onToastFocusIn(toast.id)"
+      @focusout="onToastFocusOut(toast.id, $event)"
     >
       <span class="huleedu-toast-glyph">
         <UiGlyph :meaning="toast.glyph" />
       </span>
-      <p class="huleedu-toast-message">{{ toast.message }}</p>
+      <div class="huleedu-toast-body">
+        <p class="huleedu-toast-message">{{ toast.message }}</p>
+        <UiFeedbackAction
+          v-if="toast.action"
+          tone="quiet"
+          class="huleedu-toast-action"
+          @click="$emit('action', toast.id)"
+        >{{ toast.action.label }}</UiFeedbackAction>
+      </div>
       <button
         type="button"
         class="huleedu-toast-close"
@@ -194,10 +254,22 @@ const items = computed(() =>
   height: var(--huleedu-navigation-icon-size);
 }
 
+.huleedu-toast-body {
+  min-width: 0;
+  padding-block: var(--huleedu-space-3);
+}
+
 .huleedu-toast-message {
   margin: 0;
-  padding-block: var(--huleedu-space-3);
   overflow-wrap: anywhere;
+}
+
+/* The quiet face aligns its label with the message text; the negative block
+   margin takes back the 8px the 44px target leaves under the face, so the
+   visible bottom inset stays the body's space-3. */
+.huleedu-toast-action {
+  margin-inline-start: calc(var(--huleedu-workbench-control-padding-inline) * -1);
+  margin-block-end: calc(var(--huleedu-space-2) * -1);
 }
 
 /* 44px touch target on every band; the message's first line centres on it. */

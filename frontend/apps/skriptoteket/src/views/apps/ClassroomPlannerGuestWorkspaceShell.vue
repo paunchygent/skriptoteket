@@ -11,7 +11,7 @@
 import { computed, onUnmounted, watch } from "vue";
 
 import { useHelp } from "../../components/help/useHelp";
-import { SystemMessage, UiDenseActionButton } from "../../components/ui";
+import type { UiSaveStatusKind } from "../../components/ui";
 import { usePlannerWorkspaceFeedback } from "./usePlannerWorkspaceFeedback";
 import { usePlannerWorkspaceNavigation } from "./usePlannerWorkspaceNavigation";
 import type { RoomTemplate, Roster } from "./classroomPlannerTypes";
@@ -29,6 +29,7 @@ import {
   resolveGuestWorkspaceTemplateContext,
   type GuestPlannerView,
 } from "./classroomPlannerGuestTemplateContext";
+import { resolvePlannerSaveKind } from "./classroomPlannerStatus";
 import { PLANNER_WORKSPACE_SHELL_CLASS } from "./plannerWorkspaceLayout";
 import { resolvePlannerWorkspaceDisabledReasons } from "./plannerWorkspacePrerequisites";
 import { useClassroomState } from "./useClassroomState";
@@ -211,8 +212,33 @@ watch(
 );
 onUnmounted(() => clearHelpContext(`planner_${workspaceModeValue.value}`));
 
+const plannerSaveKind = computed<UiSaveStatusKind>(() => {
+  if (plannerState.plannerConflictMessage) {
+    return "conflict";
+  }
+  return resolvePlannerSaveKind({
+    draftStatus: plannerState.draftPersistenceStatus ?? "idle",
+    smartRuleStatus: plannerState.smartRulePersistenceStatus ?? "idle",
+    isSaving:
+      plannerState.draftPersistenceStatus === "saving"
+      || plannerState.smartRulePersistenceStatus === "saving"
+      || plannerState.hasPendingAutosave === true,
+  });
+});
+const plannerSaveStatusLabels = computed(() => {
+  if (plannerSaveKind.value === "failed" && plannerState.plannerStatusMessage) {
+    return { failedMessage: plannerState.plannerStatusMessage };
+  }
+  return undefined;
+});
+const plannerSaveActionDisabled = computed(() => plannerSaveKind.value === "saving");
+
 async function reloadAfterConflict(): Promise<void> {
   await plannerState.reloadActiveWorkspace();
+}
+
+async function retryFailedSave(): Promise<void> {
+  await plannerState.retryFailedSave();
 }
 
 function selectWorkspaceMode(value: string): void {
@@ -251,21 +277,6 @@ function editCurrentTemplate(template: RoomTemplate): void {
 
 <template>
   <section :class="PLANNER_WORKSPACE_SHELL_CLASS">
-    <SystemMessage
-      v-if="plannerState.plannerConflictMessage"
-      :model-value="plannerState.plannerConflictMessage"
-      tone="warning"
-      class="flex items-start gap-3"
-    >
-      <div class="break-words">
-        {{ plannerState.plannerConflictMessage }}
-      </div>
-      <UiDenseActionButton
-        label="Ladda om utkast"
-        @click="void reloadAfterConflict()"
-      />
-    </SystemMessage>
-
     <PlannerTopPanel
       :title="plannerTitle"
       :context-label="contextLabel"
@@ -275,10 +286,13 @@ function editCurrentTemplate(template: RoomTemplate): void {
       :seating-disabled-reason="workspaceDisabledReasons.seating"
       :rules-disabled-reason="workspaceDisabledReasons.rules"
       :supporting-text="supportingText"
-      :status-label="plannerState.plannerStatusLabel"
-      :status-message="plannerState.plannerStatusMessage"
-      :status-tone="plannerState.plannerStatusTone"
+      :save-kind="plannerSaveKind"
+      :conflict-message="plannerState.plannerConflictMessage"
+      :save-labels="plannerSaveStatusLabels"
+      :save-action-disabled="plannerSaveActionDisabled"
       @update:mode-value="selectWorkspaceMode"
+      @reload="reloadAfterConflict"
+      @retry="retryFailedSave"
       @exit="emit('exit-app')"
     />
 

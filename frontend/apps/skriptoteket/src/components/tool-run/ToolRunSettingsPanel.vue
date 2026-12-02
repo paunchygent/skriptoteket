@@ -5,7 +5,7 @@ import type { components } from "../../api/openapi";
 import type { FileRefInfo, FileRefSource } from "../../composables/tools/fileRefHelpers";
 import { filterFileRefsBySources } from "../../composables/tools/fileRefHelpers";
 import UiActionFieldRenderer from "../ui-actions/UiActionFieldRenderer.vue";
-import { SystemMessage, UiDenseActionButton, UiDenseSpinner } from "../ui";
+import { SystemMessage, UiDenseActionButton, UiLoadingLine } from "../ui";
 
 type ToolSettingsResponse = components["schemas"]["ToolSettingsResponse"];
 type SettingsField = NonNullable<ToolSettingsResponse["settings_schema"]>[number];
@@ -116,15 +116,14 @@ function onSave(): void {
         </p>
       </div>
 
-      <button
-        type="button"
+      <UiDenseActionButton
+        label="Spara"
         :disabled="isLoading || isSaving || isSaveDisabled"
-        class="btn-ghost"
+        :busy="isSaving"
+        busy-label="Sparar…"
+        reserve-busy-slot
         @click="onSave"
-      >
-        <UiDenseSpinner v-if="isSaving" />
-        <span v-else>Spara</span>
-      </button>
+      />
     </div>
 
     <div
@@ -140,13 +139,10 @@ function onSave(): void {
       />
     </div>
 
-    <div
+    <UiLoadingLine
       v-if="isLoading"
-      class="flex items-center gap-2 text-supporting text-navy/70"
-    >
-      <UiDenseSpinner :size="16" />
-      <span>Laddar inställningar...</span>
-    </div>
+      label="Laddar inställningar"
+    />
 
     <div
       v-else

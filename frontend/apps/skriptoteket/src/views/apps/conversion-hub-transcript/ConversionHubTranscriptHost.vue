@@ -79,6 +79,7 @@ const {
   handleSpeakerOverlayChanged,
   loadSpeakerOverlays,
   resetSpeakerOverlayState,
+  retrySpeakerOverlaySave,
   speakerOverlayCoverageComplete,
   speakerOverlayEntries,
   speakerOverlayErrorMessage,
@@ -124,6 +125,18 @@ async function handleStartTranscript(): Promise<void> {
       saveErrorMessage.value = "Transkriptet kunde inte sparas. Försök igen.";
     }
   }
+}
+
+async function handleRetryTranscript(): Promise<void> {
+  if (!selectedTranscriptFile.value) {
+    handleResetTranscriptChoices();
+    return;
+  }
+  await handleStartTranscript();
+}
+
+async function handleRetrySpeakerOverlaySave(): Promise<void> {
+  await retrySpeakerOverlaySave();
 }
 
 function handleResetTranscriptChoices(): void {
@@ -239,9 +252,11 @@ async function persistTranscript(): Promise<void> {
         :speaker-overlay-status="speakerOverlayStatus"
         @download-formatter-artifact="handleDownloadFormatterArtifact"
         @files-dropped="selectDroppedTranscriptFiles"
+        @retry="handleRetryTranscript"
         @save-formatter-artifact="handleSaveFormatterArtifact"
         @save-transcript="handleSaveTranscript"
         @speaker-overlay-changed="handleSpeakerOverlayChanged"
+        @speaker-overlay-retry="handleRetrySpeakerOverlaySave"
         @transcript-file-selected="selectTranscriptFile"
       />
     </div>

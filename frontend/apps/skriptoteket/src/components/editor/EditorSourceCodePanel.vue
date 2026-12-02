@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { json } from "@codemirror/lang-json";
-import { UiDenseSpinner } from "../ui";
+import { SystemMessage, UiLoadingLine } from "../ui";
 import type { Extension } from "@codemirror/state";
 import type { EditorView } from "@codemirror/view";
 import { computed, defineAsyncComponent, ref, watch } from "vue";
@@ -13,6 +13,7 @@ import {
 } from "../../composables/editor/bundleFiles";
 import { useSkriptoteketIntelligenceExtensions } from "../../composables/editor/useSkriptoteketIntelligenceExtensions";
 import { aiDailyLimitFor } from "../../composables/aiDailyLimit";
+import { useDismissibleMessage } from "../../composables/useDismissibleMessage";
 
 const CodeMirrorEditor = defineAsyncComponent(() => import("./CodeMirrorEditor.vue"));
 
@@ -33,6 +34,11 @@ const emit = defineEmits<{
 
 /** Ghost text draws on the small-model allowance. */
 const { note: ghostTextLimitNote, reached: ghostTextLimitReached } = aiDailyLimitFor("small");
+
+/** The door's daily-limit note, dismissible per the shared SystemMessage pattern. */
+const { message: aiLimitMessage, dismiss: dismissAiLimit } = useDismissibleMessage(
+  () => ghostTextLimitNote.value ?? null,
+);
 
 const entrypointName = computed(() => props.entrypoint);
 const ghostTextEnabled = computed(
@@ -145,20 +151,17 @@ function updateActiveBundleFile(value: string): void {
           </div>
         </template>
         <template #fallback>
-          <div class="h-full w-full flex items-center justify-center gap-3 text-supporting text-navy/70">
-            <UiDenseSpinner :size="16" />
-            <span>Laddar kodredigerare...</span>
-          </div>
+          <UiLoadingLine label="Laddar kodredigerare" />
         </template>
       </Suspense>
-      <p
+      <SystemMessage
         v-if="ghostTextLimitNote"
-        class="pointer-events-none absolute bottom-2 right-3 z-10 max-w-[calc(100%-1.5rem)] border border-[var(--huleedu-panel-border)] bg-canvas px-2 py-1 text-helper-dense text-navy/60"
-        role="status"
+        :model-value="aiLimitMessage"
+        tone="info"
+        class="absolute bottom-2 right-3 z-10 max-w-[calc(100%-1.5rem)]"
         data-test="editor-ai-limit-note"
-      >
-        {{ ghostTextLimitNote }}
-      </p>
+        @dismiss="dismissAiLimit"
+      />
     </div>
   </div>
 </template>

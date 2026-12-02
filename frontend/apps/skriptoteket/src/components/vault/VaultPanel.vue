@@ -6,7 +6,7 @@ import { formatBytes } from "../../composables/tools/fileRefHelpers";
 import { useVaultFiles } from "../../composables/vault/useVaultFiles";
 import { useAuthStore } from "../../stores/auth";
 import UiSearchBar from "../ui/UiSearchBar.vue";
-import { UiSegmentedToggle, type UiSegmentedToggleOption, SystemMessage } from "../ui";
+import { UiSegmentedToggle, type UiSegmentedToggleOption, SystemMessage, UiLoadFailed, UiLoadingLine } from "../ui";
 import { UiDenseActionButton } from "../ui/shared";
 
 import VaultFileList from "./VaultFileList.vue";
@@ -386,63 +386,59 @@ onUnmounted(() => {
       </div>
     </header>
 
-    <SystemMessage
-      v-if="errorMessage"
-      :model-value="errorMessage"
-      tone="failure"
-      :dismissible="false"
+    <UiLoadingLine
+      v-if="isInitialLoad"
+      label="Laddar Mina filer"
+    />
+    <UiLoadFailed
+      v-else-if="errorMessage"
+      :message="errorMessage ?? ''"
+      @retry="void refresh()"
     />
     <SystemMessage
       v-else
-      :model-value="actionError"
+      v-model="actionError"
       tone="failure"
       dismissible
-      @update:model-value="actionError = $event"
     />
 
     <SystemMessage
       v-if="selectionError"
-      :model-value="selectionError"
+      v-model="selectionError"
       tone="failure"
       dismissible
-      @update:model-value="selectionError = $event"
     />
 
-    <div
-      v-if="isInitialLoad"
-      class="p-4 text-supporting text-navy/70"
-    >
-      Laddar Mina filer…
-    </div>
+    <template v-if="!isInitialLoad && !errorMessage">
+      <div
+        v-if="files.length === 0"
+        class="p-4 text-supporting text-navy/70"
+      >
+        <span v-if="state === 'trash'">Papperskorgen är tom.</span>
+        <span v-else>Du har inga sparade filer ännu.</span>
+      </div>
 
-    <div
-      v-else-if="files.length === 0"
-      class="p-4 text-supporting text-navy/70"
-    >
-      <span v-if="state === 'trash'">Papperskorgen är tom.</span>
-      <span v-else>Du har inga sparade filer ännu.</span>
-    </div>
-
-    <VaultFileList
-      v-else
-      v-model:selected-manage-ids="selectedManageIds"
-      :mode="props.mode"
-      :state="state"
-      :files="files"
-      :selected-refs="props.modelValue"
-      :is-read-only="props.isReadOnly"
-      :is-mutating="isMutating"
-      :open-menu-for-file-id="openMenuForFileId"
-      :is-refreshing-results="isRefreshingResults"
-      :can-load-more="canLoadMore"
-      :is-loading="isLoading"
-      @toggle-selected="onToggleSelected"
-      @toggle-menu="toggleMenu"
-      @close-menu="closeMenu"
-      @download="onDownload"
-      @delete="onDelete"
-      @restore="onRestore"
-      @load-more="void loadMore()"
-    />
+      <VaultFileList
+        v-else
+        v-model:selected-manage-ids="selectedManageIds"
+        :mode="props.mode"
+        :state="state"
+        :files="files"
+        :selected-refs="props.modelValue"
+        :is-read-only="props.isReadOnly"
+        :is-mutating="isMutating"
+        :open-menu-for-file-id="openMenuForFileId"
+        :is-refreshing-results="isRefreshingResults"
+        :can-load-more="canLoadMore"
+        :is-loading="isLoading"
+        @toggle-selected="onToggleSelected"
+        @toggle-menu="toggleMenu"
+        @close-menu="closeMenu"
+        @download="onDownload"
+        @delete="onDelete"
+        @restore="onRestore"
+        @load-more="void loadMore()"
+      />
+    </template>
   </section>
 </template>

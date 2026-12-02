@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { json } from "@codemirror/lang-json";
-import { denseMenuItemClass, UiDenseActionButton, UiDenseSpinner } from "../ui";
+import { denseMenuItemClass, UiDenseActionButton, UiLoadingLine } from "../ui";
 import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref } from "vue";
 import type { components } from "../../api/openapi";
 
@@ -210,10 +210,7 @@ onBeforeUnmount(() => {
             />
           </template>
           <template #fallback>
-            <div class="h-full w-full flex items-center justify-center gap-3 text-supporting text-navy/70">
-              <UiDenseSpinner :size="16" />
-              <span>Laddar JSON-redigerare...</span>
-            </div>
+            <UiLoadingLine label="Laddar JSON-redigerare" />
           </template>
         </Suspense>
       </div>

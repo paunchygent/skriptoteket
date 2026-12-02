@@ -1,8 +1,6 @@
 import { mount, type VueWrapper } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { nextTick } from "vue";
-
-import PlannerShareLinksPanel from "../../../views/apps/components/PlannerShareLinksPanel.vue";
+import { defineComponent, nextTick } from "vue";
 import { GUEST_TUTORIAL_SEEN_SECTIONS_STORAGE_KEY } from "./useTutorialSeenSections";
 
 const manifest = {
@@ -184,7 +182,14 @@ describe("tutorial first-use gate", () => {
 
   it("does not open while the open Delade länkar panel is present", async () => {
     stubViewport(true);
-    const share = mount(PlannerShareLinksPanel, { attachTo: document.body });
+    // The orphan PlannerShareLinksPanel was deleted and no product panel owns
+    // its data-test attributes, so stand in with the same dialog contract:
+    // role="dialog", aria-modal="true", data-test="planner-share-links-panel".
+    const SharePanelStub = defineComponent({
+      data: () => ({ open: false }),
+      template: `<div><button type="button" data-test="planner-share-links-trigger" @click="open = true">Dela</button><section v-if="open" role="dialog" aria-modal="true" data-test="planner-share-links-panel">Delade länkar</section></div>`,
+    });
+    const share = mount(SharePanelStub, { attachTo: document.body });
     await share.find("[data-test='planner-share-links-trigger']").trigger("click");
     await nextTick();
     const panel = document.body.querySelector("[data-test='planner-share-links-panel']");

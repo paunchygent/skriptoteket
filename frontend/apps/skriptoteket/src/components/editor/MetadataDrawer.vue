@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import type { components } from "../../api/openapi";
-import { SystemMessage, UiDenseActionButton, UiGlyph } from "../ui";
+import { useDismissibleMessage } from "../../composables/useDismissibleMessage";
+import { SystemMessage, UiDenseActionButton, UiGlyph, UiLoadingLine } from "../ui";
 
 type ProfessionItem = components["schemas"]["ProfessionItem"];
 type CategoryItem = components["schemas"]["CategoryItem"];
@@ -26,6 +27,21 @@ type MetadataDrawerProps = {
 const props = withDefaults(defineProps<MetadataDrawerProps>(), {
   variant: "drawer",
 });
+
+const { message: slugErrorMessage, dismiss: dismissSlugError } = useDismissibleMessage(() => props.slugError);
+const { message: taxonomyErrorMessage, dismiss: dismissTaxonomyError } = useDismissibleMessage(
+  () => props.taxonomyError,
+);
+
+function handleSlugErrorDismiss(): void {
+  dismissSlugError();
+  emit("update:slugError", null);
+}
+
+function handleTaxonomyErrorDismiss(): void {
+  dismissTaxonomyError();
+  emit("update:taxonomyError", null);
+}
 
 const isPanel = computed(() => props.variant === "panel");
 
@@ -92,7 +108,9 @@ function toggleCategory(value: string): void {
         Verktygsinfo
       </span>
       <UiDenseActionButton
-        :label="isSaving ? 'Sparar...' : 'Spara'"
+        label="Spara"
+        :busy="isSaving"
+        busy-label="Sparar..."
         :disabled="isSaving"
         @click="emit('save')"
       />
@@ -175,10 +193,10 @@ function toggleCategory(value: string): void {
           </p>
 
           <SystemMessage
-            :model-value="slugError"
+            :model-value="slugErrorMessage"
             tone="failure"
             dismissible
-            @update:model-value="emit('update:slugError', $event)"
+            @dismiss="handleSlugErrorDismiss"
           />
         </div>
 
@@ -201,20 +219,17 @@ function toggleCategory(value: string): void {
       <div class="border-t border-navy/20 pt-3 space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-caps-label-dense uppercase text-navy/60">S&ouml;kord</span>
-          <span
+          <UiLoadingLine
             v-if="isLoading"
-            class="text-helper-dense text-navy/60"
-          >
-            Laddar...
-          </span>
+            label="Laddar sökord"
+          />
         </div>
 
         <SystemMessage
-          v-if="taxonomyError"
-          :model-value="taxonomyError"
+          :model-value="taxonomyErrorMessage"
           tone="failure"
           dismissible
-          @update:model-value="emit('update:taxonomyError', $event)"
+          @dismiss="handleTaxonomyErrorDismiss"
         />
 
         <div
@@ -276,14 +291,13 @@ function toggleCategory(value: string): void {
         v-if="!isPanel"
         class="pt-4 border-t border-navy/20"
       >
-        <button
-          type="button"
-          class="btn-ghost"
+        <UiDenseActionButton
+          label="Spara metadata"
+          :busy="isSaving"
+          busy-label="Sparar..."
           :disabled="isSaving"
           @click="emit('save')"
-        >
-          {{ isSaving ? "Sparar..." : "Spara metadata" }}
-        </button>
+        />
       </div>
     </div>
   </aside>

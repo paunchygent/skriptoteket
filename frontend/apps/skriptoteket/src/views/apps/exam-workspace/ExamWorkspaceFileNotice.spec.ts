@@ -1,14 +1,15 @@
 /**
- * Exam workspace shared file notice (TASK-SKRIPT-41-02-06, U3).
+ * Exam workspace shared file notice (TASK-SKRIPT-REP-0078, S03).
  *
  * Expected behavior:
- *   Each reason shows its own sentence: a refused browser draft names the
- *   browser, a full Mina filer names the retry, and an unreadable saved
- *   exam names Mina filer. Every reason renders glyph-only download and
- *   remove actions; only a full Mina filer renders the retry glyph first.
- *   Every button carries its name in tooltip and aria-label only, with no
- *   visible text; while busy every button is disabled; clicks emit the
- *   matching event.
+ *   Each reason renders one SystemMessage with the resolving action and the
+ *   remaining glyph-only actions on the file row: a saved unreadable exam
+ *   retries the load (failure tone) with download and remove beside it; a
+ *   refused draft downloads (info) with remove beside it; an unreadable
+ *   draft downloads (failure) with remove beside it; a full Mina filer
+ *   removes the browser draft (info) with retry and download beside it.
+ *   The message carries no close button; while busy the action and every
+ *   glyph button is disabled; clicks emit the matching event.
  */
 
 import { mount } from "@vue/test-utils";
@@ -22,112 +23,110 @@ import {
   EXAM_WORKSPACE_FILE_NOTICE_GUEST_UNREADABLE_COPY,
   EXAM_WORKSPACE_FILE_NOTICE_GUEST_VAULT_FULL_COPY,
   EXAM_WORKSPACE_FILE_NOTICE_RETRY_NAME,
+  EXAM_WORKSPACE_FILE_NOTICE_SAVED_REMOVE_NAME,
   EXAM_WORKSPACE_FILE_NOTICE_SAVED_UNREADABLE_COPY,
 } from "./examWorkspaceFileNoticeCopy";
 
+function actionButton(wrapper: ReturnType<typeof mount>) {
+  return wrapper.get('[data-ui="system-message-action"]');
+}
+
 describe("ExamWorkspaceFileNotice", () => {
-  it("shows the refused-draft sentence with download and remove glyphs only", () => {
-    const wrapper = mount(ExamWorkspaceFileNotice, {
-      props: { busy: false, reason: "guest_permanent" },
-    });
-
-    expect(wrapper.get('[data-test="exam-workspace-file-notice-text"]').text()).toBe(
-      EXAM_WORKSPACE_FILE_NOTICE_GUEST_PERMANENT_COPY,
-    );
-    const buttons = wrapper.findAll("button");
-    expect(buttons.map((button) => button.attributes("data-test"))).toEqual([
-      "exam-workspace-file-notice-download",
-      "exam-workspace-file-notice-remove",
-    ]);
-    expect(wrapper.find('[data-test="exam-workspace-file-notice-retry"]').exists()).toBe(false);
-    for (const button of buttons) {
-      expect(button.text().trim()).toBe("");
-    }
-    const download = wrapper.get('[data-test="exam-workspace-file-notice-download"]');
-    expect(download.attributes("title")).toBe(EXAM_WORKSPACE_FILE_NOTICE_DOWNLOAD_NAME);
-    expect(download.attributes("aria-label")).toBe(EXAM_WORKSPACE_FILE_NOTICE_DOWNLOAD_NAME);
-    const remove = wrapper.get('[data-test="exam-workspace-file-notice-remove"]');
-    expect(remove.attributes("title")).toBe(EXAM_WORKSPACE_FILE_NOTICE_GUEST_REMOVE_NAME);
-    expect(remove.attributes("aria-label")).toBe(EXAM_WORKSPACE_FILE_NOTICE_GUEST_REMOVE_NAME);
-  });
-
-  it("shows the vault-full sentence with retry first, then download and remove", () => {
-    const wrapper = mount(ExamWorkspaceFileNotice, {
-      props: { busy: false, reason: "guest_vault_full" },
-    });
-
-    expect(wrapper.get('[data-test="exam-workspace-file-notice-text"]').text()).toBe(
-      EXAM_WORKSPACE_FILE_NOTICE_GUEST_VAULT_FULL_COPY,
-    );
-    const buttons = wrapper.findAll("button");
-    expect(buttons.map((button) => button.attributes("data-test"))).toEqual([
-      "exam-workspace-file-notice-retry",
-      "exam-workspace-file-notice-download",
-      "exam-workspace-file-notice-remove",
-    ]);
-    for (const button of buttons) {
-      expect(button.text().trim()).toBe("");
-      expect(button.attributes("title")).toBe(button.attributes("aria-label"));
-    }
-    const retry = wrapper.get('[data-test="exam-workspace-file-notice-retry"]');
-    expect(retry.attributes("title")).toBe(EXAM_WORKSPACE_FILE_NOTICE_RETRY_NAME);
-    const remove = wrapper.get('[data-test="exam-workspace-file-notice-remove"]');
-    expect(remove.attributes("title")).toBe(EXAM_WORKSPACE_FILE_NOTICE_GUEST_REMOVE_NAME);
-    expect(remove.attributes("aria-label")).toBe(EXAM_WORKSPACE_FILE_NOTICE_GUEST_REMOVE_NAME);
-  });
-
-  it("shows the unreadable-saved-exam sentence with Mina filer remove glyphs only", () => {
+  it("shows the unreadable-saved-exam failure with a retry action and download and remove glyphs", async () => {
     const wrapper = mount(ExamWorkspaceFileNotice, {
       props: { busy: false, reason: "saved_unreadable" },
     });
 
+    const message = wrapper.get('[data-test="exam-workspace-file-notice"] [data-ui="system-message"]');
+    expect(message.attributes("role")).toBe("alert");
     expect(wrapper.get('[data-test="exam-workspace-file-notice-text"]').text()).toBe(
       EXAM_WORKSPACE_FILE_NOTICE_SAVED_UNREADABLE_COPY,
     );
-    const buttons = wrapper.findAll("button");
-    expect(buttons.map((button) => button.attributes("data-test"))).toEqual([
+    expect(actionButton(wrapper).text()).toBe("Försök igen");
+    await actionButton(wrapper).trigger("click");
+    expect(wrapper.emitted("retry")).toHaveLength(1);
+
+    expect(wrapper.findAll(".notice__rest button").map((button) => button.attributes("data-test"))).toEqual([
       "exam-workspace-file-notice-download",
       "exam-workspace-file-notice-remove",
     ]);
-    expect(wrapper.find('[data-test="exam-workspace-file-notice-retry"]').exists()).toBe(false);
-    for (const button of buttons) {
-      expect(button.text().trim()).toBe("");
-    }
-    const download = wrapper.get('[data-test="exam-workspace-file-notice-download"]');
-    expect(download.attributes("title")).toBe(EXAM_WORKSPACE_FILE_NOTICE_DOWNLOAD_NAME);
-    expect(download.attributes("aria-label")).toBe(EXAM_WORKSPACE_FILE_NOTICE_DOWNLOAD_NAME);
     const remove = wrapper.get('[data-test="exam-workspace-file-notice-remove"]');
-    expect(remove.attributes("title")).toBe("Flytta provet till papperskorgen");
-    expect(remove.attributes("aria-label")).toBe("Flytta provet till papperskorgen");
+    expect(remove.attributes("aria-label")).toBe(EXAM_WORKSPACE_FILE_NOTICE_SAVED_REMOVE_NAME);
     expect(remove.text().trim()).toBe("");
+    expect(wrapper.find('button[aria-label="Stäng"]').exists()).toBe(false);
+    wrapper.unmount();
   });
 
-  it("shows the older-format sentence with browser download and remove glyphs only", () => {
+  it("shows the refused-draft info with a download action and a remove glyph", async () => {
+    const wrapper = mount(ExamWorkspaceFileNotice, {
+      props: { busy: false, reason: "guest_permanent" },
+    });
+
+    const message = wrapper.get('[data-test="exam-workspace-file-notice"] [data-ui="system-message"]');
+    expect(message.attributes("role")).toBe("status");
+    expect(wrapper.get('[data-test="exam-workspace-file-notice-text"]').text()).toBe(
+      EXAM_WORKSPACE_FILE_NOTICE_GUEST_PERMANENT_COPY,
+    );
+    expect(actionButton(wrapper).text()).toBe(EXAM_WORKSPACE_FILE_NOTICE_DOWNLOAD_NAME);
+    await actionButton(wrapper).trigger("click");
+    expect(wrapper.emitted("download")).toHaveLength(1);
+
+    expect(wrapper.findAll(".notice__rest button").map((button) => button.attributes("data-test"))).toEqual([
+      "exam-workspace-file-notice-remove",
+    ]);
+    const remove = wrapper.get('[data-test="exam-workspace-file-notice-remove"]');
+    expect(remove.attributes("aria-label")).toBe(EXAM_WORKSPACE_FILE_NOTICE_GUEST_REMOVE_NAME);
+    wrapper.unmount();
+  });
+
+  it("shows the older-format failure with a download action and a remove glyph", async () => {
     const wrapper = mount(ExamWorkspaceFileNotice, {
       props: { busy: false, reason: "guest_unreadable" },
     });
 
+    const message = wrapper.get('[data-test="exam-workspace-file-notice"] [data-ui="system-message"]');
+    expect(message.attributes("role")).toBe("alert");
     expect(wrapper.get('[data-test="exam-workspace-file-notice-text"]').text()).toBe(
       EXAM_WORKSPACE_FILE_NOTICE_GUEST_UNREADABLE_COPY,
     );
-    const buttons = wrapper.findAll("button");
-    expect(buttons.map((button) => button.attributes("data-test"))).toEqual([
-      "exam-workspace-file-notice-download",
+    expect(actionButton(wrapper).text()).toBe(EXAM_WORKSPACE_FILE_NOTICE_DOWNLOAD_NAME);
+    await actionButton(wrapper).trigger("click");
+    expect(wrapper.emitted("download")).toHaveLength(1);
+
+    expect(wrapper.findAll(".notice__rest button").map((button) => button.attributes("data-test"))).toEqual([
       "exam-workspace-file-notice-remove",
     ]);
-    expect(wrapper.find('[data-test="exam-workspace-file-notice-retry"]').exists()).toBe(false);
-    for (const button of buttons) {
-      expect(button.text().trim()).toBe("");
-    }
-    const download = wrapper.get('[data-test="exam-workspace-file-notice-download"]');
-    expect(download.attributes("title")).toBe(EXAM_WORKSPACE_FILE_NOTICE_DOWNLOAD_NAME);
-    expect(download.attributes("aria-label")).toBe(EXAM_WORKSPACE_FILE_NOTICE_DOWNLOAD_NAME);
-    const remove = wrapper.get('[data-test="exam-workspace-file-notice-remove"]');
-    expect(remove.attributes("title")).toBe(EXAM_WORKSPACE_FILE_NOTICE_GUEST_REMOVE_NAME);
-    expect(remove.attributes("aria-label")).toBe(EXAM_WORKSPACE_FILE_NOTICE_GUEST_REMOVE_NAME);
+    wrapper.unmount();
   });
 
-  it("disables every button while busy", () => {
+  it("shows the vault-full info with a remove action and retry and download glyphs", async () => {
+    const wrapper = mount(ExamWorkspaceFileNotice, {
+      props: { busy: false, reason: "guest_vault_full" },
+    });
+
+    const message = wrapper.get('[data-test="exam-workspace-file-notice"] [data-ui="system-message"]');
+    expect(message.attributes("role")).toBe("status");
+    expect(wrapper.get('[data-test="exam-workspace-file-notice-text"]').text()).toBe(
+      EXAM_WORKSPACE_FILE_NOTICE_GUEST_VAULT_FULL_COPY,
+    );
+    expect(actionButton(wrapper).text()).toBe(EXAM_WORKSPACE_FILE_NOTICE_GUEST_REMOVE_NAME);
+    await actionButton(wrapper).trigger("click");
+    expect(wrapper.emitted("remove")).toHaveLength(1);
+
+    expect(wrapper.findAll(".notice__rest button").map((button) => button.attributes("data-test"))).toEqual([
+      "exam-workspace-file-notice-retry",
+      "exam-workspace-file-notice-download",
+    ]);
+    const retry = wrapper.get('[data-test="exam-workspace-file-notice-retry"]');
+    expect(retry.attributes("aria-label")).toBe(EXAM_WORKSPACE_FILE_NOTICE_RETRY_NAME);
+    await retry.trigger("click");
+    await wrapper.get('[data-test="exam-workspace-file-notice-download"]').trigger("click");
+    expect(wrapper.emitted("retry")).toHaveLength(1);
+    expect(wrapper.emitted("download")).toHaveLength(1);
+    wrapper.unmount();
+  });
+
+  it("disables the action and every glyph button while busy", () => {
     for (const reason of ["guest_permanent", "guest_vault_full", "saved_unreadable", "guest_unreadable"] as const) {
       const wrapper = mount(ExamWorkspaceFileNotice, {
         props: { busy: true, reason },
@@ -138,30 +137,7 @@ describe("ExamWorkspaceFileNotice", () => {
       for (const button of buttons) {
         expect(button.attributes("disabled")).toBeDefined();
       }
+      wrapper.unmount();
     }
-  });
-
-  it("keeps the one-line banner layout without the stacked variant", () => {
-    const wrapper = mount(ExamWorkspaceFileNotice, {
-      props: { busy: false, reason: "saved_unreadable" },
-    });
-
-    expect(wrapper.get('[data-test="exam-workspace-file-notice"]').classes()).not.toContain(
-      "xw-notice--stack",
-    );
-  });
-
-  it("emits the matching event for each action", async () => {
-    const wrapper = mount(ExamWorkspaceFileNotice, {
-      props: { busy: false, reason: "guest_vault_full" },
-    });
-
-    await wrapper.get('[data-test="exam-workspace-file-notice-retry"]').trigger("click");
-    await wrapper.get('[data-test="exam-workspace-file-notice-download"]').trigger("click");
-    await wrapper.get('[data-test="exam-workspace-file-notice-remove"]').trigger("click");
-
-    expect(wrapper.emitted("retry")).toHaveLength(1);
-    expect(wrapper.emitted("download")).toHaveLength(1);
-    expect(wrapper.emitted("remove")).toHaveLength(1);
   });
 });

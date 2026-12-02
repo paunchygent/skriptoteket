@@ -188,7 +188,7 @@ describe("ExamWorkspacePictureControl notices", () => {
     await choosePicture(mounted, textFile());
     expect(mounted.get('[data-test="exam-workspace-delete-notice"]').text()).toContain(TYPE_COPY);
 
-    await mounted.get('[data-test="exam-workspace-delete-notice-close"]').trigger("click");
+    await mounted.get('[data-test="exam-workspace-delete-notice"]').get('button[aria-label="Stäng"]').trigger("click");
     expect(mounted.find('[data-test="exam-workspace-delete-notice"]').exists()).toBe(false);
 
     await choosePicture(mounted, textFile());

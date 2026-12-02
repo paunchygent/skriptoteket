@@ -53,6 +53,7 @@ type GuestWorkspaceTestState = {
   isStudentInPendingRuleCandidates: ReturnType<typeof vi.fn>;
   handleSeatingSmartToolStudentSelection: ReturnType<typeof vi.fn>;
   reloadActiveWorkspace: ReturnType<typeof vi.fn>;
+  retryFailedSave: ReturnType<typeof vi.fn>;
 };
 
 function mountGuestWorkspaceShellHarness(options?: {
@@ -101,6 +102,7 @@ function mountGuestWorkspaceShellHarness(options?: {
     isStudentInPendingRuleCandidates: vi.fn(() => false),
     handleSeatingSmartToolStudentSelection: vi.fn(),
     reloadActiveWorkspace: vi.fn(),
+    retryFailedSave: vi.fn(),
   }) as unknown as GuestWorkspaceTestState;
 
   const Harness = defineComponent({
@@ -135,6 +137,10 @@ function mountGuestWorkspaceShellHarness(options?: {
             "rulesDisabledReason",
             "contextLabel",
             "showRulesOption",
+            "saveKind",
+            "conflictMessage",
+            "saveLabels",
+            "saveActionDisabled",
           ],
           template: `
             <div
@@ -143,8 +149,13 @@ function mountGuestWorkspaceShellHarness(options?: {
               :data-rules-disabled-reason="rulesDisabledReason ?? ''"
               :data-context-label="contextLabel ?? ''"
               :data-show-rules-option="String(showRulesOption)"
+              :data-save-kind="saveKind ?? 'none'"
+              :data-conflict-message="conflictMessage ?? ''"
+              :data-save-action-disabled="String(saveActionDisabled ?? false)"
             >
               {{ modeValue }}
+              <button data-test='stub-save-reload' @click="$emit('reload')" />
+              <button data-test='stub-save-retry' @click="$emit('retry')" />
             </div>
           `,
         },
@@ -359,6 +370,62 @@ describe("ClassroomPlannerGuestWorkspaceShell", () => {
     expect(
       wrapper.get("[data-test='grouping-settings-drawer-stub']").attributes("data-open"),
     ).toBe("true");
+  });
+
+  it("passes the shared save kind and conflict recovery to the top panel", async () => {
+    const { wrapper, plannerState } = mountGuestWorkspaceShellHarness();
+    const topPanel = () => wrapper.get("[data-test='planner-top-panel-mode']");
+
+    expect(topPanel().attributes("data-save-kind")).toBe("none");
+
+    Object.assign(plannerState, {
+      draftPersistenceStatus: "saving",
+      smartRulePersistenceStatus: "idle",
+    });
+    await nextTick();
+    expect(topPanel().attributes("data-save-kind")).toBe("saving");
+
+    const message = "Utkastet har ändrats i en annan flik.";
+    Object.assign(plannerState, { draftPersistenceStatus: "conflict" });
+    plannerState.plannerConflictMessage = message;
+    await nextTick();
+    expect(topPanel().attributes("data-save-kind")).toBe("conflict");
+    expect(topPanel().attributes("data-conflict-message")).toBe(message);
+
+    await wrapper.get("[data-test='stub-save-reload']").trigger("click");
+    expect(plannerState.reloadActiveWorkspace).toHaveBeenCalledExactlyOnceWith();
+
+    Object.assign(plannerState, {
+      draftPersistenceStatus: undefined,
+      smartRulePersistenceStatus: undefined,
+    });
+    plannerState.plannerConflictMessage = null;
+    await nextTick();
+  });
+
+  it("retries a failed guest save through the guest planner state", async () => {
+    const { wrapper, plannerState } = mountGuestWorkspaceShellHarness();
+    const topPanel = () => wrapper.get("[data-test='planner-top-panel-mode']");
+
+    Object.assign(plannerState, {
+      draftPersistenceStatus: "error",
+      smartRulePersistenceStatus: "idle",
+    });
+    plannerState.plannerStatusMessage = "Kunde inte spara utkastet.";
+    await nextTick();
+    expect(topPanel().attributes("data-save-kind")).toBe("failed");
+    expect(topPanel().attributes("data-save-action-disabled")).toBe("false");
+
+    await wrapper.get("[data-test='stub-save-retry']").trigger("click");
+    expect(plannerState.retryFailedSave).toHaveBeenCalledExactlyOnceWith();
+
+    Object.assign(plannerState, {
+      draftPersistenceStatus: "saved",
+      smartRulePersistenceStatus: "idle",
+    });
+    plannerState.plannerStatusMessage = null;
+    await nextTick();
+    expect(topPanel().attributes("data-save-kind")).toBe("saved");
   });
 
   it("disables Sittplatser when grouping no longer has a classroom context", async () => {

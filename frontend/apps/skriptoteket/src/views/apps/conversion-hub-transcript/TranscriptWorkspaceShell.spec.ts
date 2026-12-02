@@ -89,10 +89,19 @@ describe("TranscriptWorkspaceShell", () => {
       },
     });
 
-    expect(wrapper.text()).toContain("Förbereder ljudet");
+    const panel = wrapper.findComponent({ name: "UiProgressPanel" });
+    expect(panel.exists()).toBe(true);
+    expect(panel.props("title")).toBe("Vi skapar ditt transkript");
+    expect(panel.props("steps")).toEqual([
+      "Hittar talare",
+      "Skriver ut samtalet",
+      "Gör texten klar",
+    ]);
+    expect(panel.props("currentStep")).toBe(0);
     expect(wrapper.text()).not.toContain("sidecar");
     expect(wrapper.text()).not.toContain("model");
     expect(wrapper.text()).not.toContain("pyannote");
+    expect(wrapper.text()).not.toContain("normalizing_audio");
   });
 
   it("renders stable running progress from the Gateway snapshot", () => {
@@ -115,16 +124,13 @@ describe("TranscriptWorkspaceShell", () => {
       },
     });
 
-    expect(wrapper.get("[data-test='transcript-progress-phase']").text()).toContain(
-      "Skriver ut samtalet",
-    );
-    expect(wrapper.get("[data-test='transcript-progress-current-step']").text()).toContain(
-      "Vi arbetar med ljudet.",
-    );
-    expect(wrapper.find("[data-test='transcript-progress-percent']").exists()).toBe(false);
-    expect(wrapper.find("[data-test='transcript-progress-duration']").exists()).toBe(false);
-    expect(wrapper.find("[data-test='transcript-progress-chunks']").exists()).toBe(false);
-    expect(wrapper.find("[data-test='transcript-progress-heartbeat']").exists()).toBe(false);
+    const panel = wrapper.findComponent({ name: "UiProgressPanel" });
+    expect(panel.exists()).toBe(true);
+    expect(panel.props("currentStep")).toBe(1);
+    expect(wrapper.text()).toContain("Skriver ut samtalet");
+    expect(wrapper.text()).not.toContain("Vi arbetar med ljudet.");
+    expect(wrapper.text()).not.toContain("Transkriptet visas automatiskt när det är klart.");
+    expect(wrapper.find("[data-ui='loading-line']").exists()).toBe(false);
   });
 
   it("renders upload progress before Sir Convert returns a job id", () => {
@@ -153,18 +159,17 @@ describe("TranscriptWorkspaceShell", () => {
       },
     });
 
-    expect(wrapper.get("[data-test='transcript-progress-phase']").text()).toContain(
-      "Laddar upp inspelningen.",
-    );
-    expect(wrapper.get("[data-test='transcript-progress-percent']").text()).toContain("50 %");
-    expect(wrapper.get("[data-test='transcript-upload-bytes']").text()).toContain(
-      "8.0 MB av 16.0 MB",
-    );
-    expect(wrapper.find("[data-test='transcript-progress-steps']").exists()).toBe(false);
-    expect(wrapper.get("[data-test='transcript-abort-state']").text()).toBe("");
-    expect(wrapper.get("[data-test='transcript-abort-state']").attributes("aria-hidden")).toBe(
-      "true",
-    );
+    const panel = wrapper.findComponent({ name: "UiProgressPanel" });
+    expect(panel.exists()).toBe(true);
+    expect(panel.props("currentStep")).toBeNull();
+    expect(panel.props("upload")).toEqual({
+      label: "Uppladdningsprogress",
+      value: 50,
+      max: 100,
+      caption: "Laddar upp inspelningen.",
+      meta: "50 % · 8.0 MB av 16.0 MB",
+    });
+    expect(wrapper.find("[data-test='transcript-abort-state']").exists()).toBe(false);
   });
 
   it("renders abort pending and failure feedback without ending the running surface", () => {
@@ -191,11 +196,84 @@ describe("TranscriptWorkspaceShell", () => {
     });
 
     expect(wrapper.find("[data-test='transcript-running-surface']").exists()).toBe(true);
-    expect(wrapper.get("[data-test='transcript-abort-state']").text()).toContain(
+    const abort = wrapper.get("[data-test='transcript-abort-state']");
+    expect(abort.text()).toContain(
       "Det gick inte att avbryta. Transkriberingen fortsätter.",
     );
-    expect(wrapper.get("[data-test='transcript-abort-state'] [role='status']").attributes("aria-live"))
-      .toBe("polite");
+    expect(abort.attributes("role")).toBe("status");
+    expect(abort.attributes("aria-live")).toBe("polite");
+  });
+
+  it("renders the failed transcript through the shared load failure with retry", async () => {
+    const wrapper = mount(TranscriptWorkspaceShell, {
+      props: {
+        abortState: { message: null, status: "idle" },
+        canEditSpeakerOverlays: false,
+        canSaveTranscript: false,
+        currentJob: null,
+        errorMessage: "Det gick inte att skapa transkriptet. Kontrollera filen och försök igen.",
+        runtimeStatus: "failed",
+        saveErrorMessage: null,
+        saveStatus: "idle",
+        selectedTranscriptFile: null,
+        speakerOverlayEntries: [],
+        speakerOverlayErrorMessage: null,
+        speakerOverlayStatus: "idle",
+        transcript: null,
+        transcriptFileError: null,
+      },
+    });
+
+    const failed = wrapper.get("[data-test='transcript-failed-surface']");
+    expect(failed.attributes("data-ui")).toBe("load-failed");
+    expect(failed.text()).toContain(
+      "Det gick inte att skapa transkriptet. Kontrollera filen och försök igen.",
+    );
+
+    await wrapper.get("[data-ui='load-failed-retry']").trigger("click");
+
+    expect(wrapper.emitted("retry")).toHaveLength(1);
+  });
+
+  it("emits speaker overlay retry from the failed save action", async () => {
+    const wrapper = mount(TranscriptWorkspaceShell, {
+      props: {
+        abortState: { message: null, status: "idle" },
+        canEditSpeakerOverlays: true,
+        canSaveTranscript: false,
+        currentJob: null,
+        errorMessage: null,
+        runtimeStatus: "succeeded",
+        saveErrorMessage: null,
+        saveStatus: "saved",
+        selectedTranscriptFile: null,
+        speakerOverlayEntries: [
+          { canonical_speaker_label: "SPEAKER_00", display_name: "Anna Andersson" },
+        ],
+        speakerOverlayErrorMessage: "Namnen kunde inte sparas.",
+        speakerOverlayStatus: "failed",
+        transcript: {
+          schemaVersion: "transcript_json_v1",
+          transcriptText: "Hej.",
+          segments: [
+            {
+              id: "seg_1",
+              startSeconds: 0,
+              endSeconds: 1,
+              speakerLabel: "SPEAKER_00",
+              text: "Hej.",
+            },
+          ],
+        },
+        transcriptFileError: null,
+      },
+    });
+
+    await wrapper
+      .get("[data-save-status='failed'] [data-ui='system-message-action']")
+      .trigger("click");
+
+    expect(wrapper.emitted("speakerOverlayRetry")).toHaveLength(1);
   });
 
   it("emits retry when automatic transcript persistence fails", async () => {
@@ -230,7 +308,9 @@ describe("TranscriptWorkspaceShell", () => {
       },
     });
 
-    await wrapper.get("[data-test='transcript-save-retry']").trigger("click");
+    await wrapper
+      .get("[data-save-status='failed'] [data-ui='system-message-action']")
+      .trigger("click");
 
     expect(wrapper.emitted("saveTranscript")).toHaveLength(1);
     expect(wrapper.get("[data-test='transcript-save-state']").text()).toContain(
@@ -330,6 +410,46 @@ describe("TranscriptWorkspaceShell", () => {
       .setValue("Bo Berg");
 
     expect(wrapper.emitted("speakerOverlayChanged")).toEqual([["SPEAKER_01", "Bo Berg"]]);
+  });
+
+  it("renders speaker-name loading through the shared loading line", () => {
+    const wrapper = mount(TranscriptWorkspaceShell, {
+      props: {
+        abortState: { message: null, status: "idle" },
+        canEditSpeakerOverlays: true,
+        canSaveTranscript: false,
+        currentJob: null,
+        errorMessage: null,
+        runtimeStatus: "succeeded",
+        saveErrorMessage: null,
+        saveStatus: "saved",
+        selectedTranscriptFile: null,
+        speakerOverlayEntries: [],
+        speakerOverlayErrorMessage: null,
+        speakerOverlayStatus: "loading",
+        transcript: {
+          schemaVersion: "transcript_json_v1",
+          transcriptText: "Hej.",
+          segments: [
+            {
+              id: "seg_1",
+              startSeconds: 0,
+              endSeconds: 1,
+              speakerLabel: "SPEAKER_00",
+              text: "Hej.",
+            },
+          ],
+        },
+        transcriptFileError: null,
+      },
+    });
+
+    expect(
+      wrapper
+        .get("[data-test='transcript-speaker-overlay-state']")
+        .findComponent({ name: "UiLoadingLine" })
+        .props("label"),
+    ).toBe("Hämtar namn");
   });
 
   it("emits selected formatter actions without rendering producer artifact rows", async () => {
@@ -478,8 +598,11 @@ describe("TranscriptWorkspaceShell", () => {
     expect(wrapper.find("[data-test='transcript-download-artifact-transcript_txt']").exists()).toBe(
       false,
     );
-    expect(wrapper.get("[data-test='transcript-formatter-export-state']").text()).toContain(
-      "Sparar i Mina filer.",
-    );
+    expect(
+      wrapper
+        .get("[data-test='transcript-formatter-export-state']")
+        .findComponent({ name: "UiLoadingLine" })
+        .props("label"),
+    ).toBe("Sparar i Mina filer");
   });
 });

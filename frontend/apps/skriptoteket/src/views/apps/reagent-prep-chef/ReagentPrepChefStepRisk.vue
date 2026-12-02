@@ -1,5 +1,15 @@
 <script setup lang="ts">
-import { SystemMessage } from "../../../components/ui";
+import { computed } from "vue";
+
+import {
+  SystemMessage,
+  UiDenseActionButton,
+  UiLoadFailed,
+  UiLoadingLine,
+  UiSaveStatus,
+  type UiSaveStatusKind,
+} from "../../../components/ui";
+import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 import type {
   ReagentPrepChefRiskAssessmentResult,
   ReagentPrepChefRiskContext,
@@ -11,6 +21,8 @@ type Props = {
   riskWarnings: string[];
   isRiskLoading: boolean;
   isRiskSaving: boolean;
+  riskSaveErrorMessage: string | null;
+  riskConflictMessage?: string | null;
   isRiskExporting: boolean;
   isSavingRiskPdfToVault: boolean;
   lastSavedRiskPdfVaultRef: string | null;
@@ -24,12 +36,30 @@ const riskContext = defineModel<ReagentPrepChefRiskContext>("riskContext", { req
 const riskOverrides = defineModel<Record<string, RiskOverrideDraft>>("riskOverrides", {
   required: true,
 });
+
+const { message: riskWarningsKey, dismiss: dismissRiskWarnings } = useDismissibleMessage(
+  () => props.riskWarnings.join("\n"),
+);
+const { message: missingRiskContext, dismiss: dismissMissingRiskContext } =
+  useDismissibleMessage(() => props.missingRiskContextMessage);
 const riskMeasuresDraft = defineModel<Record<string, string>>("riskMeasuresDraft", {
   required: true,
+});
+const riskActionErrorMessage = defineModel<string | null>("riskActionErrorMessage", {
+  default: null,
+});
+
+const riskSaveKind = computed<UiSaveStatusKind>(() => {
+  if (props.isRiskSaving) return "saving";
+  if (props.riskConflictMessage) return "conflict";
+  if (props.riskSaveErrorMessage) return "failed";
+  if (props.riskDraft) return "saved";
+  return "none";
 });
 
 const emit = defineEmits<{
   (event: "refresh"): void;
+  (event: "retrySave"): void;
   (event: "openSds"): void;
   (event: "updateMeasures", riskId: string): void;
   (event: "back"): void;
@@ -48,39 +78,46 @@ const emit = defineEmits<{
             Utkastet bygger på beräkningen och appens säkerhetsdata. Bekräfta checklistan innan export.
           </p>
         </div>
-        <button
-          type="button"
-          class="btn-ghost"
+        <UiDenseActionButton
+          label="Uppdatera"
+          busy-label="Uppdaterar…"
+          :busy="props.isRiskLoading"
           :disabled="props.isRiskLoading"
+          reserve-busy-slot
           @click="emit('refresh')"
-        >
-          {{ props.isRiskLoading ? "Uppdaterar…" : "Uppdatera" }}
-        </button>
+        />
       </div>
 
-      <p
-        v-if="props.isRiskSaving"
-        class="text-helper text-navy/60"
-      >
-        Sparar utkast…
-      </p>
+      <UiSaveStatus
+        :kind="riskSaveKind"
+        :conflict-message="props.riskConflictMessage ?? undefined"
+        @reload="emit('refresh')"
+        @retry="emit('retrySave')"
+      />
 
-      <SystemMessage v-if="props.isRiskLoading">
-        Laddar riskutkast…
-      </SystemMessage>
+      <UiLoadingLine
+        v-if="props.isRiskLoading"
+        label="Laddar riskutkast"
+      />
 
-      <SystemMessage
+      <UiLoadFailed
         v-else-if="props.riskErrorMessage"
-        tone="failure"
-      >
-        {{ props.riskErrorMessage }}
-      </SystemMessage>
+        :message="props.riskErrorMessage ?? ''"
+        @retry="emit('refresh')"
+      />
 
       <template v-else-if="props.riskDraft">
         <SystemMessage
-          v-if="props.riskWarnings.length > 0"
+          v-model="riskActionErrorMessage"
+          tone="failure"
+        />
+
+        <SystemMessage
+          v-if="riskWarningsKey"
           tone="warning"
           class="space-y-1"
+          dismissible
+          @dismiss="dismissRiskWarnings"
         >
           <p class="text-nested-title">Varningar</p>
           <ul class="list-disc pl-5 space-y-1">
@@ -251,30 +288,31 @@ const emit = defineEmits<{
           >
             ← Tillbaka
           </button>
-          <button
-            type="button"
-            class="btn-primary"
+          <UiDenseActionButton
+            label="Exportera underlag (PDF)"
+            busy-label="Exporterar…"
+            tone="primary"
+            :busy="props.isRiskExporting"
             :disabled="props.isRiskExporting || !props.canExportRisk"
+            reserve-busy-slot
             @click="emit('export')"
-          >
-            {{ props.isRiskExporting ? "Exporterar…" : "Exportera underlag (PDF)" }}
-          </button>
-          <button
-            type="button"
-            class="btn-ghost"
+          />
+          <UiDenseActionButton
+            label="Spara i Mina filer"
+            busy-label="Sparar…"
+            :busy="props.isSavingRiskPdfToVault"
             :disabled="props.isSavingRiskPdfToVault || !props.canExportRisk"
+            reserve-busy-slot
             @click="emit('save')"
-          >
-            {{ props.isSavingRiskPdfToVault ? "Sparar…" : "Spara i Mina filer" }}
-          </button>
+          />
         </div>
 
         <SystemMessage
-          v-if="props.missingRiskContextMessage"
+          :model-value="missingRiskContext"
           tone="warning"
-        >
-          {{ props.missingRiskContextMessage }}
-        </SystemMessage>
+          dismissible
+          @dismiss="dismissMissingRiskContext"
+        />
 
         <p
           v-if="props.lastSavedRiskPdfVaultRef"

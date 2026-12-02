@@ -9,11 +9,12 @@ import {
   buildSandboxDebugText,
   getSandboxDebugState,
 } from "../../composables/editor/sandboxDebugHelpers";
+import { useDismissibleMessage } from "../../composables/useDismissibleMessage";
 import { writeTextToClipboard } from "../../utils/clipboard";
 import { UiOutputRenderer } from "../ui-outputs";
 import ToolRunActions from "../tool-run/ToolRunActions.vue";
 import ToolRunArtifacts from "../tool-run/ToolRunArtifacts.vue";
-import { SystemMessage, UiDenseActionButton, UiDenseSpinner, UiDenseStatusPill } from "../ui";
+import { SystemMessage, UiDenseActionButton, UiDenseStatusPill, UiLoadingLine } from "../ui";
 
 type EditorRunDetails = components["schemas"]["EditorRunDetails"];
 type RunStatus = components["schemas"]["RunStatus"];
@@ -44,6 +45,10 @@ const displayedRun = computed<EditorRunDetails | null>(() => {
   }
   return props.runResult;
 });
+
+const { message: runErrorMessage, dismiss: dismissRunError } = useDismissibleMessage(
+  () => displayedRun.value?.error_summary ?? null,
+);
 
 const outputs = computed<UiOutput[]>(() => {
   const payload = displayedRun.value?.ui_payload;
@@ -140,13 +145,10 @@ async function copyDebugText(): Promise<void> {
 <template>
   <div class="space-y-4">
     <!-- Running state -->
-    <div
+    <UiLoadingLine
       v-if="isRunning && (runResult?.status === 'running' || runResult?.status === 'queued')"
-      class="flex items-center gap-2 text-navy/70 text-helper"
-    >
-      <UiDenseSpinner :size="16" />
-      <span>{{ runResult?.status === "queued" ? "Köar skriptet..." : "Kör skriptet..." }}</span>
-    </div>
+      :label="runResult?.status === 'queued' ? 'Väntar på att köra skriptet' : 'Kör skriptet'"
+    />
 
     <!-- Results -->
     <template v-if="runResult && runResult.status !== 'running' && runResult.status !== 'queued'">
@@ -184,13 +186,15 @@ async function copyDebugText(): Promise<void> {
       </div>
 
       <!-- Error summary -->
-      <div
-        v-if="displayedRun?.error_summary"
-        class="text-critical text-helper-dense"
+      <SystemMessage
+        :model-value="runErrorMessage"
+        tone="failure"
+        dismissible
+        @dismiss="dismissRunError"
       >
         <p class="text-nested-title">Ett fel uppstod</p>
-        <pre class="mt-1 whitespace-pre-wrap font-mono text-helper-dense">{{ displayedRun.error_summary }}</pre>
-      </div>
+        <pre class="mt-1 whitespace-pre-wrap font-mono text-helper-dense">{{ displayedRun?.error_summary }}</pre>
+      </SystemMessage>
 
       <!-- Debug panel -->
       <div

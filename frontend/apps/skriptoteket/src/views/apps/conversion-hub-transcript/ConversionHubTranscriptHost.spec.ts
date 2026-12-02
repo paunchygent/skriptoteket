@@ -91,7 +91,12 @@ describe("ConversionHubTranscriptHost", () => {
     await wrapper.get("[data-test='transcript-download-selected-format']").trigger("click");
     await flushPromises();
 
-    expect(wrapper.get("[data-test='transcript-formatter-export-state']").text()).toContain("Filerna är köade.");
+    expect(
+      wrapper
+        .get("[data-test='transcript-formatter-export-state']")
+        .findComponent({ name: "UiLoadingLine" })
+        .props("label"),
+    ).toBe("Filerna är köade");
 
     await wrapper.get("[data-test='transcript-download-selected-format']").trigger("click");
     await flushPromises();
@@ -117,7 +122,12 @@ describe("ConversionHubTranscriptHost", () => {
     await wrapper.get("[data-test='transcript-download-selected-format']").trigger("click");
     await flushPromises();
 
-    expect(wrapper.get("[data-test='transcript-formatter-export-state']").text()).toContain("Filer skapas.");
+    expect(
+      wrapper
+        .get("[data-test='transcript-formatter-export-state']")
+        .findComponent({ name: "UiLoadingLine" })
+        .props("label"),
+    ).toBe("Skapar filer");
     expect(wrapper.get("[data-test='transcript-download-selected-format']").attributes("disabled"))
       .toBeUndefined();
 

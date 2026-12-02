@@ -49,15 +49,22 @@ describe("ExamWorkspacePrintPreviewPanel", () => {
     wrapper.unmount();
   });
 
-  it("reports what the panel is doing while it renders and updates", async () => {
+  it("reports what the panel is doing through the shared loading line while it renders and updates", async () => {
     const empty = mountPanel({ loading: true, pages: [] });
-    expect(empty.get('[data-test="exam-workspace-print-preview-status"]').text())
-      .toBe("Skapar förhandsgranskning …");
+    const emptyLine = empty.get('[data-test="exam-workspace-print-preview-status"]');
+    expect(emptyLine.attributes("data-ui")).toBe("loading-line");
+    expect(empty.findComponent({ name: "UiLoadingLine" }).props("label")).toBe(
+      "Skapar förhandsgranskning",
+    );
     empty.unmount();
 
     const updating = mountPanel({ loading: true, pages: ["data:1"] });
-    expect(updating.get('[data-test="exam-workspace-print-preview-status"]').text())
-      .toBe("Uppdaterar …");
+    expect(updating.get('[data-test="exam-workspace-print-preview-status"]').attributes("data-ui")).toBe(
+      "loading-line",
+    );
+    expect(updating.findComponent({ name: "UiLoadingLine" }).props("label")).toBe(
+      "Uppdaterar förhandsgranskningen",
+    );
     updating.unmount();
   });
 

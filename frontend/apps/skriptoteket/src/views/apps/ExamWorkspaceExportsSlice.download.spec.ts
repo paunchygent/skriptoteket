@@ -97,9 +97,9 @@ describe("ExamWorkspaceView export download", () => {
       expect(downloadMocks.triggerBrowserDownload).toHaveBeenCalledWith(blob, filename);
       expect(useToastStore().success).not.toHaveBeenCalled();
       await openMenu(wrapper);
-      expect(requirePage("exam-workspace-export-menu-result").text()).toBe(created);
+      expect(requirePage("exam-workspace-export-menu-result").text()).toContain(created);
       await openExportDrawer(wrapper);
-      expect(wrapper.get('[data-test="exam-workspace-export-result"]').text()).toBe(created);
+      expect(wrapper.get('[data-test="exam-workspace-export-result"]').text()).toContain(created);
       expect(wrapper.find('[data-test="exam-workspace-export-notice"]').exists()).toBe(false);
     },
   );
@@ -138,7 +138,7 @@ describe("ExamWorkspaceView export download", () => {
 
     expect(exportApiMocks.downloadExamWorkspaceExport).toHaveBeenCalledTimes(1);
     expect(exportApiMocks.downloadExamWorkspaceExport).toHaveBeenCalledWith("lineage-1", "pdf", 1);
-    expect(wrapper.get('[data-test="exam-workspace-export-result"]').text()).toBe(
+    expect(wrapper.get('[data-test="exam-workspace-export-result"]').text()).toContain(
       "PDF-filen är skapad.",
     );
   });
@@ -162,7 +162,7 @@ describe("ExamWorkspaceView export download", () => {
       expect.any(Blob),
       "NO-prov-examnet.pdf",
     );
-    expect(wrapper.get('[data-test="exam-workspace-export-result"]').text()).toBe(
+    expect(wrapper.get('[data-test="exam-workspace-export-result"]').text()).toContain(
       "PDF-filen är skapad.",
     );
     expect(useToastStore().success).not.toHaveBeenCalled();
@@ -177,7 +177,7 @@ describe("ExamWorkspaceView export download", () => {
     await exportFromMenu(wrapper, "qti");
 
     await openExportDrawer(wrapper);
-    expect(wrapper.get('[data-test="exam-workspace-export-notice"]').text()).toBe(
+    expect(wrapper.get('[data-test="exam-workspace-export-notice"]').text()).toContain(
       "QTI-paketet kunde inte skapas. Försök igen.",
     );
     expect(wrapper.find('[data-test="exam-workspace-export-result"]').exists()).toBe(false);
@@ -198,7 +198,7 @@ describe("ExamWorkspaceView export download", () => {
 
     expect(apiMocks.getExamWorkspaceDocument).toHaveBeenLastCalledWith("lineage-1");
     await openExportDrawer(wrapper);
-    expect(wrapper.get('[data-test="exam-workspace-export-notice"]').text()).toBe(
+    expect(wrapper.get('[data-test="exam-workspace-export-notice"]').text()).toContain(
       "Provet hade sparats någon annanstans. Den senaste versionen är inläst. Exportera igen.",
     );
   });
@@ -240,7 +240,7 @@ describe("ExamWorkspaceView export download", () => {
     expect(exportApiMocks.downloadExamWorkspaceExport).toHaveBeenCalledWith("lineage-1", "docx", 1);
   });
 
-  it("exports nothing when the save before it fails, and toasts the save failure", async () => {
+  it("exports nothing when the save before it fails, and shows the failed save in the header", async () => {
     apiMocks.storeExamWorkspaceUndoStep.mockRejectedValue(
       new ApiError({ code: "INTERNAL_ERROR", message: "boom", status: 500 }),
     );
@@ -251,8 +251,13 @@ describe("ExamWorkspaceView export download", () => {
     await exportFromMenu(wrapper, "qti");
 
     expect(exportApiMocks.downloadExamWorkspaceExport).not.toHaveBeenCalled();
-    expect(useToastStore().failure).toHaveBeenCalledTimes(1);
-    expect(useToastStore().failure).toHaveBeenCalledWith(AUTOSAVE_FAILURE_COPY);
+    expect(useToastStore().failure).not.toHaveBeenCalled();
+    const failedSave = wrapper.find(
+      '[data-test="exam-workspace-save-state"] [data-save-status="failed"]',
+    );
+    expect(failedSave.exists()).toBe(true);
+    expect(failedSave.text()).toContain(AUTOSAVE_FAILURE_COPY);
+    expect(failedSave.find('[data-ui="system-message-action"]').text()).toBe("Försök spara igen");
     expect(page("exam-workspace-export-running")).toBeNull();
     expect(requirePage("exam-workspace-export-qti").attributes("aria-busy")).toBeUndefined();
     expect(requirePage("exam-workspace-export-save-qti").attributes("aria-busy")).toBeUndefined();
@@ -297,6 +302,6 @@ describe("ExamWorkspaceView export download", () => {
     expect(page("exam-workspace-export-running")).toBeNull();
     expect(requirePage("exam-workspace-export-qti").attributes("aria-busy")).toBeUndefined();
     expect(requirePage("exam-workspace-export-save-qti").attributes("aria-busy")).toBeUndefined();
-    expect(requirePage("exam-workspace-export-menu-result").text()).toBe("QTI-paketet är skapat.");
+    expect(requirePage("exam-workspace-export-menu-result").text()).toContain("QTI-paketet är skapat.");
   });
 });

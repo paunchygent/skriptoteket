@@ -108,15 +108,14 @@ describe("ExamWorkspaceView answer-key suggestion request and polling", () => {
       sentDocument.items.find((item: { item_id: string }) => item.item_id === "item_002")
         ?.answer_key.origin,
     ).toBe("absent");
-    expect(wrapper.find('[data-test="exam-workspace-enrichment-message"]').text()).toBe(
-      "Facitförslagen väntar på tur.",
-    );
+    const waiting = wrapper.find('[data-test="exam-workspace-enrichment-message"]');
+    expect(waiting.attributes("data-ui")).toBe("loading-line");
 
     await vi.advanceTimersByTimeAsync(EXAM_WORKSPACE_ENRICHMENT_POLL_MS);
     await flushPromises();
-    expect(wrapper.find('[data-test="exam-workspace-enrichment-message"]').text()).toContain(
-      "tas fram",
-    );
+    const running = wrapper.find('[data-test="exam-workspace-enrichment-message"]');
+    expect(running.attributes("data-ui")).toBe("loading-line");
+    expect(running.text()).toContain("tas fram");
 
     await vi.advanceTimersByTimeAsync(EXAM_WORKSPACE_ENRICHMENT_POLL_MS);
     await flushPromises();
@@ -124,7 +123,7 @@ describe("ExamWorkspaceView answer-key suggestion request and polling", () => {
       "1 facitförslag har lagts in på frågorna.",
     );
     // The suggestion was written onto the question, so storing it is pending.
-    expect(wrapper.get('[data-test="exam-workspace-save-state"]').text()).toBe("Sparar …");
+    expect(wrapper.get('[data-test="exam-workspace-save-state"]').text()).toBe("Sparar…");
 
     await vi.advanceTimersByTimeAsync(EXAM_WORKSPACE_ENRICHMENT_POLL_MS * 3);
     expect(apiMocks.getExamWorkspaceAnswerKeySuggestions).toHaveBeenCalledTimes(2);
@@ -159,7 +158,7 @@ describe("ExamWorkspaceView answer-key suggestion request and polling", () => {
     expect(wrapper.find('[data-test="exam-workspace-enrichment-message"]').text()).toBe(
       "Facitförslaget kunde inte hämtas just nu. Försök igen senare.",
     );
-    expect(wrapper.get('[data-test="exam-workspace-save-state"]').text()).toBe("Sparar …");
+    expect(wrapper.get('[data-test="exam-workspace-save-state"]').text()).toBe("Sparar…");
     await saveDocument(wrapper);
     const saved = lastStoredItem(apiMocks.storeExamWorkspaceUndoStep, "item_002");
     expect(saved?.ai_suggestion?.correct_choice_ids).toEqual(["choice_003"]);

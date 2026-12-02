@@ -114,6 +114,20 @@ describe("CreateDraftToolModal focus", () => {
       expect(wrapper.emitted(action === "Skapa" ? "submit" : "close")).toHaveLength(cycle);
     }
   });
+describe("CreateDraftToolModal error feedback", () => {
+    it("forwards dismissal of the command error to the parent-owned error", async () => {
+      const wrapper = mountModal();
+      await wrapper.setProps({ error: "Titeln används redan." });
+
+      const box = wrapper.get('[data-ui="system-message"]');
+      expect(box.attributes("role")).toBe("alert");
+      expect(box.text()).toContain("Titeln används redan.");
+
+      await box.get('button[aria-label="Stäng"]').trigger("click");
+      expect(wrapper.emitted("update:error")).toEqual([[null]]);
+      wrapper.unmount();
+    });
+  });
 });
 
 describe("CreateDraftToolModal close action", () => {
@@ -140,6 +154,29 @@ describe("CreateDraftToolModal close action", () => {
     expect(restoredClose.attributes("disabled")).toBeUndefined();
     await restoredClose.trigger("click");
     expect(wrapper.emitted("close")).toEqual([[]]);
+    wrapper.unmount();
+  });
+});
+
+describe("CreateDraftToolModal busy create", () => {
+  it("shows the shared busy button while creating and restores it afterwards", async () => {
+    const wrapper = mountModal(true);
+
+    const busyButton = wrapper
+      .findAll('[data-ui="dense-action-button"]')
+      .find((button) => button.text() === "Skapa")!;
+    expect(busyButton.exists()).toBe(true);
+    expect(busyButton.text()).toBe("Skapa");
+    expect(busyButton.attributes("aria-busy")).toBe("true");
+    expect(busyButton.attributes("aria-label")).toBe("Skapar...");
+    expect((busyButton.element as HTMLButtonElement).disabled).toBe(true);
+
+    await wrapper.setProps({ isSubmitting: false });
+    const restored = wrapper
+      .findAll('[data-ui="dense-action-button"]')
+      .find((button) => button.text() === "Skapa")!;
+    expect(restored.attributes("aria-busy")).toBeUndefined();
+    expect((restored.element as HTMLButtonElement).disabled).toBe(false);
     wrapper.unmount();
   });
 });

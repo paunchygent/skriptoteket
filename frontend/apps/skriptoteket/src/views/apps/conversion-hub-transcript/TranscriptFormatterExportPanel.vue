@@ -14,6 +14,8 @@
 import { computed, ref } from "vue";
 
 import { UiGlyph } from "../../../components/ui/shared";
+import { SystemMessage, UiLoadingLine } from "../../../components/ui";
+import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 
 import type {
   ConversionHubTranscriptFormatterArtifactRef,
@@ -80,23 +82,34 @@ function formatLabel(format: TranscriptFormatterRequestedArtifact): string {
   }
 }
 
-function stateMessage(): string {
-  if (selectedActionState.value?.download === "running") return "Hämtar filen.";
-  if (selectedActionState.value?.save === "running") return "Sparar i Mina filer.";
+function waitingLabel(): string | null {
+  if (selectedActionState.value?.download === "running") return "Hämtar filen";
+  if (selectedActionState.value?.save === "running") return "Sparar i Mina filer";
+  if (props.status === "running") return "Skapar filer";
+  if (props.status === "pending") return "Filerna är köade";
+  return null;
+}
+
+function failureMessage(): string | null {
   if (selectedActionState.value?.download === "failed") return "Det gick inte att hämta filen.";
   if (selectedActionState.value?.save === "failed") return "Det gick inte att spara filen.";
+  if (props.status === "failed") {
+    return props.errorMessage ?? "Filerna kunde inte skapas. Försök igen.";
+  }
+  return null;
+}
+
+/** The failed command's message until the teacher closes it; a new failure shows again. */
+const { message: failureNotice, dismiss: dismissFailure } = useDismissibleMessage(() => failureMessage());
+
+function stateMessage(): string {
   if (selectedActionState.value?.save === "succeeded") {
     return selectedActionState.value.savedFilename
       ? `Sparad i Mina filer: ${selectedActionState.value.savedFilename}.`
       : "Sparad i Mina filer.";
   }
   if (selectedActionState.value?.download === "succeeded") return "Fil hämtad.";
-  if (props.status === "running") return "Filer skapas.";
-  if (props.status === "pending") return "Filerna är köade. Försök igen om en stund.";
   if (props.status === "succeeded") return "Filer är klara.";
-  if (props.status === "failed") {
-    return props.errorMessage ?? "Filerna kunde inte skapas. Försök igen.";
-  }
   if (props.canRequest) return "Välj format och använd en av åtgärderna.";
   return "Fyll i namn för alla talare innan filer kan skapas.";
 }
@@ -153,12 +166,30 @@ function stateMessage(): string {
       </button>
     </div>
 
-    <p
-      class="min-h-[2rem] text-helper text-navy/65"
+    <div
+      class="min-h-[2rem]"
       data-test="transcript-formatter-export-state"
       aria-live="polite"
     >
-      {{ stateMessage() }}
-    </p>
+      <UiLoadingLine
+        v-if="waitingLabel()"
+        :label="waitingLabel() ?? ''"
+      />
+      <SystemMessage
+        v-else-if="failureNotice"
+        :model-value="failureNotice"
+        tone="failure"
+        data-test="transcript-formatter-export-failure"
+        @dismiss="dismissFailure"
+      >
+        {{ failureNotice }}
+      </SystemMessage>
+      <p
+        v-else
+        class="text-helper text-navy/65"
+      >
+        {{ stateMessage() }}
+      </p>
+    </div>
   </section>
 </template>

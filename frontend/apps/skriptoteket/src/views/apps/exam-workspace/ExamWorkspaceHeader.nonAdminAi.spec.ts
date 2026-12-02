@@ -29,6 +29,7 @@ function props(overrides: Partial<HeaderProps> = {}): HeaderProps {
     saveState: "saved",
     saveText: "Sparat",
     saveTitle: null,
+    saveRetryable: false,
     courseLabel: null,
     total: 0,
     detailsOpen: false,

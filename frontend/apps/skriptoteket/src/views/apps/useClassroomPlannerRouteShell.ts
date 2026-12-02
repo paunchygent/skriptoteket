@@ -209,7 +209,7 @@ export function useClassroomPlannerRouteShell() {
     }
   }
 
-  onMounted(async () => {
+  async function bootstrapPlanner(): Promise<void> {
     isBootstrapping.value = true;
     bootstrapError.value = null;
     try {
@@ -227,6 +227,10 @@ export function useClassroomPlannerRouteShell() {
     } finally {
       isBootstrapping.value = false;
     }
+  }
+
+  onMounted(() => {
+    void bootstrapPlanner();
   });
 
   return {
@@ -239,6 +243,7 @@ export function useClassroomPlannerRouteShell() {
     isBootstrapping,
     isLoadingClassWorkspace,
     bootstrapError,
+    retryBootstrap: bootstrapPlanner,
     plannerActionError,
     classWorkspaceSummary,
     visibleOverviewGroupingDraft,

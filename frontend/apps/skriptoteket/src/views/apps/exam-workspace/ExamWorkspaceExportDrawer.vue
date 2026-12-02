@@ -22,10 +22,11 @@ import type {
   ExamWorkspaceExportChecklistEntry,
   ExamWorkspaceExportTarget,
 } from "../../../api/examWorkspaceExports";
-import { UiGlyph } from "../../../components/ui";
+import { UiDenseActionButton, UiGlyph, SystemMessage } from "../../../components/ui";
 import ExamWorkspaceExportBlockers from "./ExamWorkspaceExportBlockers.vue";
 import type { ExamWorkspaceBlockerEntry } from "./examWorkspaceBlockers";
 import { EXAM_WORKSPACE_EXPORT_FORMATS, EXAM_WORKSPACE_EXPORT_FORMAT_BY_TARGET, QTI_ZERO_POINTS_NOTE } from "./examWorkspaceExportFormats";
+import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 import { useInjectedExamWorkspaceStore } from "./examWorkspaceStore";
 
 type Destination = "download" | "files";
@@ -60,6 +61,8 @@ const emit = defineEmits<{
 
 const target = ref<ExamWorkspaceExportTarget>("qti");
 const destination = ref<Destination>("download");
+const { message: noticeKey, dismiss: dismissNotice } = useDismissibleMessage(() => props.notice);
+const { message: resultKey, dismiss: dismissResult } = useDismissibleMessage(() => props.result);
 const store = useInjectedExamWorkspaceStore();
 const isGuest = computed(() => store.teacher === null);
 
@@ -148,41 +151,48 @@ function checklistHeading(entry: ExamWorkspaceExportChecklistEntry): string {
   </section>
 
   <section class="sect">
-    <button
-      type="button"
-      class="xw-btn xw-btn--primary"
+    <UiDenseActionButton
+      :label="destination === 'files' ? 'Spara i Mina filer' : 'Ladda ner'"
+      busy-label="Exporterar …"
+      tone="primary"
+      :busy="exportingTarget !== null"
       :disabled="disabled"
       data-test="exam-workspace-export-run"
       @click="emit('run', target, destination)"
     >
-      <UiGlyph
-        :meaning="exportingTarget ? 'busy' : destination === 'files' ? 'save-to-files' : 'download'"
-        :size="20"
-        :class="{ 'xw-spin': exportingTarget }"
-      />{{ exportingTarget ? "Exporterar …" : destination === "files" ? "Spara i Mina filer" : "Ladda ner" }}
-    </button>
-    <p
-      v-if="notice"
-      class="xw-errline"
-      role="status"
+      <template #leading>
+        <UiGlyph
+          :meaning="exportingTarget ? 'busy' : destination === 'files' ? 'save-to-files' : 'download'"
+          :size="20"
+        />
+      </template>
+    </UiDenseActionButton>
+    <SystemMessage
+      v-if="noticeKey"
+      class="run-msg"
+      tone="failure"
+      dismissible
       data-test="exam-workspace-export-notice"
+      @dismiss="dismissNotice"
     >
       <UiGlyph
         meaning="status-warning"
         :size="16"
       />{{ notice }}
-    </p>
-    <p
-      v-else-if="result"
-      class="xw-okline"
-      role="status"
+    </SystemMessage>
+    <SystemMessage
+      v-else-if="resultKey"
+      class="run-msg"
+      tone="success"
+      dismissible
       data-test="exam-workspace-export-result"
+      @dismiss="dismissResult"
     >
       <UiGlyph
         meaning="status-success"
         :size="16"
       />{{ result }}
-    </p>
+    </SystemMessage>
   </section>
 
   <section
@@ -222,6 +232,7 @@ function checklistHeading(entry: ExamWorkspaceExportChecklistEntry): string {
   font-size: var(--huleedu-type-nested-title-size); font-weight: var(--huleedu-type-nested-title-weight); line-height: var(--huleedu-type-title-leading);
 }
 .sect fieldset { border: 0; margin: 0; padding: 0; }
+.run-msg { margin: var(--huleedu-space-1-5) 0 0; }
 .choice { display: flex; align-items: flex-start; gap: var(--huleedu-space-3); padding: var(--huleedu-space-1-5) 0; font-size: var(--huleedu-type-field-label-size); font-weight: var(--huleedu-type-field-label-weight); cursor: pointer; }
 .choice small { display: block; color: var(--huleedu-navy-60); font-size: var(--huleedu-type-helper-size); font-weight: var(--huleedu-type-helper-weight); }
 .choice input { flex: none; width: 18px; height: 18px; margin: var(--huleedu-space-0-5) 0 0; accent-color: var(--huleedu-action); }

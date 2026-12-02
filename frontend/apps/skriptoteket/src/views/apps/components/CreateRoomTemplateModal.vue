@@ -10,7 +10,7 @@
 import { computed, nextTick, ref, toRef } from "vue";
 
 import { apiDelete, apiPost, apiPut } from "../../../api/client";
-import { SystemMessage, UiDenseIconButton } from "../../../components/ui";
+import { SystemMessage, UiDenseActionButton, UiDenseIconButton } from "../../../components/ui";
 import { UiGlyph } from "../../../components/ui/shared";
 import type { RoomTemplate } from "../classroomPlannerTypes";
 import { useRoomTemplateEditorState } from "../useRoomTemplateEditorState";
@@ -90,10 +90,7 @@ const nameValidationError = computed(() => {
 const modalSystemError = computed(() => {
   return error.value && error.value !== nameRequiredMessage ? error.value : null;
 });
-const primarySaveLabel = computed(() => {
-  if (isSubmitting.value) {
-    return "Sparar...";
-  }
+const saveButtonLabel = computed(() => {
   return isEditing.value ? "Spara" : "Skapa";
 });
 
@@ -328,20 +325,24 @@ async function confirmDeleteTemplate(): Promise<void> {
               />
               <span>Avbryt</span>
             </button>
-            <button
-              type="button"
-              class="btn-primary whitespace-nowrap"
-              data-test="room-template-save-button"
+            <UiDenseActionButton
+              :label="saveButtonLabel"
+              busy-label="Sparar..."
+              :busy="isSubmitting"
               :disabled="isSubmitting"
+              tone="primary"
+              class="whitespace-nowrap"
+              data-test="room-template-save-button"
               @click="submit"
             >
-              <UiGlyph
-                meaning="save"
-                :size="14"
-                :stroke-width="2.5"
-              />
-              <span>{{ primarySaveLabel }}</span>
-            </button>
+              <template #leading>
+                <UiGlyph
+                  meaning="save"
+                  :size="14"
+                  :stroke-width="2.5"
+                />
+              </template>
+            </UiDenseActionButton>
           </div>
         </div>
       </div>
