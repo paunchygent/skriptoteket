@@ -247,6 +247,7 @@ onBeforeUnmount(() => {
   >
     <UiDenseActionButton
       ref="triggerRef"
+      class="huleedu-theme-selector-trigger"
       :label="buttonLabel"
       :title="buttonLabel"
       :expanded="isOpen"
@@ -257,7 +258,7 @@ onBeforeUnmount(() => {
       @keydown="onTriggerKeydown"
     >
       <template #leading>
-        <span class="huleedu-theme-selector-glyph inline-flex">
+        <span class="huleedu-theme-selector-trigger-glyph">
           <UiGlyph :meaning="buttonGlyph" />
         </span>
       </template>
@@ -306,9 +307,23 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-/* UiGlyph accepts a numeric size only; the shared icon role sizes its svg. */
+/* Menu option and selected-indicator glyphs keep the workbench size. */
 .huleedu-theme-selector-glyph :deep(svg) {
   width: var(--huleedu-workbench-icon-size);
   height: var(--huleedu-workbench-icon-size);
+}
+/* Keep the original slot and baseline when centering the larger glyph. */
+.huleedu-theme-selector-trigger-glyph {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--huleedu-workbench-icon-size);
+  height: var(--huleedu-workbench-icon-size);
+}
+.huleedu-theme-selector-trigger .huleedu-theme-selector-trigger-glyph :deep(svg) {
+  position: absolute;
+  width: var(--huleedu-navigation-icon-size);
+  height: var(--huleedu-navigation-icon-size);
 }
 </style>
