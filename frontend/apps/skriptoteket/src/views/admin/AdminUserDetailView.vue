@@ -4,7 +4,7 @@ import { RouterLink, useRoute } from "vue-router";
 
 import { isApiError } from "../../api/client";
 import LoginEventsPanel from "../../components/admin/LoginEventsPanel.vue";
-import { SystemMessage } from "../../components/ui";
+import { UiLoadFailed, UiLoadingLine } from "../../components/ui";
 import {
   getAdminUser,
   getAdminUserLoginEvents,
@@ -105,16 +105,14 @@ watch(
     </header>
 
     <section class="panel">
-      <div
+      <UiLoadingLine
         v-if="isLoadingUser"
-        class="panel-state"
-      >
-        Laddar användare…
-      </div>
-      <SystemMessage
+        label="Laddar användare"
+      />
+      <UiLoadFailed
         v-else-if="userError"
-        :model-value="userError"
-        tone="failure"
+        :message="userError"
+        @retry="load"
       />
       <div
         v-else-if="!user"
@@ -161,6 +159,7 @@ watch(
       :events="events"
       :is-loading="isLoadingEvents"
       :error-message="eventsError"
+      @retry="void loadEvents()"
     />
   </div>
 </template>

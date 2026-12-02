@@ -12,7 +12,7 @@ import { computed, reactive } from "vue";
 import { useRouter } from "vue-router";
 
 import { sharedAuthCeremonyUrl } from "../../api/sharedAuth";
-import { SystemMessage } from "../../components/ui";
+import { SystemMessage, UiLoadFailed, UiLoadingLine } from "../../components/ui";
 import { useDismissibleMessage } from "../../composables/useDismissibleMessage";
 import CreateRosterModal from "./components/CreateRosterModal.vue";
 import PlannerConfirmationDialog from "./components/PlannerConfirmationDialog.vue";
@@ -170,12 +170,10 @@ function guestTemplateDeleteConfirmation(name: string) {
       för att skapa ett.
     </SystemMessage>
 
-    <div
+    <UiLoadingLine
       v-if="guestController.isBootstrapping.value"
-      class="rounded-[var(--huleedu-panel-radius)] border border-navy/20 bg-panel px-4 py-12 text-center text-sm font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy"
-    >
-      Laddar planeringsmiljön...
-    </div>
+      label="Laddar planeringsmiljön"
+    />
 
     <section
       v-else-if="guestController.guestAuthoringClosed.value"
@@ -216,11 +214,10 @@ function guestTemplateDeleteConfirmation(name: string) {
       </div>
     </section>
 
-    <SystemMessage
+    <UiLoadFailed
       v-else-if="guestController.bootstrapError.value"
-      :dismissible="false"
-      :model-value="guestController.bootstrapError.value"
-      tone="failure"
+      :message="guestController.bootstrapError.value ?? ''"
+      @retry="void guestController.bootstrapGuestWorkspace()"
     />
 
     <SystemMessage

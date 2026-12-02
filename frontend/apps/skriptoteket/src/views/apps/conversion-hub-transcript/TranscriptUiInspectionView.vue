@@ -254,9 +254,11 @@ function markArtifactAction(
           :transcript-file-error="null"
           @download-formatter-artifact="markArtifactAction($event, 'download')"
           @files-dropped="() => undefined"
+          @retry="() => undefined"
           @save-formatter-artifact="markArtifactAction($event, 'save')"
           @save-transcript="() => undefined"
           @speaker-overlay-changed="handleSpeakerOverlayChanged"
+          @speaker-overlay-retry="() => undefined"
           @transcript-file-selected="() => undefined"
         />
       </div>

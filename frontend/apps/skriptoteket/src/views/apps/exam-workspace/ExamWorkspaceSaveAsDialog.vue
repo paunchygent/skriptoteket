@@ -17,7 +17,7 @@
 
 import { computed, nextTick, ref, useId, watch } from "vue";
 
-import { UiGlyph, SystemMessage } from "../../../components/ui";
+import { UiDenseActionButton, UiGlyph, SystemMessage } from "../../../components/ui";
 import { useDialogFocus } from "../../../composables/useDialogFocus";
 import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 
@@ -126,18 +126,21 @@ function submit(): void {
         >
           Avbryt
         </button>
-        <button
+        <UiDenseActionButton
           type="submit"
-          class="xw-btn xw-btn--primary"
+          label="Spara kopia"
+          tone="primary"
+          :busy="busy"
           :disabled="!canSave"
           data-test="exam-workspace-save-as-submit"
         >
-          <UiGlyph
-            :meaning="busy ? 'busy' : 'save'"
-            :size="20"
-            :class="{ 'xw-spin': busy }"
-          />Spara kopia
-        </button>
+          <template #leading>
+            <UiGlyph
+              meaning="save"
+              :size="20"
+            />
+          </template>
+        </UiDenseActionButton>
       </div>
     </form>
   </div>

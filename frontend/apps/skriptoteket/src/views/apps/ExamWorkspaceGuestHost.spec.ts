@@ -302,10 +302,8 @@ describe("ExamWorkspaceGuestHost", () => {
     const prompt = wrapper.find("[data-test='exam-workspace-sign-in-prompt']");
     expect(prompt.exists()).toBe(true);
     expect(prompt.text()).toContain(GUEST_LIMIT_SIGN_IN);
-    const login = prompt.find("[data-test='exam-workspace-sign-in-prompt-login']");
-    expect(login.attributes("href") ?? "").toContain(
-      `next=${encodeURIComponent("/apps/exam-workspace")}`,
-    );
+    const login = prompt.get('[data-ui="system-message-action"]');
+    expect(login.text()).toBe("Logga in");
 
     wrapper.unmount();
   });
@@ -331,15 +329,16 @@ describe("ExamWorkspaceGuestHost", () => {
 
       const prompt = wrapper.find("[data-test='exam-workspace-sign-in-prompt']");
       expect(prompt.exists()).toBe(true);
-      const login = prompt.find("[data-test='exam-workspace-sign-in-prompt-login']");
-      const href = login.attributes("href") ?? "";
+      const login = prompt.find('[data-ui="system-message-action"]');
 
       await login.trigger("click");
       await flushPromises();
 
       expect(viewMocks.depart).toHaveBeenCalledTimes(1);
       expect(redirect).toHaveBeenCalledTimes(1);
-      expect(redirect).toHaveBeenCalledWith(href);
+      expect(redirect).toHaveBeenCalledWith(
+        expect.stringContaining(`next=${encodeURIComponent("/apps/exam-workspace")}`),
+      );
       expect(viewMocks.depart.mock.invocationCallOrder[0]).toBeLessThan(
         redirect.mock.invocationCallOrder[0],
       );
@@ -368,7 +367,7 @@ describe("ExamWorkspaceGuestHost", () => {
       await flushPromises();
 
       const prompt = wrapper.find("[data-test='exam-workspace-sign-in-prompt']");
-      await prompt.find("[data-test='exam-workspace-sign-in-prompt-login']").trigger("click");
+      await prompt.find('[data-ui="system-message-action"]').trigger("click");
       await flushPromises();
 
       expect(redirect).not.toHaveBeenCalled();

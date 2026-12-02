@@ -44,6 +44,8 @@ export type {
 
 export type DocumentConverterSingleFileSourceMode = "upload" | "saved_file";
 
+const SOURCES_LOAD_ERROR_MESSAGE = "Det gick inte att ladda filkällorna.";
+
 export function useDocumentConverterSingleFile() {
   const routes = ref<DocumentConverterSingleFileRoute[]>([]);
   const savedFiles = ref<DocumentConverterSavedFileSource[]>([]);
@@ -57,6 +59,7 @@ export function useDocumentConverterSingleFile() {
   const errorMessage = ref<string | null>(null);
   const statusMessage = ref<string | null>(null);
   const latestOutcome = ref<DocumentConverterSingleFileOutcome | null>(null);
+  const isSourcesLoadFailure = computed(() => errorMessage.value === SOURCES_LOAD_ERROR_MESSAGE);
 
   const availableSourceFormats = computed<DocumentConverterSingleFileSource[]>(() => {
     const uniqueValues = Array.from(new Set(routes.value.map((route) => route.source_format)));
@@ -101,7 +104,7 @@ export function useDocumentConverterSingleFile() {
       selectedSavedFileRefs.value = selectedSavedFileRefs.value.filter((refValue) =>
         savedFiles.value.some((file) => file.ref === refValue));
     } catch {
-      errorMessage.value = "Det gick inte att ladda filkällorna.";
+      errorMessage.value = SOURCES_LOAD_ERROR_MESSAGE;
     } finally {
       isLoadingSources.value = false;
     }
@@ -314,6 +317,7 @@ export function useDocumentConverterSingleFile() {
     availableSourceFormats,
     errorMessage,
     isLoadingSources,
+    isSourcesLoadFailure,
     isSubmitting,
     latestOutcome,
     loadSources,

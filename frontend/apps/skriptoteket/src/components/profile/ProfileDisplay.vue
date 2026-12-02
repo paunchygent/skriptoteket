@@ -3,7 +3,7 @@ import { computed, ref, reactive, watch } from "vue";
 
 import { isApiError } from "../../api/client";
 import type { components } from "../../api/openapi";
-import { UiGlyph } from "../ui/shared";
+import { UiDenseActionButton, UiGlyph } from "../ui";
 import { useProfile } from "../../composables/useProfile";
 import { useToast } from "../../composables/useToast";
 import ProfileExamCoursesSection from "./ProfileExamCourses.vue";
@@ -240,14 +240,14 @@ watch(() => props.profile, () => {
           </select>
         </div>
         <div class="section-actions">
-          <button
-            type="button"
-            class="btn-inline-primary"
+          <UiDenseActionButton
+            tone="primary"
+            label="Spara ändringar"
+            busy-label="Sparar..."
+            :busy="isSaving"
             :disabled="isSaving"
             @click="savePersonalInfo"
-          >
-            {{ isSaving ? 'Sparar...' : 'Spara ändringar' }}
-          </button>
+          />
         </div>
       </div>
     </section>

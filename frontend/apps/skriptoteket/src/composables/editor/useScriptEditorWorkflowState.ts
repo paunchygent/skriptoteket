@@ -4,6 +4,7 @@ import type { RouteLocationNormalizedLoaded, Router } from "vue-router";
 import type { components } from "../../api/openapi";
 import { useHelp } from "../../components/help/useHelp";
 import type { UiNotifier } from "../notify";
+import type { DenseActionTone } from "../../components/ui";
 import { useEditorWorkflowActions } from "./useEditorWorkflowActions";
 
 type EditorBootResponse = components["schemas"]["EditorBootResponse"];
@@ -62,20 +63,9 @@ export function useScriptEditorWorkflowState(options: UseScriptEditorWorkflowSta
     notify,
   });
 
-  const confirmButtonClass = computed(() => {
-    switch (activeWorkflowAction.value) {
-      case "publish":
-        return "btn-cta";
-      case "submit_review":
-        return "btn-primary";
-      case "request_changes":
-        return "btn-ghost";
-      case "rollback":
-        return "btn-cta";
-      default:
-        return "btn-primary";
-    }
-  });
+  const confirmButtonTone = computed<DenseActionTone>(() =>
+    activeWorkflowAction.value === "request_changes" ? "default" : "primary",
+  );
 
   const submitReviewBlockedItems = computed(() => {
     if (activeWorkflowAction.value !== "submit_review") {
@@ -108,7 +98,7 @@ export function useScriptEditorWorkflowState(options: UseScriptEditorWorkflowSta
     openWorkflowAction,
     closeWorkflowModal,
     submitWorkflowAction,
-    confirmButtonClass,
+    confirmButtonTone,
     submitReviewBlockedItems,
     openEditorHelp,
   };

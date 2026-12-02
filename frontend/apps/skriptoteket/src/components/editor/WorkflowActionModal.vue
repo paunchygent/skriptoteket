@@ -2,7 +2,8 @@
 import { computed } from "vue";
 
 import { useDismissibleMessage } from "../../composables/useDismissibleMessage";
-import { SystemMessage, UiDenseIconButton } from "../ui";
+import { SystemMessage, UiDenseActionButton, UiDenseIconButton } from "../ui";
+import type { DenseActionTone } from "../ui";
 
 type WorkflowActionMeta = {
   title: string;
@@ -22,7 +23,7 @@ type WorkflowActionModalProps = {
   blockedIntro: string;
   blockedHelpLabel: string;
   isSubmitting: boolean;
-  confirmButtonClass: string;
+  confirmButtonTone: DenseActionTone;
 };
 
 const props = defineProps<WorkflowActionModalProps>();
@@ -36,6 +37,11 @@ const emit = defineEmits<{
 }>();
 
 const { message: errorMessage, dismiss: dismissError } = useDismissibleMessage(() => props.error);
+
+function handleErrorDismiss(): void {
+  dismissError();
+  emit("update:error", null);
+}
 
 const isBlocked = computed(() => props.blockedItems.length > 0);
 </script>
@@ -82,7 +88,7 @@ const isBlocked = computed(() => props.blockedItems.length > 0);
             :model-value="errorMessage"
             tone="failure"
             dismissible
-            @dismiss="dismissError"
+            @dismiss="handleErrorDismiss"
           />
 
           <div
@@ -147,13 +153,14 @@ const isBlocked = computed(() => props.blockedItems.length > 0);
               >
                 Avbryt
               </button>
-              <button
+              <UiDenseActionButton
                 type="submit"
-                :class="confirmButtonClass"
+                :tone="confirmButtonTone"
+                :label="actionMeta.confirmLabel"
+                :busy="isSubmitting"
+                busy-label="Arbetar..."
                 :disabled="isSubmitting"
-              >
-                {{ isSubmitting ? "Arbetar..." : actionMeta.confirmLabel }}
-              </button>
+              />
             </div>
           </form>
         </div>

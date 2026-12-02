@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { nextTick } from "vue";
 
 import type { components } from "../../api/openapi";
@@ -7,10 +7,10 @@ import SandboxRunnerActions from "./SandboxRunnerActions.vue";
 
 type EditorRunDetails = components["schemas"]["EditorRunDetails"];
 
-function makeRun(errorSummary: string | null): EditorRunDetails {
+function makeRun(errorSummary: string | null, status: EditorRunDetails["status"] = "failed"): EditorRunDetails {
   return {
     run_id: "abc12345",
-    status: "failed",
+    status,
     error_summary: errorSummary,
     stdout: null,
     stderr: null,
@@ -56,5 +56,34 @@ describe("SandboxRunnerActions", () => {
     expect(messages).toHaveLength(1);
     expect(messages[0].text()).toContain("Ett annat fel uppstod.");
     wrapper.unmount();
+  });
+});
+
+describe("SandboxRunnerActions running feedback", () => {
+  it.each([
+    ["queued", "Väntar på att köra skriptet"],
+    ["running", "Kör skriptet"],
+  ] as const)("renders the shared loading line while %s", async (status, label) => {
+    vi.useFakeTimers();
+    try {
+      const wrapper = mountWithContext(SandboxRunnerActions, {
+        props: {
+          runResult: makeRun(null, status),
+          completedSteps: [],
+          selectedStepIndex: null,
+          isRunning: true,
+          versionId: "v1",
+          canSubmitActions: false,
+          actionErrorMessage: null,
+        },
+      });
+
+      expect(wrapper.find('[data-ui="loading-line"]').exists()).toBe(true);
+      await vi.advanceTimersByTimeAsync(300);
+      expect(wrapper.find('[data-ui="loading-line"]').text()).toContain(label);
+      wrapper.unmount();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

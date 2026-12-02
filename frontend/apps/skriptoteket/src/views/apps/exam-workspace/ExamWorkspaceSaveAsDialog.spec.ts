@@ -37,3 +37,18 @@ describe("ExamWorkspaceSaveAsDialog taken name", () => {
     wrapper.unmount();
   });
 });
+
+describe("ExamWorkspaceSaveAsDialog submit button", () => {
+  it("shows the submit as a busy shared button while saving", async () => {
+    const wrapper = mountDialog(null);
+
+    await wrapper.setProps({ busy: true });
+
+    const button = wrapper.get('[data-test="exam-workspace-save-as-submit"]');
+    expect(button.attributes("data-ui")).toBe("dense-action-button");
+    expect(button.attributes("aria-busy")).toBe("true");
+    expect(button.attributes("disabled")).toBeDefined();
+    expect(button.text()).toContain("Spara kopia");
+    wrapper.unmount();
+  });
+});

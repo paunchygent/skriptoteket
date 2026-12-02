@@ -2,6 +2,7 @@ import { flushPromises, mount } from "@vue/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { apiGet, apiPost } from "../api/client";
+import { UiLoadingLine } from "../components/ui";
 import AppDetailView from "./AppDetailView.vue";
 
 vi.mock("vue-router", () => ({
@@ -117,7 +118,7 @@ describe("AppDetailView action errors", () => {
     const wrapper = mountFallback();
     await flushPromises();
 
-    await wrapper.get("button.btn-cta").trigger("click");
+    await wrapper.findAll("button").find((button) => button.text() === "Starta")!.trigger("click");
     await flushPromises();
 
     const alert = wrapper.get('[role="alert"]');
@@ -169,6 +170,99 @@ describe("AppDetailView fallback file refs", () => {
       file_refs_by_field: { documents: ["session:source.pdf"] },
       expected_state_rev: 7,
     }));
+    wrapper.unmount();
+  });
+});
+
+describe("AppDetailView feedback", () => {
+  const app = { app_id: "test.fallback", tool_id: "tool-1", title: "Fallback" };
+  const session = (latestRunId: string | null) => ({
+    session_state: { state_rev: 7, latest_run_id: latestRunId },
+  });
+  const failedRun = {
+    run_id: "run-9",
+    status: "failed",
+    error_summary: "Verktyget kraschade.",
+    artifacts: [],
+    ui_payload: { outputs: [], next_actions: [] },
+  };
+
+  beforeEach(() => {
+    vi.mocked(apiGet).mockReset();
+    vi.mocked(apiPost).mockReset();
+    vi.mocked(apiGet).mockImplementation(async (path) => {
+      if (path === "/api/v1/apps/test.fallback") return app;
+      if (path === "/api/v1/tools/tool-1/sessions/default") return session(null);
+      if (path === "/api/v1/tools/tool-1/file-refs?context=default") {
+        return { tool_id: "tool-1", context: "default", files: [] };
+      }
+      throw new Error(`Unexpected request: ${path}`);
+    });
+  });
+
+  it("retries the app load from the shared failure line", async () => {
+    vi.mocked(apiGet).mockRejectedValueOnce(new Error("Nätverksfel"));
+    const wrapper = mountFallback();
+    await flushPromises();
+
+    const failure = wrapper.get('[data-ui="load-failed"]');
+    expect(failure.attributes("role")).toBe("alert");
+    expect(failure.text()).toContain("Nätverksfel");
+
+    await wrapper.get('[data-ui="load-failed-retry"]').trigger("click");
+    await flushPromises();
+
+    expect(wrapper.find('[data-ui="load-failed"]').exists()).toBe(false);
+    expect(wrapper.text()).toContain("Starta appen för att se resultat");
+    wrapper.unmount();
+  });
+
+  it("names the processing wait while a run is active", async () => {
+    vi.mocked(apiGet).mockImplementation(async (path) => {
+      if (path === "/api/v1/apps/test.fallback") return app;
+      if (path === "/api/v1/tools/tool-1/sessions/default") return session("run-9");
+      if (path === "/api/v1/runs/run-9") {
+        return { run: { ...failedRun, status: "running", error_summary: null } };
+      }
+      if (path === "/api/v1/tools/tool-1/file-refs?context=default") {
+        return { tool_id: "tool-1", context: "default", files: [] };
+      }
+      throw new Error(`Unexpected request: ${path}`);
+    });
+    const wrapper = mountFallback();
+    await flushPromises();
+
+    expect(wrapper.find('[data-ui="loading-line"]').exists()).toBe(true);
+    expect(wrapper.getComponent(UiLoadingLine).props("label")).toBe("Kör verktyget");
+    wrapper.unmount();
+  });
+
+  it("dismisses the failed run summary without losing the result", async () => {
+    vi.mocked(apiGet).mockImplementation(async (path) => {
+      if (path === "/api/v1/apps/test.fallback") return app;
+      if (path === "/api/v1/tools/tool-1/sessions/default") return session("run-9");
+      if (path === "/api/v1/runs/run-9") return { run: failedRun };
+      if (path === "/api/v1/tools/tool-1/file-refs?context=default") {
+        return { tool_id: "tool-1", context: "default", files: [] };
+      }
+      throw new Error(`Unexpected request: ${path}`);
+    });
+    const wrapper = mountFallback();
+    await flushPromises();
+
+    expect(wrapper.text()).toContain("Ett fel uppstod");
+    expect(wrapper.text()).toContain("Verktyget kraschade.");
+
+    const summary = wrapper
+      .findAll('[data-ui="system-message"]')
+      .find((node) => node.text().includes("Ett fel uppstod"))!;
+    await summary.get('button[aria-label="Stäng"]').trigger("click");
+
+    expect(
+      wrapper
+        .findAll('[data-ui="system-message"]')
+        .some((node) => node.text().includes("Ett fel uppstod")),
+    ).toBe(false);
     wrapper.unmount();
   });
 });

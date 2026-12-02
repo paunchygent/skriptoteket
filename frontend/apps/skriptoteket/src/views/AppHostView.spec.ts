@@ -146,3 +146,42 @@ describe("AppHostView", () => {
     wrapper.unmount();
   });
 });
+
+describe("AppHostView load retry", () => {
+  beforeEach(() => {
+    routeMocks.route.params.appId = "games.flunk_out_frenzy";
+    clientMocks.apiGet.mockReset();
+    clientMocks.isApiError.mockReset();
+    clientMocks.isApiError.mockReturnValue(false);
+  });
+
+  it("retries the host load from the shared failure line", async () => {
+    clientMocks.apiGet.mockRejectedValueOnce(new Error("Nätverksfel"));
+    const wrapper = mount(AppHostView);
+    await flushPromises();
+    await flushPromises();
+
+    const failure = wrapper.get('[data-ui="load-failed"]');
+    expect(failure.attributes("role")).toBe("alert");
+    expect(failure.text()).toContain("Nätverksfel");
+
+    clientMocks.apiGet.mockImplementation(async (path: string) => {
+      if (path === "/api/v1/apps/games.flunk_out_frenzy") {
+        return createAppDetail();
+      }
+      if (path === "/api/v1/apps/games.flunk_out_frenzy/bootstrap") {
+        return createBootstrap();
+      }
+      throw new Error(`Unexpected apiGet path: ${path}`);
+    });
+    await wrapper.get('[data-ui="load-failed-retry"]').trigger("click");
+    await flushPromises();
+    await flushPromises();
+
+    expect(clientMocks.apiGet).toHaveBeenCalledTimes(3);
+    expect(wrapper.find('[data-ui="load-failed"]').exists()).toBe(false);
+    expect(wrapper.text()).toContain("Flunk-Out Frenzy");
+
+    wrapper.unmount();
+  });
+});

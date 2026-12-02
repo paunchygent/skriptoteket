@@ -4,7 +4,7 @@ import { useRoute, useRouter } from "vue-router";
 
 import { apiGet, apiPost, isApiError } from "../api/client";
 import type { components } from "../api/openapi";
-import { SystemMessage } from "../components/ui";
+import { UiLoadFailed, UiLoadingLine } from "../components/ui";
 import { RunResultPanel } from "../components/run-results";
 import { useToolFileRefs } from "../composables/tools/useToolFileRefs";
 
@@ -215,17 +215,15 @@ onUnmounted(() => {
       </RouterLink>
     </div>
 
-    <div
+    <UiLoadingLine
       v-if="isLoading"
-      class="p-4 border border-navy/20 bg-panel text-navy/70 text-supporting"
-    >
-      Laddar...
-    </div>
+      label="Laddar körningen"
+    />
 
-    <SystemMessage
+    <UiLoadFailed
       v-else-if="errorMessage"
-      :model-value="errorMessage"
-      tone="failure"
+      :message="errorMessage"
+      @retry="load"
     />
 
     <template v-else-if="run">

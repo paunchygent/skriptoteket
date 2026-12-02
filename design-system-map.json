@@ -68,30 +68,6 @@
         "value": "11rem"
       },
       {
-        "file": "frontend/apps/skriptoteket/src/views/apps/ClassroomPlannerGuestOverviewView.vue",
-        "value": "font-semibold"
-      },
-      {
-        "file": "frontend/apps/skriptoteket/src/views/apps/ClassroomPlannerGuestOverviewView.vue",
-        "value": "text-sm"
-      },
-      {
-        "file": "frontend/apps/skriptoteket/src/views/apps/ClassroomPlannerView.vue",
-        "value": "font-semibold"
-      },
-      {
-        "file": "frontend/apps/skriptoteket/src/views/apps/ClassroomPlannerView.vue",
-        "value": "text-sm"
-      },
-      {
-        "file": "frontend/apps/skriptoteket/src/views/apps/components/PlannerClassWorkspace.vue",
-        "value": "font-semibold"
-      },
-      {
-        "file": "frontend/apps/skriptoteket/src/views/apps/components/PlannerClassWorkspace.vue",
-        "value": "text-sm"
-      },
-      {
         "file": "frontend/apps/skriptoteket/src/views/apps/components/PlannerRulesSeatNode.vue",
         "value": "text-[9px]"
       },

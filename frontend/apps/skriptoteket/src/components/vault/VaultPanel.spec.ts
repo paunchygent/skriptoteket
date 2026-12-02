@@ -94,6 +94,60 @@ describe("VaultPanel", () => {
     vaultMocks.refs.restoreFile.mockClear();
   });
 
+  it("shows the shared loading line on the initial load", () => {
+    if (!vaultMocks.refs) {
+      throw new Error("Vault refs were not initialized.");
+    }
+    vaultMocks.refs.isLoading.value = true;
+
+    const wrapper = mount(VaultPanel, {
+      props: {
+        mode: "manage",
+      },
+      global: {
+        stubs: {
+          UiSearchBar: {
+            template: "<div data-test='vault-search-stub' />",
+          },
+        },
+      },
+    });
+
+    expect(wrapper.find('[data-ui="loading-line"]').exists()).toBe(true);
+    expect(wrapper.find('[data-ui="load-failed"]').exists()).toBe(false);
+    expect(wrapper.text()).not.toContain("Du har inga sparade filer ännu.");
+    wrapper.unmount();
+  });
+
+  it("shows the load failure with retry and hides the empty state until it succeeds", async () => {
+    if (!vaultMocks.refs) {
+      throw new Error("Vault refs were not initialized.");
+    }
+    vaultMocks.refs.errorMessage.value = "Det gick inte att ladda Mina filer.";
+
+    const wrapper = mount(VaultPanel, {
+      props: {
+        mode: "manage",
+      },
+      global: {
+        stubs: {
+          UiSearchBar: {
+            template: "<div data-test='vault-search-stub' />",
+          },
+        },
+      },
+    });
+
+    const failure = wrapper.get('[data-ui="load-failed"]');
+    expect(failure.text()).toContain("Det gick inte att ladda Mina filer.");
+    expect(wrapper.text()).not.toContain("Du har inga sparade filer ännu.");
+
+    vaultMocks.refs.refresh.mockClear();
+    await wrapper.get('[data-ui="load-failed-retry"]').trigger("click");
+    expect(vaultMocks.refs.refresh).toHaveBeenCalledTimes(1);
+    wrapper.unmount();
+  });
+
   it("keeps rendered files visible while a refresh is in progress", () => {
     if (!vaultMocks.refs) {
       throw new Error("Vault refs were not initialized.");
@@ -124,7 +178,7 @@ describe("VaultPanel", () => {
       },
     });
 
-    expect(wrapper.text()).not.toContain("Laddar Mina filer…");
+    expect(wrapper.text()).not.toContain("Laddar Mina filer");
     expect(wrapper.text()).toContain("lektion.pdf");
     expect(wrapper.find('[aria-busy="true"]').exists()).toBe(true);
     wrapper.unmount();

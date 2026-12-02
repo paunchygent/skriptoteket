@@ -3,7 +3,7 @@ import { onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 
 import { isApiError } from "../../api/client";
-import { SystemMessage, UiDenseStatusPill } from "../../components/ui";
+import { UiDenseStatusPill, UiLoadFailed, UiLoadingLine } from "../../components/ui";
 import { listAdminUsers, type AdminUser } from "../../composables/admin/useAdminUsers";
 
 const router = useRouter();
@@ -77,16 +77,14 @@ onMounted(() => {
     </header>
 
     <section class="panel">
-      <div
+      <UiLoadingLine
         v-if="isLoading"
-        class="panel-state"
-      >
-        Laddar användare…
-      </div>
-      <SystemMessage
+        label="Laddar användare"
+      />
+      <UiLoadFailed
         v-else-if="errorMessage"
-        :model-value="errorMessage"
-        tone="failure"
+        :message="errorMessage"
+        @retry="load"
       />
       <div
         v-else-if="users.length === 0"

@@ -4,8 +4,8 @@
  *
  * Domain purpose:
  *   The one row a guest sees above the workspace when a signed-in action
- *   needs an account: the sign-in prompt with its "Logga in" link plus the
- *   "Stäng" dismiss button. Dismissing only hides the row.
+ *   needs an account: the sign-in prompt with its "Logga in" action. The
+ *   prompt's close dismisses the row.
  *
  * Relationships:
  *   - Rendered by `ExamWorkspaceView` while its guest sign-in prompt is set;
@@ -29,19 +29,13 @@ const emit = defineEmits<{
 
 <template>
   <div
-    class="ws__bar ws__signin"
+    class="ws__bar"
   >
     <ExamWorkspaceSignInPrompt
       :depart="props.depart"
       :message="props.message"
+      dismissible
+      @dismiss="emit('dismiss')"
     />
-    <button
-      type="button"
-      class="xw-btn xw-btn--compact"
-      data-test="exam-workspace-sign-in-prompt-dismiss"
-      @click="emit('dismiss')"
-    >
-      Stäng
-    </button>
   </div>
 </template>

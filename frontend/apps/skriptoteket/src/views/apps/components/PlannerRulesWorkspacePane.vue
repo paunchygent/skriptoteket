@@ -9,6 +9,7 @@
 
 import { ref, watch } from "vue";
 
+import { UiLoadFailed } from "../../../components/ui";
 import { UiGlyph } from "../../../components/ui/shared";
 import { PHONE_RULE_TOOL_ROWS } from "../plannerPhoneRuleToolRows";
 import { usePlannerRulesWorkspaceViewState } from "../plannerRulesWorkspaceViewState";
@@ -193,25 +194,12 @@ watch(mapView, (nextValue) => {
 
 <template>
   <div class="space-y-3">
-    <div
+    <UiLoadFailed
       v-if="plannerState.smartRuleHydrationStatus === 'error'"
-      class="border border-warning/50 bg-warning/10 px-4 py-3 text-supporting text-navy"
+      :message="plannerState.smartRuleHydrationMessage ?? ''"
       data-test="rules-smart-hydration-error"
-    >
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <p>
-          {{ plannerState.smartRuleHydrationMessage }}
-        </p>
-        <button
-          type="button"
-          class="btn-inline-cancel"
-          data-test="rules-smart-retry-hydration"
-          @click="void plannerState.retrySmartRuleHydration()"
-        >
-          Försök igen
-        </button>
-      </div>
-    </div>
+      @retry="void plannerState.retrySmartRuleHydration()"
+    />
 
     <div
       class="planner-phone-rules-workspace"

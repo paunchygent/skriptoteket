@@ -150,10 +150,8 @@ describe("guest departure across the sign-in redirect", () => {
       redirectMocks.redirectToSharedAuthCeremony.mockClear();
       probe.editing.setTitle("snapshot A");
       const before = JSON.stringify(probe.editing.workspaceDocument.value?.items[0]?.body);
-      const link = probe.wrapper.findAll("a").find((candidate) => candidate.text() === "Logga in");
-      if (!link) {
-        throw new Error("missing sign-in action");
-      }
+      const link = probe.wrapper.get('[data-ui="system-message-action"]');
+      expect(link.text()).toBe("Logga in");
       await link.trigger("click");
       await flushPromises();
       await flushPromises();
@@ -197,10 +195,8 @@ describe("guest departure across the sign-in redirect", () => {
     try {
       redirectMocks.redirectToSharedAuthCeremony.mockClear();
       probe.editing.setTitle("snapshot A");
-      const link = probe.wrapper.findAll("a").find((candidate) => candidate.text() === "Logga in");
-      if (!link) {
-        throw new Error("missing sign-in action");
-      }
+      const link = probe.wrapper.get('[data-ui="system-message-action"]');
+      expect(link.text()).toBe("Logga in");
       await link.trigger("click");
       await flushPromises();
       await flushPromises();
@@ -226,10 +222,8 @@ describe("guest departure across the sign-in redirect", () => {
         throw new Error("ceremony unavailable");
       });
       probe.editing.setTitle("snapshot A");
-      const link = probe.wrapper.findAll("a").find((candidate) => candidate.text() === "Logga in");
-      if (!link) {
-        throw new Error("missing sign-in action");
-      }
+      const link = probe.wrapper.get('[data-ui="system-message-action"]');
+      expect(link.text()).toBe("Logga in");
       await link.trigger("click");
       await flushPromises();
       await flushPromises();
@@ -285,10 +279,8 @@ describe("guest departure across the sign-in redirect", () => {
     try {
       redirectMocks.redirectToSharedAuthCeremony.mockClear();
       editing.setTitle("snapshot A");
-      const link = wrapper.findAll("a").find((candidate) => candidate.text() === "Logga in");
-      if (!link) {
-        throw new Error("missing sign-in action");
-      }
+      const link = wrapper.get('[data-ui="system-message-action"]');
+      expect(link.text()).toBe("Logga in");
       await link.trigger("click");
       await writeEntered;
       // The workspace navigates away through another SPA route while the write is pending.

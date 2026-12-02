@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
-import { SystemMessage, UiDenseSpinner } from "../components/ui";
+import { UiLoadFailed, UiLoadingLine } from "../components/ui";
 
 import { apiGet, isApiError } from "../api/client";
 import type { components } from "../api/openapi";
@@ -77,18 +77,15 @@ watch(professionSlug, () => {
     </h2>
     <p class="text-supporting text-navy/60 mb-6">Välj en kategori för att se verktyg.</p>
 
-    <div
+    <UiLoadingLine
       v-if="isLoading"
-      class="flex items-center gap-3 p-4 text-navy/60"
-    >
-      <UiDenseSpinner :size="16" />
-      <span>Laddar...</span>
-    </div>
+      label="Laddar kategorier"
+    />
 
-    <SystemMessage
+    <UiLoadFailed
       v-else-if="errorMessage"
-      :model-value="errorMessage"
-      tone="failure"
+      :message="errorMessage"
+      @retry="fetchCategories"
     />
 
     <div

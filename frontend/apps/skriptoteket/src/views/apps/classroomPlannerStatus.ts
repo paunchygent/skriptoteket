@@ -2,18 +2,25 @@
  * Classroom planner status derivation.
  *
  * Purpose:
- *   Derive teacher-facing planner status labels, tones, and messages from the
- *   independent draft and roster smart-rule lanes. This keeps shell status
- *   presentation separate from planner orchestration.
+ *   Derive teacher-facing planner save state from the independent draft and
+ *   roster smart-rule lanes, mapped onto the shared UiSaveStatus kind. This
+ *   keeps shell status presentation separate from planner orchestration.
  *
  * Relationships:
  *   - consumed by `useClassroomState.ts`
  *   - reads lane-local save/hydration state without becoming a persistence
  *     source of truth
+ *
+ * Decided (Olof Q4, TASK-SKRIPT-REP-0078 phase B): the planner's autosave
+ * status is UiSaveStatus. Non-save labels ("Arbetar", "Smarta regler
+ * otillgängliga", "Ingen ändring") are gone from the status line: smart-rule
+ * hydration failure already shows its own load-failure line, and busy actions
+ * show busy buttons.
  */
 
 import { computed, type ComputedRef, type Ref } from "vue";
 
+import type { UiSaveStatusKind } from "../../components/ui";
 import type { SaveStatus } from "./classroomPlannerTypes";
 import type { SmartRuleHydrationStatus } from "./useRosterSmartRuleLane";
 
@@ -32,6 +39,30 @@ type CreatePlannerStatusModelOptions = {
   isWorkspaceBusy: ComputedRef<boolean>;
 };
 
+export function resolvePlannerSaveKind(options: {
+  draftStatus: SaveStatus;
+  smartRuleStatus: SaveStatus;
+  isSaving: boolean;
+}): UiSaveStatusKind {
+  if (options.draftStatus === "conflict" || options.smartRuleStatus === "conflict") {
+    return "conflict";
+  }
+  if (options.draftStatus === "error" || options.smartRuleStatus === "error") {
+    return "failed";
+  }
+  if (
+    options.draftStatus === "saving"
+    || options.smartRuleStatus === "saving"
+    || options.isSaving
+  ) {
+    return "saving";
+  }
+  if (options.draftStatus === "saved" || options.smartRuleStatus === "saved") {
+    return "saved";
+  }
+  return "none";
+}
+
 export function createPlannerStatusModel(options: CreatePlannerStatusModelOptions) {
   const plannerConflictMessage = computed(() => {
     if (options.draftPersistenceStatus.value === "conflict") {
@@ -43,7 +74,18 @@ export function createPlannerStatusModel(options: CreatePlannerStatusModelOption
     return null;
   });
 
-  const plannerStatusLabel = computed(() => {
+  const plannerSaveKind = computed<UiSaveStatusKind>(() => {
+    return resolvePlannerSaveKind({
+      draftStatus: options.draftPersistenceStatus.value,
+      smartRuleStatus: options.smartRulePersistenceStatus.value,
+      isSaving:
+        options.draftIsSaving.value
+        || options.smartRuleIsSaving.value
+        || options.hasPendingAutosave.value,
+    });
+  });
+
+  const plannerStatusLabel = computed<string | null>(() => {
     if (plannerConflictMessage.value) {
       return "Konflikt";
     }
@@ -53,26 +95,13 @@ export function createPlannerStatusModel(options: CreatePlannerStatusModelOption
     ) {
       return "Inte sparad";
     }
-    if (options.smartRuleHydrationStatus.value === "error") {
-      return "Smarta regler otillgängliga";
-    }
-    if (
-      options.draftIsSaving.value
-      || options.smartRuleIsSaving.value
-      || options.hasPendingAutosave.value
-    ) {
+    if (plannerSaveKind.value === "saving") {
       return "Sparar";
     }
-    if (options.isWorkspaceBusy.value) {
-      return "Arbetar";
-    }
-    if (
-      options.draftPersistenceStatus.value === "saved"
-      || options.smartRulePersistenceStatus.value === "saved"
-    ) {
+    if (plannerSaveKind.value === "saved") {
       return "Sparad";
     }
-    return "Ingen ändring";
+    return null;
   });
 
   const plannerStatusTone = computed<PlannerStatusTone>(() => {
@@ -83,21 +112,10 @@ export function createPlannerStatusModel(options: CreatePlannerStatusModelOption
     ) {
       return "danger";
     }
-    if (options.smartRuleHydrationStatus.value === "error") {
+    if (plannerSaveKind.value === "saving") {
       return "warning";
     }
-    if (
-      options.draftIsSaving.value
-      || options.smartRuleIsSaving.value
-      || options.hasPendingAutosave.value
-      || options.isWorkspaceBusy.value
-    ) {
-      return "warning";
-    }
-    if (
-      options.draftPersistenceStatus.value === "saved"
-      || options.smartRulePersistenceStatus.value === "saved"
-    ) {
+    if (plannerSaveKind.value === "saved") {
       return "success";
     }
     return "neutral";
@@ -113,14 +131,12 @@ export function createPlannerStatusModel(options: CreatePlannerStatusModelOption
     if (options.smartRulePersistenceStatus.value === "error") {
       return options.smartRulePersistenceMessage.value;
     }
-    if (options.smartRuleHydrationStatus.value === "error") {
-      return options.smartRuleHydrationMessage.value;
-    }
     return null;
   });
 
   return {
     plannerConflictMessage,
+    plannerSaveKind,
     plannerStatusLabel,
     plannerStatusTone,
     plannerStatusMessage,

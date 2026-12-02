@@ -253,3 +253,28 @@ describe("useCatalogFilters", () => {
     wrapper.unmount();
   });
 });
+
+describe("useCatalogFilters retry", () => {
+  it("re-runs the failed load through retryCatalogLoad", async () => {
+    vi.mocked(apiGet).mockRejectedValueOnce(new Error("Offline"));
+
+    const { wrapper } = await mountWithRouter();
+    await flushPromises();
+
+    type RetryVm = CatalogFiltersVm & {
+      errorMessage: string | null;
+      retryCatalogLoad: () => Promise<void>;
+    };
+    const vm = wrapper.vm as RetryVm;
+    expect(vm.errorMessage).toBe("Offline");
+
+    vi.mocked(apiGet).mockResolvedValueOnce(createCatalogResponse([]) as never);
+    await vm.retryCatalogLoad();
+    await flushPromises();
+
+    expect(apiGet).toHaveBeenCalledTimes(2);
+    expect(vm.errorMessage).toBeNull();
+
+    wrapper.unmount();
+  });
+});

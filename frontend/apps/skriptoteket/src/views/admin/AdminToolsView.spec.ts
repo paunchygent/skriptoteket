@@ -2,7 +2,6 @@ import { flushPromises, mount } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { apiGet, apiPost } from "../../api/client";
-import { SystemMessage } from "../../components/ui";
 import AdminToolsView from "./AdminToolsView.vue";
 
 vi.mock("../../api/client", () => ({
@@ -109,26 +108,23 @@ describe("AdminToolsView failure feedback", () => {
     }
   });
 
-  it("announces model-only load errors and clears the model on one dismissal", async () => {
+  it("announces load errors on the shared failure line and retries the load", async () => {
     vi.mocked(apiGet).mockRejectedValueOnce(new Error("Verktygen kunde inte hämtas"));
     const wrapper = mount(AdminToolsView, {
       global: { stubs: { CreateDraftToolModal: true } },
     });
     await flushPromises();
 
-    const alert = wrapper.get('[role="alert"]');
-    expect(alert.text()).toContain("Verktygen kunde inte hämtas");
-    expect(alert.attributes("aria-live")).toBe("assertive");
-    expect(alert.attributes("aria-atomic")).toBe("true");
+    const failure = wrapper.get('[data-ui="load-failed"]');
+    expect(failure.attributes("role")).toBe("alert");
+    expect(failure.text()).toContain("Verktygen kunde inte hämtas");
 
-    const message = wrapper.getComponent(SystemMessage);
-    expect(message.props("tone")).toBe("failure");
-    await alert.get('button[aria-label="Stäng"]').trigger("click");
+    vi.mocked(apiGet).mockResolvedValue({ tools: [] });
+    await wrapper.get('[data-ui="load-failed-retry"]').trigger("click");
+    await flushPromises();
 
-    expect(message.emitted("update:modelValue")).toEqual([[null]]);
-    expect(message.emitted("dismiss")).toEqual([[]]);
-    expect(message.props("modelValue")).toBeNull();
-    expect(wrapper.find('[role="alert"]').exists()).toBe(false);
+    expect(apiGet).toHaveBeenCalledTimes(2);
+    expect(wrapper.find('[data-ui="load-failed"]').exists()).toBe(false);
     wrapper.unmount();
   });
 });

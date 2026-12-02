@@ -203,3 +203,48 @@ describe("PublicAppHostView", () => {
     wrapper.unmount();
   });
 });
+
+describe("PublicAppHostView load retry", () => {
+  beforeEach(() => {
+    routeMocks.route.params.appId = "classroom.group-seating-studio";
+    delete routeMocks.route.params.publicCapabilitySlug;
+    routeMocks.router.push.mockReset();
+    clientMocks.isApiError.mockReset();
+    clientMocks.isApiError.mockReturnValue(false);
+    clientMocks.publicApiGet.mockReset();
+    hostRegistryMocks.resolveCuratedAppHostView.mockReset();
+    hostRegistryMocks.resolveCuratedAppHostView.mockReturnValue({
+      component: PublicHostViewStub,
+      props: { hostMode: "public" },
+    });
+  });
+
+  it("retries the public bootstrap load from the shared failure line", async () => {
+    clientMocks.publicApiGet.mockRejectedValueOnce(new Error("Nätverksfel"));
+    const pinia = createPinia();
+    setActivePinia(pinia);
+
+    const wrapper = mount(PublicAppHostView, {
+      global: {
+        plugins: [pinia],
+      },
+    });
+    await flushPromises();
+    await flushPromises();
+
+    const failure = wrapper.get('[data-ui="load-failed"]');
+    expect(failure.attributes("role")).toBe("alert");
+    expect(failure.text()).toContain("Nätverksfel");
+
+    clientMocks.publicApiGet.mockResolvedValue(createPublicBootstrap());
+    await wrapper.get('[data-ui="load-failed-retry"]').trigger("click");
+    await flushPromises();
+    await flushPromises();
+
+    expect(clientMocks.publicApiGet).toHaveBeenCalledTimes(2);
+    expect(wrapper.find('[data-ui="load-failed"]').exists()).toBe(false);
+    expect(wrapper.find("[data-test='classroom-planner-entry-view-stub']").exists()).toBe(true);
+
+    wrapper.unmount();
+  });
+});

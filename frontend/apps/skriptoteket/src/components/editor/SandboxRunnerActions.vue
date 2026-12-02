@@ -14,7 +14,7 @@ import { writeTextToClipboard } from "../../utils/clipboard";
 import { UiOutputRenderer } from "../ui-outputs";
 import ToolRunActions from "../tool-run/ToolRunActions.vue";
 import ToolRunArtifacts from "../tool-run/ToolRunArtifacts.vue";
-import { SystemMessage, UiDenseActionButton, UiDenseSpinner, UiDenseStatusPill } from "../ui";
+import { SystemMessage, UiDenseActionButton, UiDenseStatusPill, UiLoadingLine } from "../ui";
 
 type EditorRunDetails = components["schemas"]["EditorRunDetails"];
 type RunStatus = components["schemas"]["RunStatus"];
@@ -145,13 +145,10 @@ async function copyDebugText(): Promise<void> {
 <template>
   <div class="space-y-4">
     <!-- Running state -->
-    <div
+    <UiLoadingLine
       v-if="isRunning && (runResult?.status === 'running' || runResult?.status === 'queued')"
-      class="flex items-center gap-2 text-navy/70 text-helper"
-    >
-      <UiDenseSpinner :size="16" />
-      <span>{{ runResult?.status === "queued" ? "Köar skriptet..." : "Kör skriptet..." }}</span>
-    </div>
+      :label="runResult?.status === 'queued' ? 'Väntar på att köra skriptet' : 'Kör skriptet'"
+    />
 
     <!-- Results -->
     <template v-if="runResult && runResult.status !== 'running' && runResult.status !== 'queued'">

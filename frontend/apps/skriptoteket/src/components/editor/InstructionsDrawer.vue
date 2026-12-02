@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref } from "vue";
-import { UiDenseActionButton, UiDenseSpinner, UiGlyph } from "../ui";
+import { UiDenseActionButton, UiGlyph, UiLoadingLine } from "../ui";
 
 const UiMarkdown = defineAsyncComponent(() => import("../ui/UiMarkdown.vue"));
 
@@ -77,7 +77,9 @@ const showPreview = ref(false);
           </template>
         </UiDenseActionButton>
         <UiDenseActionButton
-          :label="isSaving ? 'Sparar...' : 'Spara'"
+          label="Spara"
+          :busy="isSaving"
+          busy-label="Sparar..."
           :disabled="isSaving || isReadOnly"
           @click="emit('save')"
         />
@@ -172,10 +174,7 @@ const showPreview = ref(false);
             <UiMarkdown :markdown="usageInstructions" />
           </template>
           <template #fallback>
-            <div class="flex items-center gap-3 text-supporting text-navy/70">
-              <UiDenseSpinner :size="16" />
-              <span>Laddar förhandsgranskning...</span>
-            </div>
+            <UiLoadingLine label="Laddar förhandsgranskning" />
           </template>
         </Suspense>
         <p
@@ -191,14 +190,13 @@ const showPreview = ref(false);
         v-if="!isPanel"
         class="pt-4 border-t border-navy/20"
       >
-        <button
-          type="button"
-          class="btn-ghost"
+        <UiDenseActionButton
+          label="Spara"
+          :busy="isSaving"
+          busy-label="Sparar..."
           :disabled="isSaving || isReadOnly"
           @click="emit('save')"
-        >
-          {{ isSaving ? "Sparar..." : "Spara" }}
-        </button>
+        />
       </div>
     </div>
   </aside>

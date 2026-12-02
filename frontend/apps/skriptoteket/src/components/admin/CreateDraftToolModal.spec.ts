@@ -157,3 +157,26 @@ describe("CreateDraftToolModal close action", () => {
     wrapper.unmount();
   });
 });
+
+describe("CreateDraftToolModal busy create", () => {
+  it("shows the shared busy button while creating and restores it afterwards", async () => {
+    const wrapper = mountModal(true);
+
+    const busyButton = wrapper
+      .findAll('[data-ui="dense-action-button"]')
+      .find((button) => button.text() === "Skapa")!;
+    expect(busyButton.exists()).toBe(true);
+    expect(busyButton.text()).toBe("Skapa");
+    expect(busyButton.attributes("aria-busy")).toBe("true");
+    expect(busyButton.attributes("aria-label")).toBe("Skapar...");
+    expect((busyButton.element as HTMLButtonElement).disabled).toBe(true);
+
+    await wrapper.setProps({ isSubmitting: false });
+    const restored = wrapper
+      .findAll('[data-ui="dense-action-button"]')
+      .find((button) => button.text() === "Skapa")!;
+    expect(restored.attributes("aria-busy")).toBeUndefined();
+    expect((restored.element as HTMLButtonElement).disabled).toBe(false);
+    wrapper.unmount();
+  });
+});

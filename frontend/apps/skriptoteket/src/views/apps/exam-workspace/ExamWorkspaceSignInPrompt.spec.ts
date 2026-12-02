@@ -152,17 +152,15 @@ function takeRedirect() {
 }
 
 describe("ExamWorkspaceSignInPrompt", () => {
-  it("renders the message and a login link returning to the signed-in workspace", () => {
+  it("renders the message and a Logga in action returning to the signed-in workspace", () => {
     const wrapper = mount(ExamWorkspaceSignInPrompt, {
       props: { depart: async () => true, message: GUEST_LIMIT_SIGN_IN },
     });
 
     expect(wrapper.text()).toContain(GUEST_LIMIT_SIGN_IN);
-    const login = wrapper.find("[data-test='exam-workspace-sign-in-prompt-login']");
-    expect(login.exists()).toBe(true);
-    expect(login.text()).toBe("Logga in");
-    const href = login.attributes("href") ?? "";
-    expect(href).toContain(`next=${encodeURIComponent("/apps/exam-workspace")}`);
+    const action = wrapper.find('[data-ui="system-message-action"]');
+    expect(action.exists()).toBe(true);
+    expect(action.text()).toBe("Logga in");
 
     wrapper.unmount();
   });
@@ -173,16 +171,17 @@ describe("ExamWorkspaceSignInPrompt", () => {
       const wrapper = mount(ExamWorkspaceSignInPrompt, {
         props: { depart, message: GUEST_LIMIT_SIGN_IN },
       });
-      const login = wrapper.find("[data-test='exam-workspace-sign-in-prompt-login']");
-      const href = login.attributes("href") ?? "";
+      const action = wrapper.find('[data-ui="system-message-action"]');
 
-      await login.trigger("click");
+      await action.trigger("click");
       await flushPromises();
 
       expect(depart).toHaveBeenCalledTimes(1);
       expect(depart.mock.calls[0]?.[0]).toEqual(expect.any(Function));
       expect(redirect).toHaveBeenCalledTimes(1);
-      expect(redirect).toHaveBeenCalledWith(href);
+      expect(redirect).toHaveBeenCalledWith(
+        expect.stringContaining(`next=${encodeURIComponent("/apps/exam-workspace")}`),
+      );
       expect(
         wrapper.find("[data-test='exam-workspace-sign-in-prompt-error']").exists(),
       ).toBe(false);
@@ -197,7 +196,7 @@ describe("ExamWorkspaceSignInPrompt", () => {
         props: { depart, message: GUEST_LIMIT_SIGN_IN },
       });
 
-      await wrapper.find("[data-test='exam-workspace-sign-in-prompt-login']").trigger("click");
+      await wrapper.find('[data-ui="system-message-action"]').trigger("click");
       await flushPromises();
 
       expect(depart).toHaveBeenCalledTimes(1);
@@ -240,14 +239,15 @@ describe("ExamWorkspaceSignInPrompt", () => {
 
         const prompt = wrapper.find('[data-test="exam-workspace-sign-in-prompt"]');
         expect(prompt.exists()).toBe(true);
-        const login = prompt.find("[data-test='exam-workspace-sign-in-prompt-login']");
-        const href = login.attributes("href") ?? "";
+        const action = prompt.find('[data-ui="system-message-action"]');
 
-        await login.trigger("click");
+        await action.trigger("click");
         await flushPromises();
 
         expect(redirect).toHaveBeenCalledTimes(1);
-        expect(redirect).toHaveBeenCalledWith(href);
+        expect(redirect).toHaveBeenCalledWith(
+          expect.stringContaining(`next=${encodeURIComponent("/apps/exam-workspace")}`),
+        );
         const stored = await storage.load();
         if (stored === null) {
           throw new Error("Expected the guest draft to be stored before navigation.");
@@ -292,7 +292,7 @@ describe("ExamWorkspaceSignInPrompt", () => {
 
         const prompt = wrapper.find('[data-test="exam-workspace-sign-in-prompt"]');
         expect(prompt.exists()).toBe(true);
-        await prompt.find("[data-test='exam-workspace-sign-in-prompt-login']").trigger("click");
+        await prompt.find('[data-ui="system-message-action"]').trigger("click");
         await flushPromises();
 
         expect(redirect).not.toHaveBeenCalled();

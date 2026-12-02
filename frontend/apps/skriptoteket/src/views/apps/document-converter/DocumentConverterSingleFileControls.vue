@@ -14,6 +14,7 @@
 
 import { UiGlyph } from "../../../components/ui/shared";
 import {
+  UiDenseActionButton,
   UiSegmentedToggle,
   type UiSegmentedToggleOption,
 } from "../../../components/ui";
@@ -70,19 +71,22 @@ const emit = defineEmits<{
       />
     </div>
 
-    <button
+    <UiDenseActionButton
       data-testid="document-converter-start-single-file"
-      class="btn-ghost"
-      type="button"
+      label="Skapa fil"
+      busy-label="Arbetar…"
+      :busy="isSubmitting"
       :disabled="isSubmitting || isLoadingSources"
+      reserve-busy-slot
       @click="emit('submit')"
     >
-      <UiGlyph
-        meaning="start"
-        :size="16"
-        :stroke-width="2.25"
-      />
-      {{ isSubmitting ? "Arbetar…" : "Skapa fil" }}
-    </button>
+      <template #leading>
+        <UiGlyph
+          meaning="start"
+          :size="16"
+          :stroke-width="2.25"
+        />
+      </template>
+    </UiDenseActionButton>
   </section>
 </template>

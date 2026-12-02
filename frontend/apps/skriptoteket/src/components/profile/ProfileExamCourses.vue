@@ -10,7 +10,6 @@
  */
 import { computed, ref, watch } from "vue";
 
-import { isApiError } from "../../api/client";
 import type { ExamCourse } from "../../api/examWorkspace";
 import type { components } from "../../api/openapi";
 import {
@@ -18,11 +17,10 @@ import {
   type ExamCourseSchoolForm,
   useProfile,
 } from "../../composables/useProfile";
-import { useToast } from "../../composables/useToast";
 import ExamCourseCombobox from "../../views/apps/exam-workspace/ExamCourseCombobox.vue";
 import { serverExamWorkspaceStore } from "../../views/apps/exam-workspace/examWorkspaceStore";
 import { useExamCourseCatalog } from "../../views/apps/exam-workspace/useExamCourseCatalog";
-import { SystemMessage } from "../ui";
+import { UiLoadFailed, UiSaveStatus, type UiSaveStatusKind } from "../ui";
 import { UiDenseIconButton, UiGlyph } from "../ui/shared";
 
 type ExamCourses = { school_forms: ExamCourseSchoolForm[]; course_keys: string[] };
@@ -34,7 +32,6 @@ const props = defineProps<{
 const { updateExamCourses } = useProfile();
 const { courses, error: catalogError, courseByKey, setRegisteredCourseKeys } =
   useExamCourseCatalog(serverExamWorkspaceStore.shared);
-const toast = useToast();
 
 const schoolFormLabels: Record<ExamCourseSchoolForm, string> = {
   gymnasiet: "Gymnasiet",
@@ -43,14 +40,15 @@ const schoolFormLabels: Record<ExamCourseSchoolForm, string> = {
 
 const draftSchoolForms = ref<ExamCourseSchoolForm[]>([]);
 const draftCourseKeys = ref<string[]>([]);
-const saveState = ref<"idle" | "saving" | "saved">("idle");
+const saveState = ref<"idle" | "saving" | "saved" | "failed">("idle");
 let lastSaved: ExamCourses = { school_forms: [], course_keys: [] };
 let isSaving = false;
 let hasUnsavedChange = false;
 let hasLocalChange = false;
+const isCatalogRetrying = ref(false);
 
-const statusText = computed(() =>
-  saveState.value === "saving" ? "Sparar…" : saveState.value === "saved" ? "Sparat" : "",
+const saveKind = computed<UiSaveStatusKind>(() =>
+  saveState.value === "idle" ? "none" : saveState.value,
 );
 
 const courseRows = computed(() =>
@@ -105,13 +103,20 @@ function removeCourse(key: string): void {
   void save();
 }
 
-function saveFailureMessage(error: unknown): string {
-  if (!isApiError(error)) return "Kunde inte spara.";
-  const details = error.details as { field?: unknown } | null;
-  if (details?.field === "course_keys") {
-    return "En kurs i listan finns inte i kurskatalogen. Ta bort den och försök igen.";
+/** Re-runs the catalog fetch after a load failure; the catalog watcher has no retry. */
+async function retryCatalogLoad(): Promise<void> {
+  if (isCatalogRetrying.value) return;
+  isCatalogRetrying.value = true;
+  try {
+    const response = await serverExamWorkspaceStore.shared.getExamCourseCatalog();
+    courses.value = response.courses;
+    setRegisteredCourseKeys(response.registered_course_keys);
+    catalogError.value = null;
+  } catch {
+    catalogError.value = "Det gick inte att hämta kurserna. Ladda om sidan och försök igen.";
+  } finally {
+    isCatalogRetrying.value = false;
   }
-  return error.message;
 }
 
 /** Saves the current draft; a change made during a save is saved after it. */
@@ -135,11 +140,10 @@ async function save(): Promise<void> {
       setRegisteredCourseKeys(value.course_keys);
     }
     saveState.value = "saved";
-  } catch (error: unknown) {
+  } catch {
     hasUnsavedChange = false;
     applyValue(lastSaved);
-    saveState.value = "idle";
-    toast.failure(saveFailureMessage(error));
+    saveState.value = "failed";
   } finally {
     isSaving = false;
   }
@@ -151,11 +155,12 @@ async function save(): Promise<void> {
     class="space-y-field-gap"
     data-test="profile-exam-courses"
   >
-    <SystemMessage
+    <UiLoadFailed
       v-if="catalogError"
-      :model-value="catalogError"
-      tone="failure"
-      :dismissible="false"
+      :message="catalogError"
+      :retry-disabled="isCatalogRetrying"
+      data-test="profile-courses-load-failed"
+      @retry="retryCatalogLoad"
     />
 
     <fieldset class="courses-fieldset">
@@ -187,12 +192,12 @@ async function save(): Promise<void> {
           @update:model-value="chooseCourse"
         />
       </div>
-      <span
+      <UiSaveStatus
+        :kind="saveKind"
         class="courses-status"
         data-test="profile-courses-status"
-        role="status"
-        aria-live="polite"
-      >{{ statusText }}</span>
+        @retry="save"
+      />
     </div>
 
     <ol
@@ -276,9 +281,7 @@ async function save(): Promise<void> {
 
 .courses-status {
   flex-shrink: 0;
-  width: 4rem;
-  font-size: var(--huleedu-type-helper-size);
-  font-weight: var(--huleedu-type-helper-weight);
-  color: var(--huleedu-navy-70);
+  min-width: 4rem;
+  max-width: 100%;
 }
 </style>

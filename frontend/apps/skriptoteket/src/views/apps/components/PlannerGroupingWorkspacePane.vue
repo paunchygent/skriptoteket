@@ -12,6 +12,7 @@
 import { computed, ref, watch } from "vue";
 
 import { buildSmartRuleMarkersByStudentId } from "../classroomPlannerSmartRulePresentation";
+import { UiLoadFailed } from "../../../components/ui";
 import type { DraftGroup } from "../classroomPlannerTypes";
 import {
   PLANNER_GROUPING_BOARD_LANE_CLASS,
@@ -90,25 +91,12 @@ function selectMobileGroup(groupId: string): void {
 
 <template>
   <div class="flex min-h-0 flex-1 flex-col gap-3">
-    <div
+    <UiLoadFailed
       v-if="state.smartRuleHydrationStatus === 'error'"
-      class="border border-warning/50 bg-warning/10 px-4 py-3 text-supporting text-navy"
+      :message="state.smartRuleHydrationMessage ?? ''"
       data-test="grouping-smart-hydration-error"
-    >
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <p>
-          {{ state.smartRuleHydrationMessage }}
-        </p>
-        <button
-          type="button"
-          class="btn-inline-cancel"
-          data-test="grouping-smart-retry-hydration"
-          @click="void state.retrySmartRuleHydration()"
-        >
-          Försök igen
-        </button>
-      </div>
-    </div>
+      @retry="void state.retrySmartRuleHydration()"
+    />
 
     <div
       class="planner-phone-grouping-workspace"

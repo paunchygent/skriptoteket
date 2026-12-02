@@ -1,58 +1,67 @@
 /**
- * Exam workspace header autosave status slot (TASK-SKRIPT-40-04-17, T1).
+ * Exam workspace header autosave status slot (TASK-SKRIPT-40-04-17, T1; TASK-SKRIPT-REP-0078 phase B).
  *
  * Expected behavior:
- *   The one status slot at the header's right end shows the cloud-check glyph
- *   with the saved text, a spinning loader with `Sparar …` while storing, and
- *   the blocker glyph with `Inte sparat` and the failure reason as its tooltip
- *   after a failed store. There is no Spara button and no Spara menu.
+ *   The one status slot at the header's right end renders the shared
+ *   UiSaveStatus: the saved text while stored, `Sparar…` while storing, and
+ *   `Inte sparat` with the failure reason and a retry action after a failed
+ *   store. The retry stores the pending edit again. While the tab lost its
+ *   edit lease the line stays empty: retrying cannot succeed while
+ *   read-only, and the lease notice owns that message. There is no Spara
+ *   button and no Spara menu.
  */
 
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it } from "vitest";
 
+import { LEASE_LOST_COPY } from "./useExamWorkspaceSaveStatus";
 import { mountHeader } from "./ExamWorkspaceHeader.specSupport";
+
+const LINE = '[data-ui="save-status-line"]';
+const FAILED = '[data-save-status="failed"]';
+const ACTION = '[data-ui="system-message-action"]';
 
 beforeEach(() => {
   setActivePinia(createPinia());
 });
 
 describe("ExamWorkspaceHeader save state", () => {
-  it("shows the saved text with a calm glyph and no tooltip", () => {
+  it("shows the saved text with no tooltip", () => {
     const wrapper = mountHeader({ saveState: "saved", saveText: "Sparat 14:05", saveTitle: null });
-    const slot = wrapper.get('[data-test="exam-workspace-save-state"]');
-    expect(slot.text()).toBe("Sparat 14:05");
-    expect(slot.attributes("title")).toBeUndefined();
-    expect(slot.find("svg.xw-spin").exists()).toBe(false);
+    expect(wrapper.get(LINE).text()).toBe("Sparat 14:05");
+    expect(wrapper.get('[data-test="exam-workspace-save-state"]').attributes("title")).toBeUndefined();
+    expect(wrapper.find(FAILED).exists()).toBe(false);
     wrapper.unmount();
   });
 
-  it("shows Sparar … with a spinning glyph during a write", () => {
-    const wrapper = mountHeader({ saveState: "saving", saveText: "Sparar …" });
-    const slot = wrapper.get('[data-test="exam-workspace-save-state"]');
-    expect(slot.text()).toBe("Sparar …");
-    expect(slot.find(".xw-spin").exists()).toBe(true);
+  it("shows Sparar… while storing", () => {
+    const wrapper = mountHeader({ saveState: "saving", saveText: "Sparar…" });
+    expect(wrapper.get(LINE).text()).toBe("Sparar…");
     wrapper.unmount();
   });
 
-  it("shows Inte sparat with the failure reason as its tooltip", () => {
+  it("shows Inte sparat with the failure reason and retries the save from its action", async () => {
     const reason = "Provet sparades inte: frågor som fortfarande konverteras går inte att ändra.";
     const wrapper = mountHeader({ saveState: "unsaved", saveText: "Inte sparat", saveTitle: reason });
-    const slot = wrapper.get('[data-test="exam-workspace-save-state"]');
-    expect(slot.text()).toBe("Inte sparat");
-    expect(slot.attributes("title")).toBe(reason);
-    expect(slot.find(".xw-spin").exists()).toBe(false);
+    expect(wrapper.get(LINE).text()).toBe("Inte sparat");
+    expect(wrapper.get(FAILED).text()).toContain(reason);
+    await wrapper.get(ACTION).trigger("click");
+    expect(wrapper.emitted("retrySave")).toHaveLength(1);
     wrapper.unmount();
   });
 
-  it("uses a different glyph for each of the three states in the same slot", () => {
-    const glyphs = (["saved", "saving", "unsaved"] as const).map((saveState) => {
-      const wrapper = mountHeader({ saveState });
-      const html = wrapper.get('[data-test="exam-workspace-save-state"] svg').html();
-      wrapper.unmount();
-      return html.replace(/\s*class="[^"]*"/, "");
+  it("leaves the line empty while the lease is lost instead of claiming Sparat or Inte sparat", () => {
+    const wrapper = mountHeader({
+      saveState: "unsaved",
+      saveText: "Inte sparat",
+      saveTitle: LEASE_LOST_COPY,
     });
-    expect(new Set(glyphs).size).toBe(3);
+    const status = wrapper.get('[data-test="exam-workspace-save-state"]');
+    expect(status.find(LINE).exists()).toBe(false);
+    expect(status.text()).not.toContain("Sparat");
+    expect(status.text()).not.toContain("Inte sparat");
+    expect(status.find(FAILED).exists()).toBe(false);
+    wrapper.unmount();
   });
 
   it("has no Spara button and no Spara menu", () => {

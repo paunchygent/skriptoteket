@@ -326,7 +326,7 @@ export function createHistoryStore(
       if (isEditLeaseHeldError(error)) {
         // Another tab holds the lease: turn read-only and keep the pending
         // edit visible, with no reload, no toast and no retry scheduled. The
-        // status leaves `Sparar …` for `Inte sparat` with the lease reason
+        // status leaves `Sparar…` for `Inte sparat` with the lease reason
         // while that edit stays unconfirmed.
         clearAttempt(attemptId);
         status.noteLeaseLost();

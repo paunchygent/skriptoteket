@@ -97,7 +97,7 @@ describe("DocumentConverterView", () => {
     );
     expect(firstFrame.attributes("src")).toMatch(/^blob:document-converter-/);
     expectResultActionsEnabled(wrapper);
-    expect(wrapper.text()).not.toContain("Skapar PDF...");
+    expect(wrapper.text()).not.toContain("Skapar PDF");
     expect(wrapper.text()).not.toContain("Det gick inte att skapa PDF:en.");
 
     await wrapper.get('[data-test="document-converter-output-combined_pdf"]').trigger("click");
@@ -112,7 +112,8 @@ describe("DocumentConverterView", () => {
         templateId: "academic_phd",
       }),
     );
-    expect(wrapper.text()).toContain("Skapar PDF...");
+    await vi.advanceTimersByTimeAsync(300);
+    expect(wrapper.get('[data-ui="loading-line"]').text()).toContain("Skapar PDF");
     expectResultActionsEnabled(wrapper);
 
     secondRender.resolve(
@@ -202,7 +203,7 @@ describe("DocumentConverterView", () => {
     expect(wrapper.text()).toContain("PDF klart för granskning.");
     expect(wrapper.text()).not.toContain("Visar föregående PDF.");
     expectResultActionsEnabled(wrapper);
-    expect(wrapper.find('[data-testid="document-converter-retry"]').exists()).toBe(false);
+    expect(wrapper.find('[data-ui="load-failed"]').exists()).toBe(false);
     expect(wrapper.find('[data-testid="document-converter-artifact-selector"]').exists()).toBe(true);
     await wrapper.get('[data-testid="document-converter-save"]').trigger("click");
     await flushPromises();
@@ -289,9 +290,9 @@ describe("DocumentConverterView", () => {
     await wrapper.get('[data-test="document-converter-output-combined_pdf"]').trigger("click");
     await flushAutoPreview();
 
-    expect(wrapper.text()).toContain("Det gick inte att skapa PDF:en.");
+    expect(wrapper.get('[data-ui="load-failed"]').text()).toContain("Det gick inte att skapa PDF:en.");
     expect(wrapper.text()).toContain("Visar föregående PDF.");
-    expect(wrapper.text()).toContain("Försök igen för att skapa en ny PDF.");
+    expect(wrapper.text()).not.toContain("Försök igen för att skapa en ny PDF.");
     expectFilenameIntent(wrapper, "first", "pdf");
     expect(wrapper.text()).not.toContain("PDF klart för granskning.");
     expect(
@@ -300,16 +301,11 @@ describe("DocumentConverterView", () => {
       ),
     ).toMatch(/^blob:document-converter-/);
     expectResultActionsDisabled(wrapper);
-    expect(wrapper.get('[data-testid="document-converter-retry"]').attributes("aria-label")).toBe(
-      "Försök igen",
-    );
-    expect(wrapper.get('[data-testid="document-converter-retry"]').attributes("title")).toBe(
-      "Försök igen",
-    );
+    expect(wrapper.get('[data-ui="load-failed-retry"]').text()).toContain("Försök igen");
     expect(wrapper.find('[data-testid="document-converter-preview"]').exists()).toBe(false);
     expect(wrapper.find('[data-testid="document-converter-discard"]').exists()).toBe(false);
 
-    await wrapper.get('[data-testid="document-converter-retry"]').trigger("click");
+    await wrapper.get('[data-ui="load-failed-retry"]').trigger("click");
     await flushPromises();
 
     expectFilenameIntent(wrapper, "retry", "pdf");

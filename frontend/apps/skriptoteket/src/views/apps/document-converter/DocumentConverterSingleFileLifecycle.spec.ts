@@ -46,7 +46,7 @@ describe("Single-file pending and malformed job results", () => {
     await flushPromises();
 
     expect(fileApiMocks.getDocumentConverterJobStatus).toHaveBeenCalledTimes(20);
-    expect(wrapper.text()).toContain("Arbetar med filen...");
+    expect(wrapper.get('[data-ui="loading-line"]').text()).toContain("Arbetar med filen");
     expect(wrapper.text()).not.toContain("Misslyckades");
     expect(wrapper.text()).not.toContain("Konverteringen kunde inte slutföras.");
     expect(wrapper.text()).not.toContain("Historik");

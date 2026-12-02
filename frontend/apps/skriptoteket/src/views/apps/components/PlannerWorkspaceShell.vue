@@ -26,9 +26,10 @@ import type { ClassroomPlannerShareArtifact } from "../classroomPlannerShareApi"
 import { PLANNER_WORKSPACE_SHELL_CLASS } from "../plannerWorkspaceLayout";
 import { useClassroomState } from "../useClassroomState";
 import { usePlannerUndoRedoShortcuts } from "../usePlannerUndoRedoShortcuts";
+import { resolvePlannerSaveKind } from "../classroomPlannerStatus";
 import { resolvePlannerWorkspaceDisabledReasons } from "../plannerWorkspacePrerequisites";
 import { useHelp } from "../../../components/help/useHelp";
-import { SystemMessage } from "../../../components/ui";
+import type { UiSaveStatusKind } from "../../../components/ui";
 import { usePlannerWorkspaceHistory } from "./usePlannerWorkspaceHistory";
 import { usePlannerTransitionPresentation } from "./usePlannerTransitionPresentation";
 import { usePlannerWorkspaceFeedback } from "../usePlannerWorkspaceFeedback";
@@ -236,19 +237,41 @@ const currentViewHint = computed(() => {
   }
   return "Dra elever till platserna och justera sittschemat direkt i klassrummet.";
 });
+const plannerSaveKind = computed<UiSaveStatusKind>(() => {
+  if (plannerState.plannerConflictMessage) {
+    return "conflict";
+  }
+  return resolvePlannerSaveKind({
+    draftStatus: plannerState.draftPersistenceStatus ?? "idle",
+    smartRuleStatus: plannerState.smartRulePersistenceStatus ?? "idle",
+    isSaving:
+      plannerState.draftPersistenceStatus === "saving"
+      || plannerState.smartRulePersistenceStatus === "saving"
+      || plannerState.hasPendingAutosave === true,
+  });
+});
+const plannerSaveStatusLabels = computed(() => {
+  if (plannerSaveKind.value === "failed" && plannerState.plannerStatusMessage) {
+    return { failedMessage: plannerState.plannerStatusMessage };
+  }
+  return undefined;
+});
+const plannerSaveActionDisabled = computed(() => plannerSaveKind.value === "saving");
 const {
   displayedPlannerTitle, displayedContextLabel, displayedSupportingText,
-  displayedStatusLabel, displayedStatusMessage, displayedStatusTone,
 } = usePlannerTransitionPresentation({
   title: () => plannerTitle.value,
   contextLabel: () => topPanelContextLabel.value,
   supportingText: () => currentViewHint.value,
   transitionLabel: () => props.transitionLabel,
-  plannerState,
 });
 const isTransitioningBetweenWorkspaces = computed(() => Boolean(props.transitionLabel));
 async function reloadAfterConflict(): Promise<void> {
   await plannerState.reloadActiveWorkspace();
+}
+
+async function retryFailedSave(): Promise<void> {
+  await plannerState.retryFailedSave();
 }
 
 function changeSeatingTemplate(templateId: string | null): void {
@@ -293,26 +316,6 @@ watch(
 
 <template>
   <section :class="PLANNER_WORKSPACE_SHELL_CLASS">
-    <SystemMessage
-      v-if="plannerState.plannerConflictMessage"
-      tone="warning"
-      class="flex items-start gap-3"
-      role="status"
-      aria-live="polite"
-      aria-atomic="true"
-    >
-      <div class="min-w-0">
-        {{ plannerState.plannerConflictMessage }}
-      </div>
-      <button
-        type="button"
-        class="btn-ghost"
-        @click="reloadAfterConflict"
-      >
-        Ladda om utkast
-      </button>
-    </SystemMessage>
-
     <PlannerTopPanel
       :title="displayedPlannerTitle"
       :context-label="displayedContextLabel"
@@ -321,10 +324,13 @@ watch(
       :seating-disabled-reason="workspaceDisabledReasons.seating"
       :rules-disabled-reason="workspaceDisabledReasons.rules"
       :supporting-text="displayedSupportingText"
-      :status-label="displayedStatusLabel"
-      :status-message="displayedStatusMessage"
-      :status-tone="displayedStatusTone"
+      :save-kind="plannerSaveKind"
+      :conflict-message="plannerState.plannerConflictMessage"
+      :save-labels="plannerSaveStatusLabels"
+      :save-action-disabled="plannerSaveActionDisabled"
       @update:mode-value="selectWorkspaceMode"
+      @reload="reloadAfterConflict"
+      @retry="retryFailedSave"
       @exit="emit('exit-app')"
     />
 

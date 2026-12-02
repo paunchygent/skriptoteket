@@ -83,7 +83,7 @@ describe("ExamWorkspaceView keyboard shortcuts", () => {
     const wrapper = await mountView();
     await importFixture(wrapper);
     await editPoints(wrapper, "7");
-    expect(wrapper.find('[data-test="exam-workspace-save-state"]').text()).toBe("Sparar …");
+    expect(wrapper.find('[data-test="exam-workspace-save-state"]').text()).toBe("Sparar…");
 
     expect(pressKey({ key: "s", ...modifier }).defaultPrevented).toBe(true);
     await flushPromises();

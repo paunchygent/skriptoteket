@@ -145,25 +145,46 @@ const isRetainedProjectPreviewVisible = computed(() => {
   return isCurrentProjectPreviewFailure.value && Boolean(project.previewPdfUrl.value || projectHistory.activePreviewUrl.value);
 });
 
-const feedback = computed(() => {
+const processingLabel = computed(() => {
   const current = workspaceMode.value === "project_preview" ? project : singleFile;
-  const errorMessage = current.errorMessage.value;
-  if (errorMessage) {
-    return {
-      message: isRetainedProjectPreviewVisible.value
-        ? `${errorMessage} Försök igen för att skapa en ny PDF.`
-        : errorMessage,
-      isError: true,
-    };
+  if (current.errorMessage.value) {
+    return null;
   }
-  return { message: current.statusMessage.value, isError: false };
+  const status = current.statusMessage.value;
+  if (!status) {
+    return null;
+  }
+  return status.replace(/\.{3}$/, "");
 });
 
-const canRetryCurrentMode = computed(() => {
+const loadFailedMessage = computed(() => {
   if (workspaceMode.value === "project_preview") {
-    return project.canRetryPreview.value;
+    if (project.canRetryPreview.value && project.errorMessage.value) {
+      return project.errorMessage.value;
+    }
+    return null;
   }
-  return singleFileHistory.activeEntry.value?.status === "failed" && singleFileHistory.canRetryActiveEntry.value;
+  const message = singleFile.errorMessage.value;
+  if (!message) {
+    return null;
+  }
+  if (singleFile.isSourcesLoadFailure.value) {
+    return message;
+  }
+  const entry = singleFileHistory.activeEntry.value;
+  if (entry?.status === "failed" && singleFileHistory.canRetryActiveEntry.value) {
+    return message;
+  }
+  return null;
+});
+
+const inlineErrorMessage = computed(() => {
+  const current = workspaceMode.value === "project_preview" ? project : singleFile;
+  const message = current.errorMessage.value;
+  if (!message || loadFailedMessage.value) {
+    return null;
+  }
+  return message;
 });
 
 const {
@@ -194,6 +215,7 @@ const {
 const isRetryDisabled = computed(() => (
   project.isPreviewRunning.value ||
   singleFile.isSubmitting.value ||
+  singleFile.isLoadingSources.value ||
   activeHistory.value.isRetrying.value
 ));
 
@@ -208,6 +230,10 @@ function selectWorkspaceMode(nextMode: DocumentConverterWorkspaceMode): void {
 async function retryCurrentMode(): Promise<void> {
   if (workspaceMode.value === "project_preview") {
     await project.retryPreview();
+    return;
+  }
+  if (singleFile.isSourcesLoadFailure.value) {
+    await singleFile.loadSources();
     return;
   }
   await activeHistory.value.retryActiveEntry();
@@ -369,10 +395,10 @@ async function retryCurrentMode(): Promise<void> {
         <DocumentConverterResultActions
           :action-error-message="actionErrorMessage"
           :can-download="canDownloadResult"
-          :can-retry="canRetryCurrentMode"
           :can-save="canSaveResult"
-          :feedback-is-error="feedback.isError"
-          :feedback-message="feedback.message"
+          :processing-label="processingLabel"
+          :load-failed-message="loadFailedMessage"
+          :inline-error-message="inlineErrorMessage"
           :filename-extension="filenameExtensionLabel"
           :filename-stem="filenameStemIntent"
           :is-downloading="isDownloadingResult"

@@ -82,6 +82,20 @@ function downloadSavedUnreadable(): void {
 function removeSavedUnreadable(): void {
   void viewRef.value?.removeUnreadableTarget();
 }
+/**
+ * Retry opening the saved exam the app could not open: revisit the same
+ * `?document=` deep link so the view's ordinary open path re-runs and
+ * either installs the exam or re-reports it as unreadable. The query is
+ * cleared first so an unchanged address still refires the view's watcher.
+ */
+async function retrySavedUnreadable(): Promise<void> {
+  const lineage = savedUnreadableTarget.value;
+  if (lineage === null) {
+    return;
+  }
+  await router.replace({ query: { ...route.query, document: undefined } });
+  await router.replace({ query: { ...route.query, document: lineage } });
+}
 
 onMounted(async () => {
   try {
@@ -114,6 +128,7 @@ onMounted(async () => {
       :busy="savedUnreadableBusy"
       @download="downloadSavedUnreadable()"
       @remove="removeSavedUnreadable()"
+      @retry="retrySavedUnreadable()"
     />
     <ExamWorkspaceView
       v-if="handoffSettled"

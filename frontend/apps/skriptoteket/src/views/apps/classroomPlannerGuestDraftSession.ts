@@ -340,6 +340,15 @@ export function createClassroomPlannerGuestDraftSession(
     await workspaceActions.loadWorkspace(draft.value.id);
   };
 
+  async function retryFailedSave(): Promise<void> {
+    draftLane.clearSaveError();
+    smartRuleLane.clearSaveError();
+    await Promise.all([
+      draftLane.flushPendingChanges(),
+      smartRuleLane.flushPendingChanges(),
+    ]);
+  }
+
   const historyActions = createClassroomPlannerGuestDraftHistoryActions({
     draft,
     isWorkspaceBusy,
@@ -429,6 +438,7 @@ export function createClassroomPlannerGuestDraftSession(
       startNewSeatingDraft: workspaceActions.startNewSeatingDraft,
       loadWorkspace: workspaceActions.loadWorkspace,
       reloadActiveWorkspace,
+      retryFailedSave,
       getResumableDraft: persistence.getResumableDraft,
       getClassWorkspaceSummary: persistence.getClassWorkspaceSummary,
       abandonDraft,

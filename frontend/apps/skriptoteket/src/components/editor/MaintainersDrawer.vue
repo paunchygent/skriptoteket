@@ -3,7 +3,7 @@ import { computed, ref } from "vue";
 import type { components } from "../../api/openapi";
 import { useDismissibleMessage } from "../../composables/useDismissibleMessage";
 
-import { SystemMessage, UiDenseActionButton, UiDenseSpinner, UiDenseStatusPill, UiGlyph } from "../ui";
+import { SystemMessage, UiDenseActionButton, UiDenseStatusPill, UiGlyph, UiLoadingLine } from "../ui";
 
 type MaintainerSummary = components["schemas"]["MaintainerSummary"];
 type ApiRole = components["schemas"]["Role"];
@@ -33,6 +33,11 @@ const emit = defineEmits<{
 }>();
 
 const { message: errorMessage, dismiss: dismissError } = useDismissibleMessage(() => props.error);
+
+function handleErrorDismiss(): void {
+  dismissError();
+  emit("update:error", null);
+}
 
 const email = ref("");
 
@@ -144,16 +149,13 @@ function removalBlockedReason(maintainer: MaintainerSummary): string | null {
         :model-value="errorMessage"
         tone="failure"
         dismissible
-        @dismiss="dismissError"
+        @dismiss="handleErrorDismiss"
       />
 
-      <div
+      <UiLoadingLine
         v-if="isLoading"
-        class="flex items-center gap-3 text-navy/60 text-helper-dense"
-      >
-        <UiDenseSpinner :size="16" />
-        <span>Laddar...</span>
-      </div>
+        label="Laddar redigeringsbehörigheter"
+      />
 
       <template v-else>
         <div class="border-b border-navy/20 pb-3">

@@ -11,8 +11,9 @@
  *   - Delegates selected-format export actions to `TranscriptFormatterExportPanel`.
  */
 
-import { UiDenseActionButton } from "../../../components/ui";
-import { UiGlyph } from "../../../components/ui/shared";
+import { computed } from "vue";
+
+import { UiLoadingLine, UiSaveStatus, type UiSaveStatusKind } from "../../../components/ui";
 
 import type {
   ConversionHubTranscriptFormatterArtifactRef,
@@ -27,7 +28,7 @@ import { speakerOverlayEntriesCoverTranscript } from "./transcriptSpeakerOverlay
 type TranscriptFormatterRequestedArtifact =
   ConversionHubTranscriptFormatterArtifactRef["requested_artifact"];
 
-defineProps<{
+const props = defineProps<{
   canEditSpeakerOverlays: boolean;
   canRequestFormatterExport: boolean;
   canRetryTranscriptSave: boolean;
@@ -48,7 +49,34 @@ const emit = defineEmits<{
   retryTranscriptSave: [];
   saveFormatterArtifact: [requestedArtifact: TranscriptFormatterRequestedArtifact];
   speakerOverlayChanged: [label: string, displayName: string];
+  speakerOverlayRetry: [];
 }>();
+
+const transcriptSaveKind = computed<UiSaveStatusKind>(() =>
+  props.saveStatus === "idle" ? "none" : props.saveStatus,
+);
+const transcriptSaveLabels = computed(() => ({
+  saved: "Sparat automatiskt",
+  failedMessage:
+    props.saveErrorMessage ?? "Transkriptet kunde inte sparas. Försök igen.",
+}));
+const speakerOverlaySaveKind = computed<UiSaveStatusKind>(() => {
+  if (props.speakerOverlayStatus === "saving") return "saving";
+  if (props.speakerOverlayStatus === "saved") return "saved";
+  if (props.speakerOverlayStatus === "failed") return "failed";
+  return "none";
+});
+const speakerOverlaySaveLabels = computed(() => ({
+  saving: "Sparar namn",
+  saved: "Namnen är sparade",
+  failedMessage:
+    props.speakerOverlayErrorMessage ?? "Namnen kunde inte sparas. Försök igen.",
+}));
+const speakerOverlayHint = computed(() =>
+  speakerOverlayEntriesCoverTranscript(props.transcript.segments, props.speakerOverlayEntries)
+    ? "Namnen sparas automatiskt."
+    : "Fyll i namn för alla talare. Namn sparas automatiskt.",
+);
 
 function speakerLabels(transcript: TranscriptJson): string[] {
   const labels: string[] = [];
@@ -114,31 +142,12 @@ function handleSpeakerOverlayInput(label: string, event: Event): void {
         aria-labelledby="transcript-complete-title"
       >
         <header class="shrink-0 border-b border-navy/15 px-4 py-4">
-          <p
-            class="inline-flex min-h-6 items-center gap-2 text-supporting text-success"
+          <UiSaveStatus
+            :kind="transcriptSaveKind"
+            :labels="transcriptSaveLabels"
+            :action-disabled="!canRetryTranscriptSave"
             data-test="transcript-save-state"
-            aria-live="polite"
-          >
-            <UiGlyph
-              v-if="saveStatus === 'saved'"
-              meaning="completed"
-              class="h-4 w-4"
-              aria-hidden="true"
-            />
-            <template v-if="saveStatus === 'saved'">Sparat automatiskt</template>
-            <template v-else-if="saveStatus === 'saving'">Sparar automatiskt</template>
-            <template v-else-if="saveStatus === 'failed'">
-              {{ saveErrorMessage ?? "Transkriptet kunde inte sparas. Försök igen." }}
-            </template>
-            <template v-else>Sparar automatiskt</template>
-          </p>
-          <UiDenseActionButton
-            v-if="saveStatus === 'failed'"
-            class="mt-3"
-            label="Försök igen"
-            :disabled="!canRetryTranscriptSave"
-            data-test="transcript-save-retry"
-            @click="emit('retryTranscriptSave')"
+            @retry="emit('retryTranscriptSave')"
           />
           <h3
             id="transcript-complete-title"
@@ -215,37 +224,26 @@ function handleSpeakerOverlayInput(label: string, event: Event): void {
               >
             </label>
           </div>
-          <div class="min-w-0">
+          <div
+            class="min-w-0"
+            data-test="transcript-speaker-overlay-state"
+          >
+            <UiLoadingLine
+              v-if="speakerOverlayStatus === 'loading'"
+              label="Hämtar namn"
+            />
+            <UiSaveStatus
+              v-else-if="speakerOverlayStatus !== 'idle'"
+              :kind="speakerOverlaySaveKind"
+              :labels="speakerOverlaySaveLabels"
+              :action-disabled="speakerOverlayStatus === 'saving'"
+              @retry="emit('speakerOverlayRetry')"
+            />
             <p
-              class="inline-flex min-h-8 min-w-0 items-center gap-2 text-helper text-navy/65"
-              data-test="transcript-speaker-overlay-state"
-              aria-live="polite"
+              v-else
+              class="min-w-0 text-helper text-navy/65"
             >
-              <template v-if="speakerOverlayStatus === 'loading'">Hämtar namn.</template>
-              <template v-else-if="speakerOverlayStatus === 'saving'">
-                Sparar namn automatiskt.
-              </template>
-              <template v-else-if="speakerOverlayStatus === 'saved'">
-                <UiGlyph
-                  meaning="completed"
-                  class="h-4 w-4 shrink-0 text-success"
-                  aria-hidden="true"
-                />
-                <span>Namnen är sparade.</span>
-              </template>
-              <template v-else-if="speakerOverlayStatus === 'failed'">
-                {{ speakerOverlayErrorMessage }}
-              </template>
-              <template
-                v-else-if="
-                  speakerOverlayEntriesCoverTranscript(transcript.segments, speakerOverlayEntries)
-                "
-              >
-                Namnen sparas automatiskt.
-              </template>
-              <template v-else>
-                Fyll i namn för alla talare. Namn sparas automatiskt.
-              </template>
+              {{ speakerOverlayHint }}
             </p>
           </div>
         </section>

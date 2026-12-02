@@ -23,7 +23,7 @@ function buildPublicBootstrapPath(appId: string, context: CuratedAppRouteContext
   return `/api/v1/public/apps/${encodedAppId}`;
 }
 
-const { errorMessage, hostView, hostViewProps, isLoading, shouldBlock } = useCuratedAppHost({
+const { errorMessage, hostView, hostViewProps, isLoading, shouldBlock, reload } = useCuratedAppHost({
   hostMode: "public",
   loadApp: async (appId, context) => {
     return publicApiGet<PublicAppBootstrapResponse | PublicAppCapabilityBootstrapResponse>(
@@ -51,5 +51,6 @@ const { errorMessage, hostView, hostViewProps, isLoading, shouldBlock } = useCur
     :host-view-props="hostViewProps"
     :is-loading="isLoading"
     :should-block="shouldBlock"
+    @retry="reload"
   />
 </template>

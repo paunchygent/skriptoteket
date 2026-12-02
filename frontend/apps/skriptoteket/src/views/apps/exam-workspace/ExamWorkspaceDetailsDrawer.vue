@@ -27,7 +27,7 @@ import type {
   NativeExamDocument,
   NativeExamHeader,
 } from "../../../api/examWorkspace";
-import { UiGlyph, SystemMessage } from "../../../components/ui";
+import { UiDenseActionButton, UiGlyph, SystemMessage, UiLoadFailed } from "../../../components/ui";
 import ExamCourseCombobox from "./ExamCourseCombobox.vue";
 import { GUEST_AI_SIGN_IN } from "./examWorkspaceGuestCopy";
 import { useExamWorkspaceSignIn } from "./examWorkspaceSignIn";
@@ -73,7 +73,7 @@ const aiMode = useExamWorkspaceAiMode();
 const isGuest = computed(() => aiMode.value === "guest");
 /** The door's daily limit disables the content button for the page session. */
 const { note: aiDailyLimitNote, reached: limitReached } = aiDailyLimitFor("small");
-const { courses, courseByKey, error: catalogError } = useExamCourseCatalog(store.shared);
+const { courses, courseByKey, error: catalogError, isLoading: catalogLoading, reloadCatalog } = useExamCourseCatalog(store.shared);
 const myCourses = useExamWorkspaceMyCourses(store.shared);
 
 const courseKey = computed(() => props.document.header.course?.key ?? null);
@@ -133,19 +133,25 @@ async function rename(): Promise<void> {
 // Centralt innehåll for the chosen course.
 const content = ref<ExamCourseContent | null>(null);
 const contentError = ref(false);
+
+/** Load the central content for the chosen course; the retry calls it again. */
+async function loadContent(): Promise<void> {
+  const key = courseKey.value;
+  content.value = null;
+  contentError.value = false;
+  const teacher = store.teacher;
+  if (!key || !teacher) return;
+  try {
+    const response = await teacher.getExamCourseContent(key);
+    if (courseKey.value === key) content.value = response;
+  } catch {
+    if (courseKey.value === key) contentError.value = true;
+  }
+}
 watch(
   courseKey,
-  async (key) => {
-    content.value = null;
-    contentError.value = false;
-    const teacher = store.teacher;
-    if (!key || !teacher) return;
-    try {
-      const response = await teacher.getExamCourseContent(key);
-      if (courseKey.value === key) content.value = response;
-    } catch {
-      if (courseKey.value === key) contentError.value = true;
-    }
+  () => {
+    void loadContent();
   },
   { immediate: true },
 );
@@ -285,13 +291,13 @@ function cites(entryId: string): string | null {
       :hint="document.header.course_hint"
       @update:model-value="chooseCourse"
     />
-    <p
+    <UiLoadFailed
       v-if="catalogError"
-      role="alert"
-      class="xw-errline"
-    >
-      {{ catalogError }}
-    </p>
+      :message="catalogError"
+      :retry-disabled="catalogLoading"
+      data-test="exam-workspace-course-catalog-error"
+      @retry="reloadCatalog"
+    />
     <div
       v-if="selectedCourse"
       class="coursefoot"
@@ -341,21 +347,22 @@ function cites(entryId: string): string | null {
   >
     <h3>
       <span class="xw-grow">Centralt innehåll</span>
-      <button
-        type="button"
-        class="xw-btn xw-btn--compact"
+      <UiDenseActionButton
+        label="Föreslå innehåll"
+        :busy="contentBusy"
         :disabled="isGuest ? disabled : (!content || contentBusy || suggestBlocked !== null || disabled || limitReached)"
         :title="limitReached ? (aiDailyLimitNote ?? undefined) : suggestBlocked ?? undefined"
         :aria-describedby="limitReached ? contentLimitNoteId : undefined"
         data-test="exam-workspace-content-suggest"
         @click="handleSuggestContent"
       >
-        <UiGlyph
-          :meaning="contentBusy ? 'busy' : 'ai-assist'"
-          :size="16"
-          :class="{ 'xw-spin': contentBusy }"
-        />Föreslå innehåll
-      </button>
+        <template #leading>
+          <UiGlyph
+            meaning="ai-assist"
+            :size="16"
+          />
+        </template>
+      </UiDenseActionButton>
     </h3>
     <AiDailyLimitNote
       v-if="limitReached"
@@ -370,12 +377,12 @@ function cites(entryId: string): string | null {
         :size="16"
       />Välj en kurs för att se kursens centrala innehåll.
     </p>
-    <p
+    <UiLoadFailed
       v-else-if="contentError"
-      class="xw-errline"
-    >
-      Kursens centrala innehåll kunde inte hämtas.
-    </p>
+      message="Kursens centrala innehåll kunde inte hämtas."
+      data-test="exam-workspace-content-error"
+      @retry="loadContent"
+    />
     <template v-else-if="content">
       <p
         v-if="suggestBlocked && courseKey"

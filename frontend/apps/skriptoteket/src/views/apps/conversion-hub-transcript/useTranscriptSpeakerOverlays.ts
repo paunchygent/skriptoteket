@@ -112,6 +112,11 @@ export function useTranscriptSpeakerOverlays({
     }, SPEAKER_OVERLAY_AUTOSAVE_DELAY_MS);
   }
 
+  async function retrySpeakerOverlaySave(): Promise<void> {
+    clearSpeakerOverlayAutosave();
+    await persistSpeakerOverlays();
+  }
+
   async function persistSpeakerOverlays(): Promise<void> {
     const transcriptId = savedTranscriptId.value;
     if (!transcriptId) return;
@@ -172,6 +177,7 @@ export function useTranscriptSpeakerOverlays({
     handleSpeakerOverlayChanged,
     loadSpeakerOverlays,
     resetSpeakerOverlayState,
+    retrySpeakerOverlaySave,
     speakerOverlayCoverageComplete,
     speakerOverlayEntries,
     speakerOverlayErrorMessage,

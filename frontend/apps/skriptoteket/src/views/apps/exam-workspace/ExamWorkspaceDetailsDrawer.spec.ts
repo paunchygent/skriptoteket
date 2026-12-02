@@ -58,6 +58,7 @@ function mountDrawer(options: {
   pinia: Pinia;
   document: NativeExamDocument;
   renameFailure?: { stem: string; message: string } | null;
+  contentBusy?: boolean;
 }): VueWrapper {
   return mount(ExamWorkspaceDetailsDrawer, {
     props: {
@@ -67,7 +68,7 @@ function mountDrawer(options: {
       renameFailure: options.renameFailure ?? null,
       disabled: false,
       dirty: false,
-      contentBusy: false,
+      contentBusy: options.contentBusy ?? false,
       contentMessage: null,
       questionLabel: () => null,
     },
@@ -131,6 +132,67 @@ describe("ExamWorkspaceDetailsDrawer command messages", () => {
     await wrapper.setProps({ document: { ...untitled, title: "" } });
     await flushPromises();
     expect(guidance().text()).toContain("Skriv en titel innan du exporterar provet.");
+    wrapper.unmount();
+  });
+});
+
+describe("ExamWorkspaceDetailsDrawer load failures", () => {
+  it("shows the catalog failure with a retry that loads the catalog again", async () => {
+    apiMocks.getExamCourseCatalog.mockRejectedValueOnce(new Error("offline"));
+    const wrapper = mountDrawer({ pinia, document: buildDocument() });
+    await flushPromises();
+
+    const failure = wrapper.get('[data-test="exam-workspace-course-catalog-error"]');
+    expect(failure.attributes("data-ui")).toBe("load-failed");
+    expect(failure.text()).toContain("Det gick inte att hämta kurserna.");
+    expect(apiMocks.getExamCourseCatalog).toHaveBeenCalledTimes(1);
+
+    await failure.get('[data-ui="load-failed-retry"]').trigger("click");
+    await flushPromises();
+
+    expect(apiMocks.getExamCourseCatalog).toHaveBeenCalledTimes(2);
+    expect(wrapper.find('[data-test="exam-workspace-course-catalog-error"]').exists()).toBe(
+      false,
+    );
+    wrapper.unmount();
+  });
+
+  it("shows the content failure with a retry that loads the content again", async () => {
+    const withCourse: NativeExamDocument = {
+      ...buildDocument(),
+      header: { tags: [], course: { key: "eng5", name: "Engelska 5" } },
+    };
+    apiMocks.getExamCourseContent.mockRejectedValueOnce(new Error("offline"));
+    const wrapper = mountDrawer({ pinia, document: withCourse });
+    await flushPromises();
+
+    const failure = wrapper.get('[data-test="exam-workspace-content-error"]');
+    expect(failure.attributes("data-ui")).toBe("load-failed");
+    expect(failure.text()).toContain("Kursens centrala innehåll kunde inte hämtas.");
+    expect(apiMocks.getExamCourseContent).toHaveBeenCalledTimes(1);
+
+    await failure.get('[data-ui="load-failed-retry"]').trigger("click");
+    await flushPromises();
+
+    expect(apiMocks.getExamCourseContent).toHaveBeenCalledTimes(2);
+    expect(wrapper.find('[data-test="exam-workspace-content-error"]').exists()).toBe(false);
+    expect(wrapper.find('[data-test="exam-workspace-content-c1"]').exists()).toBe(true);
+    wrapper.unmount();
+  });
+
+  it("shows the suggest-content action as a busy shared button while content runs", async () => {
+    const withCourse: NativeExamDocument = {
+      ...buildDocument(),
+      header: { tags: [], course: { key: "eng5", name: "Engelska 5" } },
+    };
+    const wrapper = mountDrawer({ pinia, document: withCourse, contentBusy: true });
+    await flushPromises();
+
+    const button = wrapper.get('[data-test="exam-workspace-content-suggest"]');
+    expect(button.attributes("data-ui")).toBe("dense-action-button");
+    expect(button.attributes("aria-busy")).toBe("true");
+    expect(button.attributes("disabled")).toBeDefined();
+    expect(button.text()).toContain("Föreslå innehåll");
     wrapper.unmount();
   });
 });

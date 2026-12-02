@@ -127,7 +127,7 @@ describe("PlannerSeatingWorkspacePane smart-rule boundary", () => {
     expect(wrapper.text()).not.toContain("aktiva regler");
   });
 
-  it("shows smart-rule hydration errors without reintroducing inline editing", () => {
+  it("shows the shared load-failure line and retries smart-rule hydration", async () => {
     stateMocks.plannerState.smartRuleHydrationStatus = "error";
     stateMocks.plannerState.smartRuleHydrationMessage = "Kunde inte ladda smarta regler.";
 
@@ -142,10 +142,14 @@ describe("PlannerSeatingWorkspacePane smart-rule boundary", () => {
       },
     });
 
-    expect(wrapper.get('[data-test="seating-smart-hydration-error"]').text()).toContain(
-      "Kunde inte ladda smarta regler.",
-    );
+    const failed = wrapper.get('[data-test="seating-smart-hydration-error"]');
+    expect(failed.attributes("data-ui")).toBe("load-failed");
+    expect(failed.attributes("role")).toBe("alert");
+    expect(failed.text()).toContain("Kunde inte ladda smarta regler.");
     expect(wrapper.find('[data-test="seating-smart-commit-rule"]').exists()).toBe(false);
+
+    await wrapper.get('[data-ui="load-failed-retry"]').trigger("click");
+    expect(stateMocks.plannerState.retrySmartRuleHydration).toHaveBeenCalledTimes(1);
   });
 
   it("does not render false-valued near-teacher preferences as active markers", () => {

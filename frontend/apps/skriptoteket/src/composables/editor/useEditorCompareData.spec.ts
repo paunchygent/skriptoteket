@@ -85,3 +85,32 @@ describe("useEditorCompareData", () => {
     scope.stop();
   });
 });
+
+describe("useEditorCompareData retry", () => {
+  it("reloads the current target when retry is called after a failure", async () => {
+    clientMocks.apiGet.mockRejectedValueOnce(new Error("Boom"));
+    clientMocks.isApiError.mockReturnValue(false);
+
+    const compareTarget = ref<EditorCompareTarget | null>({ kind: "version", versionId: "ver-9" });
+
+    const scope = effectScope();
+    const state = scope.run(() => useEditorCompareData(compareTarget));
+
+    await flushPromises();
+    expect(clientMocks.apiGet).toHaveBeenCalledTimes(1);
+    expect(state?.errorMessage.value).toBe("Boom");
+
+    clientMocks.apiGet.mockResolvedValueOnce({
+      source_code: "print('retry')",
+      entrypoint: "run_tool",
+      bundle_files: {},
+    });
+    state?.retry();
+    await flushPromises();
+
+    expect(clientMocks.apiGet).toHaveBeenCalledTimes(2);
+    expect(state?.errorMessage.value).toBeNull();
+
+    scope.stop();
+  });
+});

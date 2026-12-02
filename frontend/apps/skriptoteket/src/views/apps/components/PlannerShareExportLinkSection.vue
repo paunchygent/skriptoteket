@@ -10,7 +10,7 @@
 
 import { computed } from "vue";
 
-import { SystemMessage, UiDenseActionButton, UiDenseSpinner } from "../../../components/ui";
+import { SystemMessage, UiDenseActionButton, UiDenseSpinner, UiLoadingLine } from "../../../components/ui";
 import { UiGlyph } from "../../../components/ui/shared";
 import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 import type { ClassroomPlannerShareArtifact } from "../classroomPlannerShareApi";
@@ -189,12 +189,10 @@ function formatActiveMeta(share: ClassroomPlannerShareArtifact): string {
           @dismiss="dismissShareErrorMessage"
         />
 
-        <p
+        <UiLoadingLine
           v-if="shareLoading && activeShareCount === 0"
-          class="px-4 py-3 text-supporting text-navy/65"
-        >
-          Hämtar länkar...
-        </p>
+          label="Hämtar länkar"
+        />
         <p
           v-else-if="activeShareCount === 0"
           class="px-4 py-3 text-supporting text-navy/65"

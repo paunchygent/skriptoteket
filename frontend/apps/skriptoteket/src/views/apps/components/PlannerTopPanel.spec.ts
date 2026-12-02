@@ -1,14 +1,15 @@
 /**
  * Planner top-panel tests.
  *
- * These tests lock the workspace header's close affordance so it uses the
- * shared icon-button primitive while retaining the existing exit behavior.
+ * These tests lock the workspace header's close affordance and its shared
+ * save-status line: the autosave state renders through UiSaveStatus, while
+ * the generic message slots keep serving overview guidance copy.
  */
 
 import { mount } from "@vue/test-utils";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { UiDenseStatusPill } from "../../../components/ui";
+import { UiSaveStatus } from "../../../components/ui";
 import PlannerTopPanel from "./PlannerTopPanel.vue";
 
 function mountTopPanel(props?: Partial<InstanceType<typeof PlannerTopPanel>["$props"]>) {
@@ -27,27 +28,70 @@ describe("PlannerTopPanel", () => {
     document.body.innerHTML = "";
   });
 
-  it.each([
-    ["neutral", "neutral"],
-    ["success", "success"],
-    ["warning", "warning"],
-    ["danger", "error"],
-  ] as const)("provides compact and full shared status pills for %s", (statusTone, sharedTone) => {
-    const wrapper = mountTopPanel({ statusLabel: "Sparat", statusTone });
-    const pills = wrapper.findAllComponents(UiDenseStatusPill);
+  it("renders the shared save status with the planner save kind", () => {
+    const wrapper = mountTopPanel({ saveKind: "saving" });
+    const saveStatus = wrapper.getComponent(UiSaveStatus);
 
-    expect(pills).toHaveLength(2);
-    expect(pills.map((pill) => pill.props("compact")).sort()).toEqual([false, true]);
-    for (const pill of pills) {
-      expect(pill.props("tone")).toBe(sharedTone);
-      expect(pill.props("label")).toBe("Sparat");
-      expect(pill.text()).toBe("Sparat");
-      expect(pill.attributes("aria-hidden")).toBeUndefined();
-    }
+    expect(saveStatus.props("kind")).toBe("saving");
+    expect(wrapper.get('[data-ui="save-status-line"]').text()).toContain("Sparar");
   });
 
-  it("does not render status pills without a status label", () => {
-    expect(mountTopPanel().findAllComponents(UiDenseStatusPill)).toHaveLength(0);
+  it("shows no save-status line without a save kind", () => {
+    const wrapper = mountTopPanel();
+
+    expect(wrapper.find('[data-ui="save-status-line"]').exists()).toBe(false);
+    expect(wrapper.find('[data-test="planner-top-panel-save-status"]').exists()).toBe(true);
+  });
+
+  it("renders the conflict notice with the existing conflict text and reloads", async () => {
+    const wrapper = mountTopPanel({
+      saveKind: "conflict",
+      conflictMessage: "Utkastet har ändrats i en annan flik.",
+    });
+    const conflict = wrapper.get('[data-save-status="conflict"]');
+
+    expect(conflict.text()).toContain("Utkastet har ändrats i en annan flik.");
+    await conflict.get('[data-ui="system-message-action"]').trigger("click");
+    expect(wrapper.emitted("reload")).toEqual([[]]);
+    expect(wrapper.emitted("retry")).toBeUndefined();
+  });
+
+  it("renders the failed-save notice with the caller message and retries", async () => {
+    const wrapper = mountTopPanel({
+      saveKind: "failed",
+      saveLabels: { failedMessage: "Kunde inte spara utkastet." },
+    });
+    const failed = wrapper.get('[data-save-status="failed"]');
+
+    expect(failed.text()).toContain("Kunde inte spara utkastet.");
+    await failed.get('[data-ui="system-message-action"]').trigger("click");
+    expect(wrapper.emitted("retry")).toEqual([[]]);
+    expect(wrapper.emitted("reload")).toBeUndefined();
+  });
+
+  it("forwards the save action disabled state to the shared status", () => {
+    const wrapper = mountTopPanel({ saveKind: "failed", saveActionDisabled: true });
+    const saveStatus = wrapper.getComponent(UiSaveStatus);
+
+    expect(saveStatus.props("actionDisabled")).toBe(true);
+  });
+
+  it("keeps the overview message slots beside the save status", () => {
+    const wrapper = mountTopPanel({
+      statusMessage: "Välj klassrum för att komma igång.",
+      supportingText: "Slumpa eller placera eleverna.",
+      compactStatusMessage: "Börja med att skapa en klasslista.",
+    });
+
+    expect(wrapper.get('[data-test="planner-top-panel-status-message"]').text()).toContain(
+      "Välj klassrum för att komma igång.",
+    );
+    expect(wrapper.get('[data-test="planner-top-panel-supporting-text"]').text()).toContain(
+      "Slumpa eller placera eleverna.",
+    );
+    expect(wrapper.get('[data-test="planner-top-panel-compact-status-message"]').text()).toContain(
+      "Börja med att skapa en klasslista.",
+    );
   });
 
   it("keeps the exit action as an accessible icon button", async () => {

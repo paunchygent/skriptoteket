@@ -27,9 +27,7 @@ export function useEditorCompareData(
 
   let requestCounter = 0;
 
-  watch(
-    compareTarget,
-    async (target) => {
+  async function loadTarget(target: EditorCompareTarget | null): Promise<void> {
       requestCounter += 1;
       const requestId = requestCounter;
 
@@ -110,9 +108,15 @@ export function useEditorCompareData(
           isLoading.value = false;
         }
       }
-    },
-    { immediate: true },
-  );
+  }
+
+  watch(compareTarget, (target) => {
+    void loadTarget(target);
+  }, { immediate: true });
+
+  function retry(): void {
+    void loadTarget(compareTarget.value);
+  }
 
   return {
     compareEditor,
@@ -120,5 +124,6 @@ export function useEditorCompareData(
     compareBundleFiles,
     isLoading,
     errorMessage,
+    retry,
   };
 }

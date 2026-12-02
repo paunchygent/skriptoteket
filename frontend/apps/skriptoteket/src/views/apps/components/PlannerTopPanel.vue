@@ -17,8 +17,10 @@ import {
 } from "../../../components/icons";
 import {
   UiDenseIconButton,
-  UiDenseStatusPill,
+  UiSaveStatus,
   UiSegmentedToggle,
+  type UiSaveStatusKind,
+  type UiSaveStatusLabels,
   type UiSegmentedToggleOption,
 } from "../../../components/ui";
 import { UiGlyph, type UiGlyphMeaning } from "../../../components/ui/shared";
@@ -42,6 +44,10 @@ const props = withDefaults(
     statusLabel?: string | null;
     statusMessage?: string | null;
     statusTone?: StatusTone;
+    saveKind?: UiSaveStatusKind;
+    conflictMessage?: string | null;
+    saveLabels?: Partial<UiSaveStatusLabels> | null;
+    saveActionDisabled?: boolean;
     exitLabel?: string;
   }>(),
   {
@@ -57,6 +63,10 @@ const props = withDefaults(
     statusLabel: null,
     statusMessage: null,
     statusTone: "neutral",
+    saveKind: "none",
+    conflictMessage: null,
+    saveLabels: null,
+    saveActionDisabled: false,
     exitLabel: "Avsluta",
   },
 );
@@ -64,6 +74,8 @@ const props = withDefaults(
 const emit = defineEmits<{
   (e: "update:modeValue", value: WorkspaceMode): void;
   (e: "exit"): void;
+  (e: "reload"): void;
+  (e: "retry"): void;
 }>();
 
 const modeSheetOpen = ref(false);
@@ -144,10 +156,6 @@ const activeModeLabel = computed(() => {
   }
   return activeModeOption.value?.label ?? "Översikt";
 });
-
-const sharedStatusTone = computed(() => (
-  props.statusTone === "danger" ? "error" : props.statusTone
-));
 
 function selectWorkspaceMode(value: string): void {
   if (value === "overview" || value === "grouping" || value === "seating" || value === "rules") {
@@ -338,25 +346,15 @@ function modeOptionMetadata(option: UiSegmentedToggleOption): ModeMetadata {
     </Teleport>
 
     <div class="planner-top-panel-status flex min-h-[2rem] flex-wrap items-center gap-2 text-supporting text-navy/65">
-      <template v-if="statusLabel">
-        <span class="contents lg:hidden">
-          <UiDenseStatusPill
-            :label="statusLabel"
-            :tone="sharedStatusTone"
-            :title="statusLabel"
-            compact
-            data-test="planner-top-panel-status-label"
-          />
-        </span>
-        <span class="hidden lg:contents">
-          <UiDenseStatusPill
-            :label="statusLabel"
-            :tone="sharedStatusTone"
-            :title="statusLabel"
-            data-test="planner-top-panel-status-label"
-          />
-        </span>
-      </template>
+      <UiSaveStatus
+        :kind="saveKind"
+        :conflict-message="conflictMessage ?? undefined"
+        :labels="saveLabels ?? undefined"
+        :action-disabled="saveActionDisabled"
+        data-test="planner-top-panel-save-status"
+        @reload="emit('reload')"
+        @retry="emit('retry')"
+      />
       <span
         v-if="statusMessage"
         data-test="planner-top-panel-status-message"

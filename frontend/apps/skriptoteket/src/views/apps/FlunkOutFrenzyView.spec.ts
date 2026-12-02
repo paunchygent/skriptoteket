@@ -15,6 +15,7 @@ import type {
   GameHudSnapshot,
   GameRuntimeFactoryOptions,
 } from "../../components/apps/flunk-out-frenzy/gameHostTypes";
+import { UiLoadingLine } from "../../components/ui";
 import { createInitialHudSnapshot } from "../../components/apps/flunk-out-frenzy/game/core/runtimeTypes";
 
 const { apiGet } = vi.hoisted(() => ({
@@ -293,6 +294,44 @@ describe("FlunkOutFrenzyView", () => {
     const muteButton = findButton(wrapper, "Ljud");
     expect(muteButton.text()).toContain("Ljud avstängt");
     expect(muteButton.attributes("disabled")).toBeDefined();
+  });
+
+  it("loads bootstrap again through the shared load failure retry", async () => {
+    apiGet
+      .mockRejectedValueOnce(
+        new Error("Bootstrap failed", {
+          cause: {
+            name: "ApiError",
+          },
+        }),
+      )
+      .mockResolvedValueOnce(bootstrapPayload());
+
+    const wrapper = mount(FlunkOutFrenzyView, {
+      props: {
+        runtimeFactory: (_options) => Promise.resolve(new FakeRuntime()),
+      },
+    });
+    await flushBootstrap();
+
+    const failed = wrapper.get("[data-ui='load-failed']");
+    expect(failed.attributes("role")).toBe("alert");
+    expect(failed.text()).toContain("Bootstrap failed");
+    await wrapper.get("[data-ui='load-failed-retry']").trigger("click");
+    await flushBootstrap();
+
+    expect(wrapper.find("[data-ui='load-failed']").exists()).toBe(false);
+    expect(wrapper.find("[data-test='bootstrap-ready']").exists()).toBe(true);
+  });
+
+  it("renders the pending bootstrap through the shared loading line", () => {
+    apiGet.mockReturnValue(new Promise(() => undefined));
+
+    const wrapper = mount(FlunkOutFrenzyView);
+
+    const line = wrapper.get("[data-ui='loading-line']");
+    expect(line.attributes("role")).toBe("status");
+    expect(wrapper.findComponent(UiLoadingLine).props("label")).toBe("Laddar kvällspasset");
   });
 
   it("renders an error state when bootstrap fails", async () => {

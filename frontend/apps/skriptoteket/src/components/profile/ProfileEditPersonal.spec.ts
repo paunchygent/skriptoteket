@@ -1,11 +1,13 @@
 import { mount } from "@vue/test-utils";
 import { describe, expect, it, vi } from "vitest";
+import { nextTick } from "vue";
 
 import type { components } from "../../api/openapi";
 import ProfileEditPersonal from "./ProfileEditPersonal.vue";
 
+const { updateProfile } = vi.hoisted(() => ({ updateProfile: vi.fn() }));
 vi.mock("../../composables/useProfile", () => ({
-  useProfile: () => ({ updateProfile: vi.fn() }),
+  useProfile: () => ({ updateProfile }),
 }));
 vi.mock("../../composables/useToast", () => ({
   useToast: () => ({ success: vi.fn() }),
@@ -41,6 +43,33 @@ describe("ProfileEditPersonal shared feedback", () => {
 
     await wrapper.get("form").trigger("submit");
     expect(wrapper.get('[role="alert"]').text()).toContain("Förnamn och efternamn krävs.");
+    wrapper.unmount();
+  });
+});
+
+describe("ProfileEditPersonal busy save", () => {
+  it("shows the shared busy button while saving and restores it after", async () => {
+    let resolveSave!: (value: unknown) => void;
+    updateProfile.mockImplementationOnce(
+      () => new Promise((resolve) => { resolveSave = resolve; }),
+    );
+    const wrapper = mountEditor();
+
+    await wrapper.get("#edit-first-name").setValue("Anna");
+    await wrapper.get("#edit-last-name").setValue("Andersson");
+    await wrapper.get("form").trigger("submit");
+    await nextTick();
+
+    const busyButton = wrapper.get('[data-ui="dense-action-button"]');
+    expect(busyButton.attributes("aria-busy")).toBe("true");
+    expect(busyButton.attributes("aria-label")).toBe("Sparar...");
+    expect((busyButton.element as HTMLButtonElement).disabled).toBe(true);
+
+    resolveSave({ profile: null });
+    await nextTick();
+    await nextTick();
+
+    expect(wrapper.find('[data-ui="dense-action-button"][aria-busy="true"]').exists()).toBe(false);
     wrapper.unmount();
   });
 });

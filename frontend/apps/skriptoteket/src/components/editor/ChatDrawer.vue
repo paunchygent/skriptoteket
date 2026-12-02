@@ -51,6 +51,21 @@ const { message: editOpsDisabledMessage, dismiss: dismissEditOpsDisabled } = use
   () => props.editOpsDisabledMessage,
 );
 
+function handleChatErrorDismiss(): void {
+  dismissChatError();
+  emit("clearError");
+}
+
+function handleEditOpsErrorDismiss(): void {
+  dismissEditOpsError();
+  emit("clearEditOpsError");
+}
+
+function handleEditOpsDisabledDismiss(): void {
+  dismissEditOpsDisabled();
+  emit("clearEditOpsDisabled");
+}
+
 const isColumnVariant = computed(() => props.variant === "column");
 const isRailOnlyOnMobile = computed(() => isColumnVariant.value && props.isCollapsed);
 
@@ -132,13 +147,13 @@ const assistantActivity = computed(() => {
               :model-value="chatErrorMessage"
               tone="failure"
               dismissible
-              @dismiss="dismissChatError"
+              @dismiss="handleChatErrorDismiss"
             />
             <SystemMessage
               :model-value="editOpsErrorMessage"
               tone="failure"
               dismissible
-              @dismiss="dismissEditOpsError"
+              @dismiss="handleEditOpsErrorDismiss"
             />
             <SystemMessage
               :model-value="editOpsDisabledMessage"
@@ -147,7 +162,7 @@ const assistantActivity = computed(() => {
               role="status"
               aria-live="polite"
               aria-atomic="true"
-              @dismiss="dismissEditOpsDisabled"
+              @dismiss="handleEditOpsDisabledDismiss"
             />
           </div>
 

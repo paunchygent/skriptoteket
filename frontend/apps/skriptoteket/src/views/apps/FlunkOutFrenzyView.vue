@@ -26,6 +26,7 @@ import { useCabinetFrameSizing } from "./composables/useCabinetFrameSizing";
 import FofStatusCluster from "./components/FofStatusCluster.vue";
 import FofServiceCluster from "./components/FofServiceCluster.vue";
 import FofSettingsPanel from "./components/FofSettingsPanel.vue";
+import { UiLoadFailed, UiLoadingLine } from "../../components/ui";
 
 const props = defineProps<{
   runtimeFactory?: GameRuntimeFactory;
@@ -215,9 +216,7 @@ watch(isGameplayFocusMode, () => {
       <p class="fof-shell__eyebrow">
         Flunk-Out Frenzy
       </p>
-      <h1 class="fof-shell__title">
-        Laddar kvällspasset…
-      </h1>
+      <UiLoadingLine label="Laddar kvällspasset" />
       <p class="fof-shell__copy">
         Hämtar bootstrap, ruleset och de första spelinställningarna innan vi
         släcker klassrummet och tänder spelmaskinen.
@@ -235,16 +234,10 @@ watch(isGameplayFocusMode, () => {
       <h1 class="fof-shell__title">
         Flunk-Out Frenzy kunde inte starta
       </h1>
-      <p class="fof-shell__copy">
-        {{ bootstrapError }}
-      </p>
-      <button
-        class="fof-action fof-action--primary"
-        type="button"
-        @click="loadBootstrap"
-      >
-        Försök igen
-      </button>
+      <UiLoadFailed
+        :message="bootstrapError"
+        @retry="loadBootstrap"
+      />
     </div>
 
     <div

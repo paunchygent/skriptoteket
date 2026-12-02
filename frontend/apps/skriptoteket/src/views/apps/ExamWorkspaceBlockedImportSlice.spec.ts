@@ -76,7 +76,7 @@ async function examWithUnsavedEdit(): Promise<Wrapper> {
   await selectItemRow(wrapper, "item_001");
   await wrapper.find('[data-test="exam-workspace-item-points-input"]').setValue("7");
   await flushPromises();
-  expect(wrapper.get('[data-test="exam-workspace-save-state"]').text()).toContain("Sparar …");
+  expect(wrapper.get('[data-test="exam-workspace-save-state"]').text()).toContain("Sparar…");
   return wrapper;
 }
 
@@ -111,7 +111,7 @@ describe("import while the open exam has unsaved changes", () => {
 
     expect(apiMocks.importExamWorkspaceDocument).toHaveBeenCalledTimes(1);
     expect(wrapper.find('[data-test="exam-workspace-source-file-error"]').exists()).toBe(false);
-    expect(wrapper.get('[data-test="exam-workspace-save-state"]').text()).toContain("Sparar …");
+    expect(wrapper.get('[data-test="exam-workspace-save-state"]').text()).toContain("Sparar…");
     expect(
       wrapper.find<HTMLInputElement>('[data-test="exam-workspace-item-points-input"]').element
         .value,
@@ -135,7 +135,7 @@ describe("import while the open exam has unsaved changes", () => {
 
     expect(picker(wrapper).element.disabled).toBe(false);
     expect(wrapper.find('[data-test="exam-workspace-open-dirty-hint"]').exists()).toBe(false);
-    expect(wrapper.get('[data-test="exam-workspace-save-state"]').text()).not.toContain("Sparar …");
+    expect(wrapper.get('[data-test="exam-workspace-save-state"]').text()).not.toContain("Sparar…");
     await dropDocx(wrapper);
     expect(apiMocks.importExamWorkspaceDocument).toHaveBeenCalledTimes(2);
   });

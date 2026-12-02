@@ -19,6 +19,7 @@ import {
 import LandingAuthenticatedPreview from "../components/home/LandingAuthenticatedPreview.vue";
 import LandingClassroomPreview from "../components/home/LandingClassroomPreview.vue";
 import { UiGlyph } from "../components/ui/shared";
+import { SystemMessage } from "../components/ui";
 import { useHomeDashboard } from "../composables/home/useHomeDashboard";
 import { useAuthStore } from "../stores/auth";
 
@@ -135,6 +136,14 @@ onMounted(async () => {
     isAdmin: canSeeAdmin.value,
   });
 });
+
+async function retryDashboard(): Promise<void> {
+  dashboardError.value = null;
+  await loadDashboard({
+    isContributor: canSeeContributor.value,
+    isAdmin: canSeeAdmin.value,
+  });
+}
 </script>
 
 <template>
@@ -198,12 +207,14 @@ onMounted(async () => {
          ═══════════════════════════════════════════════════════════════════════ -->
     <template v-else>
       <div class="space-y-10">
-        <div
+        <SystemMessage
           v-if="dashboardError"
-          class="border border-error bg-panel px-4 py-3 text-supporting text-error"
-        >
-          {{ dashboardError }}
-        </div>
+          :model-value="dashboardError"
+          tone="failure"
+          :dismissible="false"
+          action-label="Försök igen"
+          @action="retryDashboard"
+        />
 
         <section class="max-w-[40rem] space-y-2">
           <h1 class="page-title">

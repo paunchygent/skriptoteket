@@ -91,6 +91,7 @@ const {
   conversionError,
   conversionMessage,
   conversionProgress,
+  conversionStatus,
   importBlocked,
   isBusy,
   isConverting,
@@ -126,6 +127,8 @@ const openSaveState = computed(() => openSaveStatus.value.state);
 const openSaveDetail = computed(() =>
   openSaveStatus.value.state === "unsaved" ? openSaveStatus.value.detail : null,
 );
+/** The conversion's current phase for the progress steps; null while no status names one. */
+const conversionPhase = computed(() => conversionStatus.value?.phase ?? null);
 </script>
 
 <template>
@@ -157,6 +160,7 @@ const openSaveDetail = computed(() =>
       :conversion-message="conversionMessage"
       :conversion-error="conversionError"
       :conversion-progress="conversionProgress"
+      :conversion-phase="conversionPhase"
       :is-converting="isConverting"
       :is-importing="isImporting"
       :notes="notes"

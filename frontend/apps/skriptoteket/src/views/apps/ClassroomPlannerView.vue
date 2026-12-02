@@ -7,7 +7,7 @@
  * overview-first boot flow, shell transitions, and exit-to-origin behavior.
  */
 
-import { SystemMessage } from "../../components/ui";
+import { SystemMessage, UiLoadFailed, UiLoadingLine } from "../../components/ui";
 import CreateRosterModal from "./components/CreateRosterModal.vue";
 import PlannerClassWorkspace from "./components/PlannerClassWorkspace.vue";
 import PlannerConfirmationDialog from "./components/PlannerConfirmationDialog.vue";
@@ -25,6 +25,7 @@ const {
   isBootstrapping,
   isLoadingClassWorkspace,
   bootstrapError,
+  retryBootstrap,
   plannerActionError,
   classWorkspaceSummary,
   visibleOverviewGroupingDraft,
@@ -153,17 +154,15 @@ function templateDeleteConfirmation(name: string) {
       </div>
     </header>
 
-    <div
+    <UiLoadingLine
       v-if="isBootstrapping"
-      class="rounded-[var(--huleedu-panel-radius)] border border-navy/20 bg-panel px-4 py-12 text-center text-sm font-semibold uppercase tracking-[var(--huleedu-tracking-label)] text-navy"
-    >
-      Laddar planeringsmiljön...
-    </div>
+      label="Laddar planeringsmiljön"
+    />
 
-    <SystemMessage
+    <UiLoadFailed
       v-else-if="bootstrapError"
-      :model-value="bootstrapError"
-      tone="failure"
+      :message="bootstrapError ?? ''"
+      @retry="void retryBootstrap()"
     />
 
     <SystemMessage

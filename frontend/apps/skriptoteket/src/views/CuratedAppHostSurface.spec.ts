@@ -32,17 +32,22 @@ describe("CuratedAppHostSurface", () => {
       shouldBlock: true,
     });
 
-    expect(wrapper.get('[role="status"]').text()).toBe("Laddar...");
-    expect(wrapper.find('[role="alert"]').exists()).toBe(false);
+    expect(wrapper.get('[data-ui="loading-line"]').attributes("role")).toBe("status");
+    expect(wrapper.find('[data-ui="load-failed"]').exists()).toBe(false);
     expect(wrapper.find("main").exists()).toBe(false);
-    expect(wrapper.findAll('[role="status"]')).toHaveLength(1);
 
     await wrapper.setProps({ isLoading: false });
-    const alert = wrapper.get('[role="alert"]');
-    expect(alert.text()).toBe("Appen kunde inte öppnas");
-    expect(alert.attributes("aria-live")).toBe("assertive");
-    expect(alert.attributes("aria-atomic")).toBe("true");
+    const failure = wrapper.get('[data-ui="load-failed"]');
+    expect(failure.attributes("role")).toBe("alert");
+    expect(failure.text()).toContain("Appen kunde inte öppnas");
     expect(wrapper.find("main").exists()).toBe(false);
+  });
+
+  it("emits retry from the load-failure line", async () => {
+    const wrapper = mountSurface({ errorMessage: "Appen kunde inte öppnas" });
+
+    await wrapper.get('[data-ui="load-failed-retry"]').trigger("click");
+    expect(wrapper.emitted("retry")).toEqual([[]]);
   });
 
   it("announces the blocked state instead of mounting either app view", () => {

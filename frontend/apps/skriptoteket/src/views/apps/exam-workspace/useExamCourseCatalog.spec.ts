@@ -99,4 +99,29 @@ describe("useExamCourseCatalog", () => {
     }
     expect(getExamCourseCatalog).toHaveBeenCalledTimes(1);
   });
+
+  it("reloads the catalog on demand and clears the error", async () => {
+    vi.mocked(getExamCourseCatalog).mockRejectedValueOnce(new Error("Catalog unavailable"));
+    vi.mocked(getExamCourseCatalog).mockResolvedValue({
+      courses: COURSES,
+      registered_course_keys: [],
+      generated_at: "2026-10-16T17:00:00Z",
+    });
+    const { useExamCourseCatalog } = await import("./useExamCourseCatalog");
+    const catalog = useExamCourseCatalog(serverExamWorkspaceStore.shared);
+    await flushPromises();
+    expect(catalog.isLoading.value).toBe(false);
+    expect(catalog.error.value).toBe(
+      "Det gick inte att hämta kurserna. Ladda om sidan och försök igen.",
+    );
+
+    catalog.reloadCatalog();
+    expect(catalog.isLoading.value).toBe(true);
+    await flushPromises();
+
+    expect(getExamCourseCatalog).toHaveBeenCalledTimes(2);
+    expect(catalog.isLoading.value).toBe(false);
+    expect(catalog.error.value).toBeNull();
+    expect(catalog.courses.value).toEqual(COURSES);
+  });
 });

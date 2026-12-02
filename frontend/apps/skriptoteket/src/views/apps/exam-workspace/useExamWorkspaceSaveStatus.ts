@@ -3,7 +3,7 @@
  *
  * Domain purpose:
  *   One computed save status for the one save model (TASK-SKRIPT-40-04-14,
- *   item 6): `Sparar …` while an edit is pending, being stored or otherwise
+ *   item 6): `Sparar…` while an edit is pending, being stored or otherwise
  *   unconfirmed, `Sparat HH:MM` once no attempt, unresolved piece, kept key
  *   or net edit stays unconfirmed, and `Inte sparat` with the reason when a store failed, was
  *   refused, met the edit lease held by the other tab while the edit was
@@ -26,7 +26,6 @@ import type { ComputedRef } from "vue";
 
 import { isApiError } from "../../../api/client";
 import type { NativeExamDocument } from "../../../api/examWorkspace";
-import { useToast } from "../../../composables/useToast";
 import { examWorkspaceGuestSaveStatus } from "./examWorkspaceGuestDraft";
 import { examWorkspaceSaveRefusalCopy } from "./examWorkspaceItemSaveRules";
 import type { FenceToken } from "./examWorkspaceSyncFence";
@@ -92,7 +91,6 @@ function hasItemIds(details: unknown): boolean {
 }
 
 export function useExamWorkspaceSaveStatus(deps: ExamWorkspaceSaveStatusDeps) {
-  const toast = useToast();
   /** When the last store or move was confirmed, as an ISO timestamp. */
   const lastSavedAt = ref<string | null>(null);
   /** The refusal reason of the last concluded store; null once a store succeeds. */
@@ -102,14 +100,14 @@ export function useExamWorkspaceSaveStatus(deps: ExamWorkspaceSaveStatusDeps) {
   /**
    * True since a store met `EDIT_LEASE_HELD` with an edit still unconfirmed.
    * The tab turns read-only and keeps that edit visible, so the status reads
-   * `Inte sparat` with the lease reason instead of `Sparar …`.
+   * `Inte sparat` with the lease reason instead of `Sparar…`.
    */
   const leaseLostWithPendingEdit = ref(false);
   let retryTimer: ReturnType<typeof setTimeout> | null = null;
   let disposed = false;
 
   /**
-   * One computed save status: `Sparar …` while an edit is pending, stored or
+   * One computed save status: `Sparar…` while an edit is pending, stored or
    * otherwise unconfirmed, `Inte sparat` with the reason once a store
    * concluded refused, failed or lost the lease with the edit still
    * unconfirmed, or while the sync gate still holds a refused edit, else
@@ -148,13 +146,13 @@ export function useExamWorkspaceSaveStatus(deps: ExamWorkspaceSaveStatusDeps) {
   });
 
   /**
-   * The header's status text: `Sparar …`, `Sparat HH:MM` (or the guest form
+   * The header's status text: `Sparar…`, `Sparat HH:MM` (or the guest form
    * `Sparat i webbläsaren HH:MM` for a guest exam), or `Inte sparat`.
    */
   const saveText = computed(() => {
     const status = saveStatus.value;
     if (status.state === "saving") {
-      return "Sparar …";
+      return "Sparar…";
     }
     if (status.state === "unsaved") {
       return "Inte sparat";
@@ -184,14 +182,13 @@ export function useExamWorkspaceSaveStatus(deps: ExamWorkspaceSaveStatusDeps) {
     deps.noteStored(token, document);
   }
 
-  /** A store failed; the pending edit stays, toasts once per outage, and retries. */
+  /**
+   * A store failed; the pending edit stays and the store is retried. The
+   * header's failed notice already shows the reason, so no toast is sent.
+   */
   function noteFailed(token: FenceToken): void {
     if (!deps.isCurrent(token)) {
       return;
-    }
-    if (!lastFailure.value) {
-      // One toast per outage: the retry below keeps storing without repeating it.
-      toast.failure(AUTOSAVE_FAILURE_COPY);
     }
     lastFailure.value = true;
     leaseLostWithPendingEdit.value = false;
@@ -209,7 +206,7 @@ export function useExamWorkspaceSaveStatus(deps: ExamWorkspaceSaveStatusDeps) {
   /**
    * A store met `EDIT_LEASE_HELD` with an edit still unconfirmed. The tab
    * turns read-only and keeps that edit visible, so the status leaves
-   * `Sparar …` for `Inte sparat` with the lease reason. It promises no
+   * `Sparar…` for `Inte sparat` with the lease reason. It promises no
    * retry: while read-only no 5 s retry is scheduled, and the generic retry
    * copy never shows here. A read-only tab with no pending edit keeps
    * today's status. Cleared when the tab takes over again and its edit is

@@ -115,14 +115,15 @@ onUnmounted(() => {
             Standardinställningar sparas per användare. Du kan alltid ändra dem senare.
           </p>
           <div class="flex flex-wrap items-center gap-workbench-control-gap">
-            <button
-              type="button"
-              class="btn-primary"
+            <UiDenseActionButton
+              label="Spara som standard"
+              busy-label="Sparar…"
+              tone="primary"
+              :busy="props.isDefaultsSaving"
               :disabled="props.isDefaultsSaving || !props.canCalculate"
+              reserve-busy-slot
               @click="emit('saveDefaults')"
-            >
-              {{ props.isDefaultsSaving ? "Sparar…" : "Spara som standard" }}
-            </button>
+            />
             <button
               type="button"
               class="btn-ghost"
@@ -147,22 +148,22 @@ onUnmounted(() => {
             Du kan också spara och ladda standardinställningar som en fil i Mina filer.
           </p>
           <div class="flex flex-wrap items-center gap-workbench-control-gap">
-            <button
-              type="button"
-              class="btn-ghost"
+            <UiDenseActionButton
+              label="Spara i Mina filer"
+              busy-label="Sparar…"
+              :busy="props.isSavingDefaultsToVault"
               :disabled="props.isSavingDefaultsToVault || !props.canCalculate"
+              reserve-busy-slot
               @click="emit('saveDefaultsToVault')"
-            >
-              {{ props.isSavingDefaultsToVault ? "Sparar…" : "Spara i Mina filer" }}
-            </button>
-            <button
-              type="button"
-              class="btn-ghost"
+            />
+            <UiDenseActionButton
+              label="Ladda från Mina filer"
+              busy-label="Laddar…"
+              :busy="props.isLoadingDefaultsFromVault"
               :disabled="props.isLoadingDefaultsFromVault"
+              reserve-busy-slot
               @click="emit('openDefaultsVaultPicker')"
-            >
-              {{ props.isLoadingDefaultsFromVault ? "Laddar…" : "Ladda från Mina filer" }}
-            </button>
+            />
           </div>
           <p
             v-if="props.lastSavedDefaultsVaultRef"

@@ -68,6 +68,67 @@ describe("TranscriptFormatterExportPanel", () => {
     expect(wrapper.emitted("saveFormatterArtifact")).toEqual([["md"]]);
   });
 
+  it("renders waits through the shared loading line", () => {
+    const downloading = mountPanel({
+      actionStates: {
+        transcript_txt: { download: "running", save: "idle", savedFilename: null },
+      },
+    });
+    const downloadingLine = downloading.findComponent({ name: "UiLoadingLine" });
+    expect(downloadingLine.exists()).toBe(true);
+    expect(downloadingLine.props("label")).toBe("Hämtar filen");
+
+    const saving = mountPanel({
+      actionStates: {
+        transcript_txt: { download: "idle", save: "running", savedFilename: null },
+      },
+    });
+    expect(saving.findComponent({ name: "UiLoadingLine" }).props("label")).toBe(
+      "Sparar i Mina filer",
+    );
+
+    const creating = mountPanel({ status: "running" });
+    expect(creating.findComponent({ name: "UiLoadingLine" }).props("label")).toBe(
+      "Skapar filer",
+    );
+
+    const queued = mountPanel({ status: "pending" });
+    expect(queued.findComponent({ name: "UiLoadingLine" }).props("label")).toBe(
+      "Filerna är köade",
+    );
+  });
+
+  it("renders failures through a non-dismissible failure message", () => {
+    const actionFailed = mountPanel({
+      actionStates: {
+        transcript_txt: { download: "failed", save: "idle", savedFilename: null },
+      },
+    });
+    const actionFailure = actionFailed.get(
+      "[data-test='transcript-formatter-export-state'] [data-ui='system-message']",
+    );
+    expect(actionFailure.text()).toContain("Det gick inte att hämta filen.");
+    expect(actionFailure.find("[data-ui='system-message-dismiss']").exists()).toBe(false);
+
+    const exportFailed = mountPanel({ status: "failed" });
+    expect(
+      exportFailed.get("[data-test='transcript-formatter-export-state']").text(),
+    ).toContain("Filerna kunde inte skapas. Försök igen.");
+  });
+
+  it("keeps done states as plain text", () => {
+    expect(
+      mountPanel({ status: "succeeded" }).get(
+        "[data-test='transcript-formatter-export-state']",
+      ).text(),
+    ).toContain("Filer är klara.");
+    expect(
+      mountPanel({ canRequest: true, status: "not_requested" }).get(
+        "[data-test='transcript-formatter-export-state']",
+      ).text(),
+    ).toContain("Välj format och använd en av åtgärderna.");
+  });
+
   it("blocks unavailable formats and running artifact actions without emitting work", async () => {
     const wrapper = mountPanel();
     const download = wrapper.get("[data-test='transcript-download-selected-format']");

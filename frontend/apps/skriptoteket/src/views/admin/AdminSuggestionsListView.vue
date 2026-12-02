@@ -5,7 +5,7 @@ import { RouterLink } from "vue-router";
 import { apiGet, isApiError } from "../../api/client";
 import type { components } from "../../api/openapi";
 import ToolListRow from "../../components/tools/ToolListRow.vue";
-import { SystemMessage, UiDenseStatusPill } from "../../components/ui";
+import { UiDenseStatusPill, UiLoadFailed, UiLoadingLine } from "../../components/ui";
 
 type ListSuggestionsResponse = components["schemas"]["ListSuggestionsResponse"];
 type SuggestionSummary = components["schemas"]["SuggestionSummary"];
@@ -81,17 +81,15 @@ onMounted(() => {
       <p class="page-description">Lista över inkomna förslag som väntar på beslut.</p>
     </div>
 
-    <div
+    <UiLoadingLine
       v-if="isLoading"
-      class="p-4 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-supporting text-navy/70"
-    >
-      Laddar...
-    </div>
+      label="Laddar förslag"
+    />
 
-    <SystemMessage
+    <UiLoadFailed
       v-else-if="errorMessage"
-      :model-value="errorMessage"
-      tone="failure"
+      :message="errorMessage"
+      @retry="load"
     />
 
     <div

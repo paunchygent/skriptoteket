@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { nextTick } from "vue";
 
 import { mountWithContext } from "../../test/utils";
-import { SystemMessage } from "../ui";
+import { SystemMessage, UiDenseActionButton } from "../ui";
 import WorkflowActionModal from "./WorkflowActionModal.vue";
 
 const baseProps = {
@@ -21,7 +21,7 @@ const baseProps = {
   blockedIntro: "Följande behöver vara klart innan du kan begära publicering:",
   blockedHelpLabel: "Öppna hjälp",
   isSubmitting: false,
-  confirmButtonClass: "btn-primary",
+  confirmButtonTone: "primary",
 } as const;
 
 function visibleErrorMessages(wrapper: ReturnType<typeof mountWithContext>) {
@@ -49,11 +49,28 @@ describe("WorkflowActionModal", () => {
     await nextTick();
 
     expect(visibleErrorMessages(wrapper)).toHaveLength(0);
+    expect(wrapper.emitted("update:error")).toEqual([[null]]);
     await wrapper.setProps({ error: "Kunde inte skicka igen." });
     await nextTick();
     messages = visibleErrorMessages(wrapper);
     expect(messages).toHaveLength(1);
     expect(messages[0].text()).toContain("Kunde inte skicka igen.");
+    wrapper.unmount();
+  });
+});
+
+describe("WorkflowActionModal submit feedback", () => {
+  it("shows the shared busy button while submitting", () => {
+    const wrapper = mountWithContext(WorkflowActionModal, {
+      props: { ...baseProps, isSubmitting: true },
+      attachTo: document.body,
+    });
+
+    const actions = wrapper.findAllComponents(UiDenseActionButton);
+    const busy = actions.find((action) => action.props("busy") === true);
+    expect(busy, "Missing busy confirm button").toBeDefined();
+    expect(busy!.props("busyLabel")).toBe("Arbetar...");
+    expect(busy!.attributes("aria-busy")).toBe("true");
     wrapper.unmount();
   });
 });

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import HelpTopicLayout from "../HelpTopicLayout.vue";
+import { UiLoadingLine } from "../../ui";
 import { useHelp } from "../useHelp";
 
 const { showIndex } = useHelp();
@@ -10,8 +11,6 @@ const { showIndex } = useHelp();
     title="Laddar hjälp"
     @back="showIndex"
   >
-    <p class="text-supporting text-navy/70">
-      Hämtar innehållet. Det här tar bara en liten stund.
-    </p>
+    <UiLoadingLine label="Laddar hjälp" />
   </HelpTopicLayout>
 </template>

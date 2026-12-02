@@ -3,6 +3,7 @@ import { createMemoryHistory, createRouter } from "vue-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { apiFetch, apiGet, apiPost } from "../../api/client";
+import { UiLoadingLine } from "../../components/ui";
 import ReagentPrepChefView from "./ReagentPrepChefView.vue";
 
 import type {
@@ -117,13 +118,18 @@ describe("ReagentPrepChefView step actions", () => {
     });
     wrappers.push(wrapper);
 
-    expect(wrapper.get('[role="status"]').text()).toContain("Laddar");
-    expect(wrapper.find('[role="alert"]').exists()).toBe(false);
+    expect(wrapper.find('[data-ui="loading-line"]').exists()).toBe(true);
+    expect(wrapper.findComponent(UiLoadingLine).props("label")).toBe("Laddar appen");
+    expect(wrapper.find('[data-ui="load-failed"]').exists()).toBe(false);
     await flushPromises();
-    const alert = wrapper.get('[role="alert"]');
-    expect(alert.text()).toBe("Det gick inte att ladda appen.");
-    expect(alert.attributes("aria-live")).toBe("assertive");
-    expect(alert.attributes("aria-atomic")).toBe("true");
+    const failed = wrapper.get('[data-ui="load-failed"]');
+    expect(failed.attributes("role")).toBe("alert");
+    expect(failed.text()).toContain("Det gick inte att ladda appen.");
+    await wrapper.get('[data-ui="load-failed-retry"]').trigger("click");
+    await flushPromises();
+    expect(wrapper.find('[data-ui="load-failed"]').exists()).toBe(false);
+    expect(wrapper.find('[data-ui="loading-line"]').exists()).toBe(false);
+    expect(wrapper.get("h1").text()).toBe("Reagensberedning");
   });
 
   it("keeps result and risk disabled until a successful calculation and updates the selected step", async () => {

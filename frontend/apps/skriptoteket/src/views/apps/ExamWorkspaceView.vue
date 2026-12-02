@@ -304,6 +304,7 @@ onMounted(() => void loadSavedDocuments());
       @rename-title="editing.setTitle"
       @suggest-all="enrichment.requestSuggestionsForAll"
       @toggle-preview="togglePreview"
+      @retry-save="handleSave"
     >
       <template #export>
         <ExamWorkspaceExportMenu

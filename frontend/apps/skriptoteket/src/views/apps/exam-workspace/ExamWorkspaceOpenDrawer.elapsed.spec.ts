@@ -1,8 +1,9 @@
 /**
- * Exam workspace Öppna drawer: the import's phase line carries the elapsed
- * time of the phase (TASK-SKRIPT-39-04-23). The status block is a polite live
- * region, so a clock ticking inside it must stay out of the announcement; the
- * busy glyph stays for every phase.
+ * Exam workspace Öppna drawer: the import's progress panel carries the
+ * elapsed time of the phase (TASK-SKRIPT-39-04-23; TASK-SKRIPT-REP-0078
+ * phase B). A running conversion renders one progress panel through its
+ * phases with the received-questions caption and the m:ss meta; the upload
+ * wait renders the loading line with no drop zone and no retry hint.
  */
 
 import { flushPromises, mount } from "@vue/test-utils";
@@ -27,13 +28,13 @@ const unreadableApiMocks = vi.hoisted(() => ({
 vi.mock("../../../api/examWorkspaceUnreadableFiles", () => unreadableApiMocks);
 
 const STATUS = '[data-test="exam-workspace-conversion-status"]';
-const ELAPSED = '[data-test="exam-workspace-conversion-elapsed"]';
-const MESSAGE = '[data-test="exam-workspace-conversion-message"]';
+const PANEL = `${STATUS}[data-ui="progress-panel"]`;
 
 type DrawerOverrides = {
   conversionElapsed: string | null;
   conversionMessage: string | null;
   conversionProgress?: { received: number; total: number } | null;
+  conversionPhase?: "reading" | "finding" | "sorting" | "converting" | null;
   isConverting?: boolean;
   isImporting?: boolean;
 };
@@ -50,6 +51,7 @@ function mountDrawer(overrides: DrawerOverrides) {
     props: {
       conversionError: null,
       conversionProgress: null,
+      conversionPhase: null,
       currentExports: [],
       currentLineageId: null,
       documents: [],
@@ -75,27 +77,42 @@ describe("ExamWorkspaceOpenDrawer elapsed time", () => {
     vi.mocked(listUnreadableExamWorkspaceDocuments).mockResolvedValue({ documents: [] });
   });
 
-  it("shows the phase line, the busy glyph and the clock hidden from the live announcement", async () => {
-    const wrapper = mountDrawer({ conversionElapsed: "1:52", conversionMessage: "Hittar frågorna" });
+  it("shows the phase panel with the received caption and the clock in its meta line", async () => {
+    const wrapper = mountDrawer({
+      conversionElapsed: "1:52",
+      conversionMessage: "AI-svar mottagna för 12 av 120 frågor.",
+      conversionPhase: "converting",
+      conversionProgress: { received: 12, total: 120 },
+    });
     await flushPromises();
 
-    const status = wrapper.get(STATUS);
-    expect(status.attributes("role")).toBe("status");
-    expect(status.attributes("aria-live")).toBe("polite");
-    expect(status.find(".xw-spin").exists()).toBe(true);
-    expect(status.text()).toContain("Hittar frågorna");
-    const elapsed = wrapper.get(ELAPSED);
-    expect(elapsed.text()).toBe("1:52");
-    expect(elapsed.attributes("aria-hidden")).toBe("true");
-    expect(elapsed.classes()).toContain("prog__elapsed");
+    const panel = wrapper.get(PANEL);
+    expect(panel.text()).toContain("Provet konverteras");
+    expect(panel.text()).toContain("AI-svar mottagna för 12 av 120 frågor.");
+    expect(panel.text()).toContain("1:52");
   });
 
-  it("renders an empty clock slot while no phase is known", async () => {
-    const wrapper = mountDrawer({ conversionElapsed: null, conversionMessage: "Konverterar provet …" });
+  it("renders one panel through the phases with no clock before the count is known", async () => {
+    const wrapper = mountDrawer({
+      conversionElapsed: null,
+      conversionMessage: "Läser filen",
+      conversionPhase: "reading",
+    });
     await flushPromises();
 
-    expect(wrapper.get(ELAPSED).text()).toBe("");
-    expect(wrapper.get(STATUS).find(".xw-spin").exists()).toBe(true);
+    const panel = wrapper.get(PANEL);
+    const element = panel.element;
+    expect(panel.text()).toContain("Provet konverteras");
+    expect(panel.text()).not.toContain("AI-svar mottagna");
+
+    await wrapper.setProps({
+      conversionElapsed: "0:07",
+      conversionMessage: "AI-svar mottagna för 3 av 40 frågor.",
+      conversionPhase: "converting",
+      conversionProgress: { received: 3, total: 40 },
+    });
+    expect(wrapper.get(PANEL).element).toBe(element);
+    expect(wrapper.get(PANEL).text()).toContain("0:07");
   });
 });
 
@@ -104,55 +121,26 @@ describe("ExamWorkspaceOpenDrawer upload wait", () => {
     vi.mocked(listUnreadableExamWorkspaceDocuments).mockResolvedValue({ documents: [] });
   });
 
-  it("shows the status block, the spinning glyph and no drop zone or retry hint while the file uploads", async () => {
-    const wrapper = mountDrawer({
-      conversionElapsed: null,
-      conversionMessage: "Laddar upp filen",
-      isConverting: false,
-      isImporting: true,
-    });
-    await flushPromises();
+  it("shows the loading line with no drop zone or retry hint while the file uploads", async () => {
+    vi.useFakeTimers();
+    try {
+      const wrapper = mountDrawer({
+        conversionElapsed: null,
+        conversionMessage: "Laddar upp filen",
+        conversionPhase: null,
+        isConverting: false,
+        isImporting: true,
+      });
+      await flushPromises();
+      vi.advanceTimersByTime(300);
+      await wrapper.vm.$nextTick();
 
-    const status = wrapper.get(STATUS);
-    expect(status.text()).toContain("Laddar upp filen");
-    expect(status.find(".xw-spin").exists()).toBe(true);
-    expect(status.text()).not.toContain("Välj provfilen igen");
-    expect(wrapper.find('[data-test="exam-workspace-drop-zone"]').exists()).toBe(false);
-  });
-});
-
-/**
- * The status row's geometry (clock position, row height at the supported
- * drawer widths) cannot be measured in jsdom: it is checked in the Mac
- * staging walk. These checks hold what jsdom can: the full text in the
- * tooltip and the clock slot present, as one element, through every phase.
- */
-describe("ExamWorkspaceOpenDrawer status row slots", () => {
-  beforeEach(() => {
-    vi.mocked(listUnreadableExamWorkspaceDocuments).mockResolvedValue({ documents: [] });
-  });
-
-  it("keeps the clock slot and carries the full message as its tooltip through the phases", async () => {
-    const wrapper = mountDrawer({ conversionElapsed: null, conversionMessage: "Läser filen" });
-    await flushPromises();
-    const slot = wrapper.get(ELAPSED).element;
-    expect(wrapper.get(MESSAGE).attributes("title")).toBe("Läser filen");
-    expect(wrapper.get(ELAPSED).text()).toBe("");
-
-    await wrapper.setProps({ conversionElapsed: "0:07", conversionMessage: "Sorterar frågorna efter typ" });
-    expect(wrapper.get(MESSAGE).attributes("title")).toBe("Sorterar frågorna efter typ");
-    expect(wrapper.get(MESSAGE).text()).toBe("Sorterar frågorna efter typ");
-    expect(wrapper.get(ELAPSED).element).toBe(slot);
-    expect(wrapper.get(ELAPSED).text()).toBe("0:07");
-
-    await wrapper.setProps({
-      conversionElapsed: "12:03",
-      conversionMessage: "AI-svar mottagna för 12 av 120 frågor.",
-      conversionProgress: { received: 12, total: 120 },
-    });
-    expect(wrapper.get(MESSAGE).attributes("title")).toBe("AI-svar mottagna för 12 av 120 frågor.");
-    expect(wrapper.get(ELAPSED).element).toBe(slot);
-    expect(wrapper.get(ELAPSED).text()).toBe("12:03");
-    expect(wrapper.get(ELAPSED).attributes("aria-hidden")).toBe("true");
+      const status = wrapper.get(`${STATUS}[data-ui="loading-line"]`);
+      expect(status.text()).toContain("Laddar upp filen");
+      expect(wrapper.find('[data-test="exam-workspace-drop-zone"]').exists()).toBe(false);
+      expect(wrapper.find('[data-ui="load-failed"]').exists()).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

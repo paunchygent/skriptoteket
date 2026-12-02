@@ -5,7 +5,7 @@ import { isApiError } from "../../api/client";
 import type { components } from "../../api/openapi";
 import { useProfile } from "../../composables/useProfile";
 import { useToast } from "../../composables/useToast";
-import { SystemMessage } from "../ui";
+import { SystemMessage, UiDenseActionButton } from "../ui";
 
 type UserProfile = components["schemas"]["UserProfile"];
 
@@ -157,13 +157,14 @@ onMounted(() => {
         </div>
 
         <div class="flex gap-workbench-control-gap pt-2">
-          <button
+          <UiDenseActionButton
+            tone="primary"
+            label="Spara"
+            busy-label="Sparar..."
             type="submit"
-            class="btn-primary"
+            :busy="isSaving"
             :disabled="isSaving"
-          >
-            {{ isSaving ? "Sparar..." : "Spara" }}
-          </button>
+          />
           <button
             type="button"
             class="btn-ghost"

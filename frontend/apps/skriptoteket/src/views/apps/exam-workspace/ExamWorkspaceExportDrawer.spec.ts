@@ -68,3 +68,19 @@ describe("ExamWorkspaceExportDrawer run messages", () => {
     wrapper.unmount();
   });
 });
+
+describe("ExamWorkspaceExportDrawer run button", () => {
+  it("shows the run as a busy shared button while an export runs", async () => {
+    const wrapper = mountDrawer({ notice: null, result: null });
+
+    await wrapper.setProps({ exportingTarget: "qti" });
+
+    const button = wrapper.get('[data-test="exam-workspace-export-run"]');
+    expect(button.attributes("data-ui")).toBe("dense-action-button");
+    expect(button.attributes("aria-busy")).toBe("true");
+    expect(button.attributes("aria-label")).toBe("Exporterar …");
+    expect(button.attributes("disabled")).toBeDefined();
+    expect(button.text()).toContain("Ladda ner");
+    wrapper.unmount();
+  });
+});

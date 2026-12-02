@@ -12,6 +12,7 @@ import { createPinia, setActivePinia } from "pinia";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Plugin } from "vue";
 
+import { useAuthStore } from "../../../stores/auth";
 import ExamWorkspaceOpenDrawer from "./ExamWorkspaceOpenDrawer.vue";
 import { examWorkspaceProvidersPlugin } from "./examWorkspaceProviders.specSupport";
 import {
@@ -27,6 +28,13 @@ const unreadableApiMocks = vi.hoisted(() => ({
 }));
 
 vi.mock("../../../api/examWorkspaceUnreadableFiles", () => unreadableApiMocks);
+
+const catalogMock = vi.hoisted(() => vi.fn());
+
+vi.mock("../../../api/examWorkspace", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../../../api/examWorkspace")>()),
+  getExamCourseCatalog: catalogMock,
+}));
 
 function mountDrawer(sourceFileError: string | null): VueWrapper {
   setActivePinia(createPinia());
@@ -91,4 +99,70 @@ describe("ExamWorkspaceOpenDrawer source file message", () => {
 
 afterEach(() => {
   document.body.replaceChildren();
+});
+
+describe("ExamWorkspaceOpenDrawer catalog load failure", () => {
+  it("shows the catalog failure with a retry that loads the catalog again", async () => {
+    catalogMock.mockReset();
+    catalogMock.mockRejectedValueOnce(new Error("offline"));
+    catalogMock.mockResolvedValue({
+      courses: [],
+      generated_at: "2026-10-18T00:00:00Z",
+      registered_course_keys: [],
+    });
+    const pinia = createPinia();
+    setActivePinia(pinia);
+    useAuthStore().user = {
+      id: "u1",
+      email: "u@example.test",
+      role: "admin",
+      auth_provider: "local",
+    };
+    const unreadable = useExamWorkspaceUnreadableFiles();
+    const provideUnreadable: Plugin = {
+      install(app) {
+        app.provide(EXAM_WORKSPACE_UNREADABLE_FILES_KEY, unreadable);
+      },
+    };
+    const wrapper = mount(ExamWorkspaceOpenDrawer, {
+      props: {
+        conversionError: null,
+        conversionElapsed: null,
+        conversionMessage: null,
+        conversionProgress: null,
+        currentExports: [],
+        currentLineageId: null,
+        documents: [buildSavedExamSummary()],
+        importBlocked: false,
+        isBusy: false,
+        isConverting: false,
+        isDirty: false,
+        isImporting: false,
+        isOpenBlockedByOtherOperation: false,
+        notes: [],
+        ordering: "newest",
+        saveDetail: null,
+        saveState: "saved",
+        sourceFileError: null,
+      },
+      global: {
+        plugins: [pinia, examWorkspaceProvidersPlugin(), provideUnreadable],
+      },
+    });
+    await flushPromises();
+
+    const failure = wrapper.get('[data-test="exam-workspace-import-catalog-error"]');
+    expect(failure.attributes("data-ui")).toBe("load-failed");
+    expect(failure.text()).toContain("Det gick inte att hämta kurserna.");
+    expect(catalogMock).toHaveBeenCalledTimes(1);
+
+    await failure.get('[data-ui="load-failed-retry"]').trigger("click");
+    await flushPromises();
+
+    expect(catalogMock).toHaveBeenCalledTimes(2);
+    expect(wrapper.find('[data-test="exam-workspace-import-catalog-error"]').exists()).toBe(
+      false,
+    );
+    wrapper.unmount();
+  });
 });

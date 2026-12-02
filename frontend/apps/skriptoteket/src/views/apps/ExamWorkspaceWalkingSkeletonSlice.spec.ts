@@ -114,7 +114,7 @@ describe("ExamWorkspaceView walking skeleton slice", () => {
       .find('[data-test="exam-workspace-item-points-input"]')
       .setValue("5");
 
-    expect(wrapper.find('[data-test="exam-workspace-save-state"]').text()).toBe("Sparar …");
+    expect(wrapper.find('[data-test="exam-workspace-save-state"]').text()).toBe("Sparar…");
     expect(wrapper.find('[data-test="exam-workspace-row-item_002"]').text()).toContain(
       "Fråga 2",
     );
@@ -145,7 +145,7 @@ describe("ExamWorkspaceView walking skeleton slice", () => {
     await wrapper
       .find('[data-test="exam-workspace-item-points-input"]')
       .setValue("5");
-    expect(wrapper.find('[data-test="exam-workspace-save-state"]').text()).toBe("Sparar …");
+    expect(wrapper.find('[data-test="exam-workspace-save-state"]').text()).toBe("Sparar…");
     await saveDocument(wrapper);
 
     expect(apiMocks.storeExamWorkspaceUndoStep).toHaveBeenCalledTimes(1);
@@ -290,10 +290,12 @@ describe("ExamWorkspaceView walking skeleton slice", () => {
 
     expect(apiMocks.storeExamWorkspaceUndoStep).not.toHaveBeenCalled();
     expect(vi.mocked(useToastStore().failure)).not.toHaveBeenCalled();
-    expect(wrapper.find('[data-test="exam-workspace-save-state"]').text()).toBe("Inte sparat");
-    expect(wrapper.find('[data-test="exam-workspace-save-state"]').attributes("title")).toBe(
-      "Frågorna 4 och 5 har negativa poäng. Ange 0 poäng eller mer.",
+    expect(wrapper.find('[data-test="exam-workspace-save-state"]').text()).toContain("Inte sparat");
+    const failedSave = wrapper.find(
+      '[data-test="exam-workspace-save-state"] [data-save-status="failed"]',
     );
+    expect(failedSave.exists()).toBe(true);
+    expect(failedSave.text()).toContain("Frågorna 4 och 5 har negativa poäng. Ange 0 poäng eller mer.");
   });
 
   it("returns the answer key to teacher_authored when cleared key values are filled in again", async () => {

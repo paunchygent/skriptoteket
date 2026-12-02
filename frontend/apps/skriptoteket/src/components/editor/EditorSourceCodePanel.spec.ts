@@ -153,6 +153,22 @@ describe("EditorSourceCodePanel daily limit note", () => {
     wrapper.unmount();
   });
 
+  it("renders the limit note as a SystemMessage that closes", async () => {
+    const wrapper = mountPanel();
+
+    markAiDailyLimit("small", "user_share");
+    await wrapper.vm.$nextTick();
+
+    const note = wrapper.get('[data-test="editor-ai-limit-note"]');
+    expect(note.attributes("data-ui")).toBe("system-message");
+    expect(note.attributes("role")).toBe("status");
+    expect(note.text()).toBe(AI_USER_LIMIT_NOTE);
+
+    await note.get('button[aria-label="Stäng"]').trigger("click");
+    expect(wrapper.find('[data-test="editor-ai-limit-note"]').exists()).toBe(false);
+    wrapper.unmount();
+  });
+
   it.each(["pool", "user_share"] as const)(
     "keeps ghost text enabled and the note hidden after a full-allowance %s refusal",
     async (limit) => {
@@ -180,4 +196,38 @@ describe("EditorSourceCodePanel daily limit note", () => {
       wrapper.unmount();
     },
   );
+});
+
+describe("EditorSourceCodePanel feedback", () => {
+  it("renders the code editor wait as the shared loading line", async () => {
+    vi.useFakeTimers();
+    try {
+      const wrapper = mountWithContext(EditorSourceCodePanel, {
+        props: {
+          entrypoint: "tool.py",
+          sourceCode: "print('hi')\n",
+          isReadOnly: false,
+          bundleFiles: {},
+        },
+        global: {
+          plugins: [createPinia(), createTestRouter()],
+          stubs: {
+            CodeMirrorEditor: {
+              template: "<div />",
+              async setup() {
+                await new Promise(() => {});
+              },
+            },
+          },
+        },
+      });
+
+      expect(wrapper.find('[data-ui="loading-line"]').exists()).toBe(true);
+      await vi.advanceTimersByTimeAsync(300);
+      expect(wrapper.find('[data-ui="loading-line"]').text()).toContain("Laddar kodredigerare");
+      wrapper.unmount();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

@@ -6,7 +6,7 @@
  */
 import { mount } from "@vue/test-utils";
 import { createPinia, setActivePinia } from "pinia";
-import { nextTick } from "vue";
+import { defineComponent, h, nextTick } from "vue";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import HelpPanel from "./HelpPanel.vue";
@@ -379,5 +379,43 @@ describe("HelpPanel", () => {
 
     wrapper.unmount();
     opener.remove();
+  });
+
+  it("mounts a fresh loader when the failed topic is retried", async () => {
+    let mounts = 0;
+    const RetryStub = defineComponent({
+      name: "AsyncComponentWrapper",
+      emits: ["retry"],
+      setup(_, { emit }) {
+        mounts += 1;
+        return () =>
+          h(
+            "button",
+            {
+              type: "button",
+              "data-test": "retry-stub",
+              onClick: () => emit("retry"),
+            },
+            "retry stub",
+          );
+      },
+    });
+
+    const wrapper = mount(HelpPanel, {
+      attachTo: document.body,
+      global: {
+        stubs: {
+          AsyncComponentWrapper: RetryStub,
+        },
+      },
+    });
+    await flushPromises();
+    expect(mounts).toBe(1);
+
+    document.body.querySelector<HTMLButtonElement>('[data-test="retry-stub"]')?.click();
+    await flushPromises();
+
+    expect(mounts).toBe(2);
+    wrapper.unmount();
   });
 });

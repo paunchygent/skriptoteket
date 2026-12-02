@@ -251,7 +251,7 @@ describe("ExamWorkspaceTeacherHost", () => {
     );
     expect(useToastStore().toasts).toEqual([]);
 
-    await wrapper.get('[data-test="exam-workspace-file-notice-download"]').trigger("click");
+    await wrapper.get('[data-ui="system-message-action"]').trigger("click");
     await flushPromises();
     expect(triggerBrowserDownload).toHaveBeenCalledTimes(1);
     expect(vi.mocked(triggerBrowserDownload).mock.calls[0]?.[1]).toBe("English 1.zip");

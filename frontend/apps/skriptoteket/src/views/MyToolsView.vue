@@ -6,7 +6,7 @@ import { apiGet, isApiError } from "../api/client";
 import type { components } from "../api/openapi";
 import ToolListRow from "../components/tools/ToolListRow.vue";
 import CreateDraftToolModal from "../components/admin/CreateDraftToolModal.vue";
-import { SystemMessage } from "../components/ui";
+import { UiLoadFailed, UiLoadingLine } from "../components/ui";
 import { denseActionButtonClass, UiGlyph } from "../components/ui/shared";
 import { useCreateDraftToolModal } from "../composables/admin/useCreateDraftToolModal";
 import { useAuthStore } from "../stores/auth";
@@ -76,17 +76,15 @@ onMounted(() => {
       <p class="page-description">Verktyg som du ansvarar för att underhålla.</p>
     </div>
 
-    <div
+    <UiLoadingLine
       v-if="isLoading"
-      class="p-4 rounded-[var(--huleedu-panel-radius)] border border-[var(--huleedu-panel-border)] bg-panel text-supporting text-navy/70"
-    >
-      Laddar...
-    </div>
+      label="Laddar verktyg"
+    />
 
-    <SystemMessage
+    <UiLoadFailed
       v-else-if="errorMessage"
-      :model-value="errorMessage"
-      tone="failure"
+      :message="errorMessage"
+      @retry="loadTools"
     />
 
     <div

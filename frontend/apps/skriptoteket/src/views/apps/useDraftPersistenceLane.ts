@@ -89,9 +89,17 @@ export function useDraftPersistenceLane(options: DraftPersistenceLaneOptions) {
   function discardPendingChanges(): void {
     clearAutosaveTimer();
     hasPendingChanges.value = false;
-    message.value = null;
     saveQueued = false;
     status.value = "idle";
+    message.value = null;
+  }
+
+  function clearSaveError(): void {
+    if (status.value !== "error") {
+      return;
+    }
+    message.value = null;
+    status.value = hasPendingChanges.value ? "saving" : "idle";
   }
 
   function acknowledgeExternalCommit(draftId: string | null): void {
@@ -245,6 +253,7 @@ export function useDraftPersistenceLane(options: DraftPersistenceLaneOptions) {
     syncBoundDraft,
     discardPendingChanges,
     acknowledgeExternalCommit,
+    clearSaveError,
     markDirty,
     waitForIdle,
     flushPendingChanges,

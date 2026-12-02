@@ -104,7 +104,7 @@ describe("ExamWorkspaceView guest mode save controls", () => {
 
     await wrapper.get('[data-test="exam-workspace-row-item_001"]').trigger("click");
     await wrapper.get('[data-test="exam-workspace-item-points-input"]').setValue("5");
-    expect(wrapper.get('[data-test="exam-workspace-save-state"]').text()).toBe("Sparar …");
+    expect(wrapper.get('[data-test="exam-workspace-save-state"]').text()).toBe("Sparar…");
 
     window.dispatchEvent(
       new KeyboardEvent("keydown", { bubbles: true, cancelable: true, key: "s", ctrlKey: true }),

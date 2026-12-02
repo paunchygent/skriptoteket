@@ -49,10 +49,16 @@ describe("ChatDrawer", () => {
     wrapper.unmount();
   });
   it.each([
-    ["error", "Chat failed", "alert", "assertive"],
-    ["editOpsError", "Edit failed", "alert", "assertive"],
-    ["editOpsDisabledMessage", "Edit disabled", "status", "polite"],
-  ] as const)("dismisses %s locally and shows a new text again", async (prop, text, role, live) => {
+    ["error", "Chat failed", "alert", "assertive", "clearError"],
+    ["editOpsError", "Edit failed", "alert", "assertive", "clearEditOpsError"],
+    ["editOpsDisabledMessage", "Edit disabled", "status", "polite", "clearEditOpsDisabled"],
+  ] as const)("dismisses %s locally, notifies the parent, and shows a new text again", async (
+    prop,
+    text,
+    role,
+    live,
+    clearEvent,
+  ) => {
     const wrapper = mountWithContext(ChatDrawer, {
       props: {
         variant: "column",
@@ -74,6 +80,7 @@ describe("ChatDrawer", () => {
     await nextTick();
 
     expect(wrapper.findAllComponents(SystemMessage).some((item) => item.text().includes(text))).toBe(false);
+    expect(wrapper.emitted(clearEvent)).toEqual([[]]);
     await wrapper.setProps({ [prop]: `${text} igen` });
     await nextTick();
     expect(

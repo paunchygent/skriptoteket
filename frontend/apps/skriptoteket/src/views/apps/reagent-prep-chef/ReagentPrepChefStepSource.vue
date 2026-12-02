@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SystemMessage } from "../../../components/ui";
+import { SystemMessage, UiDenseActionButton } from "../../../components/ui";
 import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 import type { ReagentPrepChefFieldErrors, ReagentPrepChefFormState } from "./types";
 
@@ -153,14 +153,16 @@ const emit = defineEmits<{
           ← Tillbaka
         </button>
 
-        <button
-          type="button"
-          class="btn-cta min-w-[140px]"
+        <UiDenseActionButton
+          label="Beräkna"
+          busy-label="Beräknar…"
+          tone="primary"
+          class="min-w-[140px]"
+          :busy="props.isCalculating"
           :disabled="props.isCalculating || !props.canCalculate"
+          reserve-busy-slot
           @click="emit('calculate')"
-        >
-          {{ props.isCalculating ? "Beräknar…" : "Beräkna" }}
-        </button>
+        />
 
         <button
           type="button"

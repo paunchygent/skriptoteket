@@ -12,210 +12,96 @@ describe("useToastStore", () => {
     vi.useRealTimers();
   });
 
-  describe("show()", () => {
-    it("adds a toast to the list", () => {
-      const store = useToastStore();
-      const id = store.show("info", "Test message");
+  it("dismisses info and success toasts after 5 s", () => {
+    const store = useToastStore();
+    store.info("Info");
+    store.success("Bra");
 
-      expect(store.toasts).toHaveLength(1);
-      expect(store.toasts[0]).toMatchObject({
-        id,
-        variant: "info",
-        message: "Test message",
-      });
-    });
+    expect(store.toasts).toHaveLength(2);
 
-    it("trims whitespace from message", () => {
-      const store = useToastStore();
-      store.show("info", "  padded message  ");
+    vi.advanceTimersByTime(4_999);
+    expect(store.toasts).toHaveLength(2);
 
-      expect(store.toasts[0].message).toBe("padded message");
-    });
-
-    it("returns the toast ID", () => {
-      const store = useToastStore();
-      const id = store.show("success", "Test");
-
-      expect(typeof id).toBe("string");
-      expect(id.length).toBeGreaterThan(0);
-    });
-
-    it("uses default duration based on variant", () => {
-      const store = useToastStore();
-
-      store.show("info", "Info");
-      expect(store.toasts[0].durationMs).toBe(6_000);
-
-      store.show("success", "Success");
-      expect(store.toasts[1].durationMs).toBe(6_000);
-
-      store.show("warning", "Warning");
-      // Need to dismiss first to make room (max 3)
-    });
-
-    it("uses custom duration when provided", () => {
-      const store = useToastStore();
-      store.show("info", "Custom duration", { durationMs: 3_000 });
-
-      expect(store.toasts[0].durationMs).toBe(3_000);
-    });
-
-    it("clamps negative duration to 0", () => {
-      const store = useToastStore();
-      store.show("info", "No auto-dismiss", { durationMs: -1_000 });
-
-      expect(store.toasts[0].durationMs).toBe(0);
-    });
+    vi.advanceTimersByTime(1);
+    expect(store.toasts).toHaveLength(0);
   });
 
-  describe("max toasts limit", () => {
-    it("enforces max 3 toasts (FIFO)", () => {
-      const store = useToastStore();
+  it("dismisses warning toasts after 8 s", () => {
+    const store = useToastStore();
+    store.warning("Varning");
 
-      const id1 = store.show("info", "First");
-      const id2 = store.show("info", "Second");
-      const id3 = store.show("info", "Third");
+    vi.advanceTimersByTime(7_999);
+    expect(store.toasts).toHaveLength(1);
 
-      expect(store.toasts).toHaveLength(3);
-      expect(store.toasts.map((t) => t.id)).toEqual([id1, id2, id3]);
-
-      // Adding fourth should remove first
-      const id4 = store.show("info", "Fourth");
-
-      expect(store.toasts).toHaveLength(3);
-      expect(store.toasts.map((t) => t.id)).toEqual([id2, id3, id4]);
-    });
-
-    it("removes oldest toast when limit exceeded", () => {
-      const store = useToastStore();
-
-      store.show("info", "First");
-      store.show("info", "Second");
-      store.show("info", "Third");
-      store.show("info", "Fourth");
-
-      expect(store.toasts[0].message).toBe("Second");
-      expect(store.toasts[2].message).toBe("Fourth");
-    });
+    vi.advanceTimersByTime(1);
+    expect(store.toasts).toHaveLength(0);
   });
 
-  describe("auto-dismiss", () => {
-    it("removes toast after duration", () => {
-      const store = useToastStore();
-      store.show("info", "Will disappear", { durationMs: 5_000 });
+  it("keeps failure toasts until dismissed", () => {
+    const store = useToastStore();
+    const id = store.failure("Fel");
 
-      expect(store.toasts).toHaveLength(1);
+    vi.advanceTimersByTime(60_000);
+    expect(store.toasts.map((toast) => toast.id)).toEqual([id]);
 
-      vi.advanceTimersByTime(5_000);
-
-      expect(store.toasts).toHaveLength(0);
-    });
-
-    it("does not auto-dismiss when duration is 0", () => {
-      const store = useToastStore();
-      store.show("info", "Persistent", { durationMs: 0 });
-
-      vi.advanceTimersByTime(100_000);
-
-      expect(store.toasts).toHaveLength(1);
-    });
+    store.dismiss(id);
+    expect(store.toasts).toHaveLength(0);
   });
 
-  describe("dismiss()", () => {
-    it("removes specific toast by ID", () => {
-      const store = useToastStore();
-      const id1 = store.show("info", "First");
-      const id2 = store.show("info", "Second");
+  it("pauses the timer on pause and restarts it on resume", () => {
+    const store = useToastStore();
+    const id = store.info("Pausbar");
 
-      store.dismiss(id1);
+    vi.advanceTimersByTime(4_000);
+    store.pause(id);
 
-      expect(store.toasts).toHaveLength(1);
-      expect(store.toasts[0].id).toBe(id2);
-    });
+    vi.advanceTimersByTime(10_000);
+    expect(store.toasts.map((toast) => toast.id)).toEqual([id]);
 
-    it("clears auto-dismiss timer when manually dismissed", () => {
-      const store = useToastStore();
-      const id = store.show("info", "Test", { durationMs: 5_000 });
+    store.resume(id);
 
-      store.dismiss(id);
-      vi.advanceTimersByTime(5_000);
+    vi.advanceTimersByTime(999);
+    expect(store.toasts).toHaveLength(1);
 
-      // Should not throw or cause issues
-      expect(store.toasts).toHaveLength(0);
-    });
-
-    it("handles dismissing non-existent ID gracefully", () => {
-      const store = useToastStore();
-      store.show("info", "Test");
-
-      expect(() => store.dismiss("non-existent-id")).not.toThrow();
-      expect(store.toasts).toHaveLength(1);
-    });
+    vi.advanceTimersByTime(1);
+    expect(store.toasts).toHaveLength(0);
   });
 
-  describe("dismissAll()", () => {
-    it("removes all toasts", () => {
-      const store = useToastStore();
-      store.show("info", "First");
-      store.show("warning", "Second");
-      store.show("success", "Third");
+  it("runs the action once and dismisses the toast", () => {
+    const store = useToastStore();
+    const run = vi.fn();
+    const id = store.info("Med åtgärd", { action: { label: "Försök igen", run } });
 
-      store.dismissAll();
+    store.runAction(id);
+    store.runAction(id);
 
-      expect(store.toasts).toHaveLength(0);
-    });
-
-    it("clears all timers", () => {
-      const store = useToastStore();
-      store.show("info", "First", { durationMs: 5_000 });
-      store.show("info", "Second", { durationMs: 10_000 });
-
-      store.dismissAll();
-      vi.advanceTimersByTime(15_000);
-
-      // Should not throw or cause issues
-      expect(store.toasts).toHaveLength(0);
-    });
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(store.toasts).toHaveLength(0);
   });
 
-  describe("convenience methods", () => {
-    it("info() creates info variant", () => {
-      const store = useToastStore();
-      store.info("Info message");
+  it("keeps at most 3 toasts and drops the oldest first", () => {
+    const store = useToastStore();
+    store.info("A", { durationMs: 0 });
+    store.info("B", { durationMs: 0 });
+    store.info("C", { durationMs: 0 });
 
-      expect(store.toasts[0].variant).toBe("info");
-      expect(store.toasts[0].durationMs).toBe(6_000);
-    });
+    expect(store.toasts.map((toast) => toast.message)).toEqual(["C", "B", "A"]);
 
-    it("success() creates success variant", () => {
-      const store = useToastStore();
-      store.success("Success message");
+    store.info("D", { durationMs: 0 });
 
-      expect(store.toasts[0].variant).toBe("success");
-      expect(store.toasts[0].durationMs).toBe(6_000);
-    });
+    expect(store.toasts).toHaveLength(3);
+    expect(store.toasts.map((toast) => toast.message)).toEqual(["D", "C", "B"]);
+  });
 
-    it("warning() creates warning variant with longer duration", () => {
-      const store = useToastStore();
-      store.warning("Warning message");
+  it("dismisses a single toast and clears the rest with dismissAll", () => {
+    const store = useToastStore();
+    const id = store.info("Kvar", { durationMs: 0 });
+    store.success("Bort", { durationMs: 0 });
 
-      expect(store.toasts[0].variant).toBe("warning");
-      expect(store.toasts[0].durationMs).toBe(10_000);
-    });
+    store.dismiss(id);
+    expect(store.toasts.map((toast) => toast.message)).toEqual(["Bort"]);
 
-    it("failure() creates failure variant with longest duration", () => {
-      const store = useToastStore();
-      store.failure("Failure message");
-
-      expect(store.toasts[0].variant).toBe("failure");
-      expect(store.toasts[0].durationMs).toBe(12_000);
-    });
-
-    it("convenience methods accept custom options", () => {
-      const store = useToastStore();
-      store.success("Custom", { durationMs: 1_000 });
-
-      expect(store.toasts[0].durationMs).toBe(1_000);
-    });
+    store.dismissAll();
+    expect(store.toasts).toHaveLength(0);
   });
 });

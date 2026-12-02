@@ -24,7 +24,8 @@ import {
   DENSE_MENU_SECTION_LABEL_CLASS,
   UiDenseActionButton,
   UiDenseMenuButton,
-  UiDenseSpinner,
+  UiLoadFailed,
+  UiLoadingLine,
   denseMenuItemClass,
 } from "../ui";
 import { useDenseMenuSurface } from "../ui/useDenseMenuSurface";
@@ -222,6 +223,18 @@ async function openAdminToolsIndex(): Promise<void> {
   await router.push("/admin/tools");
 }
 
+function handleSearchRetry(): void {
+  if (props.canCreateTool) {
+    void ensureAdminToolsLoaded();
+    return;
+  }
+  void loadMyTools();
+}
+
+function handleMyToolsRetry(): void {
+  void loadMyTools();
+}
+
 async function openCreateModal(): Promise<void> {
   closeMenu();
   searchQuery.value = "";
@@ -295,20 +308,16 @@ async function createDraftTool(): Promise<void> {
             Sökresultat
           </div>
 
-          <div
-            v-if="searchErrorMessage"
-            class="border border-error/30 bg-error/10 px-2 py-1 text-error text-helper-dense"
-          >
-            {{ searchErrorMessage }}
-          </div>
+          <UiLoadingLine
+            v-if="isSearchLoading"
+            label="Laddar sökresultat"
+          />
 
-          <div
-            v-else-if="isSearchLoading"
-            class="flex items-center gap-2 text-navy/60 text-helper-dense"
-          >
-            <UiDenseSpinner />
-            <span>Laddar…</span>
-          </div>
+          <UiLoadFailed
+            v-else-if="searchErrorMessage"
+            :message="searchErrorMessage"
+            @retry="handleSearchRetry"
+          />
 
           <div
             v-else-if="toolSearch.results.length === 0"
@@ -403,20 +412,16 @@ async function createDraftTool(): Promise<void> {
               </button>
             </div>
 
-            <div
-              v-if="myToolsError"
-              class="border border-error/30 bg-error/10 px-2 py-1 text-error text-helper-dense"
-            >
-              {{ myToolsError }}
-            </div>
+            <UiLoadingLine
+              v-if="isLoadingMyTools"
+              label="Laddar verktyg"
+            />
 
-            <div
-              v-else-if="isLoadingMyTools"
-              class="flex items-center gap-2 text-navy/60 text-helper-dense"
-            >
-              <UiDenseSpinner />
-              <span>Laddar…</span>
-            </div>
+            <UiLoadFailed
+              v-else-if="myToolsError"
+              :message="myToolsError"
+              @retry="handleMyToolsRetry"
+            />
 
             <div
               v-else-if="sortedMyTools.length === 0"

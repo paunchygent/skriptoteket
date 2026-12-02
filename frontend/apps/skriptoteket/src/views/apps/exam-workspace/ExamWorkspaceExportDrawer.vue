@@ -22,7 +22,7 @@ import type {
   ExamWorkspaceExportChecklistEntry,
   ExamWorkspaceExportTarget,
 } from "../../../api/examWorkspaceExports";
-import { UiGlyph, SystemMessage } from "../../../components/ui";
+import { UiDenseActionButton, UiGlyph, SystemMessage } from "../../../components/ui";
 import ExamWorkspaceExportBlockers from "./ExamWorkspaceExportBlockers.vue";
 import type { ExamWorkspaceBlockerEntry } from "./examWorkspaceBlockers";
 import { EXAM_WORKSPACE_EXPORT_FORMATS, EXAM_WORKSPACE_EXPORT_FORMAT_BY_TARGET, QTI_ZERO_POINTS_NOTE } from "./examWorkspaceExportFormats";
@@ -151,19 +151,22 @@ function checklistHeading(entry: ExamWorkspaceExportChecklistEntry): string {
   </section>
 
   <section class="sect">
-    <button
-      type="button"
-      class="xw-btn xw-btn--primary"
+    <UiDenseActionButton
+      :label="destination === 'files' ? 'Spara i Mina filer' : 'Ladda ner'"
+      busy-label="Exporterar …"
+      tone="primary"
+      :busy="exportingTarget !== null"
       :disabled="disabled"
       data-test="exam-workspace-export-run"
       @click="emit('run', target, destination)"
     >
-      <UiGlyph
-        :meaning="exportingTarget ? 'busy' : destination === 'files' ? 'save-to-files' : 'download'"
-        :size="20"
-        :class="{ 'xw-spin': exportingTarget }"
-      />{{ exportingTarget ? "Exporterar …" : destination === "files" ? "Spara i Mina filer" : "Ladda ner" }}
-    </button>
+      <template #leading>
+        <UiGlyph
+          :meaning="exportingTarget ? 'busy' : destination === 'files' ? 'save-to-files' : 'download'"
+          :size="20"
+        />
+      </template>
+    </UiDenseActionButton>
     <SystemMessage
       v-if="noticeKey"
       class="run-msg"

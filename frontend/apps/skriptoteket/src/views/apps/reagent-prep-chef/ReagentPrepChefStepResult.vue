@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SystemMessage } from "../../../components/ui";
+import { SystemMessage, UiDenseActionButton } from "../../../components/ui";
 import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 import type { ReagentPrepChefPrepSheet } from "./types";
 
@@ -161,23 +161,24 @@ const emit = defineEmits<{
           ← Ändra indata
         </button>
 
-        <button
-          type="button"
-          class="btn-primary"
+        <UiDenseActionButton
+          label="Exportera PDF"
+          busy-label="Exporterar…"
+          tone="primary"
+          :busy="props.isExporting"
           :disabled="props.isExporting || !props.canExport"
+          reserve-busy-slot
           @click="emit('export')"
-        >
-          {{ props.isExporting ? "Exporterar…" : "Exportera PDF" }}
-        </button>
+        />
 
-        <button
-          type="button"
-          class="btn-ghost"
+        <UiDenseActionButton
+          label="Spara i Mina filer"
+          busy-label="Sparar…"
+          :busy="props.isSavingPdfToVault"
           :disabled="props.isSavingPdfToVault || !props.canExport"
+          reserve-busy-slot
           @click="emit('save')"
-        >
-          {{ props.isSavingPdfToVault ? "Sparar…" : "Spara i Mina filer" }}
-        </button>
+        />
 
         <button
           type="button"

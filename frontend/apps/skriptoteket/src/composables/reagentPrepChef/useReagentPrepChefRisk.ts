@@ -34,10 +34,13 @@ export function useReagentPrepChefRisk(options: RiskOptions) {
   const riskStateRev = ref(0);
   const isRiskLoading = ref(false);
   const isRiskSaving = ref(false);
+  const riskSaveErrorMessage = ref<string | null>(null);
   const isRiskExporting = ref(false);
   const isSavingRiskPdfToVault = ref(false);
   const lastSavedRiskPdfVaultRef = ref<string | null>(null);
   const riskErrorMessage = ref<string | null>(null);
+  const riskActionErrorMessage = ref<string | null>(null);
+  const riskConflictMessage = ref<string | null>(null);
   const riskInitialized = ref(false);
   const riskSaveTimerId = ref<number | null>(null);
 
@@ -76,6 +79,9 @@ export function useReagentPrepChefRisk(options: RiskOptions) {
     riskWarnings.value = [];
     riskStateRev.value = 0;
     riskErrorMessage.value = null;
+    riskActionErrorMessage.value = null;
+    riskConflictMessage.value = null;
+    riskSaveErrorMessage.value = null;
     riskInitialized.value = false;
     isSdsModalOpen.value = false;
     isSdsLoading.value = false;
@@ -169,6 +175,8 @@ export function useReagentPrepChefRisk(options: RiskOptions) {
 
     isRiskLoading.value = true;
     riskErrorMessage.value = null;
+    riskConflictMessage.value = null;
+    riskSaveErrorMessage.value = null;
 
     try {
       const response = await apiPost<ReagentPrepChefRiskAssessmentResult>(
@@ -207,7 +215,8 @@ export function useReagentPrepChefRisk(options: RiskOptions) {
     if (isRiskSaving.value) return;
 
     isRiskSaving.value = true;
-    riskErrorMessage.value = null;
+    riskConflictMessage.value = null;
+    riskSaveErrorMessage.value = null;
 
     const payload: ReagentPrepChefRiskAssessmentRequest = {
       prep: options.currentPrepPayload(),
@@ -223,15 +232,15 @@ export function useReagentPrepChefRisk(options: RiskOptions) {
       );
       await applyRiskResult(response);
     } catch (error: unknown) {
-      if (isApiError(error)) {
-        riskErrorMessage.value =
-          error.status === 409
-            ? "Riskutkastet ändrades i en annan flik. Ladda om och försök igen."
-            : error.message;
+      if (isApiError(error) && error.status === 409) {
+        riskConflictMessage.value =
+          "Riskutkastet ändrades i en annan flik. Ladda om och försök igen.";
+      } else if (isApiError(error)) {
+        riskSaveErrorMessage.value = error.message;
       } else if (error instanceof Error) {
-        riskErrorMessage.value = error.message;
+        riskSaveErrorMessage.value = error.message;
       } else {
-        riskErrorMessage.value = "Det gick inte att spara riskutkast just nu.";
+        riskSaveErrorMessage.value = "Det gick inte att spara riskutkast just nu.";
       }
     } finally {
       isRiskSaving.value = false;
@@ -261,7 +270,7 @@ export function useReagentPrepChefRisk(options: RiskOptions) {
     if (isRiskExporting.value) return;
 
     isRiskExporting.value = true;
-    riskErrorMessage.value = null;
+    riskActionErrorMessage.value = null;
 
     try {
       const blob = await apiFetchBlob(`${options.apiPrefix.value}/export-risk-pdf`, {
@@ -285,11 +294,11 @@ export function useReagentPrepChefRisk(options: RiskOptions) {
       window.setTimeout(() => URL.revokeObjectURL(url), 0);
     } catch (error: unknown) {
       if (isApiError(error)) {
-        riskErrorMessage.value = error.message;
+        riskActionErrorMessage.value = error.message;
       } else if (error instanceof Error) {
-        riskErrorMessage.value = error.message;
+        riskActionErrorMessage.value = error.message;
       } else {
-        riskErrorMessage.value = "Det gick inte att exportera riskbedömningen just nu.";
+        riskActionErrorMessage.value = "Det gick inte att exportera riskbedömningen just nu.";
       }
     } finally {
       isRiskExporting.value = false;
@@ -301,7 +310,7 @@ export function useReagentPrepChefRisk(options: RiskOptions) {
     if (isSavingRiskPdfToVault.value) return;
 
     isSavingRiskPdfToVault.value = true;
-    riskErrorMessage.value = null;
+    riskActionErrorMessage.value = null;
 
     try {
       const response = await apiPost<ReagentPrepChefSavePdfResult>(
@@ -316,11 +325,11 @@ export function useReagentPrepChefRisk(options: RiskOptions) {
       toast.success("Underlaget sparades i Mina filer.");
     } catch (error: unknown) {
       if (isApiError(error)) {
-        riskErrorMessage.value = error.message;
+        riskActionErrorMessage.value = error.message;
       } else if (error instanceof Error) {
-        riskErrorMessage.value = error.message;
+        riskActionErrorMessage.value = error.message;
       } else {
-        riskErrorMessage.value = "Det gick inte att spara underlaget just nu.";
+        riskActionErrorMessage.value = "Det gick inte att spara underlaget just nu.";
       }
     } finally {
       isSavingRiskPdfToVault.value = false;
@@ -391,10 +400,13 @@ export function useReagentPrepChefRisk(options: RiskOptions) {
     riskStateRev,
     isRiskLoading,
     isRiskSaving,
+    riskSaveErrorMessage,
     isRiskExporting,
     isSavingRiskPdfToVault,
     lastSavedRiskPdfVaultRef,
     riskErrorMessage,
+    riskActionErrorMessage,
+    riskConflictMessage,
     riskContext,
     riskOverrides,
     riskMeasuresDraft,

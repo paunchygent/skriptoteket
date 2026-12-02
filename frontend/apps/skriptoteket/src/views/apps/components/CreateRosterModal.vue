@@ -9,7 +9,11 @@
  */
 
 import { nextTick, ref } from "vue";
-import { SystemMessage, UiDenseIconButton } from "../../../components/ui";
+import {
+  SystemMessage,
+  UiDenseActionButton,
+  UiDenseIconButton,
+} from "../../../components/ui";
 import { UiGlyph } from "../../../components/ui/shared";
 import type { Roster, Student } from "../classroomPlannerTypes";
 import PlannerConfirmationDialog from "./PlannerConfirmationDialog.vue";
@@ -53,7 +57,7 @@ const {
   onImportDragEnter, onImportDragOver, onImportDragLeave, onImportDrop,
   appendAmbiguousRow, dismissAmbiguousRow,
 } = useRosterImport({ apiPath: props.importPreviewApiPath, roster: () => props.roster }, form);
-const importTrigger = ref<HTMLButtonElement | null>(null);
+const importTrigger = ref<InstanceType<typeof UiDenseActionButton> | null>(null);
 const isDeleteConfirmationOpen = ref(false);
 
 function openDeleteConfirmation(): void {
@@ -173,16 +177,17 @@ function closeModal(): void {
                 <p class="max-w-md text-helper">
                   Dra och släpp filen här, eller klicka på knappen för att välja fil.
                 </p>
-                <button
+                <UiDenseActionButton
                   ref="importTrigger"
-                  type="button"
-                  class="btn-primary shrink-0"
-                  data-test="roster-modal-import-trigger"
+                  label="Importera från fil"
+                  busy-label="Läser in fil..."
+                  :busy="isUploading"
                   :disabled="isUploading"
+                  tone="primary"
+                  class="shrink-0"
+                  data-test="roster-modal-import-trigger"
                   @click="triggerFileInput"
-                >
-                  {{ isUploading ? "Läser in fil..." : "Importera från fil" }}
-                </button>
+                />
               </div>
 
               <SystemMessage
@@ -336,14 +341,15 @@ function closeModal(): void {
             >
               Avbryt
             </button>
-            <button
-              type="button"
-              class="btn-primary whitespace-nowrap"
+            <UiDenseActionButton
+              :label="isEditing ? 'Spara' : 'Skapa klasslista'"
+              busy-label="Sparar..."
+              :busy="isSubmitting"
               :disabled="!isValid || isSubmitting"
+              tone="primary"
+              class="whitespace-nowrap"
               @click="submit"
-            >
-              {{ isSubmitting ? "Sparar..." : isEditing ? "Spara" : "Skapa klasslista" }}
-            </button>
+            />
           </div>
         </div>
       </div>

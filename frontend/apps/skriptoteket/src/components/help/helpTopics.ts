@@ -101,11 +101,21 @@ const helpTopicComponents: Record<HelpTopicId, Component> = {
   planner_rules: createAsyncTopic(helpTopicLoaders.planner_rules),
 };
 
-export function resolveHelpTopicComponent(topic: HelpTopicId | null): Component | null {
+export function resolveHelpTopicComponent(topic: HelpTopicId | null, attempt = 0): Component | null {
   if (!topic) {
     return null;
   }
-  return helpTopicComponents[topic] ?? null;
+  if (attempt <= 0) {
+    return helpTopicComponents[topic] ?? null;
+  }
+  const loader = helpTopicLoaders[topic];
+  if (!loader) {
+    return null;
+  }
+  // A fresh async wrapper per retry: the cached wrapper keeps its rejected
+  // state in the closure, so remounting it would show the error again
+  // without calling the loader.
+  return createAsyncTopic(loader);
 }
 
 export function prefetchHelpTopics(topics: HelpTopicId[]): void {

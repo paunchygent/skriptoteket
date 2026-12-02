@@ -5,6 +5,22 @@ import { describe, expect, it } from "vitest";
 import PlannerShareExportLinkSection from "./PlannerShareExportLinkSection.vue";
 
 describe("PlannerShareExportLinkSection", () => {
+  it("shows the shared loading line while links load and hides it once links arrive", () => {
+    const loading = mount(PlannerShareExportLinkSection, {
+      props: {
+        shares: [],
+        shareLoading: true,
+        createShareTestId: "planner-share-create",
+        createShareMobileTestId: "planner-share-create-mobile",
+      },
+    });
+
+    const line = loading.get('[data-ui="loading-line"]');
+    expect(line.attributes("role")).toBe("status");
+    expect(loading.find('[data-test="planner-share-links-empty"]').exists()).toBe(false);
+    loading.unmount();
+  });
+
   it("announces the share error and hides it on dismissal, then shows a new error", async () => {
     const wrapper = mount(PlannerShareExportLinkSection, {
       props: {

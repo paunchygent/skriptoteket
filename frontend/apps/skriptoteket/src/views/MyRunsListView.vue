@@ -15,6 +15,7 @@ import { computed, onMounted, ref } from "vue";
 
 import { apiGet, isApiError, resolveProtectedApiUrl } from "../api/client";
 import type { components } from "../api/openapi";
+import { UiLoadFailed, UiLoadingLine } from "../components/ui";
 
 type ListMyRunsResponse = components["schemas"]["ListMyRunsResponse"];
 type MyRunItem = components["schemas"]["MyRunItem"];
@@ -117,18 +118,15 @@ onMounted(() => {
     </header>
 
     <section class="panel">
-      <div
+      <UiLoadingLine
         v-if="isLoading"
-        class="panel-state text-navy/70"
-      >
-        Laddar körningar…
-      </div>
-      <div
+        label="Laddar körningar"
+      />
+      <UiLoadFailed
         v-else-if="errorMessage"
-        class="panel-state text-error"
-      >
-        {{ errorMessage }}
-      </div>
+        :message="errorMessage"
+        @retry="fetchRuns"
+      />
       <div
         v-else-if="!hasRuns"
         class="panel-state text-navy/70"

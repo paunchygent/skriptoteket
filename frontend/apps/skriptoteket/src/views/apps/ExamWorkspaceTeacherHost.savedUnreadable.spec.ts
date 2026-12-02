@@ -391,3 +391,28 @@ describe("ExamWorkspaceTeacherHost saved-unreadable notice", () => {
     }
   });
 });
+
+describe("ExamWorkspaceTeacherHost saved-unreadable retry", () => {
+  it("re-runs the open through the notice retry action and keeps the notice", async () => {
+    api.getExamWorkspaceDocument.mockRejectedValue(outdatedError());
+    unreadableApi.listUnreadableExamWorkspaceDocuments.mockResolvedValue({
+      documents: [unreadableRecord(OUTDATED_LINEAGE)],
+    });
+    const { wrapper } = await mountAtDocument(OUTDATED_LINEAGE);
+    try {
+      expect(viewNotice(wrapper).exists()).toBe(true);
+      expect(api.getExamWorkspaceDocument).toHaveBeenCalledTimes(1);
+
+      const action = viewNotice(wrapper).get('[data-ui="system-message-action"]');
+      expect(action.text()).toBe("Försök igen");
+      await action.trigger("click");
+      await settle();
+
+      expect(api.getExamWorkspaceDocument).toHaveBeenCalledTimes(2);
+      expect(viewNotice(wrapper).exists()).toBe(true);
+      expect(viewNoticeText(wrapper)).toBe(EXAM_WORKSPACE_FILE_NOTICE_SAVED_UNREADABLE_COPY);
+    } finally {
+      wrapper.unmount();
+    }
+  });
+});

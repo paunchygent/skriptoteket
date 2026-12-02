@@ -114,9 +114,21 @@ describe("TranscriptWorkflowRailShell", () => {
 
     const cancel = wrapper.get("[data-test='transcript-cancel']");
 
-    expect(cancel.text()).toBe("Avbryter");
+    expect(cancel.text()).toBe("Avbryt");
+    expect(cancel.attributes("aria-label")).toBe("Avbryter");
+    expect(cancel.attributes("aria-busy")).toBe("true");
     expect(cancel.classes()).not.toContain("invisible");
     expect(cancel.attributes("disabled")).toBe("");
-    expect(cancel.find("svg").exists()).toBe(false);
+    // Busy: the shared button shows its spinner instead of swapping the label.
+    expect(cancel.find("svg").exists()).toBe(true);
+  });
+
+  it("marks the cancel button busy only while cancellation is pending", async () => {
+    const wrapper = mountRail({ isRunning: true });
+
+    expect(wrapper.get("[data-test='transcript-cancel']").attributes("aria-busy")).toBeUndefined();
+
+    await wrapper.setProps({ abortState: { message: "Avbryter transkriberingen.", status: "pending" } });
+    expect(wrapper.get("[data-test='transcript-cancel']").attributes("aria-busy")).toBe("true");
   });
 });

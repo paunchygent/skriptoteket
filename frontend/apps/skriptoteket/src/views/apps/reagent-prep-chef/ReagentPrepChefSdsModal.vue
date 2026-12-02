@@ -2,7 +2,7 @@
 import { ref, useId } from "vue";
 
 import { UiGlyph } from "../../../components/ui/shared";
-import { SystemMessage, UiDenseIconButton, UiMarkdown } from "../../../components/ui";
+import { SystemMessage, UiDenseIconButton, UiLoadingLine, UiMarkdown } from "../../../components/ui";
 import { useDialogFocus } from "../../../composables/useDialogFocus";
 
 const props = withDefaults(defineProps<{
@@ -88,10 +88,14 @@ useDialogFocus(dialog, {
           </div>
 
           <div class="mt-4 rounded-[var(--huleedu-panel-radius)] border border-navy/20 bg-panel max-h-[70vh] overflow-auto p-4">
-            <SystemMessage v-if="props.isLoading">
-              Laddar SDS…
-            </SystemMessage>
-            <SystemMessage v-else-if="!props.markdown">
+            <UiLoadingLine
+              v-if="props.isLoading"
+              label="Laddar SDS"
+            />
+            <SystemMessage
+              v-else-if="!props.markdown"
+              :dismissible="false"
+            >
               SDS saknas.
             </SystemMessage>
             <UiMarkdown

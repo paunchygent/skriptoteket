@@ -17,6 +17,22 @@ function mountPanel(errorMessage: string | null) {
 }
 
 describe("ToolRunSettingsPanel failure feedback", () => {
+  it("shows the shared loading line while settings load", () => {
+    const wrapper = mount(ToolRunSettingsPanel, {
+      props: {
+        idBase: "settings",
+        schema: [],
+        modelValue: {},
+        isLoading: true,
+        isSaving: false,
+        errorMessage: null,
+      },
+    });
+
+    expect(wrapper.find('[data-ui="loading-line"]').exists()).toBe(true);
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false);
+    wrapper.unmount();
+  });
   it("preserves dismissal for a consumer that previously omitted dismissible", async () => {
     const wrapper = mountPanel("Inställningarna kunde inte sparas");
     const alert = wrapper.get('[role="alert"]');
@@ -47,6 +63,26 @@ describe("ToolRunSettingsPanel failure feedback", () => {
 
     await wrapper.setProps({ errorMessage: null });
     expect(wrapper.find('[role="alert"]').exists()).toBe(false);
+    wrapper.unmount();
+  });
+
+  it("marks the standalone save button busy with aria-busy while saving", () => {
+    const wrapper = mount(ToolRunSettingsPanel, {
+      props: {
+        idBase: "settings",
+        schema: [],
+        modelValue: {},
+        isLoading: false,
+        isSaving: true,
+        errorMessage: null,
+      },
+    });
+
+    const save = wrapper.get('[data-ui="dense-action-button"]');
+    expect(save.text()).toContain("Spara");
+    expect(save.attributes("aria-busy")).toBe("true");
+    expect(save.attributes("aria-label")).toBe("Sparar…");
+    expect(save.attributes("disabled")).toBe("");
     wrapper.unmount();
   });
 });

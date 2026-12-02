@@ -238,6 +238,7 @@ describe("ClassroomPlannerGuestOverviewView", () => {
     guestOverviewMocks.classWorkspaceSummary.value = null;
     guestOverviewMocks.openGroupingWorkspace.mockReset();
     guestOverviewMocks.openSeatingWorkspace.mockReset();
+    guestOverviewMocks.bootstrapGuestWorkspace.mockReset();
     guestOverviewMocks.openRulesWorkspace.mockReset();
     guestOverviewMocks.prepareOverviewDistributionScope.mockReset();
     guestOverviewMocks.prepareOverviewDistributionScope.mockResolvedValue(true);
@@ -283,6 +284,30 @@ describe("ClassroomPlannerGuestOverviewView", () => {
       show_rules_option: true,
     });
     expect(wrapper.find("[data-test='guest-planner-shell-stub']").exists()).toBe(false);
+  });
+
+  it("shows the shared loading line while the guest bootstrap load is pending", () => {
+    guestOverviewMocks.isBootstrapping.value = true;
+
+    const wrapper = mountView();
+
+    expect(wrapper.find('[data-ui="loading-line"]').exists()).toBe(true);
+    expect(wrapper.find('[data-ui="load-failed"]').exists()).toBe(false);
+    wrapper.unmount();
+  });
+
+  it("retries the guest bootstrap load from the shared load-failure line", async () => {
+    guestOverviewMocks.bootstrapError.value = "Det gick inte att ladda den publika arbetsytan.";
+
+    const wrapper = mountView();
+    const failed = wrapper.get('[data-ui="load-failed"]');
+    expect(failed.text()).toContain("Det gick inte att ladda den publika arbetsytan.");
+    expect(failed.get('[data-ui="load-failed-retry"]').text()).toContain("Försök igen");
+
+    await failed.get('[data-ui="load-failed-retry"]').trigger("click");
+
+    expect(guestOverviewMocks.bootstrapGuestWorkspace).toHaveBeenCalledTimes(1);
+    wrapper.unmount();
   });
 
   it("routes the class-workspace Regler affordance through the guest controller", async () => {

@@ -15,7 +15,7 @@ import { useCuratedAppHost } from "./useCuratedAppHost";
 
 type AppDetailResponse = components["schemas"]["AppDetailResponse"];
 
-const { errorMessage, hostView, hostViewProps, isLoading, shouldBlock } = useCuratedAppHost({
+const { errorMessage, hostView, hostViewProps, isLoading, shouldBlock, reload } = useCuratedAppHost({
   hostMode: "authenticated",
   loadApp: async (appId) => {
     return apiGet<AppDetailResponse>(`/api/v1/apps/${encodeURIComponent(appId)}`);
@@ -41,5 +41,6 @@ const { errorMessage, hostView, hostViewProps, isLoading, shouldBlock } = useCur
     :host-view-props="hostViewProps"
     :is-loading="isLoading"
     :should-block="shouldBlock"
+    @retry="reload"
   />
 </template>

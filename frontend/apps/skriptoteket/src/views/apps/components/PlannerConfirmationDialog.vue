@@ -6,7 +6,7 @@
  * Klassrumskartan without relying on browser-native confirm dialogs.
  */
 
-import { SystemMessage } from "../../../components/ui";
+import { SystemMessage, UiDenseActionButton } from "../../../components/ui";
 import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 
 const props = defineProps<{
@@ -80,15 +80,15 @@ function onDismissError(): void {
           >
             Avbryt
           </button>
-          <button
-            type="button"
-            class="btn-primary"
-            :disabled="isSubmitting"
+          <UiDenseActionButton
+            :label="confirmLabel"
+            busy-label="Arbetar..."
+            :busy="isSubmitting === true"
+            :disabled="isSubmitting === true"
+            tone="primary"
             data-test="confirm-dialog-confirm"
             @click="emit('confirm')"
-          >
-            {{ isSubmitting ? "Arbetar..." : confirmLabel }}
-          </button>
+          />
         </div>
       </div>
     </div>

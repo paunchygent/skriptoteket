@@ -121,7 +121,7 @@ it("ignores a course that is already listed and sends no save for it", async () 
   wrapper.unmount();
 });
 
-it("restores the last saved list and school forms and toasts when a save fails", async () => {
+it("restores the last saved list and school forms and shows a failed save with retry", async () => {
   const wrapper = await mountCourses({ school_forms: ["gymnasiet"], course_keys: ["SVESVE01"] });
   const failing = deferred();
   updateExamCourses.mockImplementationOnce(() => failing.promise);
@@ -133,16 +133,23 @@ it("restores the last saved list and school forms and toasts when a save fails",
 
   expect(wrapper.findAll("ol li").map((row) => row.text())).toEqual([expect.stringContaining("Svenska 1")]);
   expect((wrapper.get('[data-test="profile-school-form-gymnasiet"] input').element as HTMLInputElement).checked).toBe(true);
-  expect(failure).toHaveBeenCalledTimes(1);
-  expect(failure).toHaveBeenCalledWith("Kunde inte spara.");
+  expect(failure).not.toHaveBeenCalled();
   expect(success).not.toHaveBeenCalled();
-  expect(wrapper.get('[data-test="profile-courses-status"]').text()).toBe("");
+  expect(wrapper.get('[data-test="profile-courses-status"]').text()).toContain("Inte sparat");
+  const failedNotice = wrapper.get('[data-save-status="failed"]');
+  expect(failedNotice.text()).toContain("Försök spara igen");
+
+  await failedNotice.get('[data-ui="system-message-action"]').trigger("click");
+  await flushPromises();
+  expect(updateExamCourses).toHaveBeenCalledTimes(2);
+  expect(wrapper.get('[data-test="profile-courses-status"]').text()).toBe("Sparat");
+  expect(wrapper.find('[data-save-status="failed"]').exists()).toBe(false);
 
   await wrapper.get('[aria-label="Ta bort Svenska 1"]').trigger("click");
   await flushPromises();
   expect(updateExamCourses).toHaveBeenLastCalledWith({ school_forms: ["gymnasiet"], course_keys: [] });
   expect(wrapper.findAll("ol li")).toHaveLength(0);
-  expect(failure).toHaveBeenCalledTimes(1);
+  expect(failure).not.toHaveBeenCalled();
   wrapper.unmount();
 });
 
@@ -208,7 +215,8 @@ it("rolls back changes queued behind a failed save and does not send them", asyn
 
   expect(updateExamCourses).toHaveBeenCalledTimes(1);
   expect(wrapper.findAll("ol li")).toHaveLength(2);
-  expect(failure).toHaveBeenCalledTimes(1);
+  expect(failure).not.toHaveBeenCalled();
+  expect(wrapper.find('[data-save-status="failed"]').exists()).toBe(true);
   wrapper.unmount();
 });
 
@@ -230,5 +238,29 @@ it("keeps the package-sized remove control non-shrinking beside a long course la
   expect(remove.attributes("aria-label")).toBe(`Ta bort ${longName}`);
   expect(remove.classes()).toContain("shrink-0");
   expect(remove.classes()).toEqual(expect.arrayContaining(["h-9", "w-9"]));
+  wrapper.unmount();
+});
+
+it("shows the catalog load failure and retry loads the catalog again", async () => {
+  vi.mocked(getExamCourseCatalog).mockRejectedValueOnce(new Error("offline"));
+  const { default: ProfileExamCourses } = await import("./ProfileExamCourses.vue");
+  const wrapper = mount(ProfileExamCourses, {
+    props: { examCourses: { school_forms: [], course_keys: [] } },
+  });
+  await flushPromises();
+
+  const failed = wrapper.get('[data-ui="load-failed"]');
+  expect(failed.attributes("role")).toBe("alert");
+  expect(failed.text()).toContain("Det gick inte att hämta kurserna");
+  expect(getExamCourseCatalog).toHaveBeenCalledTimes(1);
+
+  await wrapper.get('[data-ui="load-failed-retry"]').trigger("click");
+  await flushPromises();
+
+  expect(getExamCourseCatalog).toHaveBeenCalledTimes(2);
+  expect(wrapper.find('[data-ui="load-failed"]').exists()).toBe(false);
+  await choose(wrapper, "Svenska 1");
+  await flushPromises();
+  expect(wrapper.findAll("ol li")).toHaveLength(1);
   wrapper.unmount();
 });

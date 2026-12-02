@@ -6,6 +6,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   clientMocks,
+  createDeferred,
   stateMocks,
   flushPromises,
   resetPlannerViewState,
@@ -88,6 +89,66 @@ describe("ClassroomPlannerView: bootstrap", () => {
     expect(stateMocks.plannerState.getClassWorkspaceSummary).toHaveBeenCalledWith("roster-1");
     expect(wrapper.text()).not.toContain("Laddar planeringsmiljön");
     expect(stateMocks.plannerState.resolveDraft).not.toHaveBeenCalled();
+
+    wrapper.unmount();
+  });
+
+  it("shows the shared loading line while the bootstrap load is pending", async () => {
+    const catalogGate = createDeferred<unknown>();
+    clientMocks.apiGet.mockReturnValue(catalogGate.promise);
+    stateMocks.plannerState.getResumableDraft.mockResolvedValue(null);
+    const wrapper = mount(ClassroomPlannerView, {
+      global: {
+        plugins: [createPinia()],
+      },
+    });
+    await flushPromises();
+
+    expect(wrapper.find('[data-ui="loading-line"]').exists()).toBe(true);
+    expect(wrapper.find('[data-ui="load-failed"]').exists()).toBe(false);
+
+    catalogGate.resolve([]);
+    await flushPromises();
+    await flushPromises();
+    wrapper.unmount();
+  });
+
+  it("retries the bootstrap load from the shared load-failure line", async () => {
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    clientMocks.apiGet.mockRejectedValueOnce(
+      new TypeError("Cannot read properties of undefined (reading 'map')"),
+    );
+    stateMocks.plannerState.getResumableDraft.mockResolvedValue(null);
+
+    const wrapper = mount(ClassroomPlannerView, {
+      global: {
+        stubs: {
+          CreateRosterModal: true,
+          CreateRoomTemplateModal: true,
+          PlannerClassWorkspace: true,
+          PlannerWorkspaceShell: true,
+        },
+      },
+    });
+    await flushPromises();
+    await flushPromises();
+
+    const failed = wrapper.get('[data-ui="load-failed"]');
+    expect(failed.text()).toContain("Kunde inte ladda Klassrumskartan.");
+    expect(failed.get('[data-ui="load-failed-retry"]').text()).toContain("Försök igen");
+
+    clientMocks.apiGet.mockReset();
+    clientMocks.apiGet
+      .mockResolvedValueOnce([{ id: "roster-1", name: "SA24D", students: [] }])
+      .mockResolvedValueOnce([{ id: "template-1", name: "Sal 101", seats: [], fixtures: [] }]);
+    await failed.get('[data-ui="load-failed-retry"]').trigger("click");
+    await flushPromises();
+    await flushPromises();
+
+    expect(clientMocks.apiGet).toHaveBeenCalledTimes(2);
+    expect(wrapper.find('[data-ui="load-failed"]').exists()).toBe(false);
+    expect(wrapper.find('[data-ui="loading-line"]').exists()).toBe(false);
+    expect(consoleError).toHaveBeenCalled();
 
     wrapper.unmount();
   });

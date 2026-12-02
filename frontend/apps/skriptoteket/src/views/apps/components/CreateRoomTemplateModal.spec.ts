@@ -2,6 +2,7 @@ import { flushPromises, mount } from "@vue/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ApiError } from "../../../api/client";
+import type { RoomTemplate } from "../classroomPlannerTypes";
 import CreateRoomTemplateModal from "./CreateRoomTemplateModal.vue";
 
 function mockCellRect(element: Element): void {
@@ -137,7 +138,7 @@ describe("CreateRoomTemplateModal", () => {
     expect(doorButton).toBeDefined();
     await doorButton!.trigger("click");
     await gridButtons[0]?.trigger("click");
-    await wrapper.get("button.btn-primary").trigger("click");
+    await wrapper.get("[data-test='room-template-save-button']").trigger("click");
 
     expect(clientMocks.apiPost).toHaveBeenCalledWith(
       "/api/v1/apps/classroom.group-seating-studio/templates",
@@ -210,7 +211,7 @@ describe("CreateRoomTemplateModal", () => {
     expect(topBandButton).toBeDefined();
     mockCellRect(topBandButton!.element);
     await topBandButton!.trigger("click", { clientX: 48, clientY: 4 });
-    await wrapper.get("button.btn-primary").trigger("click");
+    await wrapper.get("[data-test='room-template-save-button']").trigger("click");
 
     expect(clientMocks.apiPost).toHaveBeenCalledWith(
       "/api/v1/apps/classroom.group-seating-studio/templates",
@@ -248,7 +249,7 @@ describe("CreateRoomTemplateModal", () => {
       clientX: 84,
       clientY: 12,
     });
-    await wrapper.get("button.btn-primary").trigger("click");
+    await wrapper.get("[data-test='room-template-save-button']").trigger("click");
 
     expect(clientMocks.apiPost).toHaveBeenCalledWith(
       "/api/v1/apps/classroom.group-seating-studio/templates",
@@ -285,7 +286,7 @@ describe("CreateRoomTemplateModal", () => {
     const plusButtons = wrapper.findAll("button").filter((button) => button.text() === "+");
     await plusButtons[0]?.trigger("click");
     await plusButtons[1]?.trigger("click");
-    await wrapper.get("button.btn-primary").trigger("click");
+    await wrapper.get("[data-test='room-template-save-button']").trigger("click");
 
     expect(clientMocks.apiPost).toHaveBeenCalledWith(
       "/api/v1/apps/classroom.group-seating-studio/templates",
@@ -345,6 +346,52 @@ describe("CreateRoomTemplateModal", () => {
     wrapper.unmount();
   });
 
+  it("shows the shared busy save action with its busy label while saving", async () => {
+    let resolveSave!: (template: RoomTemplate) => void;
+    const saveTemplate = vi.fn(
+      (): Promise<RoomTemplate> =>
+        new Promise<RoomTemplate>((resolve) => {
+          resolveSave = resolve;
+        }),
+    );
+    const wrapper = mount(CreateRoomTemplateModal, {
+      props: {
+        template: {
+          id: "template-1",
+          name: "Sal 101",
+          grid_cols: 14,
+          grid_rows: 9,
+          seats: [{ id: "seat-1", x: 0, y: 0, zone: null }],
+          fixtures: [],
+        },
+        saveTemplate,
+      },
+    });
+
+    await wrapper.get("[data-test='room-template-save-button']").trigger("click");
+    await flushPromises();
+
+    const saveButton = wrapper.get("[data-test='room-template-save-button']");
+    expect(saveButton.attributes("aria-label")).toBe("Sparar...");
+    expect(saveButton.attributes("disabled")).toBeDefined();
+    expect(
+      wrapper.find("[data-test='room-template-save-button'] [data-ui='dense-spinner']").exists(),
+    ).toBe(true);
+    expect(saveButton.text()).toBe("Spara");
+
+    resolveSave({
+      id: "template-1",
+      name: "Sal 101",
+      grid_cols: 14,
+      grid_rows: 9,
+      seats: [],
+      fixtures: [],
+    });
+    await flushPromises();
+    expect(wrapper.emitted("saved")).toHaveLength(1);
+    wrapper.unmount();
+  });
+
   it("updates an existing classroom through the edit save contract", async () => {
     clientMocks.apiPut.mockResolvedValueOnce({
       id: "template-1",
@@ -373,7 +420,7 @@ describe("CreateRoomTemplateModal", () => {
     const plusButtons = wrapper.findAll("button").filter((button) => button.text() === "+");
     await plusButtons[0]?.trigger("click");
     await plusButtons[1]?.trigger("click");
-    await wrapper.get("button.btn-primary").trigger("click");
+    await wrapper.get("[data-test='room-template-save-button']").trigger("click");
 
     expect(clientMocks.apiPut).toHaveBeenCalledWith(
       "/api/v1/apps/classroom.group-seating-studio/templates/template-1",
@@ -424,7 +471,7 @@ describe("CreateRoomTemplateModal", () => {
     });
 
     await createWrapper.get('input[type="text"]').setValue("Sal 101");
-    await createWrapper.get("button.btn-primary").trigger("click");
+    await createWrapper.get("[data-test='room-template-save-button']").trigger("click");
 
     expect(saveTemplate).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -488,7 +535,7 @@ describe("CreateRoomTemplateModal", () => {
     const clearButton = wrapper.findAll("button").find((button) => button.text() === "Rensa");
     expect(clearButton).toBeDefined();
     await clearButton!.trigger("click");
-    await wrapper.get("button.btn-primary").trigger("click");
+    await wrapper.get("[data-test='room-template-save-button']").trigger("click");
 
     expect(clientMocks.apiPost).toHaveBeenCalledWith(
       "/api/v1/apps/classroom.group-seating-studio/templates",

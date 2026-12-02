@@ -16,15 +16,16 @@
 
 import { UiGlyph } from "../../../components/ui/shared";
 
-import { UiDenseIconButton } from "../../../components/ui";
+import { SystemMessage, UiLoadFailed, UiLoadingLine } from "../../../components/ui";
+import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 
-defineProps<{
+const props = defineProps<{
   actionErrorMessage: string | null;
   canDownload: boolean;
-  canRetry: boolean;
   canSave: boolean;
-  feedbackIsError: boolean;
-  feedbackMessage: string | null;
+  processingLabel: string | null;
+  loadFailedMessage: string | null;
+  inlineErrorMessage: string | null;
   filenameExtension: string | null;
   filenameStem: string;
   isDownloading: boolean;
@@ -39,6 +40,13 @@ const emit = defineEmits<{
   save: [];
   updateFilenameStem: [filenameStem: string];
 }>();
+
+const { message: inlineError, dismiss: dismissInlineError } = useDismissibleMessage(
+  () => props.inlineErrorMessage,
+);
+const { message: actionError, dismiss: dismissActionError } = useDismissibleMessage(
+  () => props.actionErrorMessage,
+);
 </script>
 
 <template>
@@ -46,41 +54,31 @@ const emit = defineEmits<{
     <div class="dc-result-actions__status-row">
       <div class="dc-result-actions__status-copy">
         <strong>{{ resultStateLabel }}</strong>
-        <p
-          v-if="feedbackMessage"
-          class="dc-feedback"
-          :class="{ 'dc-feedback--error': feedbackIsError }"
-          :role="feedbackIsError ? 'alert' : 'status'"
-          :aria-live="feedbackIsError ? 'assertive' : 'polite'"
-          aria-atomic="true"
-        >
-          {{ feedbackMessage }}
-        </p>
-        <p
-          v-if="actionErrorMessage"
-          class="dc-action-error"
-          role="alert"
-          aria-live="assertive"
-          aria-atomic="true"
-        >
-          {{ actionErrorMessage }}
-        </p>
-      </div>
-
-      <UiDenseIconButton
-        v-if="canRetry"
-        data-testid="document-converter-retry"
-        label="Försök igen"
-        title="Försök igen"
-        :disabled="isRetryDisabled"
-        @click="emit('retry')"
-      >
-        <UiGlyph
-          meaning="retry"
-          :size="16"
-          :stroke-width="2.25"
+        <UiLoadingLine
+          v-if="processingLabel"
+          :label="processingLabel"
         />
-      </UiDenseIconButton>
+        <UiLoadFailed
+          v-else-if="loadFailedMessage"
+          :message="loadFailedMessage"
+          :retry-disabled="isRetryDisabled"
+          @retry="emit('retry')"
+        />
+        <SystemMessage
+          v-else-if="inlineError"
+          :model-value="inlineError"
+          tone="failure"
+          dismissible
+          @dismiss="dismissInlineError"
+        />
+        <SystemMessage
+          v-if="actionError"
+          :model-value="actionError"
+          tone="failure"
+          dismissible
+          @dismiss="dismissActionError"
+        />
+      </div>
     </div>
 
     <label class="dc-filename-field">
