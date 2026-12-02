@@ -64,7 +64,7 @@ fi
 set -euo pipefail
 
 repo_dir="$1"
-requested_log_path="$2"
+requested_log_path="${2-}"
 
 if [[ -n "$requested_log_path" ]]; then
   log_path="$requested_log_path"

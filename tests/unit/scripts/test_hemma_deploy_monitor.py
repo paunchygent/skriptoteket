@@ -27,7 +27,15 @@ BLAND_LINE = "ok: heartbeat tick 12345"
 
 def _write_ssh_stub(bin_dir: Path) -> dict[str, str]:
     stub = bin_dir / "ssh"
-    stub.write_text('#!/usr/bin/env bash\nshift\nexec "$@"\n', encoding="utf-8")
+    stub.write_text(
+        "#!/usr/bin/env bash\n"
+        "shift\n"
+        'if [[ $# -gt 0 && -z "${@: -1}" ]]; then\n'
+        '  set -- "${@:1:$#-1}"\n'
+        "fi\n"
+        'exec "$@"\n',
+        encoding="utf-8",
+    )
     stub.chmod(0o755)
     env = dict(os.environ)
     env["PATH"] = f"{bin_dir}{os.pathsep}{env.get('PATH', '')}"
@@ -114,3 +122,33 @@ def test_monitor_reports_completed_deploy_without_pid(tmp_path: Path) -> None:
     assert INITIAL_MILESTONE in result.stdout
     assert FINAL_PASSED in result.stdout
     assert BLAND_LINE not in result.stdout
+
+
+def test_monitor_uses_latest_log_when_no_positional_log_argument(tmp_path: Path) -> None:
+    """Omitted positional log reaches the newest-log path over modeled ssh empty-arg removal."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    env = _write_ssh_stub(bin_dir)
+    repo_dir = tmp_path / "remote"
+    artifacts_dir = repo_dir / ".artifacts"
+    artifacts_dir.mkdir(parents=True)
+    log_path = artifacts_dir / "hemma-deploy-20261202-000000.log"
+    log_path.write_text(f"{INITIAL_MILESTONE}\n{FINAL_PASSED}\n{BLAND_LINE}\n", encoding="utf-8")
+    stem = log_path.with_suffix("")
+    pending = stem.with_suffix(".exit.tmp")
+    pending.write_text("0\n", encoding="utf-8")
+    pending.replace(stem.with_suffix(".exit"))
+    result = subprocess.run(
+        ["bash", str(MONITOR), "--host", "unused", "--repo-dir", str(repo_dir)],
+        capture_output=True,
+        text=True,
+        env=env,
+        cwd=REPOSITORY_ROOT,
+        timeout=EXIT_TIMEOUT_S,
+        check=False,
+    )
+    assert result.returncode == 0
+    assert INITIAL_MILESTONE in result.stdout
+    assert FINAL_PASSED in result.stdout
+    assert BLAND_LINE not in result.stdout
+    assert "Deploy completed with exit status: 0" in result.stderr

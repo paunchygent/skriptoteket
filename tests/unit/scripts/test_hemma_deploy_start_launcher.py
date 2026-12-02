@@ -268,18 +268,25 @@ def test_start_script_refuses_checkout_that_is_not_its_git_root(tmp_path: Path) 
     assert not any(call[0] in {"agent-secrets", "worker"} for call in calls)
 
 
-@pytest.mark.parametrize(("fake_exit", "expected_launcher"), [("0", 0), ("37", 37)])
+@pytest.mark.parametrize(("fake_exit", "recorded_exit"), [("0", "0\n"), ("37", "37\n")])
 def test_start_script_publishes_worker_exit_status_before_supervisor_exit(
-    tmp_path: Path, fake_exit: str, expected_launcher: int
+    tmp_path: Path, fake_exit: str, recorded_exit: str
 ) -> None:
     """The detached wrapper records the fake worker's own exit status as the
     canonical decimal in the same-stem .exit file, available when the launcher
-    itself exits, alongside the existing .pid and raw .log sidecars."""
+    itself exits, alongside the existing .pid and raw .log sidecars. The
+    launcher reports handoff only: it exits 0 with the PID/log/monitor
+    breadcrumbs whether the fast worker recorded success or failure; the
+    recorded .exit stays the deploy verdict the monitor reads."""
     result, calls, checkout = _run_launcher(
         tmp_path, extra_env={"HEMMA_DEPLOY_FAKE_EXIT": fake_exit}
     )
 
-    assert result.returncode == expected_launcher, result.stderr + result.stdout
+    assert result.returncode == 0, result.stderr + result.stdout
+    assert "Detached Hemma deploy handoff succeeded." in result.stdout
+    assert "Remote PID:" in result.stdout
+    assert "Remote log:" in result.stdout
+    assert "Monitor command:" in result.stdout
     agent_index = next(i for i, call in enumerate(calls) if call[0] == "agent-secrets")
     worker_index = next(i for i, call in enumerate(calls) if call[0] == "worker")
     assert agent_index < worker_index
@@ -302,6 +309,6 @@ def test_start_script_publishes_worker_exit_status_before_supervisor_exit(
     assert pid_path.is_file()
     assert exit_path.is_file()
     assert not list(artifacts.glob(f"{stem}.exit.tmp"))
-    assert exit_path.read_text(encoding="utf-8") == f"{fake_exit}\n"
+    assert exit_path.read_text(encoding="utf-8") == recorded_exit
     pid_text = pid_path.read_text(encoding="utf-8").strip()
     assert pid_text.isdigit()

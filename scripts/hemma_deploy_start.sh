@@ -160,20 +160,18 @@ printf '%s\n' "$pid" >"$pid_path"
 
 sleep 1
 
-# A short successful worker may already have exited: reap the supervisor and
-# only report failure (with the existing log-tail diagnostics) when its
-# status is nonzero; a fast exit 0 still prints the handoff breadcrumbs.
-if ! kill -0 "$pid" 2>/dev/null; then
-  status=0
-  wait "$pid" || status=$?
-  if [[ "$status" -ne 0 ]]; then
-    echo "Detached deploy failed to stay alive after launch." >&2
-    echo "Remote log: $log_path" >&2
-    if [[ -f "$log_path" ]]; then
-      tail -n 40 "$log_path" >&2 || true
-    fi
-    exit "$status"
+# Handoff only: the launcher reports whether the detached supervisor
+# started, not the deploy verdict (the monitor owns completion). Fail only
+# when the supervisor is already gone and left no status record; a
+# published .exit proves the detached process ran, whatever it holds. The
+# file is checked after liveness to avoid the gone-before-publish race.
+if ! kill -0 "$pid" 2>/dev/null && [[ ! -f "$exit_path" ]]; then
+  echo "Detached deploy failed to stay alive after launch." >&2
+  echo "Remote log: $log_path" >&2
+  if [[ -f "$log_path" ]]; then
+    tail -n 40 "$log_path" >&2 || true
   fi
+  exit 1
 fi
 
 echo "Detached Hemma deploy handoff succeeded."
