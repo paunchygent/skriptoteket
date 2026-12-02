@@ -7,11 +7,15 @@ owners:
   - kind: service
     id: skriptoteket
 created: '2026-12-02'
-status: ready
+status: done
 lead_role: implementation-specialist
 closeout_review:
   record: inline
-  status: not_started
+  status: approved
+  reviewer: ruthless-reviewer
+  decided_at: '2026-12-02T11:57:49+00:00'
+  approval_protocol: agent-overseer:approved-review-closeout
+  approval_evidence: TASK-SKRIPT-REP-0083#closeout
 task_kind: repository
 acceptance_criteria:
   - Recovering an expired Word or DigiExam import lease below the cap counts one attempt.
@@ -51,3 +55,9 @@ Leave normal claims, heartbeat, lease TTL, external payloads, and workspace/cont
 | D3  | At or above the cap, claim with a failure-only lease and do not increment `attempts`. The existing import failure path records `FAILED` with the existing lease-expired message and does not re-run the import. |
 | D4  | Focused PostgreSQL and handler tests cover both sides of the cap and the last allowed attempt.                                                                                                                  |
 | D5  | The existing worker warning describes lease recovery and includes the resulting status.                                                                                                                         |
+
+## Closeout
+
+- `changes_requested` — `ruthless-reviewer` (`476f8d8b-da3d-4d83-af46-e6d273f4a3e7`, `2026-12-02T11:31:29+00:00`) reviewed `17930663d0fe9f699373843100a86c2ed80b3004`. F1 (high): a full vault refused the partial Word document rewrite before the worker could record terminal failure, leaving capped imports `RUNNING`.
+- `approved` — `ruthless-reviewer` (`154b8bb0-ae2c-412c-9458-6368da9051f9`, `2026-12-02T11:57:49+00:00`) verified that `a4013e3ac7d872857db6af370e9119840f552f51` resolves F1. The existing nested transaction rolls back the quota-refused rewrite; the saved document and its history stay unchanged while the job records `FAILED` with the existing lease-expired message. Successful abandonment remains atomic with the status update. No findings remain in scope.
+- The reviewed repair passed 59 focused tests, including the PostgreSQL full-vault regression and the existing atomic rollback test. Lint, typecheck, and `git diff --check` passed. No browser walk was run.
