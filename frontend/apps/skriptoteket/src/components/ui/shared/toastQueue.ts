@@ -9,7 +9,13 @@
  *       with injected clocks so tests use fake time.
  *
  * Contract:
- *     - Newest toast first, at most TOAST_MAX toasts; the oldest drops first.
+ *     - Newest toast first; TOAST_MAX is a soft cap: at most TOAST_MAX
+ *       toasts unless every queued toast is a failure.
+ *     - When full, show removes the oldest non-failure toast (scan from the
+ *       oldest end); failure toasts stay until closed.
+ *     - When every queued toast is a failure, an incoming failure is admitted
+ *       above the cap and an incoming non-failure is ignored (its id is still
+ *       returned, but nothing is tracked, scheduled or emitted).
  *     - Positive durations auto-dismiss; null or <= 0 means stays until closed.
  *     - `onChange` receives a new array after every change.
  */
@@ -121,10 +127,21 @@ export function createToastQueue(options: ToastQueueOptions): ToastQueue {
   }
 
   function show(variant: ToastVariant, message: string, options?: ToastShowOptions): string {
-    if (items.length >= TOAST_MAX) {
-      dismissInternal(items[items.length - 1].id);
-    }
     const id = createId();
+    if (items.length >= TOAST_MAX) {
+      let replaceableId: string | undefined = undefined;
+      for (let index = items.length - 1; index >= 0; index -= 1) {
+        if (items[index].variant !== "failure") {
+          replaceableId = items[index].id;
+          break;
+        }
+      }
+      if (replaceableId !== undefined) {
+        dismissInternal(replaceableId);
+      } else if (variant !== "failure") {
+        return id;
+      }
+    }
     const item: ToastItem = { id, message: message.trim(), variant };
     if (options?.action !== undefined) {
       item.action = { label: options.action.label };

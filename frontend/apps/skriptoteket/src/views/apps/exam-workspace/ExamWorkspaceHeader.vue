@@ -98,8 +98,9 @@ const saveLabels = computed(() => ({
     : {}),
 }));
 
-/** True while the failed notice shows: the wrapper compacts inline on desktop
- * and carries the full reason as its tooltip and accessible name. */
+/** True while the failed notice shows: on desktop/tablet the shared compact
+ * notice carries the full reason as its own tooltip and accessible name,
+ * while on phone (noncompact) this wrapper carries them instead. */
 const saveFailed = computed(() => props.title !== null && saveKind.value === "failed");
 
 const requestSignIn = useExamWorkspaceSignIn();
@@ -332,16 +333,16 @@ function handleSuggestAll(): void {
     </div>
     <div
       class="ws-status-slot"
-      :class="{ 'ws-status-slot--failed': saveFailed }"
-      :title="saveFailed ? (saveTitle ?? undefined) : undefined"
-      :aria-label="saveFailed ? (saveTitle ?? undefined) : undefined"
-      :role="saveFailed ? 'group' : undefined"
+      :title="isPhone && saveFailed ? (saveTitle ?? undefined) : undefined"
+      :aria-label="isPhone && saveFailed ? (saveTitle ?? undefined) : undefined"
+      :role="isPhone && saveFailed ? 'group' : undefined"
     >
       <UiSaveStatus
         v-if="title !== null"
         :kind="saveKind"
         :labels="saveLabels"
         :retryable="saveRetryable"
+        :compact="!isPhone && saveFailed"
         data-test="exam-workspace-save-state"
         @retry="emit('retrySave')"
       />
@@ -379,29 +380,12 @@ function handleSuggestAll(): void {
    gap + 8px side margin), so no inline margin is needed. The slot is sized
    for the widest line state ("Sparat 14:05"). */
 .ws-status-slot { display: flex; align-items: center; justify-content: flex-end; flex: 0 1 auto; min-width: 8.5rem; }
-/* The saved/saving line stays right-aligned without changing the row's dimensions. */
-.ws-status-slot :deep(.huleedu-save-status-line) { text-align: right; }
-
+/* The saved/saving line stays right-aligned without changing the row's
+   dimensions: `text-align` inherits into the shared line, so no :deep
+   restyling of the shared internals is needed. Phone keeps its stacked
+   reserved row with default alignment. */
 @media (min-width: 768px) {
-  /* Desktop failed status compacts inline in the same 60px row: the 21px
-     "Inte sparat" line beside the notice card, keeping the shared 44px
-     Retry target intact. Only the message text ellipsizes; phone keeps the
-     shared stacked styling in its reserved row. */
-  .ws-status-slot--failed :deep(.huleedu-save-status) {
-    min-width: 0; flex-direction: row; align-items: center; gap: 0;
-  }
-  .ws-status-slot--failed :deep(.huleedu-system-message) { align-items: center; min-width: 0; }
-  .ws-status-slot--failed :deep(.huleedu-system-message-glyph) { margin-block-start: 0; }
-  .ws-status-slot--failed :deep(.huleedu-system-message-body) {
-    display: flex; align-items: center; min-width: 0;
-  }
-  .ws-status-slot--failed :deep(.huleedu-system-message-text) {
-    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    padding-block: var(--huleedu-space-0-5);
-  }
-  .ws-status-slot--failed :deep(.huleedu-system-message-body > .huleedu-feedback-action) {
-    margin-block-end: 0; flex: none;
-  }
+  .ws-status-slot { text-align: right; }
 }
 /* The daily-limit note sits next to the suggest-all button for the page
    session; two lines at most so the toolbar keeps its height. */

@@ -13,6 +13,12 @@
  *       close button hides the message through a local dismissed flag.
  *     - Dismissible by default; carries at most one optional action; the
  *       message never closes by itself (no timer).
+ *     - Compact mode (`compact`) renders one truncated line for a
+ *       fixed-height toolbar: the text truncates with an ellipsis while the
+ *       full text stays the native tooltip and the accessible name. Callers
+ *       rendering a structured slot must pass that same full text as
+ *       `compactText`; otherwise the tooltip and name fall back to
+ *       `modelValue`.
  *     - Failure messages default to an assertive, atomic alert in the
  *       CJ/toast burgundy (--huleedu-critical); other tones default to
  *       role="status". Consumer announcement attributes override these
@@ -35,6 +41,8 @@ const props = withDefaults(
     dismissLabel?: string;
     actionLabel?: string;
     actionDisabled?: boolean;
+    compact?: boolean;
+    compactText?: string;
   }>(),
   {
     tone: "info",
@@ -43,6 +51,8 @@ const props = withDefaults(
     dismissLabel: "Stäng",
     actionLabel: undefined,
     actionDisabled: false,
+    compact: false,
+    compactText: undefined,
   },
 );
 
@@ -60,6 +70,10 @@ const STATUS_GLYPHS: Record<SystemMessageTone, UiGlyphMeaning> = {
 };
 
 const dismissed = ref(false);
+
+const compactLabel = computed(() =>
+  props.compact ? (props.compactText ?? props.modelValue ?? undefined) : undefined,
+);
 
 const visible = computed(() => {
   if (props.modelValue === undefined) {
@@ -82,8 +96,9 @@ function dismissMessage(): void {
   <div
     v-if="visible"
     class="huleedu-system-message"
-    :class="[`huleedu-system-message--${tone}`, dismissible ? 'huleedu-system-message--dismissible' : 'huleedu-system-message--static']"
+    :class="[`huleedu-system-message--${tone}`, dismissible ? 'huleedu-system-message--dismissible' : 'huleedu-system-message--static', compact ? 'huleedu-system-message--compact' : undefined]"
     :role="tone === 'failure' ? 'alert' : 'status'"
+    :aria-label="compactLabel"
     :aria-live="tone === 'failure' ? 'assertive' : undefined"
     :aria-atomic="tone === 'failure' ? 'true' : undefined"
     data-ui="system-message"
@@ -95,7 +110,7 @@ function dismissMessage(): void {
       <UiGlyph :meaning="STATUS_GLYPHS[tone]" />
     </span>
     <div class="huleedu-system-message-body">
-      <div class="huleedu-system-message-text">
+      <div class="huleedu-system-message-text" :title="compactLabel">
         <slot>{{ modelValue }}</slot>
       </div>
       <UiFeedbackAction
@@ -216,5 +231,37 @@ function dismissMessage(): void {
 .huleedu-system-message-dismiss:focus-visible {
   outline: var(--huleedu-border-width-2) solid var(--huleedu-action);
   outline-offset: calc(var(--huleedu-border-width-2) * -1);
+}
+
+/* Compact single-line mode for a fixed-height toolbar: the text truncates
+   with an ellipsis while the action and close glyph stay visible. */
+.huleedu-system-message--compact {
+  align-items: center;
+}
+
+.huleedu-system-message--compact .huleedu-system-message-glyph {
+  margin-block-start: 0;
+}
+
+.huleedu-system-message--compact .huleedu-system-message-body {
+  display: flex;
+  align-items: center;
+  gap: var(--huleedu-space-2);
+  min-width: 0;
+}
+
+.huleedu-system-message--compact .huleedu-system-message-text {
+  flex: 1;
+  min-width: 0;
+  padding-block: var(--huleedu-space-0-5);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.huleedu-system-message--compact .huleedu-system-message-body > .huleedu-feedback-action {
+  flex: none;
+  margin-block-end: 0;
+  white-space: nowrap;
 }
 </style>

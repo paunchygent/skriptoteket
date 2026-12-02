@@ -7,7 +7,7 @@ owners:
   - kind: service
     id: skriptoteket
 created: '2026-12-02'
-status: ready
+status: done
 lead_role: implementation-specialist
 closeout_review:
   record: inline
@@ -54,3 +54,9 @@ The unit needs anything outside this contract, including a third-party API, opti
 | D2  | The desktop exam toolbar uses the shared compact notice mode, one line with full text in the tooltip, and restyles no shared component internals (Olof, 2 Dec 2026; S07). |
 | D3  | Unreadable-exam drawer rows offer Download and Remove without Retry; the deep-link retry stays (S03).                                                                     |
 | D4  | Skriptoteket adopts package 0.1.63.                                                                                                                                       |
+
+## Closeout
+
+- Profile Retry resends the attempted value, updates the list after success and is absent for a non-retryable refusal. The unreadable-exam drawer offers Download and Remove; deep links still retry opening the exam.
+- The exam toolbar uses the shared compact notice from package 0.1.63 on desktop, with the full reason in the tooltip. The phone notice stays in its reserved row. The package was synced from skill-repository commit `0ef5a576b`.
+- Passed 61 focused tests across eight files, including the exact retry payload, desktop and phone component behavior, and the deep-link retry. The design-system validator passed. No staging walk was run, per the decision above.

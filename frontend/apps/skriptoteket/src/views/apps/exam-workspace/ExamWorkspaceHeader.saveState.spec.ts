@@ -51,6 +51,14 @@ describe("ExamWorkspaceHeader save state", () => {
     expect(wrapper.get(LINE).text()).toBe("Inte sparat");
     expect(wrapper.get(FAILED).text()).toContain(AUTOSAVE_FAILURE_COPY);
     expect(wrapper.findComponent(UiSaveStatus).props("retryable")).toBe(true);
+    expect(wrapper.findComponent(UiSaveStatus).props("compact")).toBe(true);
+    const failed = wrapper.get(FAILED);
+    expect(failed.attributes("aria-label")).toBe(AUTOSAVE_FAILURE_COPY);
+    expect(failed.get("[title]").attributes("title")).toBe(AUTOSAVE_FAILURE_COPY);
+    const slot = wrapper.get(".ws-status-slot");
+    expect(slot.attributes("title")).toBeUndefined();
+    expect(slot.attributes("aria-label")).toBeUndefined();
+    expect(slot.attributes("role")).toBeUndefined();
     await wrapper.get(ACTION).trigger("click");
     expect(wrapper.emitted("retrySave")).toHaveLength(1);
     wrapper.unmount();
@@ -68,7 +76,35 @@ describe("ExamWorkspaceHeader save state", () => {
     expect(wrapper.get(FAILED).text()).toContain(reason);
     expect(wrapper.find(ACTION).exists()).toBe(false);
     expect(wrapper.findComponent(UiSaveStatus).props("retryable")).toBe(false);
+    expect(wrapper.findComponent(UiSaveStatus).props("compact")).toBe(true);
+    const failed = wrapper.get(FAILED);
+    expect(failed.attributes("aria-label")).toBe(reason);
+    expect(failed.get("[title]").attributes("title")).toBe(reason);
     wrapper.unmount();
+  });
+
+  it("keeps the full failed copy on phone with the wrapper tooltip and no compact truncation", () => {
+    const target = document.createElement("div");
+    target.id = "app-topbar-page-slot";
+    document.body.appendChild(target);
+    const wrapper = mountHeader({
+      isPhone: true,
+      saveState: "unsaved",
+      saveText: "Inte sparat",
+      saveTitle: AUTOSAVE_FAILURE_COPY,
+      saveRetryable: true,
+    });
+    expect(wrapper.findComponent(UiSaveStatus).props("compact")).toBe(false);
+    const failed = wrapper.get(FAILED);
+    expect(failed.text()).toContain(AUTOSAVE_FAILURE_COPY);
+    expect(failed.attributes("aria-label")).toBeUndefined();
+    expect(failed.find("[title]").exists()).toBe(false);
+    const slot = wrapper.get(".ws-status-slot");
+    expect(slot.attributes("title")).toBe(AUTOSAVE_FAILURE_COPY);
+    expect(slot.attributes("aria-label")).toBe(AUTOSAVE_FAILURE_COPY);
+    expect(slot.attributes("role")).toBe("group");
+    wrapper.unmount();
+    target.remove();
   });
 
   it("leaves the line empty while the lease is lost instead of claiming Sparat or Inte sparat", () => {
