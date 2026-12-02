@@ -11,7 +11,9 @@ status: in_progress
 lead_role: implementation-specialist
 closeout_review:
   record: inline
-  status: not_started
+  status: not_required
+  approval_protocol: agent-planning:user-closure-gate
+  approval_evidence: 'Olof waived separate review on 1 Dec 2026: "No review. Land it." One reviewer covers story ST-HULE-32-02 after all three tasks.'
 task_kind: repository
 acceptance_criteria:
   - Every feedback job on the task's surfaces uses the shared component in its decided states.
