@@ -60,7 +60,7 @@ defineEmits<{
     <UiGlyph
       v-if="glyph"
       :meaning="glyph"
-      class="size-(--huleedu-navigation-icon-size)"
+      class="shell-bar-button__glyph"
     />
     <span
       v-if="word"
@@ -85,7 +85,7 @@ defineEmits<{
     <UiGlyph
       v-if="glyph"
       :meaning="glyph"
-      class="size-(--huleedu-navigation-icon-size)"
+      class="shell-bar-button__glyph"
     />
     <span
       v-if="word"
@@ -127,6 +127,21 @@ defineEmits<{
     color var(--huleedu-duration-fast) var(--huleedu-ease-default);
 }
 
+/* One scoped glyph face for both rendered elements (link and button). The
+   default is the navigation token for glyph-only faces; labelled faces opt
+   into the workbench token below and the word-hide bands opt back out. */
+.shell-bar-button__glyph {
+  width: var(--shell-bar-glyph-size, var(--huleedu-navigation-icon-size));
+  height: var(--shell-bar-glyph-size, var(--huleedu-navigation-icon-size));
+  flex: none;
+}
+
+.shell-bar-button--word-always,
+.shell-bar-button--word-tablet,
+.shell-bar-button--word-desktop {
+  --shell-bar-glyph-size: var(--huleedu-workbench-icon-size);
+}
+
 /* The visible word and its reserve share one grid cell, so the slot is as
    wide as the longer of the two. */
 .shell-bar-button__word {
@@ -161,6 +176,7 @@ defineEmits<{
   .shell-bar-button--word-desktop {
     width: 44px;
     padding: 0;
+    --shell-bar-glyph-size: var(--huleedu-navigation-icon-size);
   }
 
   .shell-bar-button--word-desktop .shell-bar-button__word {
@@ -178,6 +194,7 @@ defineEmits<{
   .shell-bar-button--word-tablet {
     width: 44px;
     padding: 0;
+    --shell-bar-glyph-size: var(--huleedu-navigation-icon-size);
   }
 
   .shell-bar-button--word-tablet .shell-bar-button__word {

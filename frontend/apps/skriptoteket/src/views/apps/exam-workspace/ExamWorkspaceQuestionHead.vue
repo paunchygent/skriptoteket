@@ -337,7 +337,7 @@ function chooseMore(action: "up" | "down" | "remove"): void {
         >
           <UiGlyph
             meaning="move-up"
-            class="size-(--huleedu-navigation-icon-size)"
+            class="size-(--huleedu-workbench-icon-size)"
           /><span class="xw-grow">Flytta upp</span>
         </button>
         <button
@@ -350,7 +350,7 @@ function chooseMore(action: "up" | "down" | "remove"): void {
         >
           <UiGlyph
             meaning="move-down"
-            class="size-(--huleedu-navigation-icon-size)"
+            class="size-(--huleedu-workbench-icon-size)"
           /><span class="xw-grow">Flytta ned</span>
         </button>
         <div class="xw-mdiv" />
@@ -364,7 +364,7 @@ function chooseMore(action: "up" | "down" | "remove"): void {
       >
         <UiGlyph
           meaning="open-detail"
-          class="size-(--huleedu-navigation-icon-size)"
+          class="size-(--huleedu-workbench-icon-size)"
         /><span class="xw-grow">Flytta till…</span>
       </button>
       <button
@@ -376,7 +376,7 @@ function chooseMore(action: "up" | "down" | "remove"): void {
       >
         <UiGlyph
           meaning="delete"
-          class="size-(--huleedu-navigation-icon-size)"
+          class="size-(--huleedu-workbench-icon-size)"
         /><span class="xw-grow">{{ child ? "Ta bort deluppgiften" : "Ta bort frågan" }}</span>
       </button>
     </ExamWorkspaceMenu>
