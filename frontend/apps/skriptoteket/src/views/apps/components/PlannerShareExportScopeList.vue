@@ -77,7 +77,7 @@ function scopeIcon(option: PlannerShareExportScopeOption) {
       >
         <component
           :is="scopeIcon(option)"
-          :size="13"
+          class="size-(--huleedu-workbench-icon-size)"
           aria-hidden="true"
         />
         <span class="min-w-0 text-caps-label-dense uppercase">

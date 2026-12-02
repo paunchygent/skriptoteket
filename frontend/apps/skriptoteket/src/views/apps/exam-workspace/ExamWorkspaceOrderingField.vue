@@ -105,7 +105,7 @@ const onlyStep = computed(() => props.item.choices.length <= 1);
         >
           <UiGlyph
             meaning="move-up"
-            :size="16"
+            class="size-(--huleedu-workbench-icon-size)"
           />
         </button>
         <button
@@ -119,7 +119,7 @@ const onlyStep = computed(() => props.item.choices.length <= 1);
         >
           <UiGlyph
             meaning="move-down"
-            :size="16"
+            class="size-(--huleedu-workbench-icon-size)"
           />
         </button>
         <button
@@ -133,7 +133,7 @@ const onlyStep = computed(() => props.item.choices.length <= 1);
         >
           <UiGlyph
             meaning="remove-item"
-            :size="16"
+            class="size-(--huleedu-workbench-icon-size)"
           />
         </button>
       </div>
@@ -156,7 +156,7 @@ const onlyStep = computed(() => props.item.choices.length <= 1);
       >
         <UiGlyph
           meaning="add"
-          :size="16"
+          class="size-(--huleedu-workbench-icon-size)"
         />Lägg till steg
       </button>
     </div>
@@ -173,7 +173,7 @@ const onlyStep = computed(() => props.item.choices.length <= 1);
         >
           <UiGlyph
             meaning="shuffle"
-            :size="16"
+            class="size-(--huleedu-workbench-icon-size)"
           />Blanda om
         </button>
       </div>

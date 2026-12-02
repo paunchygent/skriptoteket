@@ -141,7 +141,7 @@ watch(activeId, () => {
         >
           <UiGlyph
             meaning="close"
-            :size="16"
+            class="size-(--huleedu-workbench-icon-size)"
           />
         </button>
       </div>

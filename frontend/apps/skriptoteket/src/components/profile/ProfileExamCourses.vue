@@ -315,7 +315,7 @@ async function pump(): Promise<void> {
         >
           <UiGlyph
             meaning="delete"
-            :size="12"
+            class="size-(--huleedu-workbench-icon-size)"
           />
         </UiDenseIconButton>
       </li>

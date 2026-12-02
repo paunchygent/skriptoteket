@@ -467,8 +467,8 @@ async function createDraftTool(): Promise<void> {
             <template #leading>
               <UiGlyph
                 meaning="add"
-                :size="14"
                 :stroke-width="2.5"
+                class="size-(--huleedu-workbench-icon-size)"
               />
             </template>
           </UiDenseActionButton>

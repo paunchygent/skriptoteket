@@ -109,7 +109,7 @@ function handleMenuKeydown(event: KeyboardEvent): void {
       <template #leading>
         <UiGlyph
           meaning="more-actions"
-          :size="16"
+          class="size-(--huleedu-workbench-icon-size)"
           :stroke-width="2.5"
         />
       </template>
@@ -148,7 +148,7 @@ function handleMenuKeydown(event: KeyboardEvent): void {
             <UiGlyph
               v-if="item.glyph"
               :meaning="item.glyph"
-              :size="16"
+              class="size-(--huleedu-workbench-icon-size)"
               :stroke-width="2.5"
             />
             <span class="whitespace-nowrap">{{ item.label }}</span>
@@ -181,7 +181,7 @@ function handleMenuKeydown(event: KeyboardEvent): void {
           <UiGlyph
             v-if="item.glyph"
             :meaning="item.glyph"
-            :size="16"
+            class="size-(--huleedu-workbench-icon-size)"
             :stroke-width="2.5"
           />
           <span class="whitespace-nowrap">{{ item.label }}</span>

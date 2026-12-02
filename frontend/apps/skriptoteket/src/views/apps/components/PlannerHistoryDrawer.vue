@@ -102,7 +102,7 @@ function confirmDelete(draftId: string): void {
         >
           <UiGlyph
             meaning="close"
-            :size="14"
+            class="size-(--huleedu-workbench-icon-size)"
             :stroke-width="2.5"
           />
         </UiDenseIconButton>
@@ -182,7 +182,7 @@ function confirmDelete(draftId: string): void {
               >
                 <UiGlyph
                   meaning="delete"
-                  :size="14"
+                  class="size-(--huleedu-workbench-icon-size)"
                   :stroke-width="2.5"
                 />
               </UiDenseIconButton>

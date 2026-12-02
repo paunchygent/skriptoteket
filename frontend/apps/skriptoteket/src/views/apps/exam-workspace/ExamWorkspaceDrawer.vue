@@ -79,7 +79,7 @@ useDialogFocus(frame, {
         >
           <UiGlyph
             meaning="back"
-            :size="20"
+            class="size-(--huleedu-navigation-icon-size)"
           />Tillbaka
         </button>
         <h2
@@ -99,7 +99,7 @@ useDialogFocus(frame, {
         >
           <UiGlyph
             meaning="close"
-            :size="20"
+            class="size-(--huleedu-navigation-icon-size)"
           />
         </button>
       </div>

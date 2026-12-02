@@ -442,10 +442,7 @@ onBeforeUnmount(() => {
               :title="marker.label"
               :data-test="`phone-seat-rule-marker-${seat.id}-${marker.kind}-${marker.tone}`"
             >
-              <component
-                :is="markerIconByKind[marker.kind]"
-                :size="16"
-              />
+              <component :is="markerIconByKind[marker.kind]" />
             </span>
             <span
               v-if="markerOverflowCount(seat.id) > 0"

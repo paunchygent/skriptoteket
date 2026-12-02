@@ -133,8 +133,7 @@ function setVisibleSeatingCanvasViewportSize(size: RoomViewportSize): void {
       >
         <span class="flex min-w-0 items-center gap-2">
           <IconStudents
-            :size="17"
-            class="shrink-0"
+            class="size-(--huleedu-navigation-icon-size) shrink-0"
           />
           <span class="truncate">Elever</span>
         </span>
@@ -142,7 +141,7 @@ function setVisibleSeatingCanvasViewportSize(size: RoomViewportSize): void {
           {{ phoneStudentCountLabel }}
           <UiGlyph
             :meaning="phoneStudentSheetOpen ? 'collapse' : 'expand'"
-            :size="15"
+            class="size-(--huleedu-navigation-icon-size)"
             :stroke-width="2.5"
           />
         </span>

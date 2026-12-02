@@ -163,7 +163,6 @@ const showRemove = computed(() => props.reason !== "guest_vault_full");
       >
         <UiGlyph
           meaning="retry"
-          :size="16"
         />
       </button>
       <button
@@ -178,7 +177,6 @@ const showRemove = computed(() => props.reason !== "guest_vault_full");
       >
         <UiGlyph
           meaning="download"
-          :size="16"
         />
       </button>
       <button
@@ -193,7 +191,6 @@ const showRemove = computed(() => props.reason !== "guest_vault_full");
       >
         <UiGlyph
           meaning="delete"
-          :size="16"
         />
       </button>
     </div>

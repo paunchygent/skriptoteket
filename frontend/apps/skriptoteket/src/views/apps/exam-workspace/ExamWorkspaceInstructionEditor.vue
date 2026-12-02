@@ -127,7 +127,7 @@ function chooseDelete(mode: ExamParentDeleteMode): void {
       >
         <UiGlyph
           meaning="more-actions"
-          :size="20"
+          class="size-(--huleedu-navigation-icon-size)"
         />
       </button>
     </div>
@@ -183,7 +183,7 @@ function chooseDelete(mode: ExamParentDeleteMode): void {
       >
         <UiGlyph
           meaning="add"
-          :size="16"
+          class="size-(--huleedu-workbench-icon-size)"
         />Deluppgift
       </button>
     </div>
@@ -219,7 +219,7 @@ function chooseDelete(mode: ExamParentDeleteMode): void {
           >
             <UiGlyph
               meaning="move-up"
-              :size="16"
+              class="size-(--huleedu-workbench-icon-size)"
             />
           </button>
           <button
@@ -233,7 +233,7 @@ function chooseDelete(mode: ExamParentDeleteMode): void {
           >
             <UiGlyph
               meaning="move-down"
-              :size="16"
+              class="size-(--huleedu-workbench-icon-size)"
             />
           </button>
           <button
@@ -247,7 +247,7 @@ function chooseDelete(mode: ExamParentDeleteMode): void {
           >
             <UiGlyph
               meaning="delete"
-              :size="16"
+              class="size-(--huleedu-workbench-icon-size)"
             />
           </button>
         </span>
@@ -284,7 +284,7 @@ function chooseDelete(mode: ExamParentDeleteMode): void {
       >
         <UiGlyph
           meaning="delete"
-          :size="20"
+          class="size-(--huleedu-navigation-icon-size)"
         /><span class="xw-mi__stack"><span>Ta bort instruktion</span><span class="xw-mi__sub">Frågorna blir kvar som egna frågor</span></span>
       </button>
       <div class="xw-mdiv" />

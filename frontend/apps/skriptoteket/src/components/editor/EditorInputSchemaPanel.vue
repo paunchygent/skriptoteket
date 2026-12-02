@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { json } from "@codemirror/lang-json";
-import { denseMenuItemClass, UiDenseActionButton, UiLoadingLine } from "../ui";
+import { denseMenuItemClass, UiDenseActionButton, UiGlyph, UiLoadingLine } from "../ui";
 import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref } from "vue";
 import type { components } from "../../api/openapi";
 
@@ -166,7 +166,12 @@ onBeforeUnmount(() => {
             has-popup="menu"
             @click="togglePresetMenu"
           >
-            <template #trailing>▾</template>
+            <template #trailing>
+              <UiGlyph
+                meaning="open-list"
+                class="size-(--huleedu-workbench-icon-size)"
+              />
+            </template>
           </UiDenseActionButton>
           <div
             v-if="isPresetMenuOpen"

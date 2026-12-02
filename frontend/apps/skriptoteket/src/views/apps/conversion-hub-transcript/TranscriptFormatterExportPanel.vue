@@ -145,7 +145,7 @@ function stateMessage(): string {
       >
         <UiGlyph
           meaning="download"
-          class="h-4 w-4"
+          class="size-(--huleedu-workbench-icon-size)"
           aria-hidden="true"
         />
         <span class="truncate">Ladda ner</span>
@@ -159,7 +159,7 @@ function stateMessage(): string {
       >
         <UiGlyph
           meaning="save-to-files"
-          class="h-4 w-4"
+          class="size-(--huleedu-workbench-icon-size)"
           aria-hidden="true"
         />
         <span class="truncate">Mina filer</span>

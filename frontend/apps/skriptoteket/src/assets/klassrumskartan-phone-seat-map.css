@@ -4,8 +4,7 @@
   --planner-phone-seat-ordinal-size: clamp(0.8rem, calc(var(--planner-phone-seat-cell-size) * 0.24), 1.1rem);
   --planner-phone-seat-name-size: clamp(0.75rem, calc(var(--planner-phone-seat-cell-size) * 0.22), 1.02rem);
   --planner-phone-seat-initial-size: clamp(0.62rem, calc(var(--planner-phone-seat-cell-size) * 0.16), 0.82rem);
-  --planner-phone-rule-marker-size: clamp(1.08rem, calc(var(--planner-phone-seat-cell-size) * 0.3), 1.5rem);
-  --planner-phone-rule-marker-icon-size: clamp(0.78rem, calc(var(--planner-phone-seat-cell-size) * 0.2), 1.08rem);
+  --planner-phone-rule-marker-size: clamp(calc(var(--huleedu-workbench-icon-size) + var(--huleedu-border-width-2)), calc(var(--planner-phone-seat-cell-size) * 0.3), 1.5rem);
 
   border: var(--huleedu-border-width) solid var(--huleedu-navy);
   background-color: var(--huleedu-paper);
@@ -226,8 +225,8 @@
 }
 
 .planner-phone-fixed-seat-rule-marker svg {
-  width: var(--planner-phone-rule-marker-icon-size);
-  height: var(--planner-phone-rule-marker-icon-size);
+  width: var(--huleedu-workbench-icon-size);
+  height: var(--huleedu-workbench-icon-size);
 }
 
 .planner-phone-fixed-seat-rule-marker-neutral {

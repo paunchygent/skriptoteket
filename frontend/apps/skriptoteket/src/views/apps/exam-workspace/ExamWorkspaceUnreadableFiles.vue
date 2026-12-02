@@ -61,7 +61,7 @@ async function handleRemove(file: ExamWorkspaceUnreadableDocument): Promise<void
       >
         <UiGlyph
           meaning="document"
-          :size="16"
+          class="size-(--huleedu-workbench-icon-size)"
         />
         <span class="file__body">
           <span class="file__title">{{ file.title || examWorkspaceDocumentLabel(file.name) }}</span>

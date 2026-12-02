@@ -264,7 +264,7 @@ function openEntry(entry: ExamWorkspaceDocumentSummary): void {
       >
         <UiGlyph
           meaning="upload"
-          :size="20"
+          class="size-(--huleedu-workbench-icon-size)"
         />Välj provfil
       </button>
       <small>eller dra hit filen</small>
@@ -284,7 +284,7 @@ function openEntry(entry: ExamWorkspaceDocumentSummary): void {
     >
       <UiGlyph
         meaning="blocker"
-        :size="16"
+        class="size-(--huleedu-navigation-icon-size)"
       />{{ sourceFileMessage }}
     </SystemMessage>
     <p
@@ -294,7 +294,7 @@ function openEntry(entry: ExamWorkspaceDocumentSummary): void {
     >
       <UiGlyph
         meaning="info"
-        :size="16"
+        class="size-(--huleedu-workbench-icon-size)"
       />{{ blockedReason }}
     </p>
   </section>
@@ -360,7 +360,7 @@ function openEntry(entry: ExamWorkspaceDocumentSummary): void {
         >
           <UiGlyph
             meaning="document"
-            :size="16"
+            class="size-(--huleedu-workbench-icon-size)"
           />
           <span class="file__body">
             <span class="file__title">{{ entry.title || examWorkspaceDocumentLabel(entry.name) }}</span>
@@ -376,7 +376,7 @@ function openEntry(entry: ExamWorkspaceDocumentSummary): void {
                   :title="`${format} i Mina filer`"
                 ><UiGlyph
                   meaning="save-to-files"
-                  :size="12"
+                  class="size-(--huleedu-workbench-icon-size)"
                 />{{ format }}</span>
               </template>
             </span>
@@ -391,7 +391,7 @@ function openEntry(entry: ExamWorkspaceDocumentSummary): void {
               >
                 <UiGlyph
                   meaning="info"
-                  :size="14"
+                  class="size-(--huleedu-workbench-icon-size)"
                 /><span>{{ note }}</span>
               </li>
             </ul>

@@ -211,7 +211,6 @@ function isEmptyText(criterion: NativeExamCriterion): boolean {
           >
             <UiGlyph
               meaning="delete"
-              :size="16"
             />
           </button>
         </div>
@@ -228,7 +227,6 @@ function isEmptyText(criterion: NativeExamCriterion): boolean {
         >
           <UiGlyph
             meaning="add"
-            :size="16"
           />
           Kriterium
         </button>

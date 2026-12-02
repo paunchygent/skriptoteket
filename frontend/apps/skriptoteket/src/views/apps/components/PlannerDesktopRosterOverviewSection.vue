@@ -172,7 +172,7 @@ const countLabel = computed(() => {
         <template #leading>
           <UiGlyph
             meaning="add"
-            :size="14"
+            class="size-(--huleedu-workbench-icon-size)"
             :stroke-width="2.5"
           />
         </template>
@@ -188,7 +188,7 @@ const countLabel = computed(() => {
         <template #leading>
           <UiGlyph
             meaning="edit"
-            :size="14"
+            class="size-(--huleedu-workbench-icon-size)"
             :stroke-width="2.5"
           />
         </template>
@@ -205,7 +205,7 @@ const countLabel = computed(() => {
         <template #leading>
           <UiGlyph
             meaning="delete"
-            :size="14"
+            class="size-(--huleedu-workbench-icon-size)"
             :stroke-width="2.5"
           />
         </template>

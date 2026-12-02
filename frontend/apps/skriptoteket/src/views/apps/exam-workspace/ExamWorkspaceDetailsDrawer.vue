@@ -231,7 +231,7 @@ function cites(entryId: string): string | null {
     >
       <UiGlyph
         meaning="blocker"
-        :size="16"
+        class="size-(--huleedu-navigation-icon-size)"
       />Skriv en titel innan du exporterar provet.
     </SystemMessage>
   </section>
@@ -274,7 +274,7 @@ function cites(entryId: string): string | null {
     >
       <UiGlyph
         meaning="blocker"
-        :size="16"
+        class="size-(--huleedu-navigation-icon-size)"
       />{{ renameMessage }}
     </SystemMessage>
   </form>
@@ -308,7 +308,7 @@ function cites(entryId: string): string | null {
         data-test="exam-workspace-course-mine"
       ><UiGlyph
         meaning="completed"
-        :size="16"
+        class="size-(--huleedu-workbench-icon-size)"
       />I mina kurser</span>
       <button
         v-else
@@ -320,7 +320,7 @@ function cites(entryId: string): string | null {
       >
         <UiGlyph
           meaning="add"
-          :size="16"
+          class="size-(--huleedu-workbench-icon-size)"
         />Lägg till i mina kurser
       </button>
       <span
@@ -336,7 +336,7 @@ function cites(entryId: string): string | null {
     >
       <UiGlyph
         meaning="document"
-        :size="16"
+        class="size-(--huleedu-workbench-icon-size)"
       />Kursrad i dokumentet: {{ document.header.course_hint }}
     </p>
   </section>
@@ -359,7 +359,7 @@ function cites(entryId: string): string | null {
         <template #leading>
           <UiGlyph
             meaning="ai-assist"
-            :size="16"
+            class="size-(--huleedu-workbench-icon-size)"
           />
         </template>
       </UiDenseActionButton>
@@ -374,7 +374,7 @@ function cites(entryId: string): string | null {
     >
       <UiGlyph
         meaning="info"
-        :size="16"
+        class="size-(--huleedu-workbench-icon-size)"
       />Välj en kurs för att se kursens centrala innehåll.
     </p>
     <UiLoadFailed
@@ -390,7 +390,7 @@ function cites(entryId: string): string | null {
       >
         <UiGlyph
           meaning="info"
-          :size="16"
+          class="size-(--huleedu-workbench-icon-size)"
         />{{ suggestBlocked }}
       </p>
       <p
@@ -401,7 +401,7 @@ function cites(entryId: string): string | null {
       >
         <UiGlyph
           meaning="info"
-          :size="16"
+          class="size-(--huleedu-workbench-icon-size)"
         />{{ contentMessage }}
       </p>
       <div
@@ -431,8 +431,7 @@ function cites(entryId: string): string | null {
             ><UiGlyph
               v-if="tagsById.get(entry.id)?.origin === 'suggested'"
               meaning="ai-assist"
-              :size="14"
-              class="xw-ai"
+              class="xw-ai size-(--huleedu-workbench-icon-size)"
             />{{ cites(entry.id) }}</span>
           </span>
         </label>

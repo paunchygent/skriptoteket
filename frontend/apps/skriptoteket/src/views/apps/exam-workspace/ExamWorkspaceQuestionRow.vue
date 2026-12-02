@@ -147,7 +147,7 @@ const aiTitle = computed(() =>
       role="img"
     ><UiGlyph
       meaning="ai-assist"
-      :size="16"
+      class="size-(--huleedu-workbench-icon-size)"
     /></span></span>
     <span role="gridcell"><span
       v-if="entry.kind === 'parent'"
@@ -159,8 +159,7 @@ const aiTitle = computed(() =>
       role="img"
     ><UiGlyph
       meaning="busy"
-      :size="16"
-      class="xw-spin"
+      class="size-(--huleedu-workbench-icon-size) xw-spin"
     /></span><span
       v-else-if="entry.status === 'ok'"
       class="xw-ok"
@@ -169,7 +168,7 @@ const aiTitle = computed(() =>
       role="img"
     ><UiGlyph
       meaning="status-success"
-      :size="16"
+      class="size-(--huleedu-workbench-icon-size)"
     /></span><span
       v-else
       class="xw-warn"
@@ -178,7 +177,7 @@ const aiTitle = computed(() =>
       role="img"
     ><UiGlyph
       meaning="status-warning"
-      :size="16"
+      class="size-(--huleedu-workbench-icon-size)"
     /></span></span>
   </div>
 </template>

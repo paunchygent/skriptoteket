@@ -115,7 +115,7 @@ function fixedSeatRuleHeading(rule: FixedSeatRule): string {
           >
             <UiGlyph
               meaning="edit"
-              :size="14"
+              class="size-(--huleedu-workbench-icon-size)"
               :stroke-width="2.5"
             />
           </UiDenseIconButton>
@@ -128,7 +128,7 @@ function fixedSeatRuleHeading(rule: FixedSeatRule): string {
           >
             <UiGlyph
               meaning="delete"
-              :size="14"
+              class="size-(--huleedu-workbench-icon-size)"
               :stroke-width="2.5"
             />
           </UiDenseIconButton>
@@ -157,7 +157,7 @@ function fixedSeatRuleHeading(rule: FixedSeatRule): string {
           >
             <UiGlyph
               meaning="edit"
-              :size="14"
+              class="size-(--huleedu-workbench-icon-size)"
               :stroke-width="2.5"
             />
           </UiDenseIconButton>
@@ -170,7 +170,7 @@ function fixedSeatRuleHeading(rule: FixedSeatRule): string {
           >
             <UiGlyph
               meaning="delete"
-              :size="14"
+              class="size-(--huleedu-workbench-icon-size)"
               :stroke-width="2.5"
             />
           </UiDenseIconButton>
@@ -204,7 +204,7 @@ function fixedSeatRuleHeading(rule: FixedSeatRule): string {
           >
             <UiGlyph
               meaning="edit"
-              :size="14"
+              class="size-(--huleedu-workbench-icon-size)"
               :stroke-width="2.5"
             />
           </UiDenseIconButton>
@@ -217,7 +217,7 @@ function fixedSeatRuleHeading(rule: FixedSeatRule): string {
           >
             <UiGlyph
               meaning="delete"
-              :size="14"
+              class="size-(--huleedu-workbench-icon-size)"
               :stroke-width="2.5"
             />
           </UiDenseIconButton>

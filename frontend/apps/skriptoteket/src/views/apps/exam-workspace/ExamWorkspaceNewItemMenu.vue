@@ -71,7 +71,7 @@ function choose(kind: TeacherItemKind | "instruction" | "part"): void {
       >
         <UiGlyph
           meaning="instruction"
-          :size="20"
+          class="size-(--huleedu-navigation-icon-size)"
         /><span class="xw-grow">Instruktion med deluppgifter</span>
       </button>
       <button
@@ -83,7 +83,7 @@ function choose(kind: TeacherItemKind | "instruction" | "part"): void {
       >
         <UiGlyph
           meaning="add"
-          :size="20"
+          class="size-(--huleedu-navigation-icon-size)"
         /><span class="xw-grow">Ny del</span>
       </button>
     </template>

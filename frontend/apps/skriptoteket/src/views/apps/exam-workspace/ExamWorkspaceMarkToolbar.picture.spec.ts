@@ -77,7 +77,6 @@ describe("ExamWorkspaceMarkToolbar picture control", () => {
 
     const trailing = wrapper.findAllComponents(UiGlyph).at(-1)!;
     expect(trailing.props("meaning")).toBe("add-picture");
-    expect(trailing.props("size")).toBe(16);
     expect(trailing.classes()).not.toContain("xw-spin");
     wrapper.unmount();
   });

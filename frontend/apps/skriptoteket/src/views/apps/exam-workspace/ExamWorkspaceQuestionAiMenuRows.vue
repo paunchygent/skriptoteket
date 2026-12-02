@@ -133,8 +133,7 @@ function chooseAi(row: AiMenuRow): void {
     >
       <UiGlyph
         :meaning="row.glyph"
-        :size="20"
-        class="xw-ai"
+        class="xw-ai size-(--huleedu-navigation-icon-size)"
         :class="{ 'xw-spin': row.busy }"
       /><span class="xw-grow">{{ row.label }}</span><span
         v-if="row.hint"

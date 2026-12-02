@@ -93,7 +93,7 @@ onUnmounted(() => {
     >
       <UiGlyph
         meaning="help"
-        :size="16"
+        class="size-(--huleedu-workbench-icon-size)"
       />
     </button>
 
@@ -113,7 +113,7 @@ onUnmounted(() => {
         >
           <UiGlyph
             meaning="close"
-            :size="14"
+            class="size-(--huleedu-workbench-icon-size)"
           />
         </UiDenseIconButton>
 

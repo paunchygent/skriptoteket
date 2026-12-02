@@ -4,7 +4,7 @@ import { RouterLink, useRoute } from "vue-router";
 
 import { isApiError } from "../../api/client";
 import LoginEventsPanel from "../../components/admin/LoginEventsPanel.vue";
-import { UiLoadFailed, UiLoadingLine } from "../../components/ui";
+import { UiGlyph, UiLoadFailed, UiLoadingLine } from "../../components/ui";
 import {
   getAdminUser,
   getAdminUserLoginEvents,
@@ -94,9 +94,13 @@ watch(
     <header class="page-header">
       <RouterLink
         to="/admin/users"
-        class="back-link"
+        class="back-link inline-flex items-center gap-2"
       >
-        ← Till användare
+        <UiGlyph
+          meaning="back"
+          class="size-(--huleedu-navigation-icon-size)"
+        />
+        Till användare
       </RouterLink>
       <div class="page-header-title">
         <p class="page-kicker">Superuser</p>

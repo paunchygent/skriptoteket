@@ -46,7 +46,7 @@ const emit = defineEmits<{
     >
       <UiGlyph
         meaning="document"
-        :size="16"
+        class="size-(--huleedu-workbench-icon-size)"
         :stroke-width="2.25"
       />
       <span>{{ artifact.filename }}</span>

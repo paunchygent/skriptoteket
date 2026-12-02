@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
-import { UiLoadFailed, UiLoadingLine } from "../components/ui";
+import { UiGlyph, UiLoadFailed, UiLoadingLine } from "../components/ui";
 
 import { apiGet, isApiError } from "../api/client";
 import type { components } from "../api/openapi";
@@ -109,7 +109,10 @@ watch(professionSlug, () => {
           class="group flex justify-between items-center p-4 no-underline text-inherit hover:bg-canvas transition-colors"
         >
           <span class="text-list-item-title">{{ category.label }}</span>
-          <span class="text-navy/40 group-hover:text-action transition-colors">→</span>
+          <UiGlyph
+            meaning="continue"
+            class="shrink-0 size-(--huleedu-navigation-icon-size) text-navy/40 group-hover:text-action transition-colors"
+          />
         </RouterLink>
       </li>
     </ul>

@@ -9,7 +9,7 @@
 
 import { computed, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
-import { UiLoadFailed, UiLoadingLine } from "../components/ui";
+import { UiGlyph, UiLoadFailed, UiLoadingLine } from "../components/ui";
 
 import { apiGet, isApiError } from "../api/client";
 import type { components } from "../api/openapi";
@@ -168,9 +168,10 @@ const hasContent = computed(() => tools.value.length > 0 || curatedApps.value.le
                   class="text-supporting text-navy/60 break-words"
                 >{{ tool.summary }}</span>
               </div>
-              <span class="text-navy/40 group-hover:text-action transition-colors">
-                →
-              </span>
+              <UiGlyph
+                meaning="continue"
+                class="shrink-0 size-(--huleedu-navigation-icon-size) text-navy/40 group-hover:text-action transition-colors"
+              />
             </RouterLink>
           </li>
         </ul>
@@ -200,9 +201,10 @@ const hasContent = computed(() => tools.value.length > 0 || curatedApps.value.le
                   class="text-supporting text-navy/60 break-words"
                 >{{ app.summary }}</span>
               </div>
-              <span class="text-navy/40 group-hover:text-action transition-colors">
-                →
-              </span>
+              <UiGlyph
+                meaning="continue"
+                class="shrink-0 size-(--huleedu-navigation-icon-size) text-navy/40 group-hover:text-action transition-colors"
+              />
             </RouterLink>
           </li>
         </ul>

@@ -7,7 +7,7 @@ owners:
   - kind: service
     id: skriptoteket
 created: '2026-12-02'
-status: ready
+status: done
 lead_role: implementation-specialist
 closeout_review:
   record: inline

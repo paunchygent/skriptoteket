@@ -172,7 +172,7 @@ function selectTemplate(event: Event): void {
           <template #leading>
             <UiGlyph
               meaning="edit"
-              :size="14"
+              class="size-(--huleedu-navigation-icon-size)"
               :stroke-width="2.5"
             />
           </template>
@@ -188,7 +188,7 @@ function selectTemplate(event: Event): void {
           <template #leading>
             <UiGlyph
               meaning="add"
-              :size="14"
+              class="size-(--huleedu-workbench-icon-size)"
               :stroke-width="2.5"
             />
           </template>
@@ -206,7 +206,7 @@ function selectTemplate(event: Event): void {
           <template #leading>
             <UiGlyph
               meaning="delete"
-              :size="14"
+              class="size-(--huleedu-navigation-icon-size)"
               :stroke-width="2.5"
             />
           </template>
@@ -263,7 +263,7 @@ function selectTemplate(event: Event): void {
           <template #leading>
             <UiGlyph
               meaning="edit"
-              :size="14"
+              class="size-(--huleedu-navigation-icon-size)"
               :stroke-width="2.5"
             />
           </template>
@@ -279,7 +279,7 @@ function selectTemplate(event: Event): void {
           <template #leading>
             <UiGlyph
               meaning="add"
-              :size="14"
+              class="size-(--huleedu-workbench-icon-size)"
               :stroke-width="2.5"
             />
           </template>
@@ -297,7 +297,7 @@ function selectTemplate(event: Event): void {
           <template #leading>
             <UiGlyph
               meaning="delete"
-              :size="14"
+              class="size-(--huleedu-navigation-icon-size)"
               :stroke-width="2.5"
             />
           </template>

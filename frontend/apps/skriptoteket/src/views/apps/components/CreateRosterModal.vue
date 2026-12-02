@@ -129,7 +129,7 @@ function closeModal(): void {
           >
             <UiGlyph
               meaning="close"
-              :size="14"
+              class="size-(--huleedu-workbench-icon-size)"
             />
           </UiDenseIconButton>
         </div>
@@ -324,7 +324,7 @@ function closeModal(): void {
             >
               <UiGlyph
                 meaning="delete"
-                :size="14"
+                class="size-(--huleedu-navigation-icon-size)"
                 :stroke-width="2.5"
                 aria-hidden="true"
               />

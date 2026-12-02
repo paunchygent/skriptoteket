@@ -44,7 +44,7 @@ const emit = defineEmits<{ previous: []; next: []; openList: [] }>();
       >
         <UiGlyph
           meaning="previous"
-          :size="20"
+          class="size-(--huleedu-navigation-icon-size)"
         />
       </button>
       <button
@@ -58,13 +58,12 @@ const emit = defineEmits<{ previous: []; next: []; openList: [] }>();
         <UiGlyph
           v-if="state === 'instruction'"
           meaning="instruction"
-          :size="16"
+          class="size-(--huleedu-workbench-icon-size)"
         />
         <UiGlyph
           v-else-if="state === 'converting'"
           meaning="busy"
-          :size="16"
-          class="xw-spin"
+          class="xw-spin size-(--huleedu-workbench-icon-size)"
         />
         <span
           v-else-if="state === 'ok'"
@@ -73,7 +72,7 @@ const emit = defineEmits<{ previous: []; next: []; openList: [] }>();
           aria-label="Granskad"
         ><UiGlyph
           meaning="status-success"
-          :size="16"
+          class="size-(--huleedu-workbench-icon-size)"
         /></span>
         <span
           v-else-if="state === 'warn'"
@@ -82,13 +81,12 @@ const emit = defineEmits<{ previous: []; next: []; openList: [] }>();
           aria-label="Behöver granskas"
         ><UiGlyph
           meaning="status-warning"
-          :size="16"
+          class="size-(--huleedu-workbench-icon-size)"
         /></span>
         <span class="strip__label">{{ heading ?? (label ? `Fråga ${label}` : "Inget prov") }}</span>
         <UiGlyph
           meaning="open-list"
-          :size="16"
-          class="strip__chevron"
+          class="strip__chevron size-(--huleedu-workbench-icon-size)"
         />
       </button>
       <button
@@ -100,7 +98,7 @@ const emit = defineEmits<{ previous: []; next: []; openList: [] }>();
       >
         <UiGlyph
           meaning="next"
-          :size="20"
+          class="size-(--huleedu-navigation-icon-size)"
         />
       </button>
     </div>

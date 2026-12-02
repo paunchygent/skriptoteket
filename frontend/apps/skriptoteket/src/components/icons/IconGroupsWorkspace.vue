@@ -8,15 +8,10 @@
  */
 
 import { IconUsersGroup } from "@tabler/icons-vue";
-
-defineProps<{
-  size?: number;
-}>();
 </script>
 
 <template>
   <IconUsersGroup
-    :size="size ?? 24"
     stroke-width="2"
     aria-hidden="true"
   />

@@ -98,7 +98,7 @@ onBeforeUnmount(() => {
         >
           <UiGlyph
             meaning="zoom-out"
-            :size="16"
+            class="size-(--huleedu-workbench-icon-size)"
             :stroke-width="2.5"
           />
         </UiDenseIconButton>
@@ -116,7 +116,7 @@ onBeforeUnmount(() => {
         >
           <UiGlyph
             meaning="zoom-in"
-            :size="16"
+            class="size-(--huleedu-workbench-icon-size)"
             :stroke-width="2.5"
           />
         </UiDenseIconButton>
@@ -127,7 +127,7 @@ onBeforeUnmount(() => {
         >
           <UiGlyph
             meaning="fit-view"
-            :size="16"
+            class="size-(--huleedu-workbench-icon-size)"
             :stroke-width="2.5"
           />
         </UiDenseIconButton>

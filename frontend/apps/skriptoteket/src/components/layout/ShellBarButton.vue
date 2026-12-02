@@ -60,7 +60,7 @@ defineEmits<{
     <UiGlyph
       v-if="glyph"
       :meaning="glyph"
-      :size="20"
+      class="size-(--huleedu-navigation-icon-size)"
     />
     <span
       v-if="word"
@@ -85,7 +85,7 @@ defineEmits<{
     <UiGlyph
       v-if="glyph"
       :meaning="glyph"
-      :size="20"
+      class="size-(--huleedu-navigation-icon-size)"
     />
     <span
       v-if="word"

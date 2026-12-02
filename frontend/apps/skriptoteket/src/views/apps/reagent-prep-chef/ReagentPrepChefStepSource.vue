@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SystemMessage, UiDenseActionButton } from "../../../components/ui";
+import { SystemMessage, UiDenseActionButton, UiGlyph } from "../../../components/ui";
 import { useDismissibleMessage } from "../../../composables/useDismissibleMessage";
 import type { ReagentPrepChefFieldErrors, ReagentPrepChefFormState } from "./types";
 
@@ -150,7 +150,11 @@ const emit = defineEmits<{
           class="btn-ghost"
           @click="emit('back')"
         >
-          ← Tillbaka
+          <UiGlyph
+            meaning="back"
+            class="size-(--huleedu-workbench-icon-size)"
+          />
+          Tillbaka
         </button>
 
         <UiDenseActionButton

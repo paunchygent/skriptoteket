@@ -61,7 +61,7 @@ defineEmits<{
     >
       <UiGlyph
         :meaning="item.meaning"
-        :size="16"
+        class="size-(--huleedu-workbench-icon-size)"
       />
     </button>
   </div>

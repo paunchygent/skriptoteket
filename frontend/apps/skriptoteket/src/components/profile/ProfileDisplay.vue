@@ -146,7 +146,7 @@ watch(() => props.profile, () => {
         >
           <UiGlyph
             meaning="edit"
-            :size="12"
+            class="size-(--huleedu-workbench-icon-size)"
           />
         </button>
       </div>

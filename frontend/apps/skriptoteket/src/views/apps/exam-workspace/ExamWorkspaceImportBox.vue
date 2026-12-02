@@ -134,7 +134,7 @@ function chooseKind(event: Event): void {
         >
           <UiGlyph
             meaning="status-warning"
-            :size="16"
+            class="size-(--huleedu-workbench-icon-size)"
           />{{ issue }}
         </p>
         <ol
@@ -182,7 +182,7 @@ function chooseKind(event: Event): void {
           >
             <UiGlyph
               meaning="retry"
-              :size="16"
+              class="size-(--huleedu-workbench-icon-size)"
             />Konvertera igen
           </button>
           <AiDailyLimitNote

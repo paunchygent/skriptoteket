@@ -232,7 +232,7 @@ function editCurrentTemplate(): void {
             <template #leading>
               <UiGlyph
                 meaning="undo"
-                :size="16"
+                class="size-(--huleedu-workbench-icon-size)"
                 :stroke-width="2.5"
               />
             </template>
@@ -249,7 +249,7 @@ function editCurrentTemplate(): void {
             <template #leading>
               <UiGlyph
                 meaning="redo"
-                :size="16"
+                class="size-(--huleedu-workbench-icon-size)"
                 :stroke-width="2.5"
               />
             </template>
@@ -270,7 +270,7 @@ function editCurrentTemplate(): void {
             <template #leading>
               <UiGlyph
                 meaning="add"
-                :size="14"
+                class="size-(--huleedu-workbench-icon-size)"
                 :stroke-width="2.5"
               />
             </template>
@@ -288,7 +288,7 @@ function editCurrentTemplate(): void {
             <template #leading>
               <UiGlyph
                 meaning="shuffle"
-                :size="16"
+                class="size-(--huleedu-workbench-icon-size)"
                 :stroke-width="2.5"
               />
             </template>

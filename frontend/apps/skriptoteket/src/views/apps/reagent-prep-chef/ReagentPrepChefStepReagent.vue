@@ -2,6 +2,7 @@
 import { ref, watch } from "vue";
 
 import UiSearchBar from "../../../components/ui/UiSearchBar.vue";
+import { UiGlyph } from "../../../components/ui";
 
 import type {
   ReagentPrepChefChemicalOption,
@@ -144,7 +145,11 @@ const emit = defineEmits<{
           :disabled="!form.chemicalFormula.trim()"
           @click="emit('next')"
         >
-          Fortsätt →
+          Fortsätt
+          <UiGlyph
+            meaning="continue"
+            class="size-(--huleedu-workbench-icon-size)"
+          />
         </button>
       </div>
     </div>

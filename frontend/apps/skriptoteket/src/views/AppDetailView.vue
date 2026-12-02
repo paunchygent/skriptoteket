@@ -7,7 +7,7 @@ import type { components } from "../api/openapi";
 import { UiOutputRenderer } from "../components/ui-outputs";
 import ToolRunActions from "../components/tool-run/ToolRunActions.vue";
 import ToolRunArtifacts from "../components/tool-run/ToolRunArtifacts.vue";
-import { SystemMessage, UiDenseActionButton, UiDenseStatusPill, UiLoadFailed, UiLoadingLine } from "../components/ui";
+import { SystemMessage, UiDenseActionButton, UiDenseStatusPill, UiGlyph, UiLoadFailed, UiLoadingLine } from "../components/ui";
 import { useDismissibleMessage } from "../composables/useDismissibleMessage";
 import { useToolFileRefs } from "../composables/tools/useToolFileRefs";
 
@@ -256,9 +256,13 @@ onUnmounted(() => {
     <div class="flex items-center gap-3 text-supporting text-navy/70">
       <RouterLink
         to="/browse"
-        class="underline hover:text-action"
+        class="inline-flex items-center gap-2 underline hover:text-action"
       >
-        ← Tillbaka till katalog
+        <UiGlyph
+          meaning="back"
+          class="size-(--huleedu-navigation-icon-size)"
+        />
+        Tillbaka till katalog
       </RouterLink>
       <span class="px-2 py-1 border border-navy bg-panel uppercase text-workbench-control">
         Kurerad app

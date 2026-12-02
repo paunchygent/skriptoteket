@@ -129,7 +129,7 @@ function commitName(): void {
         >
           <UiGlyph
             meaning="delete"
-            :size="14"
+            class="size-(--huleedu-workbench-icon-size)"
             :stroke-width="2.5"
           />
         </UiDenseIconButton>
@@ -173,7 +173,7 @@ function commitName(): void {
         >
           <UiGlyph
             meaning="remove-item"
-            :size="14"
+            class="size-(--huleedu-workbench-icon-size)"
             :stroke-width="2.5"
           />
         </UiDenseIconButton>

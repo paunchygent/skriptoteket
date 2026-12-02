@@ -108,7 +108,7 @@ function submit(): void {
       >
         <UiGlyph
           meaning="blocker"
-          :size="16"
+          class="size-(--huleedu-navigation-icon-size)"
         />Namnet används redan av en annan fil. Välj ett annat namn.
       </SystemMessage>
       <p
@@ -137,7 +137,7 @@ function submit(): void {
           <template #leading>
             <UiGlyph
               meaning="save"
-              :size="20"
+              class="size-(--huleedu-workbench-icon-size)"
             />
           </template>
         </UiDenseActionButton>

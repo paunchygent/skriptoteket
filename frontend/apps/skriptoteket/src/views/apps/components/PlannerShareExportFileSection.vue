@@ -100,19 +100,19 @@ function fileTypeLabel(option: PlannerExportFileOption): string {
           <UiGlyph
             v-if="option.option === 'xlsx'"
             meaning="spreadsheet-file"
-            :size="14"
+            class="size-(--huleedu-workbench-icon-size)"
             :stroke-width="2.25"
           />
           <UiGlyph
             v-else-if="option.option === 'a3_landscape' || option.option === 'a4_landscape'"
             meaning="document"
-            :size="14"
+            class="size-(--huleedu-workbench-icon-size)"
             :stroke-width="2.25"
           />
           <UiGlyph
             v-else
             meaning="document"
-            :size="14"
+            class="size-(--huleedu-workbench-icon-size)"
             :stroke-width="2.25"
           />
         </template>
@@ -124,7 +124,7 @@ function fileTypeLabel(option: PlannerExportFileOption): string {
           <UiGlyph
             v-else
             meaning="download"
-            :size="13"
+            class="size-(--huleedu-workbench-icon-size)"
             :stroke-width="2.5"
           />
         </template>
@@ -139,7 +139,7 @@ function fileTypeLabel(option: PlannerExportFileOption): string {
           <UiGlyph
             v-else
             meaning="download"
-            :size="13"
+            class="size-(--huleedu-workbench-icon-size)"
             :stroke-width="2.5"
           />
         </template>

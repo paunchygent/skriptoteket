@@ -157,7 +157,7 @@ onMounted(() => {
           >
             <UiGlyph
               meaning="edit"
-              :size="16"
+              class="size-(--huleedu-workbench-icon-size)"
             />
           </RouterLink>
         </template>

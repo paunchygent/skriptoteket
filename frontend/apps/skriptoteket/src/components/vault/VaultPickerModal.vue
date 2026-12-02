@@ -70,7 +70,7 @@ function onConfirm(): void {
           >
             <UiGlyph
               meaning="close"
-              :size="16"
+              class="size-(--huleedu-workbench-icon-size)"
             />
           </UiDenseIconButton>
 

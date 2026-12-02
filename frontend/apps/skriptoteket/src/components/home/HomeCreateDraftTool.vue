@@ -34,8 +34,7 @@ async function createDraftTool(): Promise<void> {
       <UiGlyph
         meaning="continue"
         :stroke-width="2.5"
-        :size="18"
-        class="card-arrow"
+        class="card-arrow size-(--huleedu-navigation-icon-size)"
       />
     </div>
     <p class="card-description mt-4">

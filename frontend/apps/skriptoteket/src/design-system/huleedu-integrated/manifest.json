@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "huleedu-integrated-frontend-design-system",
-  "version": "0.1.63",
+  "version": "0.1.65",
   "compatibility": {
     "tailwind": ">=4.0.0",
     "vue": ">=3.5.0",
@@ -64,13 +64,13 @@
       "id": "ui-dense-action-button",
       "kind": "vue.component",
       "path": "src/vue/components/UiDenseActionButton.vue",
-      "sha256": "921244bf050b2f54415f8bf0ba269fab76eec084f73b537e97d95019b5235368"
+      "sha256": "8cffab3aac258d632c931492996aa4f7311d0d5ded1f47271aa70c38a1e7edcf"
     },
     {
       "id": "ui-dense-icon-button",
       "kind": "vue.component",
       "path": "src/vue/components/UiDenseIconButton.vue",
-      "sha256": "235d755febd9477bdee0d7c3f65bbbff2ebdae87568171b2f7d27f8d0e1b28a1"
+      "sha256": "c1d3f707e6e090b13cf387e973282faa420c318fd8fcd9d292b438d7b09c52e6"
     },
     {
       "id": "ui-dense-status-pill",
@@ -178,7 +178,7 @@
       "id": "ui-feedback-action",
       "kind": "vue.component",
       "path": "src/vue/components/UiFeedbackAction.vue",
-      "sha256": "558d665ad686103a1ad1511f3a666835ab39d655156367ad782350bb1305aac7"
+      "sha256": "330b9b2d8c6aadbaa9fbcffdb04da328326e50016e3d4be04520648afefe2ac8"
     },
     {
       "id": "ui-load-failed",

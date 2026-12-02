@@ -161,8 +161,7 @@ watch(
       >
         <UiGlyph
           meaning="send"
-          :size="16"
-          class="h-4 w-4"
+          class="size-(--huleedu-workbench-icon-size)"
           aria-hidden="true"
         />
       </UiDenseIconButton>

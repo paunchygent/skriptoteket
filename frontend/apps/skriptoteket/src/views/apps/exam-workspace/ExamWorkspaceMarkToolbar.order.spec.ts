@@ -189,9 +189,6 @@ describe("ExamWorkspaceMarkToolbar faces", () => {
       "heading-2",
       "heading-3",
     ]);
-    for (const glyph of wrapper.findAllComponents(UiGlyph)) {
-      expect(glyph.props("size")).toBe(16);
-    }
   });
 
   it("imports no Lucide icon directly", () => {

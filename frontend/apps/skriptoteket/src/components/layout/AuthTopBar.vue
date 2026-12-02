@@ -104,7 +104,7 @@ defineExpose({ menuButtonElement });
     >
       <UiGlyph
         meaning="back"
-        :size="16"
+        class="size-(--huleedu-navigation-icon-size)"
       />
       <span class="topbar-back-link__label">{{ backLink.label }}</span>
     </RouterLink>

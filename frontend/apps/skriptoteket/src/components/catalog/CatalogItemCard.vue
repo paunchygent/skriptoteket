@@ -139,7 +139,7 @@ function handleCardKeydown(event: KeyboardEvent): void {
         <UiGlyph
           meaning="bookmark"
           :stroke-width="2.5"
-          class="h-full w-full"
+          class="size-(--huleedu-workbench-icon-size)"
           :fill="item.is_favorite ? 'currentColor' : 'none'"
         />
       </button>
@@ -185,7 +185,7 @@ function handleCardKeydown(event: KeyboardEvent): void {
         <UiGlyph
           meaning="bookmark"
           :stroke-width="2.5"
-          class="h-full w-full"
+          class="size-(--huleedu-workbench-icon-size)"
           :fill="item.is_favorite ? 'currentColor' : 'none'"
         />
       </button>
@@ -236,7 +236,7 @@ function handleCardKeydown(event: KeyboardEvent): void {
           <UiGlyph
             meaning="bookmark"
             :stroke-width="2.5"
-            class="h-full w-full"
+            class="size-(--huleedu-workbench-icon-size)"
             :fill="item.is_favorite ? 'currentColor' : 'none'"
           />
         </button>

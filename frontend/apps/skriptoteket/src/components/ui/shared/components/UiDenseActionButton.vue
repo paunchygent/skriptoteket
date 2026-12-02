@@ -107,7 +107,7 @@ defineExpose({
     ref="buttonRef"
     v-bind="attrs"
     :type="type"
-    :class="buttonClass"
+    :class="[buttonClass, { 'dense-action-button--touch-icon': size === 'touch' && iconOnly }]"
     :disabled="disabled"
     :aria-label="resolvedAriaLabel"
     :title="resolvedTitle"
@@ -133,7 +133,7 @@ defineExpose({
     </span>
     <span
       v-else-if="$slots.leading"
-      class="shrink-0"
+      class="shrink-0 dense-action-button__glyph"
       aria-hidden="true"
     >
       <slot name="leading"></slot>
@@ -141,10 +141,21 @@ defineExpose({
     <span v-if="!iconOnly">{{ label }}</span>
     <span
       v-if="$slots.trailing"
-      class="shrink-0"
+      class="shrink-0 dense-action-button__glyph"
       aria-hidden="true"
     >
       <slot name="trailing"></slot>
     </span>
   </button>
 </template>
+
+<style scoped>
+.dense-action-button__glyph :deep(svg) {
+  width: var(--huleedu-workbench-icon-size);
+  height: var(--huleedu-workbench-icon-size);
+}
+.dense-action-button--touch-icon .dense-action-button__glyph :deep(svg) {
+  width: var(--huleedu-navigation-icon-size);
+  height: var(--huleedu-navigation-icon-size);
+}
+</style>

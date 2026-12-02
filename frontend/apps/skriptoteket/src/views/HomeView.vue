@@ -177,7 +177,7 @@ async function retryDashboard(): Promise<void> {
                 Öppna Klassrumskartan
                 <UiGlyph
                   meaning="continue"
-                  :size="18"
+                  class="size-(--huleedu-workbench-icon-size)"
                   :stroke-width="2.5"
                 />
               </RouterLink>
@@ -267,9 +267,8 @@ async function retryDashboard(): Promise<void> {
                   </div>
                   <UiGlyph
                     meaning="continue"
-                    :size="16"
                     :stroke-width="2.5"
-                    class="mt-1 shrink-0 text-navy/55 transition-colors duration-150 group-hover:text-action"
+                    class="mt-1 shrink-0 size-(--huleedu-navigation-icon-size) text-navy/55 transition-colors duration-150 group-hover:text-action"
                     aria-hidden="true"
                   />
                 </RouterLink>

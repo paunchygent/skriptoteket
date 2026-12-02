@@ -100,7 +100,7 @@ function formatActiveMeta(share: ClassroomPlannerShareArtifact): string {
         <UiGlyph
           v-else
           meaning="share-link"
-          :size="13"
+          class="size-(--huleedu-workbench-icon-size)"
           :stroke-width="2.25"
         />
         <span class="truncate text-workbench-control">
@@ -134,7 +134,7 @@ function formatActiveMeta(share: ClassroomPlannerShareArtifact): string {
           <template #leading>
             <UiGlyph
               meaning="share-link"
-              :size="10"
+              class="size-(--huleedu-workbench-icon-size)"
               :stroke-width="2.25"
             />
           </template>
@@ -159,7 +159,7 @@ function formatActiveMeta(share: ClassroomPlannerShareArtifact): string {
         <UiGlyph
           v-else
           meaning="share-link"
-          :size="12"
+          class="size-(--huleedu-workbench-icon-size)"
           :stroke-width="2.25"
         />
         Skapa länk
@@ -231,7 +231,7 @@ function formatActiveMeta(share: ClassroomPlannerShareArtifact): string {
               >
                 <UiGlyph
                   meaning="copy"
-                  :size="12"
+                  class="size-(--huleedu-workbench-icon-size)"
                   :stroke-width="2.25"
                 />
                 <span class="sr-only md:not-sr-only">Kopiera</span>
@@ -254,7 +254,7 @@ function formatActiveMeta(share: ClassroomPlannerShareArtifact): string {
                 <UiGlyph
                   v-else
                   meaning="delete"
-                  :size="12"
+                  class="size-(--huleedu-workbench-icon-size)"
                   :stroke-width="2.5"
                 />
                 <span class="sr-only md:not-sr-only">

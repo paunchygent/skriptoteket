@@ -61,7 +61,7 @@ function connectorClass(step: StepResult): string {
           <template v-if="step.status === 'completed'">
             <UiGlyph
               meaning="completed"
-              :size="12"
+              class="size-(--huleedu-workbench-icon-size)"
               :stroke-width="2.5"
             />
           </template>

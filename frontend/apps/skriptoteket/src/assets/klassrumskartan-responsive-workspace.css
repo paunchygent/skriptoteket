@@ -36,11 +36,6 @@
     width: 2rem;
   }
 
-  .planner-top-panel-exit svg {
-    height: 0.875rem;
-    width: 0.875rem;
-  }
-
   .planner-top-panel-status {
     min-height: 0;
     gap: var(--huleedu-space-1);
