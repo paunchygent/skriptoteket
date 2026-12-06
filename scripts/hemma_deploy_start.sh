@@ -90,12 +90,22 @@ fi
 
 cd "$repo_dir"
 
+# The read-only Git-root check runs before anything is created in the
+# directory: a mis-mounted or nested path is refused without side effects.
+repo_root="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+if [[ "$repo_root" != "$(pwd -P)" ]]; then
+  echo "Refusing to deploy: $repo_dir is not the root of its Git worktree${repo_root:+ ($repo_root)}." >&2
+  exit 1
+fi
+
 mkdir -p .artifacts
 
 # Take the deploy lock before a run is reserved: while another deploy holds
 # it, refuse without creating run files and name the running deploy's log.
+# The lock is opened without truncation so a refused launch leaves the lock
+# file's contents untouched.
 lock_path="$repo_dir/.artifacts/hemma-deploy.lock"
-exec 9>"$lock_path"
+exec 9>>"$lock_path"
 if ! flock -n 9; then
   echo "Refusing to launch: another deploy holds the deploy lock $lock_path." >&2
   running_log="$(find "$repo_dir/.artifacts" -maxdepth 1 -type f -name 'hemma-deploy-*.log' -print | sort | tail -n 1)"
@@ -105,25 +115,35 @@ if ! flock -n 9; then
   exit 1
 fi
 
-repo_root="$(git rev-parse --show-toplevel)"
-if [[ "$repo_root" != "$(pwd -P)" ]]; then
-  echo "Refusing to deploy: $repo_dir is not the root of its Git worktree ($repo_root)." >&2
-  exit 1
-fi
-
 if ! git diff --quiet || ! git diff --cached --quiet; then
   echo "Refusing to deploy: local git changes in $repo_dir." >&2
   exit 1
 fi
 
-current_branch="$(git rev-parse --abbrev-ref HEAD)"
-if [[ "$current_branch" != "main" ]]; then
-  echo "Switching remote checkout from ${current_branch} to main before deploy."
-  git checkout main
+# Reserve the run's log and status stem before the checkout sync so a refused
+# second launch during a slow sync names this run's log. The new log name is
+# reserved with noclobber so a same-second repeat launch cannot silently
+# share sidecars with this run; raw worker output is appended below.
+run_stamp="$(date +%Y%m%d-%H%M%S)"
+log_path="$repo_dir/.artifacts/hemma-deploy-${run_stamp}.log"
+exit_path="$repo_dir/.artifacts/hemma-deploy-${run_stamp}.exit"
+
+if ! (set -C; : >"$log_path"); then
+  echo "Refusing to launch: could not reserve a new deploy log at $log_path." >&2
+  exit 1
 fi
-echo "Syncing remote checkout to origin/main before deploy."
-git fetch origin main
-git pull --ff-only origin main
+echo "==> Deploy run ${run_stamp} started; syncing checkout to origin/main" >>"$log_path"
+
+{
+  current_branch="$(git rev-parse --abbrev-ref HEAD)"
+  if [[ "$current_branch" != "main" ]]; then
+    echo "Switching remote checkout from ${current_branch} to main before deploy."
+    git checkout main
+  fi
+  echo "Syncing remote checkout to origin/main before deploy."
+  git fetch origin main
+  git pull --ff-only origin main
+} >>"$log_path" 2>&1
 
 if [[ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]]; then
   echo "Refusing to deploy: local main in $repo_root differs from the fetched origin/main." >&2
@@ -137,27 +157,18 @@ fi
 
 script_path="$repo_root/$script_rel"
 
-run_stamp="$(date +%Y%m%d-%H%M%S)"
-log_path="$repo_dir/.artifacts/hemma-deploy-${run_stamp}.log"
-exit_path="$repo_dir/.artifacts/hemma-deploy-${run_stamp}.exit"
-
-# Reserve the new log name so a same-second repeat launch cannot silently
-# share sidecars with this run; raw worker output is appended below.
-if ! (set -C; : >"$log_path"); then
-  echo "Refusing to launch: could not reserve a new deploy log at $log_path." >&2
-  exit 1
-fi
-
 # The worker is a fixed child: it reads secrets only from the production set
 # this launcher opens it under, and never syncs or re-enters itself. The
 # detached wrapper inherits the deploy lock descriptor, so the lock is held
-# for the deploy's lifetime; it records the worker's own exit status in the
-# same-stem .exit file (atomically published) and then exits with that
-# status.
+# for the deploy's lifetime; the worker command itself runs with the
+# descriptor closed (9>&-) so a helper it leaves in the background cannot
+# keep the lock after the run ends. The wrapper records the worker's own exit
+# status in the same-stem .exit file (atomically published) and then exits
+# with that status.
 nohup /bin/bash -c '
   set -euo pipefail
   status=0
-  agent-secrets run --set skriptoteket-prod -- /bin/bash "$1" || status=$?
+  agent-secrets run --set skriptoteket-prod -- /bin/bash "$1" 9>&- || status=$?
   if ! printf "%s\n" "$status" >"$2.tmp"; then
     echo "Failed to write deploy exit status to $2.tmp." >&2
     exit 1
@@ -175,23 +186,36 @@ exec 9>&-
 
 sleep 1
 
-# Handoff only: the launcher reports whether the detached deploy still holds
-# the deploy lock, not the deploy verdict (the monitor owns completion).
-# Fail only when the lock is already free and no status record was left; a
-# published .exit proves the detached process ran, whatever it holds. The
-# file is checked after the lock test to avoid the gone-before-publish race.
-if flock -n "$lock_path" true && [[ ! -f "$exit_path" ]]; then
-  echo "Detached deploy failed to stay alive after launch." >&2
-  echo "Remote log: $log_path" >&2
-  if [[ -f "$log_path" ]]; then
-    tail -n 40 "$log_path" >&2 || true
-  fi
-  exit 1
-fi
+# Handoff only: probe the deploy lock read-only; flock -n -E 75 exits 75 when
+# the lock is held, 0 when free, and anything else on a probe error (never a
+# successful handoff). Fail when the lock is already free and no status
+# record was left; a published .exit proves the detached process ran,
+# whatever it holds. The file is checked after the lock test to avoid the
+# gone-before-publish race.
+lock_probe=0
+flock -n -E 75 "$lock_path" true || lock_probe=$?
+case "$lock_probe" in
+  75)
+    ;;
+  0)
+    if [[ ! -f "$exit_path" ]]; then
+      echo "Detached deploy failed to stay alive after launch." >&2
+      echo "Remote log: $log_path" >&2
+      if [[ -f "$log_path" ]]; then
+        tail -n 40 "$log_path" >&2 || true
+      fi
+      exit 1
+    fi
+    ;;
+  *)
+    echo "Detached deploy lock probe failed (flock exit $lock_probe): $lock_path" >&2
+    exit 1
+    ;;
+esac
 
 echo "Detached Hemma deploy handoff succeeded."
 echo "Remote log: $log_path"
-echo "Deploy lock held: $lock_path"
+echo "Deploy lock: $lock_path"
 echo "Remote exit file: $exit_path"
 echo "Monitor command: pdm run hemma-deploy-monitor -- $log_path"
 echo "Deploy completion status: follow the remote log or monitor command above."

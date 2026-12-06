@@ -211,6 +211,82 @@ def test_monitor_reports_completed_deploy_without_held_lock(tmp_path: Path) -> N
     assert BLAND_LINE not in result.stdout
 
 
+def test_monitor_missing_lock_file_reports_ended_without_creating_it(tmp_path: Path) -> None:
+    """A missing deploy lock file means the deploy is not running: with no
+    .exit published the monitor reports the run ended and never creates the
+    lock file."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    env = _write_ssh_stub(bin_dir)
+    repo_dir = tmp_path / "remote"
+    artifacts_dir = repo_dir / ".artifacts"
+    artifacts_dir.mkdir(parents=True)
+    stem = artifacts_dir / "hemma-deploy-fake"
+    log_path = stem.with_suffix(".log")
+    log_path.write_text(f"{INITIAL_MILESTONE}\n{BLAND_LINE}\n", encoding="utf-8")
+    result = subprocess.run(
+        [
+            "bash",
+            str(MONITOR),
+            "--host",
+            "unused",
+            "--repo-dir",
+            str(repo_dir),
+            str(log_path),
+        ],
+        capture_output=True,
+        text=True,
+        env=env,
+        cwd=REPOSITORY_ROOT,
+        timeout=EXIT_TIMEOUT_S,
+        check=False,
+    )
+    assert result.returncode == 1
+    assert "no exit status was recorded" in result.stderr
+    assert INITIAL_MILESTONE in result.stdout
+    assert not (artifacts_dir / "hemma-deploy.lock").exists()
+
+
+def test_monitor_reports_lock_probe_error_instead_of_looping(tmp_path: Path) -> None:
+    """A lock that cannot be probed (flock fails for a reason other than
+    contention) is a probe error, not liveness: the monitor reports it and
+    exits non-zero instead of waiting."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    env = _write_ssh_stub(bin_dir)
+    repo_dir = tmp_path / "remote"
+    artifacts_dir = repo_dir / ".artifacts"
+    artifacts_dir.mkdir(parents=True)
+    lock_path = artifacts_dir / "hemma-deploy.lock"
+    lock_path.write_text("x\n", encoding="utf-8")
+    lock_path.chmod(0o000)
+    stem = artifacts_dir / "hemma-deploy-fake"
+    log_path = stem.with_suffix(".log")
+    log_path.write_text(f"{INITIAL_MILESTONE}\n{BLAND_LINE}\n", encoding="utf-8")
+    try:
+        result = subprocess.run(
+            [
+                "bash",
+                str(MONITOR),
+                "--host",
+                "unused",
+                "--repo-dir",
+                str(repo_dir),
+                str(log_path),
+            ],
+            capture_output=True,
+            text=True,
+            env=env,
+            cwd=REPOSITORY_ROOT,
+            timeout=EXIT_TIMEOUT_S,
+            check=False,
+        )
+    finally:
+        lock_path.chmod(0o600)
+    assert result.returncode == 1
+    assert "cannot probe deploy lock" in result.stderr
+
+
 def test_monitor_uses_latest_log_when_no_positional_log_argument(tmp_path: Path) -> None:
     """Omitted positional log reaches the newest-log path over modeled ssh empty-arg removal."""
     bin_dir = tmp_path / "bin"

@@ -19,6 +19,7 @@ Relationships:
 
 from __future__ import annotations
 
+import contextlib
 import os
 import shutil
 import signal
@@ -87,6 +88,10 @@ def _make_checkout(tmp_path: Path, *, tracked: tuple[str, ...], branch: str) -> 
             (origin / "scripts" / script_name).write_text(
                 "#!/usr/bin/env bash\n"
                 f'printf "worker\\0{script_name}\\0\\0" >>"$CALLS"\n'
+                'if [[ -n "${HEMMA_DEPLOY_LEAVE_SLEEP:-}" ]]; then\n'
+                "  sleep 30 &\n"
+                '  printf "%s\\n" "$!" >"$HEMMA_DEPLOY_SLEEP_PID_PATH"\n'
+                "fi\n"
                 'if [[ -n "${HEMMA_DEPLOY_FAKE_EXIT:-}" ]]; then\n'
                 '  exit "$HEMMA_DEPLOY_FAKE_EXIT"\n'
                 "fi\n"
@@ -109,6 +114,61 @@ def _make_checkout(tmp_path: Path, *, tracked: tuple[str, ...], branch: str) -> 
     return checkout
 
 
+def _launcher_invocation(
+    tmp_path: Path, ssh_target_dir: Path, extra_env: dict[str, str] | None = None
+) -> tuple[list[str], dict[str, str], Path]:
+    """Write the ssh/git/agent-secrets stubs under tmp_path/bin and return the
+    launcher argv (without mode args), its environment and the calls log, so
+    a test can drive one launch or several against the same checkout."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir(exist_ok=True)
+    calls_log = tmp_path / "calls.bin"
+    calls_log.touch(exist_ok=True)
+    real_git = shutil.which("git")
+    assert real_git is not None
+    record = (
+        "#!/usr/bin/env bash\nprintf '{name}\\0' >>\"$CALLS\"\n"
+        'printf \'%s\\0\' "$@" >>"$CALLS"\nprintf \'\\0\' >>"$CALLS"\n'
+    )
+    _write_stub(
+        bin_dir,
+        "ssh",
+        record.format(name="ssh")
+        + 'shift\n[[ "$1" == "/bin/bash" && "$2" == "-s" && "$3" == "--" ]] || exit 92\n'
+        f'shift 3\n[[ "$1" == "{PRODUCTION_CHECKOUT}" ]] || exit 93\n'
+        'shift\nexec bash -s -- "$SSH_TARGET" "$@"\n',
+    )
+    _write_stub(
+        bin_dir,
+        "git",
+        record.format(name="git")
+        + 'if [[ "$1" == "fetch" && -n "${GIT_STUB_FETCH_DELAY:-}" ]]; then\n'
+        '  sleep "$GIT_STUB_FETCH_DELAY"\n'
+        "fi\n"
+        f'exec "{real_git}" "$@"\n',
+    )
+    _write_stub(
+        bin_dir, "agent-secrets", record.format(name="agent-secrets") + 'shift 4\nexec "$@"\n'
+    )
+
+    env = {key: value for key, value in os.environ.items() if key != "AGENT_SECRETS_VARIABLES"}
+    env.update(GIT_IDENTITY)
+    env["PATH"] = f"{bin_dir}:{env['PATH']}"
+    env["CALLS"] = str(calls_log)
+    env["SSH_TARGET"] = str(ssh_target_dir)
+    # The removed override must be ignored: the ssh stub exits 93 on any other path.
+    env["SKRIPTOTEKET_HEMMA_REPO_DIR"] = str(tmp_path / "elsewhere")
+    if extra_env:
+        env.update(extra_env)
+    argv = [
+        "bash",
+        str(REPOSITORY_ROOT / "scripts" / "hemma_deploy_start.sh"),
+        "--host",
+        "unused",
+    ]
+    return argv, env, calls_log
+
+
 def _run_launcher(
     tmp_path: Path,
     *args: str,
@@ -129,46 +189,9 @@ def _run_launcher(
         _git(checkout, "add", "local.txt")
         _git(checkout, "commit", "-q", "-m", "local commit")
     target = checkout if ssh_target is None else ssh_target(checkout)
-    bin_dir = tmp_path / "bin"
-    bin_dir.mkdir()
-    calls_log = tmp_path / "calls.bin"
-    calls_log.touch()
-    real_git = shutil.which("git")
-    assert real_git is not None
-    record = (
-        "#!/usr/bin/env bash\nprintf '{name}\\0' >>\"$CALLS\"\n"
-        'printf \'%s\\0\' "$@" >>"$CALLS"\nprintf \'\\0\' >>"$CALLS"\n'
-    )
-    _write_stub(
-        bin_dir,
-        "ssh",
-        record.format(name="ssh")
-        + 'shift\n[[ "$1" == "/bin/bash" && "$2" == "-s" && "$3" == "--" ]] || exit 92\n'
-        f'shift 3\n[[ "$1" == "{PRODUCTION_CHECKOUT}" ]] || exit 93\n'
-        'shift\nexec bash -s -- "$SSH_TARGET" "$@"\n',
-    )
-    _write_stub(bin_dir, "git", record.format(name="git") + f'exec "{real_git}" "$@"\n')
-    _write_stub(
-        bin_dir, "agent-secrets", record.format(name="agent-secrets") + 'shift 4\nexec "$@"\n'
-    )
-
-    env = {key: value for key, value in os.environ.items() if key != "AGENT_SECRETS_VARIABLES"}
-    env.update(GIT_IDENTITY)
-    env["PATH"] = f"{bin_dir}:{env['PATH']}"
-    env["CALLS"] = str(calls_log)
-    env["SSH_TARGET"] = str(target)
-    # The removed override must be ignored: the ssh stub exits 93 on any other path.
-    env["SKRIPTOTEKET_HEMMA_REPO_DIR"] = str(tmp_path / "elsewhere")
-    if extra_env:
-        env.update(extra_env)
+    argv, env, calls_log = _launcher_invocation(tmp_path, target, extra_env)
     result = subprocess.run(
-        [
-            "bash",
-            str(REPOSITORY_ROOT / "scripts" / "hemma_deploy_start.sh"),
-            "--host",
-            "unused",
-            *args,
-        ],
+        [*argv, *args],
         check=False,
         cwd=tmp_path,
         env=env,
@@ -290,7 +313,8 @@ def test_start_script_publishes_worker_exit_status_before_supervisor_exit(
     assert result.returncode == 0, result.stderr + result.stdout
     assert "Detached Hemma deploy handoff succeeded." in result.stdout
     assert "Remote log:" in result.stdout
-    assert "Deploy lock held:" in result.stdout
+    assert "Deploy lock: " in result.stdout
+    assert "Deploy lock held" not in result.stdout
     assert "Monitor command:" in result.stdout
     agent_index = next(i for i, call in enumerate(calls) if call[0] == "agent-secrets")
     worker_index = next(i for i, call in enumerate(calls) if call[0] == "worker")
@@ -338,8 +362,8 @@ def test_start_script_detached_deploy_holds_lock_for_its_lifetime(
 def test_start_script_refuses_second_deploy_while_lock_is_held(tmp_path: Path) -> None:
     """While another deploy holds .artifacts/hemma-deploy.lock the launcher
     exits non-zero, names the running deploy's log, writes no run files and
-    never reaches agent-secrets. The lock is taken before the first git
-    command, so the refused launch runs no checkout sync at all."""
+    never reaches agent-secrets. Only the read-only Git-root probe may run
+    before the refusal; no checkout sync command runs at all."""
     checkout = _make_checkout(tmp_path, tracked=SCRIPTS, branch="main")
     artifacts = checkout / ".artifacts"
     artifacts.mkdir()
@@ -359,5 +383,166 @@ def test_start_script_refuses_second_deploy_while_lock_is_held(tmp_path: Path) -
     assert result.returncode == 1
     assert "another deploy holds the deploy lock" in result.stderr
     assert str(running_log) in result.stderr
-    assert not any(call[0] in {"agent-secrets", "worker", "git"} for call in calls)
+    assert calls == [
+        [
+            "ssh",
+            "unused",
+            "/bin/bash",
+            "-s",
+            "--",
+            PRODUCTION_CHECKOUT,
+            "scripts/hemma_deploy_and_verify_seating_export.sh",
+        ],
+        ["git", "rev-parse", "--show-toplevel"],
+    ]
     assert [p.name for p in artifacts.glob("hemma-deploy-*")] == [running_log.name]
+
+
+def test_start_script_refuses_non_git_directory_before_creating_artifacts(tmp_path: Path) -> None:
+    """A target outside any Git worktree is refused by the read-only Git-root
+    check before .artifacts or the deploy lock is created in it."""
+    plain = tmp_path / "plain"
+    (plain / "scripts").mkdir(parents=True)
+
+    result, calls, _ = _run_launcher(tmp_path, ssh_target=lambda _checkout: plain)
+
+    assert result.returncode == 1
+    assert "is not the root of its Git worktree" in result.stderr
+    assert not (plain / ".artifacts").exists()
+    assert calls == [
+        [
+            "ssh",
+            "unused",
+            "/bin/bash",
+            "-s",
+            "--",
+            PRODUCTION_CHECKOUT,
+            "scripts/hemma_deploy_and_verify_seating_export.sh",
+        ],
+        ["git", "rev-parse", "--show-toplevel"],
+    ]
+
+
+def test_start_script_refused_launch_leaves_lock_file_untouched(tmp_path: Path) -> None:
+    """A refused launch opens the lock without truncating it: content and
+    size written by the lock's owner are unchanged."""
+    checkout = _make_checkout(tmp_path, tracked=SCRIPTS, branch="main")
+    artifacts = checkout / ".artifacts"
+    artifacts.mkdir()
+    lock_path = artifacts / "hemma-deploy.lock"
+    lock_path.write_text("lock owner content\n", encoding="utf-8")
+    holder = subprocess.Popen(
+        ["flock", str(lock_path), "sleep", "30"],
+        start_new_session=True,
+    )
+    try:
+        result, _, _ = _run_launcher(tmp_path, checkout=checkout)
+    finally:
+        if holder.poll() is None:
+            os.killpg(holder.pid, signal.SIGKILL)
+        holder.wait(timeout=10)
+
+    assert result.returncode == 1
+    assert "another deploy holds the deploy lock" in result.stderr
+    assert lock_path.read_text(encoding="utf-8") == "lock owner content\n"
+
+
+def test_start_script_refuses_second_launch_during_sync_and_names_current_log(
+    tmp_path: Path,
+) -> None:
+    """While a first launch holds the lock through a slow checkout sync, a
+    second launch is refused and names the first run's already-reserved log,
+    not an older run's. The refused launch runs no mutating git command."""
+    checkout = _make_checkout(tmp_path, tracked=SCRIPTS, branch="main")
+    artifacts = checkout / ".artifacts"
+    argv, env, calls_log = _launcher_invocation(
+        tmp_path, checkout, extra_env={"GIT_STUB_FETCH_DELAY": "3"}
+    )
+    first = subprocess.Popen(
+        argv,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        cwd=tmp_path,
+        env=env,
+        start_new_session=True,
+    )
+    try:
+        # Wait for the first run's log reservation: the lock is then held and
+        # the launch sits inside the delayed fetch.
+        deadline = time.monotonic() + 15.0
+        logs = sorted(artifacts.glob("hemma-deploy-*.log"))
+        while not logs:
+            assert first.poll() is None, "first launch exited before reserving its run log"
+            assert time.monotonic() < deadline, "first run log was never reserved"
+            time.sleep(0.05)
+            logs = sorted(artifacts.glob("hemma-deploy-*.log"))
+        running_log = logs[0]
+
+        before = len(_calls(calls_log))
+        result = subprocess.run(
+            argv, check=False, cwd=tmp_path, env=env, capture_output=True, text=True
+        )
+        refused_calls = _calls(calls_log)[before:]
+
+        assert result.returncode == 1
+        assert "another deploy holds the deploy lock" in result.stderr
+        assert str(running_log) in result.stderr
+        assert refused_calls == [
+            [
+                "ssh",
+                "unused",
+                "/bin/bash",
+                "-s",
+                "--",
+                PRODUCTION_CHECKOUT,
+                "scripts/hemma_deploy_and_verify_seating_export.sh",
+            ],
+            ["git", "rev-parse", "--show-toplevel"],
+        ]
+    finally:
+        if first.poll() is None:
+            first.wait(timeout=30)
+        if first.poll() is None:
+            os.killpg(first.pid, signal.SIGKILL)
+            first.wait(timeout=10)
+
+
+def test_start_script_worker_background_helper_does_not_keep_lock(tmp_path: Path) -> None:
+    """Only the process waiting for the worker and writing .exit holds fd 9:
+    a helper the worker leaves in the background cannot keep the deploy lock
+    once .exit is written and the waiting process exits."""
+    sleep_pid_path = tmp_path / "worker-sleep.pid"
+    result, _, checkout = _run_launcher(
+        tmp_path,
+        extra_env={
+            "HEMMA_DEPLOY_FAKE_EXIT": "0",
+            "HEMMA_DEPLOY_LEAVE_SLEEP": "1",
+            "HEMMA_DEPLOY_SLEEP_PID_PATH": str(sleep_pid_path),
+        },
+    )
+    try:
+        assert result.returncode == 0, result.stderr + result.stdout
+        lock_path = checkout / ".artifacts" / "hemma-deploy.lock"
+        deadline = time.monotonic() + 15.0
+        while not sleep_pid_path.is_file():
+            assert time.monotonic() < deadline, "worker background helper never started"
+            time.sleep(0.05)
+        sleep_pid = int(sleep_pid_path.read_text(encoding="utf-8").strip())
+        os.kill(sleep_pid, 0)
+        # The waiting process exits after publishing .exit; the helper's
+        # `sleep 30` is still running, so a leaked fd would keep the lock far
+        # past this deadline.
+        while (
+            subprocess.run(
+                ["flock", "-n", "-E", "75", str(lock_path), "true"], check=False
+            ).returncode
+            != 0
+        ):
+            os.kill(sleep_pid, 0)
+            assert time.monotonic() < deadline, "background helper kept the deploy lock"
+            time.sleep(0.1)
+    finally:
+        if sleep_pid_path.is_file():
+            with contextlib.suppress(ProcessLookupError):
+                os.kill(int(sleep_pid_path.read_text(encoding="utf-8").strip()), signal.SIGKILL)

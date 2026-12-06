@@ -150,14 +150,29 @@ while true; do
   fi
 
   # The deploy is alive while its deploy lock cannot be taken without
-  # blocking; a lock that frees is a deploy that ended.
-  if ! flock -n "$lock_path" true; then
-    sleep 0.2
-    continue
+  # blocking: flock -n -E 75 exits 75 on contention and 0 when the lock is
+  # free. A missing lock file is never created by probing; it means the
+  # deploy is not running. Any other probe exit is an error, reported as such
+  # rather than read as liveness.
+  if [[ -e "$lock_path" ]]; then
+    lock_probe=0
+    flock -n -E 75 "$lock_path" true || lock_probe=$?
+    case "$lock_probe" in
+      75)
+        sleep 0.2
+        continue
+        ;;
+      0)
+        ;;
+      *)
+        echo "Monitor error: cannot probe deploy lock $lock_path (flock exited $lock_probe)." >&2
+        exit 1
+        ;;
+    esac
   fi
 
-  # The lock is free: check for a racing exit status once more before
-  # reporting that the ended deploy left no recorded status.
+  # The deploy is not running: check for a racing exit status once more
+  # before reporting that the ended deploy left no recorded status.
   if [[ -e "$exit_path" ]]; then
     break
   fi
