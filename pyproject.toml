@@ -274,6 +274,7 @@ service = ["skriptoteket"]
 host = "hemma"
 repository-root = "/home/paunchygent/apps/skriptoteket"
 forward-environment = []
+deploy-lock = ".artifacts/hemma-deploy.lock"
 
 [tool.repository-governance.setup]
 projects = [
