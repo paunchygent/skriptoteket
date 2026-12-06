@@ -90,13 +90,26 @@ fi
 
 cd "$repo_dir"
 
+mkdir -p .artifacts
+
+# Take the deploy lock before a run is reserved: while another deploy holds
+# it, refuse without creating run files and name the running deploy's log.
+lock_path="$repo_dir/.artifacts/hemma-deploy.lock"
+exec 9>"$lock_path"
+if ! flock -n 9; then
+  echo "Refusing to launch: another deploy holds the deploy lock $lock_path." >&2
+  running_log="$(find "$repo_dir/.artifacts" -maxdepth 1 -type f -name 'hemma-deploy-*.log' -print | sort | tail -n 1)"
+  if [[ -n "$running_log" ]]; then
+    echo "Running deploy's log: $running_log" >&2
+  fi
+  exit 1
+fi
+
 repo_root="$(git rev-parse --show-toplevel)"
 if [[ "$repo_root" != "$(pwd -P)" ]]; then
   echo "Refusing to deploy: $repo_dir is not the root of its Git worktree ($repo_root)." >&2
   exit 1
 fi
-
-mkdir -p .artifacts
 
 if ! git diff --quiet || ! git diff --cached --quiet; then
   echo "Refusing to deploy: local git changes in $repo_dir." >&2
@@ -123,19 +136,6 @@ if ! git ls-files --error-unmatch -- "$script_rel" >/dev/null 2>&1; then
 fi
 
 script_path="$repo_root/$script_rel"
-
-# Take the deploy lock before a run is reserved: while another deploy holds
-# it, refuse without creating run files and name the running deploy's log.
-lock_path="$repo_dir/.artifacts/hemma-deploy.lock"
-exec 9>"$lock_path"
-if ! flock -n 9; then
-  echo "Refusing to launch: another deploy holds the deploy lock $lock_path." >&2
-  running_log="$(find "$repo_dir/.artifacts" -maxdepth 1 -type f -name 'hemma-deploy-*.log' -print | sort | tail -n 1)"
-  if [[ -n "$running_log" ]]; then
-    echo "Running deploy's log: $running_log" >&2
-  fi
-  exit 1
-fi
 
 run_stamp="$(date +%Y%m%d-%H%M%S)"
 log_path="$repo_dir/.artifacts/hemma-deploy-${run_stamp}.log"

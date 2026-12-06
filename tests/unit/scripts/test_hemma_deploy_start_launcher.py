@@ -338,7 +338,8 @@ def test_start_script_detached_deploy_holds_lock_for_its_lifetime(
 def test_start_script_refuses_second_deploy_while_lock_is_held(tmp_path: Path) -> None:
     """While another deploy holds .artifacts/hemma-deploy.lock the launcher
     exits non-zero, names the running deploy's log, writes no run files and
-    never reaches agent-secrets."""
+    never reaches agent-secrets. The lock is taken before the first git
+    command, so the refused launch runs no checkout sync at all."""
     checkout = _make_checkout(tmp_path, tracked=SCRIPTS, branch="main")
     artifacts = checkout / ".artifacts"
     artifacts.mkdir()
@@ -358,5 +359,5 @@ def test_start_script_refuses_second_deploy_while_lock_is_held(tmp_path: Path) -
     assert result.returncode == 1
     assert "another deploy holds the deploy lock" in result.stderr
     assert str(running_log) in result.stderr
-    assert not any(call[0] in {"agent-secrets", "worker"} for call in calls)
+    assert not any(call[0] in {"agent-secrets", "worker", "git"} for call in calls)
     assert [p.name for p in artifacts.glob("hemma-deploy-*")] == [running_log.name]
