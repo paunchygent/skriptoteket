@@ -7,7 +7,7 @@ owners:
   - kind: service
     id: skriptoteket
 created: '2026-12-05'
-status: ready
+status: done
 closeout_review:
   record: inline
   status: approved
