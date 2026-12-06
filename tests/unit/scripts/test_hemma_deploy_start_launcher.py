@@ -21,7 +21,9 @@ from __future__ import annotations
 
 import os
 import shutil
+import signal
 import subprocess
+import time
 from collections.abc import Callable
 from pathlib import Path
 
@@ -115,10 +117,13 @@ def _run_launcher(
     ssh_target: Callable[[Path], Path] | None = None,
     ahead_of_origin: bool = False,
     extra_env: dict[str, str] | None = None,
+    checkout: Path | None = None,
 ) -> tuple[subprocess.CompletedProcess[str], list[list[str]], Path]:
     """Run hemma_deploy_start.sh with ssh mapping the fixed production path to
-    a synthetic checkout (or to `ssh_target` inside it)."""
-    checkout = _make_checkout(tmp_path, tracked=tracked, branch=remote_branch)
+    a synthetic checkout (or to `ssh_target` inside it). A caller-built
+    `checkout` is used as-is so the test can arrange its .artifacts first."""
+    if checkout is None:
+        checkout = _make_checkout(tmp_path, tracked=tracked, branch=remote_branch)
     if ahead_of_origin:
         (checkout / "local.txt").write_text("local\n", encoding="utf-8")
         _git(checkout, "add", "local.txt")
@@ -274,8 +279,8 @@ def test_start_script_publishes_worker_exit_status_before_supervisor_exit(
 ) -> None:
     """The detached wrapper records the fake worker's own exit status as the
     canonical decimal in the same-stem .exit file, available when the launcher
-    itself exits, alongside the existing .pid and raw .log sidecars. The
-    launcher reports handoff only: it exits 0 with the PID/log/monitor
+    itself exits, alongside the raw .log sidecar and no .pid file. The
+    launcher reports handoff only: it exits 0 with the log/lock/monitor
     breadcrumbs whether the fast worker recorded success or failure; the
     recorded .exit stays the deploy verdict the monitor reads."""
     result, calls, checkout = _run_launcher(
@@ -284,8 +289,8 @@ def test_start_script_publishes_worker_exit_status_before_supervisor_exit(
 
     assert result.returncode == 0, result.stderr + result.stdout
     assert "Detached Hemma deploy handoff succeeded." in result.stdout
-    assert "Remote PID:" in result.stdout
     assert "Remote log:" in result.stdout
+    assert "Deploy lock held:" in result.stdout
     assert "Monitor command:" in result.stdout
     agent_index = next(i for i, call in enumerate(calls) if call[0] == "agent-secrets")
     worker_index = next(i for i, call in enumerate(calls) if call[0] == "worker")
@@ -304,11 +309,54 @@ def test_start_script_publishes_worker_exit_status_before_supervisor_exit(
     logs = sorted(artifacts.glob("hemma-deploy-*.log"))
     assert len(logs) == 1
     stem = logs[0].name[: -len(".log")]
-    pid_path = artifacts / f"{stem}.pid"
     exit_path = artifacts / f"{stem}.exit"
-    assert pid_path.is_file()
     assert exit_path.is_file()
     assert not list(artifacts.glob(f"{stem}.exit.tmp"))
     assert exit_path.read_text(encoding="utf-8") == recorded_exit
-    pid_text = pid_path.read_text(encoding="utf-8").strip()
-    assert pid_text.isdigit()
+    assert not list(artifacts.glob("hemma-deploy-*.pid"))
+
+
+def test_start_script_detached_deploy_holds_lock_for_its_lifetime(
+    tmp_path: Path,
+) -> None:
+    """Right after handoff the deploy lock is still held by the detached
+    deploy: a non-blocking flock on it fails while the worker runs and
+    succeeds once the deploy ends."""
+    result, _, checkout = _run_launcher(tmp_path)
+
+    assert result.returncode == 0, result.stderr + result.stdout
+    lock_path = checkout / ".artifacts" / "hemma-deploy.lock"
+    held = subprocess.run(["flock", "-n", str(lock_path), "true"], check=False)
+    assert held.returncode != 0
+
+    deadline = time.monotonic() + 15.0
+    while subprocess.run(["flock", "-n", str(lock_path), "true"], check=False).returncode != 0:
+        assert time.monotonic() < deadline, "deploy lock was never released"
+        time.sleep(0.1)
+
+
+def test_start_script_refuses_second_deploy_while_lock_is_held(tmp_path: Path) -> None:
+    """While another deploy holds .artifacts/hemma-deploy.lock the launcher
+    exits non-zero, names the running deploy's log, writes no run files and
+    never reaches agent-secrets."""
+    checkout = _make_checkout(tmp_path, tracked=SCRIPTS, branch="main")
+    artifacts = checkout / ".artifacts"
+    artifacts.mkdir()
+    running_log = artifacts / "hemma-deploy-20261201-000000.log"
+    running_log.write_text("==> earlier deploy still running\n", encoding="utf-8")
+    holder = subprocess.Popen(
+        ["flock", str(artifacts / "hemma-deploy.lock"), "sleep", "30"],
+        start_new_session=True,
+    )
+    try:
+        result, calls, _ = _run_launcher(tmp_path, checkout=checkout)
+    finally:
+        if holder.poll() is None:
+            os.killpg(holder.pid, signal.SIGKILL)
+        holder.wait(timeout=10)
+
+    assert result.returncode == 1
+    assert "another deploy holds the deploy lock" in result.stderr
+    assert str(running_log) in result.stderr
+    assert not any(call[0] in {"agent-secrets", "worker"} for call in calls)
+    assert [p.name for p in artifacts.glob("hemma-deploy-*")] == [running_log.name]

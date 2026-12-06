@@ -83,13 +83,13 @@ if [[ ! -f "$log_path" ]]; then
 fi
 
 exit_path="${log_path%.log}.exit"
-pid_path="${log_path%.log}.pid"
+lock_path="$repo_dir/.artifacts/hemma-deploy.lock"
 
 pattern='(^==>)|(passed\.)|([Ww]arn(ing)?)|([Ee]rror)|([Ff]ailed)|([Ff]atal)|([Ee]xception)|([Tt]raceback)'
 
 echo "Monitoring remote log: $log_path" >&2
 echo "Deploy exit status file: $exit_path" >&2
-echo "Deploy supervisor PID file: $pid_path" >&2
+echo "Deploy lock: $lock_path" >&2
 echo "Replaying existing milestone/failure lines, then following new ones..." >&2
 
 if ! exec {log_fd}<"$log_path"; then
@@ -140,7 +140,6 @@ read_sidecar() {
   } <"$sidecar_path" || return 1
 }
 
-supervisor_pid=""
 while true; do
   drain_available
 
@@ -150,33 +149,21 @@ while true; do
     break
   fi
 
-  # Cache the validated supervisor PID once; every sidecar read is a
-  # conditional call so a pending (return 1) status never trips set -e.
-  if [[ -z "$supervisor_pid" ]]; then
-    if read_sidecar "$pid_path" && [[ $value =~ ^[1-9][0-9]*$ ]]; then
-      supervisor_pid="$value"
-    else
-      if [[ -e "$exit_path" ]]; then
-        break
-      fi
-      echo "Monitor error: supervisor PID file unavailable or invalid: $pid_path (expected one positive decimal PID plus newline)." >&2
-      exit 1
-    fi
-  fi
-
-  if kill -0 "$supervisor_pid" 2>/dev/null; then
+  # The deploy is alive while its deploy lock cannot be taken without
+  # blocking; a lock that frees is a deploy that ended.
+  if ! flock -n "$lock_path" true; then
     sleep 0.2
     continue
   fi
 
-  # The supervisor is gone: check for a racing exit status once more before
-  # reporting that the vanished PID left no recorded status.
+  # The lock is free: check for a racing exit status once more before
+  # reporting that the ended deploy left no recorded status.
   if [[ -e "$exit_path" ]]; then
     break
   fi
 
   drain_available
-  echo "Monitor error: deploy supervisor PID $supervisor_pid is no longer running and no exit status was recorded at $exit_path." >&2
+  echo "Monitor error: deploy lock $lock_path is no longer held and no exit status was recorded at $exit_path." >&2
   exit 1
 done
 

@@ -6,7 +6,7 @@
 # from the Git root under `agent-secrets run --set skriptoteket-prod`. Neither
 # the checkout nor the worker path can be chosen by the caller, so the
 # production set reaches no other program. The remote raw log remains
-# authoritative; this launcher only hands off cleanly, prints PID/log
+# authoritative; this launcher only hands off cleanly, prints log/lock
 # breadcrumbs, and exits.
 
 set -euo pipefail
@@ -124,9 +124,21 @@ fi
 
 script_path="$repo_root/$script_rel"
 
+# Take the deploy lock before a run is reserved: while another deploy holds
+# it, refuse without creating run files and name the running deploy's log.
+lock_path="$repo_dir/.artifacts/hemma-deploy.lock"
+exec 9>"$lock_path"
+if ! flock -n 9; then
+  echo "Refusing to launch: another deploy holds the deploy lock $lock_path." >&2
+  running_log="$(find "$repo_dir/.artifacts" -maxdepth 1 -type f -name 'hemma-deploy-*.log' -print | sort | tail -n 1)"
+  if [[ -n "$running_log" ]]; then
+    echo "Running deploy's log: $running_log" >&2
+  fi
+  exit 1
+fi
+
 run_stamp="$(date +%Y%m%d-%H%M%S)"
 log_path="$repo_dir/.artifacts/hemma-deploy-${run_stamp}.log"
-pid_path="$repo_dir/.artifacts/hemma-deploy-${run_stamp}.pid"
 exit_path="$repo_dir/.artifacts/hemma-deploy-${run_stamp}.exit"
 
 # Reserve the new log name so a same-second repeat launch cannot silently
@@ -138,9 +150,10 @@ fi
 
 # The worker is a fixed child: it reads secrets only from the production set
 # this launcher opens it under, and never syncs or re-enters itself. The
-# detached wrapper records the worker's own exit status in the same-stem
-# .exit file (atomically published) and then exits with that status, so the
-# nohup PID in the sibling .pid file identifies the status writer.
+# detached wrapper inherits the deploy lock descriptor, so the lock is held
+# for the deploy's lifetime; it records the worker's own exit status in the
+# same-stem .exit file (atomically published) and then exits with that
+# status.
 nohup /bin/bash -c '
   set -euo pipefail
   status=0
@@ -155,17 +168,19 @@ nohup /bin/bash -c '
   fi
   exit "$status"
 ' deploy-status "$script_path" "$exit_path" >>"$log_path" 2>&1 </dev/null &
-pid="$!"
-printf '%s\n' "$pid" >"$pid_path"
+
+# The launcher closes its own copy of the lock descriptor; the detached
+# deploy's inherited copy keeps the lock held for its lifetime.
+exec 9>&-
 
 sleep 1
 
-# Handoff only: the launcher reports whether the detached supervisor
-# started, not the deploy verdict (the monitor owns completion). Fail only
-# when the supervisor is already gone and left no status record; a
+# Handoff only: the launcher reports whether the detached deploy still holds
+# the deploy lock, not the deploy verdict (the monitor owns completion).
+# Fail only when the lock is already free and no status record was left; a
 # published .exit proves the detached process ran, whatever it holds. The
-# file is checked after liveness to avoid the gone-before-publish race.
-if ! kill -0 "$pid" 2>/dev/null && [[ ! -f "$exit_path" ]]; then
+# file is checked after the lock test to avoid the gone-before-publish race.
+if flock -n "$lock_path" true && [[ ! -f "$exit_path" ]]; then
   echo "Detached deploy failed to stay alive after launch." >&2
   echo "Remote log: $log_path" >&2
   if [[ -f "$log_path" ]]; then
@@ -175,9 +190,8 @@ if ! kill -0 "$pid" 2>/dev/null && [[ ! -f "$exit_path" ]]; then
 fi
 
 echo "Detached Hemma deploy handoff succeeded."
-echo "Remote PID: $pid"
 echo "Remote log: $log_path"
-echo "Remote PID file: $pid_path"
+echo "Deploy lock held: $lock_path"
 echo "Remote exit file: $exit_path"
 echo "Monitor command: pdm run hemma-deploy-monitor -- $log_path"
 echo "Deploy completion status: follow the remote log or monitor command above."

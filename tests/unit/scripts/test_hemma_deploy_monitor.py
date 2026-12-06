@@ -1,6 +1,7 @@
 """Fake-log proof that hemma_deploy_monitor.sh exits with the deploy's own .exit status.
-PATH-injected `ssh` stub runs the worker locally; .pid holds the live pytest PID
-so only .exit can end the monitor; the failure log holds a `passed.` line.
+PATH-injected `ssh` stub runs the worker locally; a `flock` child holds
+--repo-dir/.artifacts/hemma-deploy.lock as the live deploy, so only .exit or
+the lock release can end the monitor; the failure log holds a `passed.` line.
 """
 
 from __future__ import annotations
@@ -42,6 +43,25 @@ def _write_ssh_stub(bin_dir: Path) -> dict[str, str]:
     return env
 
 
+def _hold_deploy_lock(repo_dir: Path) -> subprocess.Popen[bytes]:
+    """Hold the deploy lock a running deploy would hold, on the same path the
+    monitor tests: <repo_dir>/.artifacts/hemma-deploy.lock. Runs in its own
+    process group because `flock path cmd` forks the command: the sleep child
+    keeps the lock fd, so only killing the group releases it."""
+    artifacts = repo_dir / ".artifacts"
+    artifacts.mkdir(parents=True, exist_ok=True)
+    return subprocess.Popen(
+        ["flock", str(artifacts / "hemma-deploy.lock"), "sleep", "30"],
+        start_new_session=True,
+    )
+
+
+def _release_deploy_lock(holder: subprocess.Popen[bytes]) -> None:
+    if holder.poll() is None:
+        os.killpg(holder.pid, signal.SIGKILL)
+    holder.wait(timeout=10)
+
+
 def _wait_for_milestone(proc: subprocess.Popen[bytes], transcript: Path, marker: str) -> None:
     deadline = time.monotonic() + OBSERVE_TIMEOUT_S
     while True:
@@ -64,32 +84,44 @@ def test_monitor_reports_deploy_exit_status(
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
     env = _write_ssh_stub(bin_dir)
+    repo_dir = tmp_path / "remote"
+    holder = _hold_deploy_lock(repo_dir)
     stem = tmp_path / "hemma-deploy-fake"
     log_path = stem.with_suffix(".log")
     log_path.write_text(f"{INITIAL_MILESTONE}\n{BLAND_LINE}\n", encoding="utf-8")
-    stem.with_suffix(".pid").write_text(f"{os.getpid()}\n", encoding="utf-8")
     transcript = tmp_path / "transcript.txt"
-    with transcript.open("w", encoding="utf-8") as output:
-        proc = subprocess.Popen(
-            ["bash", str(MONITOR), "--host", "unused", str(log_path)],
-            stdout=output,
-            stderr=subprocess.STDOUT,
-            env=env,
-            cwd=REPOSITORY_ROOT,
-            start_new_session=True,
-        )
     try:
-        _wait_for_milestone(proc, transcript, INITIAL_MILESTONE)
-        with open(log_path, "a", encoding="utf-8") as handle:
-            handle.write("".join(f"{line}\n" for line in final_lines))
-        pending = stem.with_suffix(".exit.tmp")
-        pending.write_text(f"{exit_code}\n", encoding="utf-8")
-        pending.replace(stem.with_suffix(".exit"))
-        assert proc.wait(timeout=EXIT_TIMEOUT_S) == exit_code
+        with transcript.open("w", encoding="utf-8") as output:
+            proc = subprocess.Popen(
+                [
+                    "bash",
+                    str(MONITOR),
+                    "--host",
+                    "unused",
+                    "--repo-dir",
+                    str(repo_dir),
+                    str(log_path),
+                ],
+                stdout=output,
+                stderr=subprocess.STDOUT,
+                env=env,
+                cwd=REPOSITORY_ROOT,
+                start_new_session=True,
+            )
+        try:
+            _wait_for_milestone(proc, transcript, INITIAL_MILESTONE)
+            with open(log_path, "a", encoding="utf-8") as handle:
+                handle.write("".join(f"{line}\n" for line in final_lines))
+            pending = stem.with_suffix(".exit.tmp")
+            pending.write_text(f"{exit_code}\n", encoding="utf-8")
+            pending.replace(stem.with_suffix(".exit"))
+            assert proc.wait(timeout=EXIT_TIMEOUT_S) == exit_code
+        finally:
+            if proc.poll() is None:
+                os.killpg(proc.pid, signal.SIGKILL)
+                proc.wait(timeout=EXIT_TIMEOUT_S)
     finally:
-        if proc.poll() is None:
-            os.killpg(proc.pid, signal.SIGKILL)
-            proc.wait(timeout=EXIT_TIMEOUT_S)
+        _release_deploy_lock(holder)
     seen = transcript.read_text(encoding="utf-8", errors="replace")
     assert f"Deploy completed with exit status: {exit_code}" in seen
     assert INITIAL_MILESTONE in seen
@@ -98,11 +130,58 @@ def test_monitor_reports_deploy_exit_status(
     assert (FAILURE_ERROR in seen) == (exit_code != 0)  # `passed.` never overrides failure.
 
 
-def test_monitor_reports_completed_deploy_without_pid(tmp_path: Path) -> None:
-    """Already-published .exit wins with no .pid file present."""
+def test_monitor_reports_missing_exit_status_after_lock_release(tmp_path: Path) -> None:
+    """While the deploy lock is held the monitor keeps following; when the
+    lock frees with no .exit published it fails naming the lock."""
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
     env = _write_ssh_stub(bin_dir)
+    repo_dir = tmp_path / "remote"
+    holder = _hold_deploy_lock(repo_dir)
+    stem = repo_dir / ".artifacts" / "hemma-deploy-fake"
+    log_path = stem.with_suffix(".log")
+    log_path.write_text(f"{INITIAL_MILESTONE}\n{BLAND_LINE}\n", encoding="utf-8")
+    transcript = tmp_path / "transcript.txt"
+    try:
+        with transcript.open("w", encoding="utf-8") as output:
+            proc = subprocess.Popen(
+                [
+                    "bash",
+                    str(MONITOR),
+                    "--host",
+                    "unused",
+                    "--repo-dir",
+                    str(repo_dir),
+                    str(log_path),
+                ],
+                stdout=output,
+                stderr=subprocess.STDOUT,
+                env=env,
+                cwd=REPOSITORY_ROOT,
+                start_new_session=True,
+            )
+        try:
+            _wait_for_milestone(proc, transcript, INITIAL_MILESTONE)
+            _release_deploy_lock(holder)
+            assert proc.wait(timeout=EXIT_TIMEOUT_S) == 1
+        finally:
+            if proc.poll() is None:
+                os.killpg(proc.pid, signal.SIGKILL)
+                proc.wait(timeout=EXIT_TIMEOUT_S)
+    finally:
+        _release_deploy_lock(holder)
+    seen = transcript.read_text(encoding="utf-8", errors="replace")
+    assert INITIAL_MILESTONE in seen
+    assert "hemma-deploy.lock" in seen
+    assert "no exit status was recorded" in seen
+
+
+def test_monitor_reports_completed_deploy_without_held_lock(tmp_path: Path) -> None:
+    """Already-published .exit wins with no held deploy lock."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    env = _write_ssh_stub(bin_dir)
+    repo_dir = tmp_path / "remote"
     stem = tmp_path / "hemma-deploy-fake"
     log_path = stem.with_suffix(".log")
     log_path.write_text(f"{INITIAL_MILESTONE}\n{FINAL_PASSED}\n{BLAND_LINE}\n", encoding="utf-8")
@@ -110,7 +189,15 @@ def test_monitor_reports_completed_deploy_without_pid(tmp_path: Path) -> None:
     pending.write_text("37\n", encoding="utf-8")
     pending.replace(stem.with_suffix(".exit"))
     result = subprocess.run(
-        ["bash", str(MONITOR), "--host", "unused", str(stem.with_suffix(".log"))],
+        [
+            "bash",
+            str(MONITOR),
+            "--host",
+            "unused",
+            "--repo-dir",
+            str(repo_dir),
+            str(stem.with_suffix(".log")),
+        ],
         capture_output=True,
         text=True,
         env=env,
