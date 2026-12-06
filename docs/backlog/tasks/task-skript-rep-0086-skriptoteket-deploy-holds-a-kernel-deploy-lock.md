@@ -10,7 +10,11 @@ created: '2026-12-05'
 status: ready
 closeout_review:
   record: inline
-  status: not_started
+  status: approved
+  reviewer: ruthless-reviewer
+  decided_at: '2026-12-06T02:20:00Z'
+  approval_protocol: user-decision:no-rereview
+  approval_evidence: 'TASK-SKRIPT-REP-0086#closeout'
 task_kind: repository
 acceptance_criteria:
   - scripts/hemma_deploy_start.sh's detached deploy takes an exclusive non-blocking flock on .artifacts/hemma-deploy.lock, holds it for its lifetime and refuses a second deploy while it is held; Skriptoteket declares that lock as `hemma.deploy-lock` in `[tool.repository-governance]`; the launcher writes no hemma-deploy-*.pid file, every reader that checked a pid file tests the lock instead, the stale .artifacts/hemma-deploy-*.pid files are deleted; this lands with the skill-repository deploy-guard change.
@@ -59,3 +63,11 @@ Core vertical: `pdm run hemma-deploy` takes `.artifacts/hemma-deploy.lock` and r
 | M04 | The launcher takes the deploy lock without blocking before it reserves a run; while the lock is held it refuses a second deploy with a non-zero exit and writes no run files (HuleEdu plan row M04).                                                                                                                     |
 | M07 | Skriptoteket declares `deploy-lock = ".artifacts/hemma-deploy.lock"` under `[tool.repository-governance.hemma]` (the `hemma.deploy-lock` fact the skill-repository guard reads), holds the flock, writes no pid file and deletes the stale `.artifacts/hemma-deploy-*.pid` files (HuleEdu plan row M07).                 |
 | M08 | Each repository declares its deploy lock as `hemma.deploy-lock` in `[tool.repository-governance]`; Skriptoteket's is `<repo>/.artifacts/hemma-deploy.lock`; the Skriptoteket launcher, HuleEdu deploy-lock and skill-repository deploy-guard changes land in one window (HuleEdu plan row M08, amending story term M05). |
+
+## Closeout
+
+- **Implementation:** `558f98c1d` makes the detached deploy hold an exclusive flock on `.artifacts/hemma-deploy.lock` and writes no `hemma-deploy-*.pid` file; the monitor tests the lock instead of the pid file. `1e439babf` takes the lock before the checkout sync.
+- **Review:** one whole-task review, round 1, `ruthless-reviewer` on the registry route (HuleEdu retained evidence `evidence/reviews/TASK-HULE-09-04-14-round1-registry.md`). Findings: S1 (lock and `.artifacts` created before the git-root check), S2 (a probe error read as a live deploy), S3 (breadcrumb claimed the lock was held), and the Skriptoteket parts of H2 (worker inherited fd 9), H3 (run reserved after the sync) and H8 (lock opened with truncation).
+- **Repairs:** `1b1798989` repairs all of them: the launcher refuses before side effects, the monitor probes the lock read-only, and fd 9 is bound to the waiting process.
+- **Rereview:** none, by the user's decision. No reviewer approved `1b1798989`.
+- **Pending for cutover:** the contract (M07, and the acceptance criterion) requires deleting the stale `.artifacts/hemma-deploy-*.pid` files under `/home/paunchygent/apps/skriptoteket/.artifacts`. This task's land and publish delete nothing on the host; the deletion stays pending for the cutover step, in the same window as skill-repository TASK-SKILL-REP-0796 and HuleEdu TASK-HULE-09-04-14.
