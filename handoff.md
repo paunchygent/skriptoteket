@@ -112,6 +112,7 @@ under `docs/backlog/tasks/` records its review and walk evidence.
 
 ## Facts
 
+- Commits format staged Markdown automatically; the Markdown pre-commit hook only checks.
 - Session Date: 2026-10-15
 - Last Refreshed: 2026-11-12
 - Docs validate with `pdm run docs-validate`; historical terminal docs audit separately with
