@@ -52,6 +52,7 @@ def test_repository_facts_and_generated_bindings_are_complete() -> None:
         "host": "hemma",
         "repository-root": "/home/paunchygent/apps/skriptoteket",
         "forward-environment": [],
+        "deploy-lock": ".artifacts/hemma-deploy.lock",
     }
     assert facts["setup"] == {
         "projects": [
