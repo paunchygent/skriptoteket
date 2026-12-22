@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import contextlib
 import os
+import shlex
 import shutil
 import signal
 import subprocess
@@ -147,8 +148,28 @@ def _launcher_invocation(
         "fi\n"
         f'exec "{real_git}" "$@"\n',
     )
+    agent_env_log = tmp_path / "agent-env.log"
+    exports = [f"export CALLS={shlex.quote(str(calls_log))}"]
+    for key, value in (extra_env or {}).items():
+        if key.startswith("HEMMA_DEPLOY_"):
+            exports.append(f"export {key}={shlex.quote(value)}")
     _write_stub(
-        bin_dir, "agent-secrets", record.format(name="agent-secrets") + 'shift 4\nexec "$@"\n'
+        bin_dir,
+        "agent-secrets",
+        "#!/usr/bin/env bash\n"
+        f"CALLS={shlex.quote(str(calls_log))}\n"
+        "printf 'agent-secrets\\0' >>\"$CALLS\"\n"
+        'printf \'%s\\0\' "$@" >>"$CALLS"\n'
+        "printf '\\0' >>\"$CALLS\"\n"
+        "{\n"
+        "  printf 'NAMES=%s\\n' \"$(compgen -e | sort | tr '\\n' ',')\"\n"
+        "  printf 'SIR_CONVERT_A_LOT_V2_BASE_URL=%s\\n' "
+        '"${SIR_CONVERT_A_LOT_V2_BASE_URL-<unset>}"\n'
+        "  printf 'HULEEDU_INTERNAL_IDENTITY_PUBLIC_KEY_HOST_DIR=%s\\n' "
+        '"${HULEEDU_INTERNAL_IDENTITY_PUBLIC_KEY_HOST_DIR-<unset>}"\n'
+        '} >>"__AGENT_ENV_LOG__"\n'.replace("__AGENT_ENV_LOG__", str(agent_env_log))
+        + "\n".join(exports)
+        + '\nshift 4\nexec "$@"\n',
     )
 
     env = {key: value for key, value in os.environ.items() if key != "AGENT_SECRETS_VARIABLES"}
@@ -240,6 +261,32 @@ def test_start_script_syncs_then_opens_tracked_worker_at_git_root_under_producti
             i for i, call in enumerate(calls) if call[:3] == ["git", "checkout", "main"]
         )
         assert checkout_index < fetch_index
+
+
+def test_start_script_runs_agent_secrets_with_clean_environment(tmp_path: Path) -> None:
+    """The launcher clears caller configuration before starting agent-secrets;
+    only HOME and PATH reach the detached production set wrapper."""
+    result, calls, _ = _run_launcher(
+        tmp_path,
+        extra_env={
+            "COMPOSE_PROJECT_NAME": "caller-project",
+            "SIR_CONVERT_A_LOT_V2_BASE_URL": "https://caller.example",
+            "HULEEDU_INTERNAL_IDENTITY_PUBLIC_KEY_HOST_DIR": "/caller/keys",
+        },
+    )
+
+    assert result.returncode == 0, result.stderr + result.stdout
+    values = dict(
+        line.split("=", 1)
+        for line in (tmp_path / "agent-env.log").read_text(encoding="utf-8").splitlines()
+        if "=" in line
+    )
+    assert values["SIR_CONVERT_A_LOT_V2_BASE_URL"] == "<unset>"
+    assert values["HULEEDU_INTERNAL_IDENTITY_PUBLIC_KEY_HOST_DIR"] == "<unset>"
+    names = set(values["NAMES"].strip(",").split(","))
+    assert {"HOME", "PATH"} <= names
+    assert names <= {"HOME", "PATH", "PWD", "SHLVL"}
+    assert any(call[0] == "agent-secrets" for call in calls)
 
 
 @pytest.mark.parametrize(

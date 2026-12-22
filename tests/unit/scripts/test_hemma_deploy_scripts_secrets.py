@@ -4,7 +4,7 @@ Purpose:
     Prove that the workers started by scripts/hemma_deploy_start.sh
     (scripts/hemma_deploy_and_verify_*.sh) are fixed children: they take no
     re-entry switch, never sync the checkout or call agent-secrets, run their
-    compose `up` and `build` paths with `sudo --preserve-env` and the
+    compose `up` and `build` paths with `sudo -E -H env -u DOCKER_*` and the
     compose.secrets.prod.yaml overlay, keep `exec` on the base file, take
     secrets from the set rather than `.env`, and read their configuration
     through the dotenv helper.
@@ -19,9 +19,10 @@ Relationships:
 
 from __future__ import annotations
 
-import os
+import shlex
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -31,19 +32,27 @@ SCRIPTS = (
     "hemma_deploy_and_verify_seating_export.sh",
     "hemma_deploy_and_verify_share_previews.sh",
 )
-SET_VARIABLES = (
-    "BOOTSTRAP_SUPERUSER_PASSWORD",
-    "EMAIL_SMTP_PASSWORD",
-    "GRAFANA_ADMIN_PASSWORD",
-    "HULEEDU_INTERNAL_API_KEY",
-    "SECRET_KEY",
-    "SIR_CONVERT_A_LOT_V2_API_KEY",
-    "SKRIPTOTEKET_DB_PASSWORD",
-)
-SET_CSV = ",".join(SET_VARIABLES)
+SUDO_SECRET_PREFIX = [
+    "-E",
+    "-H",
+    "env",
+    "-u",
+    "DOCKER_HOST",
+    "-u",
+    "DOCKER_CONTEXT",
+    "-u",
+    "DOCKER_CONFIG",
+]
 
 
 def _write_stub(directory: Path, name: str, body: str) -> None:
+    root = directory.parent
+    log_variables = (
+        f"CALLS={shlex.quote(str(root / 'calls.bin'))}\n"
+        f"ENVLOG={shlex.quote(str(root / 'env.log'))}\n"
+        f"SUDOENVLOG={shlex.quote(str(root / 'sudo-env.log'))}\n"
+    )
+    body = body.replace("#!/usr/bin/env bash\n", f"#!/usr/bin/env bash\n{log_variables}", 1)
     stub = directory / name
     stub.write_text(body, encoding="utf-8")
     stub.chmod(0o755)
@@ -55,10 +64,11 @@ def _prepare_sandbox(tmp_path: Path, script_name: str) -> tuple[Path, Path, Path
     scripts_dir.mkdir()
     script = scripts_dir / script_name
     script.write_text((REPOSITORY_ROOT / "scripts" / script_name).read_text(encoding="utf-8"))
-    helper = "hemma_deploy_config.py"
-    (scripts_dir / helper).write_text(
-        (REPOSITORY_ROOT / "scripts" / helper).read_text(encoding="utf-8"), encoding="utf-8"
-    )
+    for helper in ("hemma_deploy_config.py", "hemma_deploy_sanitized_env.sh"):
+        (scripts_dir / helper).write_text(
+            (REPOSITORY_ROOT / "scripts" / helper).read_text(encoding="utf-8"),
+            encoding="utf-8",
+        )
 
     keys_dir = tmp_path / "keys"
     keys_dir.mkdir()
@@ -72,6 +82,7 @@ def _prepare_sandbox(tmp_path: Path, script_name: str) -> tuple[Path, Path, Path
         "\n".join(
             [
                 "BOOTSTRAP_SUPERUSER_EMAIL=admin@example.com",
+                "SIR_CONVERT_A_LOT_V2_BASE_URL=https://convert.checkout.test",
                 f'HULEEDU_INTERNAL_IDENTITY_PUBLIC_KEY_HOST_DIR="{keys_dir}" # shared config',
                 "SECRET_KEY=dotenv-secret-key",
                 "BOOTSTRAP_SUPERUSER_PASSWORD=dotenv-password",
@@ -122,21 +133,33 @@ exec "$@"
 printf 'sudo\\0' >>"$CALLS"
 printf '%s\\0' "$@" >>"$CALLS"
 printf '\\0' >>"$CALLS"
+{
+  printf 'NAMES=%s\\n' "$(compgen -e | sort | tr '\\n' ',')"
+  printf 'COMPOSE_PROJECT_NAME=%s\\n' "${COMPOSE_PROJECT_NAME-<unset>}"
+  printf 'DOCKER_TLS_VERIFY=%s\\n' "${DOCKER_TLS_VERIFY-<unset>}"
+  printf 'DOCKER_CERT_PATH=%s\\n' "${DOCKER_CERT_PATH-<unset>}"
+  printf 'SECRET_KEY=%s\\n' "${SECRET_KEY-<unset>}"
+  printf 'SKRIPTOTEKET_DB_PASSWORD=%s\\n' "${SKRIPTOTEKET_DB_PASSWORD-<unset>}"
+  printf 'BOOTSTRAP_SUPERUSER_PASSWORD=%s\\n' "${BOOTSTRAP_SUPERUSER_PASSWORD-<unset>}"
+  printf -- '---\\n'
+} >>"$SUDOENVLOG"
 args=()
-preserve=""
-for arg in "$@"; do
-  if [[ "$arg" == --preserve-env=* ]]; then
-    preserve="${arg#--preserve-env=}"
-  else
-    args+=("$arg")
-  fi
+preserve_all=0
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    -E) preserve_all=1; shift ;;
+    -H) export HOME=/root; shift ;;
+    -n) shift ;;
+    --preserve-env=*)
+      echo "sudo stub rejects --preserve-env: $1" >&2
+      exit 92
+      ;;
+    *) args+=("$@"); break ;;
+  esac
 done
-if [[ -n "${AGENT_SECRETS_VARIABLES:-}" ]]; then
-  IFS=',' read -ra keep <<<"$preserve"
+if [[ "$preserve_all" -eq 0 && -n "${AGENT_SECRETS_VARIABLES:-}" ]]; then
   for name in ${AGENT_SECRETS_VARIABLES//,/ }; do
-    keep_it=0
-    for k in "${keep[@]}"; do [[ "$k" == "$name" ]] && keep_it=1; done
-    (( keep_it )) || unset "$name"
+    unset "$name"
   done
 fi
 unset AGENT_SECRETS_VARIABLES
@@ -199,11 +222,16 @@ def _run_script(
     extra_env: dict[str, str] | None = None,
     argv: list[str] | None = None,
 ) -> subprocess.CompletedProcess[str]:
-    """Run the worker as the launcher does, under the stub production set."""
-    env = {key: value for key, value in os.environ.items() if key != "AGENT_SECRETS_VARIABLES"}
-    env["PATH"] = f"{tmp_path / 'bin'}:{env['PATH']}"
-    env["CALLS"] = str(calls)
-    env["ENVLOG"] = str(env_log)
+    """Run the worker under the stub production set in a controlled fixture environment."""
+    home = tmp_path / "home"
+    home.mkdir(exist_ok=True)
+    env = {
+        "HOME": str(home),
+        "PATH": f"{tmp_path / 'bin'}:/usr/local/bin:/usr/bin:/bin",
+        "CALLS": str(calls),
+        "ENVLOG": str(env_log),
+        "SUDOENVLOG": str(tmp_path / "sudo-env.log"),
+    }
     if extra_env:
         env.update(extra_env)
     command = argv or [
@@ -261,9 +289,26 @@ def test_deploy_runs_through_agent_secrets_and_passes_overlay_only_to_creating_p
     for call in exec_compose:
         assert _compose_files(call) == ["compose.prod.yaml"]
 
-    # sudo ran the overlay paths with --preserve-env carrying the whole set, and
-    # env_reset dropped the set for base-file paths.
-    assert any(f"--preserve-env={SET_CSV}" in call for call in sudo_calls)
+    # sudo ran the overlay paths with -E -H env -u DOCKER_* carrying the whole
+    # set and explicit non-secret compose assignments, and env_reset dropped the
+    # set for base-file paths.
+    secret_sudo_calls = [
+        call
+        for call in sudo_calls
+        if call[: len(SUDO_SECRET_PREFIX)] == SUDO_SECRET_PREFIX
+        and "docker" in call[len(SUDO_SECRET_PREFIX) :]
+        and "compose" in call[len(SUDO_SECRET_PREFIX) :]
+    ]
+    assert secret_sudo_calls
+    checkout_keys_dir = tmp_path / "keys"
+    for call in secret_sudo_calls:
+        assert "DOCKER_BUILDKIT=1" in call
+        assert "COMPOSE_DOCKER_CLI_BUILD=1" in call
+        assert f"HULEEDU_INTERNAL_IDENTITY_PUBLIC_KEY_HOST_DIR={checkout_keys_dir}" in call
+        if script_name == "hemma_deploy_and_verify_seating_export.sh":
+            assert "SIR_CONVERT_A_LOT_V2_BASE_URL=https://convert.checkout.test" in call
+        else:
+            assert not any(part.startswith("SIR_CONVERT_A_LOT_V2_BASE_URL=") for part in call)
     env_lines = env_log.read_text(encoding="utf-8").splitlines()
     assert len(env_lines) == len(docker_calls)
     for call, env_line in zip(docker_calls, env_lines, strict=True):
@@ -309,6 +354,77 @@ def test_worker_never_syncs_or_acquires_secrets_itself(script_name: str) -> None
         assert forbidden not in text
 
 
+def _sudo_env_entries(path: Path) -> list[dict[str, str]]:
+    entries: list[dict[str, str]] = []
+    for block in path.read_text(encoding="utf-8").split("---\n"):
+        fields = {
+            key: value
+            for line in block.strip().splitlines()
+            if "=" in line
+            for key, value in [line.split("=", 1)]
+        }
+        if fields:
+            entries.append(fields)
+    return entries
+
+
+@pytest.mark.parametrize("script_name", SCRIPTS)
+def test_caller_compose_and_docker_tls_variables_do_not_reach_sudo_and_secrets_do(
+    tmp_path: Path, script_name: str
+) -> None:
+    script, calls_log, env_log = _prepare_sandbox(tmp_path, script_name)
+
+    result = _run_script(
+        script,
+        tmp_path,
+        calls_log,
+        env_log,
+        extra_env={
+            "COMPOSE_PROJECT_NAME": "caller-project",
+            "DOCKER_TLS_VERIFY": "1",
+            "DOCKER_CERT_PATH": "/caller/certs",
+        },
+    )
+
+    assert result.returncode == 0, result.stderr
+    entries = _sudo_env_entries(tmp_path / "sudo-env.log")
+    assert entries
+    for entry in entries:
+        assert entry["COMPOSE_PROJECT_NAME"] == "<unset>"
+        assert entry["DOCKER_TLS_VERIFY"] == "<unset>"
+        assert entry["DOCKER_CERT_PATH"] == "<unset>"
+        names = set(entry["NAMES"].strip(",").split(","))
+        assert "COMPOSE_PROJECT_NAME" not in names
+        assert "DOCKER_TLS_VERIFY" not in names
+        assert "DOCKER_CERT_PATH" not in names
+
+    secret_entries = [
+        entry for entry in entries if entry["SKRIPTOTEKET_DB_PASSWORD"] == "set-db-password"
+    ]
+    assert secret_entries
+    assert all(entry["SECRET_KEY"] == "set-secret-key" for entry in secret_entries)
+
+    smoke_entries = [
+        entry
+        for entry in entries
+        if entry["BOOTSTRAP_SUPERUSER_PASSWORD"] == "set-bootstrap-password"
+        and entry["SECRET_KEY"] == "<unset>"
+    ]
+    if script_name == "hemma_deploy_and_verify_seating_export.sh":
+        assert len(smoke_entries) == 1
+        smoke_names = set(smoke_entries[0]["NAMES"].strip(",").split(","))
+        assert smoke_names <= {
+            "HOME",
+            "PATH",
+            "BOOTSTRAP_SUPERUSER_EMAIL",
+            "BOOTSTRAP_SUPERUSER_PASSWORD",
+            "PWD",
+            "SHLVL",
+        }
+    else:
+        assert smoke_entries == []
+
+
 def test_seating_export_smoke_passes_bootstrap_password_by_name(tmp_path: Path) -> None:
     script, calls_log, env_log = _prepare_sandbox(
         tmp_path, "hemma_deploy_and_verify_seating_export.sh"
@@ -331,8 +447,8 @@ def test_seating_export_smoke_passes_bootstrap_password_by_name(tmp_path: Path) 
     assert not any(part.startswith("BOOTSTRAP_SUPERUSER_PASSWORD=") for part in exec_call)
     assert "set-bootstrap-password" not in exec_call
 
-    # sudo carried the variable through env_reset, so `docker exec -e NAME`
-    # resolves it from the caller's environment.
+    # sudo -E carried the variables through env_reset, so `docker exec -e NAME`
+    # resolves them from the caller's environment.
     sudo_exec = [
         call
         for call in calls
@@ -342,11 +458,32 @@ def test_seating_export_smoke_passes_bootstrap_password_by_name(tmp_path: Path) 
         )
     ]
     assert len(sudo_exec) == 1
-    preserve = [part for part in sudo_exec[0] if part.startswith("--preserve-env=")]
-    assert preserve == ["--preserve-env=BOOTSTRAP_SUPERUSER_EMAIL,BOOTSTRAP_SUPERUSER_PASSWORD"]
+    assert sudo_exec[0][1 : 1 + len(SUDO_SECRET_PREFIX)] == SUDO_SECRET_PREFIX
+    assert sudo_exec[0][1 + len(SUDO_SECRET_PREFIX)] == "docker"
 
     env_lines = env_log.read_text(encoding="utf-8").splitlines()
     exec_index = next(i for i, call in enumerate(docker_calls) if call[:1] == ["exec"])
     assert "BOOTSTRAP_SUPERUSER_PASSWORD=set-bootstrap-password" in env_lines[exec_index]
     assert "BOOTSTRAP_SUPERUSER_EMAIL=admin@example.com" in env_lines[exec_index]
     assert not any("dotenv" in part for call in calls for part in call)
+
+
+def test_no_script_or_pyproject_command_uses_preserve_env() -> None:
+    offenders: list[str] = []
+    for path in sorted((REPOSITORY_ROOT / "scripts").rglob("*")):
+        if not path.is_file() or "__pycache__" in path.parts:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        if "--preserve-env=" in text:
+            offenders.append(str(path.relative_to(REPOSITORY_ROOT)))
+
+    scripts = tomllib.loads((REPOSITORY_ROOT / "pyproject.toml").read_text(encoding="utf-8"))[
+        "tool"
+    ]["pdm"]["scripts"]
+    if "--preserve-env=" in repr(scripts):
+        offenders.append("pyproject.toml:tool.pdm.scripts")
+
+    assert offenders == []

@@ -168,7 +168,7 @@ script_path="$repo_root/$script_rel"
 nohup /bin/bash -c '
   set -euo pipefail
   status=0
-  agent-secrets run --set skriptoteket-prod -- /bin/bash "$1" 9>&- || status=$?
+  env -i HOME="$HOME" PATH="$PATH" agent-secrets run --set skriptoteket-prod -- /bin/bash "$1" 9>&- || status=$?
   if ! printf "%s\n" "$status" >"$2.tmp"; then
     echo "Failed to write deploy exit status to $2.tmp." >&2
     exit 1
