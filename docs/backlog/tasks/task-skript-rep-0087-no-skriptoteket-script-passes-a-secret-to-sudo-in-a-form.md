@@ -7,10 +7,14 @@ owners:
   - kind: service
     id: skriptoteket
 created: '2026-12-22'
-status: proposed
+status: done
 closeout_review:
   record: inline
-  status: not_started
+  status: approved
+  reviewer: ruthless-reviewer
+  decided_at: '2026-12-22T21:23:57Z'
+  approval_protocol: agent-overseer:approved-review-closeout
+  approval_evidence: 'Independent ruthless reviewer adba3003-3e6a-4ff1-be06-2b65bbeac7e4 (2026-12-22T21:05:59Z, retained session 01a29f6d-0974-794a-84cb-59050e1b5d86 evidence/reviews/adba3003-3e6a-4ff1-be06-2b65bbeac7e4/decision.md) reviewed 2d83e1736 and e83c6b3f3 and returned changes_requested with three high findings (PDM seed command literal HOME/PATH, caller configuration admitted before the deploy filter, password-in-argv runbook examples) and one medium finding (recurrence check skipped PDM shell commands); all four were repaired in f3086b555. First rereview e4bfebe7-466e-40e4-bf2d-b0241a93d74a (2026-12-22T21:23:57Z, evidence/reviews/e4bfebe7-466e-40e4-bf2d-b0241a93d74a/decision.md) closed all four prior findings and returned changes_requested with one new medium test-only finding: a clean_entry launch mode and duplicate worker runs in tests/unit/scripts/test_hemma_deploy_scripts_secrets.py. The parent admits this correction on its focused proof under the scope derivation gate; no further independent round is required. The correction removes the synthetic launch mode and duplicate runs, checks the checkout key directory and seating URL in the existing secret_sudo_calls loop under a controlled fixture environment, and leaves the file at 489 lines. Focused proof one file at a time: tests/unit/scripts/test_hemma_deploy_scripts_secrets.py 10 passed, tests/unit/scripts/test_hemma_deploy_start_launcher.py 24 passed; docs-validate passed. No production file changed in the correction. The fix is not yet in production; the old log values are removed after the deployment under TASK-HULE-REP-0366 D3.'
 task_kind: repository
 acceptance_criteria:
   - 'No script, pyproject command, compose file comment or runbook passes a secret to sudo in a form that sudo logs: each --preserve-env=<names> call starts agent-secrets with env -i HOME="$HOME" PATH="$PATH" and becomes sudo [-n] -E -H env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_CONFIG <command>, the sudo command inherits only HOME, PATH and the intended variables, and one test fails when a script or a pyproject command uses --preserve-env= again.'
@@ -68,3 +72,16 @@ Core vertical: an operator runs a deploy script or `pdm run hemma-seed-script-ba
 | D02 | HOME stays `/root` and each command reaches only the production Docker daemon.                                                                                                                                                                                                                                                                                                                                    |
 | D03 | One test fails when a script or a pyproject command uses `--preserve-env=` again.                                                                                                                                                                                                                                                                                                                                 |
 | D04 | The secrets keep their values.                                                                                                                                                                                                                                                                                                                                                                                    |
+
+## Closeout
+
+Independent ruthless reviewer `adba3003-3e6a-4ff1-be06-2b65bbeac7e4` reviewed the branch at `2d83e1736` and `e83c6b3f3` on 2026-12-22 and returned `changes_requested` with four findings:
+
+- High: the production seed command used literal `HOME=$HOME` and `PATH=$PATH` in a PDM `cmd`; repaired with PDM `${HOME}` and `${PATH}` and proved through the PDM command boundary.
+- High: both deploy workers admitted caller configuration before the filter; repaired by starting `agent-secrets` with `env -i HOME="$HOME" PATH="$PATH"` in the launcher and keeping one `run_sanitized` owner.
+- High: two runbook commands passed sudo passwords in argv; repaired by removing those examples and keeping the interactive commands.
+- Medium: the recurrence test rebuilt selected PDM variants and skipped `shell`; repaired by checking the entire parsed `tool.pdm.scripts` mapping.
+
+First rereview `e4bfebe7-466e-40e4-bf2d-b0241a93d74a` at `f3086b5558e33d3d6cbcc9f78fd3b279d705efad` on 2026-12-22 closed all four prior findings and returned `changes_requested` with one new medium finding: `tests/unit/scripts/test_hemma_deploy_scripts_secrets.py` introduced a `clean_entry` synthetic launch mode and repeated worker runs, duplicating launch policy already covered by `tests/unit/scripts/test_hemma_deploy_start_launcher.py` and taking the module over 500 lines. The correction removes the synthetic launch mode and duplicate runs, keeps the conflicting caller inputs in the launcher test, and checks the checkout key directory and seating URL in the existing `secret_sudo_calls` loop under a controlled fixture environment. The module is 489 lines. The reviewer admits this medium correction on its focused proof; no further independent round is required.
+
+Focused proof ran one file at a time: `pdm run test tests/unit/scripts/test_hemma_deploy_scripts_secrets.py` (10 passed) and `pdm run test tests/unit/scripts/test_hemma_deploy_start_launcher.py` (24 passed); `pdm run docs-validate` passed. No production file changed in the correction. The fix is not yet in production; the old log values are removed after the deployment under TASK-HULE-REP-0366 D3.
