@@ -38,7 +38,7 @@ from the production checkout's `.env`; only `BOOTSTRAP_SUPERUSER_PASSWORD` comes
 from the `skriptoteket-prod` set:
 
 ```bash
-ssh hemma "cd ~/apps/skriptoteket && agent-secrets run --set skriptoteket-prod -- bash -c 'sudo --preserve-env=\"\$AGENT_SECRETS_VARIABLES\" docker compose -f compose.prod.yaml exec -e PYTHONPATH=/app/src -e BOOTSTRAP_SUPERUSER_EMAIL -e BOOTSTRAP_SUPERUSER_PASSWORD web pdm run python -m skriptoteket.cli smoke-seating-export-readiness' > /tmp/skriptoteket-seat-export-smoke.json"
+ssh hemma "cd ~/apps/skriptoteket && agent-secrets run --set skriptoteket-prod -- bash -c 'sudo -E -H env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_CONFIG docker compose -f compose.prod.yaml exec -e PYTHONPATH=/app/src -e BOOTSTRAP_SUPERUSER_EMAIL -e BOOTSTRAP_SUPERUSER_PASSWORD web pdm run python -m skriptoteket.cli smoke-seating-export-readiness' > /tmp/skriptoteket-seat-export-smoke.json"
 ```
 
 The cutover contract is now local: no Sir Convert webhook inventory or reconciliation step is part of the

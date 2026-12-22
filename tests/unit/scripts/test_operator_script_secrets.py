@@ -44,11 +44,12 @@ WRAPPED_PDM_SCRIPTS = {
 
 # Production operator scripts inject the skriptoteket-prod set and run the
 # seed inside the web container via `docker compose exec`, preserving the
-# injected variable names through sudo (agent-secrets runs on Hemma, not in
+# injected environment through `sudo -E` (agent-secrets runs on Hemma, not in
 # the web image).
 PROD_WRAPPED_PDM_SCRIPTS = {
     "hemma-seed-script-bank": (
-        'bash -c \'sudo --preserve-env="$AGENT_SECRETS_VARIABLES" docker compose '
+        "bash -c 'sudo -E -H env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_CONFIG "
+        "docker compose "
         "-f compose.prod.yaml exec -e PYTHONPATH=/app/src -e BOOTSTRAP_SUPERUSER_EMAIL "
         "-e BOOTSTRAP_SUPERUSER_PASSWORD web pdm run python -m skriptoteket.cli "
         'seed-script-bank "$@"\' bash'

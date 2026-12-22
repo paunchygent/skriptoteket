@@ -11,7 +11,7 @@ cd "$ROOT_DIR"
 
 COMPOSE=(sudo docker compose -f compose.prod.yaml)
 COMPOSE_SECRETS=(
-  sudo --preserve-env="${AGENT_SECRETS_VARIABLES:-}"
+  sudo -E -H env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_CONFIG
   docker compose -f compose.prod.yaml -f compose.secrets.prod.yaml
 )
 RUN_STAMP="$(date +%Y%m%d-%H%M%S)"

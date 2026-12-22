@@ -4,9 +4,8 @@
 #
 # Usage:
 #   Start or recreate (up) only with the secrets overlay, wrapped by
-#   agent-secrets; the single quotes make the preserve list expand inside the
-#   process agent-secrets starts:
-#     agent-secrets run --set skriptoteket-prod -- bash -c 'sudo --preserve-env="$AGENT_SECRETS_VARIABLES" docker compose -f compose.observability.yaml -f compose.secrets.observability.yaml up -d'
+#   agent-secrets so the set reaches the process it starts:
+#     agent-secrets run --set skriptoteket-prod -- bash -c 'sudo -E -H env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_CONFIG docker compose -f compose.observability.yaml -f compose.secrets.observability.yaml up -d'
 #   Diagnostics and stop use this base file alone (no secrets):
 #     sudo docker compose -f compose.observability.yaml ps|logs|stop
 #
