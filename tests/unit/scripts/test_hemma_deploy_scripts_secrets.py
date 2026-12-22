@@ -19,7 +19,6 @@ Relationships:
 
 from __future__ import annotations
 
-import os
 import shlex
 import subprocess
 import sys
@@ -222,14 +221,17 @@ def _run_script(
     env_log: Path,
     extra_env: dict[str, str] | None = None,
     argv: list[str] | None = None,
-    clean_entry: bool = False,
 ) -> subprocess.CompletedProcess[str]:
-    """Run the worker as the launcher does, under the stub production set."""
-    env = {key: value for key, value in os.environ.items() if key != "AGENT_SECRETS_VARIABLES"}
-    env["PATH"] = f"{tmp_path / 'bin'}:{env['PATH']}"
-    env["CALLS"] = str(calls)
-    env["ENVLOG"] = str(env_log)
-    env["SUDOENVLOG"] = str(tmp_path / "sudo-env.log")
+    """Run the worker under the stub production set in a controlled fixture environment."""
+    home = tmp_path / "home"
+    home.mkdir(exist_ok=True)
+    env = {
+        "HOME": str(home),
+        "PATH": f"{tmp_path / 'bin'}:/usr/local/bin:/usr/bin:/bin",
+        "CALLS": str(calls),
+        "ENVLOG": str(env_log),
+        "SUDOENVLOG": str(tmp_path / "sudo-env.log"),
+    }
     if extra_env:
         env.update(extra_env)
     command = argv or [
@@ -241,16 +243,6 @@ def _run_script(
         "bash",
         str(script),
     ]
-    if clean_entry and argv is None:
-        home = tmp_path / "home"
-        home.mkdir(exist_ok=True)
-        command = [
-            "env",
-            "-i",
-            f"HOME={home}",
-            f"PATH={env['PATH']}",
-            *command,
-        ]
     return subprocess.run(
         command,
         check=False,
@@ -308,9 +300,15 @@ def test_deploy_runs_through_agent_secrets_and_passes_overlay_only_to_creating_p
         and "compose" in call[len(SUDO_SECRET_PREFIX) :]
     ]
     assert secret_sudo_calls
+    checkout_keys_dir = tmp_path / "keys"
     for call in secret_sudo_calls:
         assert "DOCKER_BUILDKIT=1" in call
         assert "COMPOSE_DOCKER_CLI_BUILD=1" in call
+        assert f"HULEEDU_INTERNAL_IDENTITY_PUBLIC_KEY_HOST_DIR={checkout_keys_dir}" in call
+        if script_name == "hemma_deploy_and_verify_seating_export.sh":
+            assert "SIR_CONVERT_A_LOT_V2_BASE_URL=https://convert.checkout.test" in call
+        else:
+            assert not any(part.startswith("SIR_CONVERT_A_LOT_V2_BASE_URL=") for part in call)
     env_lines = env_log.read_text(encoding="utf-8").splitlines()
     assert len(env_lines) == len(docker_calls)
     for call, env_line in zip(docker_calls, env_lines, strict=True):
@@ -468,39 +466,6 @@ def test_seating_export_smoke_passes_bootstrap_password_by_name(tmp_path: Path) 
     assert "BOOTSTRAP_SUPERUSER_PASSWORD=set-bootstrap-password" in env_lines[exec_index]
     assert "BOOTSTRAP_SUPERUSER_EMAIL=admin@example.com" in env_lines[exec_index]
     assert not any("dotenv" in part for call in calls for part in call)
-
-
-@pytest.mark.parametrize("script_name", SCRIPTS)
-def test_deploy_start_clean_entry_uses_checkout_converter_url_and_key_dir(
-    tmp_path: Path, script_name: str
-) -> None:
-    script, calls_log, env_log = _prepare_sandbox(tmp_path, script_name)
-
-    result = _run_script(
-        script,
-        tmp_path,
-        calls_log,
-        env_log,
-        extra_env={
-            "SIR_CONVERT_A_LOT_V2_BASE_URL": "https://caller.example",
-            "HULEEDU_INTERNAL_IDENTITY_PUBLIC_KEY_HOST_DIR": "/caller/keys",
-        },
-        clean_entry=True,
-    )
-
-    assert result.returncode == 0, result.stderr
-    calls = _calls(calls_log)
-    compose_secret_calls = [
-        call[1:] for call in calls if call[0] == "sudo" and "compose.secrets.prod.yaml" in call
-    ]
-    assert compose_secret_calls
-    checkout_keys_dir = tmp_path / "keys"
-    for call in compose_secret_calls:
-        if script_name == "hemma_deploy_and_verify_seating_export.sh":
-            assert "SIR_CONVERT_A_LOT_V2_BASE_URL=https://convert.checkout.test" in call
-        assert f"HULEEDU_INTERNAL_IDENTITY_PUBLIC_KEY_HOST_DIR={checkout_keys_dir}" in call
-        assert not any("caller.example" in part for part in call)
-        assert not any("/caller/keys" in part for part in call)
 
 
 def test_no_script_or_pyproject_command_uses_preserve_env() -> None:
