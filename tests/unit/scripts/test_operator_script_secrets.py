@@ -15,6 +15,7 @@ Relationships:
 from __future__ import annotations
 
 import os
+import subprocess
 import tomllib
 from pathlib import Path
 
@@ -23,7 +24,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[3]
 
 AGENT_SECRETS_PREFIX = "agent-secrets run --set skriptoteket-operator -- "
-PROD_AGENT_SECRETS_PREFIX = "agent-secrets run --set skriptoteket-prod -- "
+PROD_AGENT_SECRETS_PREFIX = (
+    'env -i HOME="$HOME" PATH="$PATH" agent-secrets run --set skriptoteket-prod -- '
+)
 
 WRAPPED_PDM_SCRIPTS = {
     "pr-0254-auth-cutover": "python -m scripts.playwright_pr_0254_auth_cutover",
@@ -42,14 +45,16 @@ WRAPPED_PDM_SCRIPTS = {
     "seed-script-bank": "python -m skriptoteket.cli seed-script-bank",
 }
 
-# Production operator scripts inject the skriptoteket-prod set and run the
-# seed inside the web container via `docker compose exec`, preserving the
-# injected environment through `sudo -E` (agent-secrets runs on Hemma, not in
-# the web image).
+# Production operator scripts start agent-secrets clean, then run the seed
+# inside the web container via `docker compose exec` while keeping only the
+# bootstrap names, HOME and PATH exported through `sudo -E` (agent-secrets runs
+# on Hemma, not in the web image).
 PROD_WRAPPED_PDM_SCRIPTS = {
     "hemma-seed-script-bank": (
-        "bash -c 'sudo -E -H env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_CONFIG "
-        "docker compose "
+        'bash -c \'for name in $(compgen -e); do case "$name" in '
+        "HOME|PATH|BOOTSTRAP_SUPERUSER_EMAIL|BOOTSTRAP_SUPERUSER_PASSWORD) ;; "
+        '*) unset "$name" ;; esac; done; exec sudo -E -H env -u DOCKER_HOST '
+        "-u DOCKER_CONTEXT -u DOCKER_CONFIG docker compose "
         "-f compose.prod.yaml exec -e PYTHONPATH=/app/src -e BOOTSTRAP_SUPERUSER_EMAIL "
         "-e BOOTSTRAP_SUPERUSER_PASSWORD web pdm run python -m skriptoteket.cli "
         'seed-script-bank "$@"\' bash'
@@ -354,3 +359,149 @@ def test_task_0376_config_reads_playwright_password_from_env(monkeypatch, tmp_pa
 
     assert config.email == "smoke@example.test"
     assert config.password == "env-secret"
+
+
+def _write_executable(directory: Path, name: str, body: str) -> None:
+    path = directory / name
+    path.write_text(body, encoding="utf-8")
+    path.chmod(0o755)
+
+
+def _log_values(path: Path) -> dict[str, str]:
+    return dict(
+        line.split("=", 1) for line in path.read_text(encoding="utf-8").splitlines() if "=" in line
+    )
+
+
+def test_hemma_seed_script_bank_clean_env_keeps_only_bootstrap_names(
+    tmp_path: Path,
+) -> None:
+    scripts = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["tool"]["pdm"][
+        "scripts"
+    ]
+    command = str(scripts["hemma-seed-script-bank"]["cmd"])
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    agent_log = tmp_path / "agent-env.log"
+    sudo_log = tmp_path / "sudo-env.log"
+    docker_log = tmp_path / "docker-env.log"
+
+    _write_executable(
+        bin_dir,
+        "agent-secrets",
+        r"""#!/usr/bin/env bash
+{
+  printf 'NAMES=%s\n' "$(compgen -e | sort | tr '\n' ',')"
+  printf 'COMPOSE_PROJECT_NAME=%s\n' "${COMPOSE_PROJECT_NAME-<unset>}"
+  printf 'DOCKER_TLS_VERIFY=%s\n' "${DOCKER_TLS_VERIFY-<unset>}"
+} >> "__AGENT_LOG__"
+[[ "$1" == run ]] || exit 90
+shift
+set_name=""
+while [[ $# -gt 0 && "$1" != "--" ]]; do
+  if [[ "$1" == "--set" ]]; then set_name="$2"; shift 2; else shift; fi
+done
+[[ "$1" == "--" ]] && shift
+[[ "$set_name" == "skriptoteket-prod" ]] || exit 91
+export BOOTSTRAP_SUPERUSER_EMAIL=set-bootstrap-email
+export BOOTSTRAP_SUPERUSER_PASSWORD=set-bootstrap-password
+export SECRET_KEY=set-secret-key
+export SKRIPTOTEKET_DB_PASSWORD=set-db-password
+export AGENT_SECRETS_VARIABLES="BOOTSTRAP_SUPERUSER_EMAIL,BOOTSTRAP_SUPERUSER_PASSWORD"
+AGENT_SECRETS_VARIABLES+=",SECRET_KEY,SKRIPTOTEKET_DB_PASSWORD"
+exec "$@"
+""".replace("__AGENT_LOG__", str(agent_log)),
+    )
+    _write_executable(
+        bin_dir,
+        "sudo",
+        r"""#!/usr/bin/env bash
+{
+  printf 'NAMES=%s\n' "$(compgen -e | sort | tr '\n' ',')"
+  printf 'COMPOSE_PROJECT_NAME=%s\n' "${COMPOSE_PROJECT_NAME-<unset>}"
+  printf 'DOCKER_TLS_VERIFY=%s\n' "${DOCKER_TLS_VERIFY-<unset>}"
+  printf 'DOCKER_CERT_PATH=%s\n' "${DOCKER_CERT_PATH-<unset>}"
+  printf 'BOOTSTRAP_SUPERUSER_EMAIL=%s\n' "${BOOTSTRAP_SUPERUSER_EMAIL-<unset>}"
+  printf 'BOOTSTRAP_SUPERUSER_PASSWORD=%s\n' "${BOOTSTRAP_SUPERUSER_PASSWORD-<unset>}"
+  printf 'SECRET_KEY=%s\n' "${SECRET_KEY-<unset>}"
+} >> "__SUDO_LOG__"
+args=()
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    -E|-n) shift ;;
+    -H) export HOME=/root; shift ;;
+    *) args+=("$@"); break ;;
+  esac
+done
+exec "${args[@]}"
+""".replace("__SUDO_LOG__", str(sudo_log)),
+    )
+    _write_executable(
+        bin_dir,
+        "docker",
+        r"""#!/usr/bin/env bash
+{
+  printf 'DOCKER_HOST=%s\n' "${DOCKER_HOST-<unset>}"
+  printf 'COMPOSE_PROJECT_NAME=%s\n' "${COMPOSE_PROJECT_NAME-<unset>}"
+  printf 'BOOTSTRAP_SUPERUSER_EMAIL=%s\n' "${BOOTSTRAP_SUPERUSER_EMAIL-<unset>}"
+  printf 'BOOTSTRAP_SUPERUSER_PASSWORD=%s\n' "${BOOTSTRAP_SUPERUSER_PASSWORD-<unset>}"
+  printf 'SECRET_KEY=%s\n' "${SECRET_KEY-<unset>}"
+} >> "__DOCKER_LOG__"
+exit 0
+""".replace("__DOCKER_LOG__", str(docker_log)),
+    )
+
+    env = os.environ.copy()
+    env["PATH"] = f"{bin_dir}:{env['PATH']}"
+    env["HOME"] = str(tmp_path / "home")
+    env["COMPOSE_PROJECT_NAME"] = "caller-project"
+    env["DOCKER_TLS_VERIFY"] = "1"
+    env["DOCKER_CERT_PATH"] = "/caller/certs"
+    env["DOCKER_HOST"] = "tcp://caller:2376"
+    env["SECRET_KEY"] = "caller-secret-key"
+
+    result = subprocess.run(
+        ["bash", "-c", command],
+        cwd=tmp_path,
+        env=env,
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+
+    assert result.returncode == 0, result.stderr
+    agent_values = _log_values(agent_log)
+    assert agent_values["COMPOSE_PROJECT_NAME"] == "<unset>"
+    assert agent_values["DOCKER_TLS_VERIFY"] == "<unset>"
+    agent_names = set(agent_values["NAMES"].strip(",").split(","))
+    assert {"HOME", "PATH"} <= agent_names
+    assert agent_names <= {"HOME", "PATH", "PWD", "SHLVL"}
+
+    sudo_values = _log_values(sudo_log)
+    assert sudo_values["COMPOSE_PROJECT_NAME"] == "<unset>"
+    assert sudo_values["DOCKER_TLS_VERIFY"] == "<unset>"
+    assert sudo_values["DOCKER_CERT_PATH"] == "<unset>"
+    assert sudo_values["BOOTSTRAP_SUPERUSER_EMAIL"] == "set-bootstrap-email"
+    assert sudo_values["BOOTSTRAP_SUPERUSER_PASSWORD"] == "set-bootstrap-password"
+    assert sudo_values["SECRET_KEY"] == "<unset>"
+    sudo_names = set(sudo_values["NAMES"].strip(",").split(","))
+    assert {
+        "HOME",
+        "PATH",
+        "BOOTSTRAP_SUPERUSER_EMAIL",
+        "BOOTSTRAP_SUPERUSER_PASSWORD",
+    } <= sudo_names
+    assert sudo_names <= {
+        "HOME",
+        "PATH",
+        "BOOTSTRAP_SUPERUSER_EMAIL",
+        "BOOTSTRAP_SUPERUSER_PASSWORD",
+        "PWD",
+        "SHLVL",
+    }
+
+    docker_values = _log_values(docker_log)
+    assert docker_values["DOCKER_HOST"] == "<unset>"
+    assert docker_values["COMPOSE_PROJECT_NAME"] == "<unset>"
+    assert docker_values["BOOTSTRAP_SUPERUSER_PASSWORD"] == "set-bootstrap-password"
+    assert docker_values["SECRET_KEY"] == "<unset>"

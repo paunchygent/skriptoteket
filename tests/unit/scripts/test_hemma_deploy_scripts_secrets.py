@@ -20,6 +20,7 @@ Relationships:
 from __future__ import annotations
 
 import os
+import shlex
 import subprocess
 import sys
 import tomllib
@@ -46,6 +47,13 @@ SUDO_SECRET_PREFIX = [
 
 
 def _write_stub(directory: Path, name: str, body: str) -> None:
+    root = directory.parent
+    log_variables = (
+        f"CALLS={shlex.quote(str(root / 'calls.bin'))}\n"
+        f"ENVLOG={shlex.quote(str(root / 'env.log'))}\n"
+        f"SUDOENVLOG={shlex.quote(str(root / 'sudo-env.log'))}\n"
+    )
+    body = body.replace("#!/usr/bin/env bash\n", f"#!/usr/bin/env bash\n{log_variables}", 1)
     stub = directory / name
     stub.write_text(body, encoding="utf-8")
     stub.chmod(0o755)
@@ -124,6 +132,16 @@ exec "$@"
 printf 'sudo\\0' >>"$CALLS"
 printf '%s\\0' "$@" >>"$CALLS"
 printf '\\0' >>"$CALLS"
+{
+  printf 'NAMES=%s\\n' "$(compgen -e | sort | tr '\\n' ',')"
+  printf 'COMPOSE_PROJECT_NAME=%s\\n' "${COMPOSE_PROJECT_NAME-<unset>}"
+  printf 'DOCKER_TLS_VERIFY=%s\\n' "${DOCKER_TLS_VERIFY-<unset>}"
+  printf 'DOCKER_CERT_PATH=%s\\n' "${DOCKER_CERT_PATH-<unset>}"
+  printf 'SECRET_KEY=%s\\n' "${SECRET_KEY-<unset>}"
+  printf 'SKRIPTOTEKET_DB_PASSWORD=%s\\n' "${SKRIPTOTEKET_DB_PASSWORD-<unset>}"
+  printf 'BOOTSTRAP_SUPERUSER_PASSWORD=%s\\n' "${BOOTSTRAP_SUPERUSER_PASSWORD-<unset>}"
+  printf -- '---\\n'
+} >>"$SUDOENVLOG"
 args=()
 preserve_all=0
 while [[ $# -gt 0 ]]; do
@@ -208,6 +226,7 @@ def _run_script(
     env["PATH"] = f"{tmp_path / 'bin'}:{env['PATH']}"
     env["CALLS"] = str(calls)
     env["ENVLOG"] = str(env_log)
+    env["SUDOENVLOG"] = str(tmp_path / "sudo-env.log")
     if extra_env:
         env.update(extra_env)
     command = argv or [
@@ -266,12 +285,19 @@ def test_deploy_runs_through_agent_secrets_and_passes_overlay_only_to_creating_p
         assert _compose_files(call) == ["compose.prod.yaml"]
 
     # sudo ran the overlay paths with -E -H env -u DOCKER_* carrying the whole
-    # set, and env_reset dropped the set for base-file paths.
-    assert any(
-        call[: len(SUDO_SECRET_PREFIX)] == SUDO_SECRET_PREFIX
-        and call[len(SUDO_SECRET_PREFIX)] == "docker"
+    # set and explicit non-secret compose assignments, and env_reset dropped the
+    # set for base-file paths.
+    secret_sudo_calls = [
+        call
         for call in sudo_calls
-    )
+        if call[: len(SUDO_SECRET_PREFIX)] == SUDO_SECRET_PREFIX
+        and "docker" in call[len(SUDO_SECRET_PREFIX) :]
+        and "compose" in call[len(SUDO_SECRET_PREFIX) :]
+    ]
+    assert secret_sudo_calls
+    for call in secret_sudo_calls:
+        assert "DOCKER_BUILDKIT=1" in call
+        assert "COMPOSE_DOCKER_CLI_BUILD=1" in call
     env_lines = env_log.read_text(encoding="utf-8").splitlines()
     assert len(env_lines) == len(docker_calls)
     for call, env_line in zip(docker_calls, env_lines, strict=True):
@@ -315,6 +341,77 @@ def test_worker_never_syncs_or_acquires_secrets_itself(script_name: str) -> None
     text = (REPOSITORY_ROOT / "scripts" / script_name).read_text(encoding="utf-8")
     for forbidden in ("--deploy-phase", "git pull", "git fetch", "agent-secrets"):
         assert forbidden not in text
+
+
+def _sudo_env_entries(path: Path) -> list[dict[str, str]]:
+    entries: list[dict[str, str]] = []
+    for block in path.read_text(encoding="utf-8").split("---\n"):
+        fields = {
+            key: value
+            for line in block.strip().splitlines()
+            if "=" in line
+            for key, value in [line.split("=", 1)]
+        }
+        if fields:
+            entries.append(fields)
+    return entries
+
+
+@pytest.mark.parametrize("script_name", SCRIPTS)
+def test_caller_compose_and_docker_tls_variables_do_not_reach_sudo_and_secrets_do(
+    tmp_path: Path, script_name: str
+) -> None:
+    script, calls_log, env_log = _prepare_sandbox(tmp_path, script_name)
+
+    result = _run_script(
+        script,
+        tmp_path,
+        calls_log,
+        env_log,
+        extra_env={
+            "COMPOSE_PROJECT_NAME": "caller-project",
+            "DOCKER_TLS_VERIFY": "1",
+            "DOCKER_CERT_PATH": "/caller/certs",
+        },
+    )
+
+    assert result.returncode == 0, result.stderr
+    entries = _sudo_env_entries(tmp_path / "sudo-env.log")
+    assert entries
+    for entry in entries:
+        assert entry["COMPOSE_PROJECT_NAME"] == "<unset>"
+        assert entry["DOCKER_TLS_VERIFY"] == "<unset>"
+        assert entry["DOCKER_CERT_PATH"] == "<unset>"
+        names = set(entry["NAMES"].strip(",").split(","))
+        assert "COMPOSE_PROJECT_NAME" not in names
+        assert "DOCKER_TLS_VERIFY" not in names
+        assert "DOCKER_CERT_PATH" not in names
+
+    secret_entries = [
+        entry for entry in entries if entry["SKRIPTOTEKET_DB_PASSWORD"] == "set-db-password"
+    ]
+    assert secret_entries
+    assert all(entry["SECRET_KEY"] == "set-secret-key" for entry in secret_entries)
+
+    smoke_entries = [
+        entry
+        for entry in entries
+        if entry["BOOTSTRAP_SUPERUSER_PASSWORD"] == "set-bootstrap-password"
+        and entry["SECRET_KEY"] == "<unset>"
+    ]
+    if script_name == "hemma_deploy_and_verify_seating_export.sh":
+        assert len(smoke_entries) == 1
+        smoke_names = set(smoke_entries[0]["NAMES"].strip(",").split(","))
+        assert smoke_names <= {
+            "HOME",
+            "PATH",
+            "BOOTSTRAP_SUPERUSER_EMAIL",
+            "BOOTSTRAP_SUPERUSER_PASSWORD",
+            "PWD",
+            "SHLVL",
+        }
+    else:
+        assert smoke_entries == []
 
 
 def test_seating_export_smoke_passes_bootstrap_password_by_name(tmp_path: Path) -> None:

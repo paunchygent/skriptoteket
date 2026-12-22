@@ -9,11 +9,42 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-COMPOSE=(sudo docker compose -f compose.prod.yaml)
-COMPOSE_SECRETS=(
-  sudo -E -H env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_CONFIG
-  docker compose -f compose.prod.yaml -f compose.secrets.prod.yaml
-)
+# Run only with HOME, PATH and the named exported variables so caller
+# variables such as COMPOSE_PROJECT_NAME or DOCKER_TLS_VERIFY never reach a
+# production sudo command. Secret values stay in the environment and are never
+# passed as arguments.
+run_sanitized() {
+  local allowed="$1"
+  shift
+  (
+    local name
+    for name in $(compgen -e); do
+      case "$name" in
+        HOME|PATH) ;;
+        *)
+          if [[ ",${allowed}," != *",${name},"* ]]; then
+            unset "$name"
+          fi
+          ;;
+      esac
+    done
+    exec "$@"
+  )
+}
+
+compose_base() {
+  run_sanitized "" sudo docker compose -f compose.prod.yaml "$@"
+}
+
+compose_with_secrets() {
+  run_sanitized "${AGENT_SECRETS_VARIABLES:-}" \
+    sudo -E -H env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_CONFIG \
+    DOCKER_BUILDKIT=1 \
+    COMPOSE_DOCKER_CLI_BUILD=1 \
+    "SIR_CONVERT_A_LOT_V2_BASE_URL=${SIR_CONVERT_A_LOT_V2_BASE_URL}" \
+    "HULEEDU_INTERNAL_IDENTITY_PUBLIC_KEY_HOST_DIR=${HULEEDU_INTERNAL_IDENTITY_PUBLIC_KEY_HOST_DIR}" \
+    docker compose -f compose.prod.yaml -f compose.secrets.prod.yaml "$@"
+}
 RUN_STAMP="$(date +%Y%m%d-%H%M%S)"
 CORRELATION_PREFIX="pr-0146-seat-export-${RUN_STAMP}"
 ARTIFACT_DIR="${ROOT_DIR}/.artifacts/pr-0146-seat-export-cutover-${RUN_STAMP}"
@@ -75,16 +106,17 @@ mkdir -p "$ARTIFACT_DIR"
 echo "==> Writing PR-0146 cutover artifacts to ${ARTIFACT_DIR}"
 
 echo "==> Building runner image"
-"${COMPOSE_SECRETS[@]}" --profile build-only build runner
+compose_with_secrets --profile build-only build runner
 
 echo "==> Deploying Skriptoteket web + worker"
-"${COMPOSE_SECRETS[@]}" up -d --build
+compose_with_secrets up -d --build
 
 echo "==> Applying database migrations"
-"${COMPOSE[@]}" exec -T -e PYTHONPATH=/app/src web pdm run db-upgrade
+compose_base exec -T -e PYTHONPATH=/app/src web pdm run db-upgrade
 
 echo "==> Running local seating export smoke"
-sudo -E -H env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_CONFIG \
+run_sanitized "BOOTSTRAP_SUPERUSER_EMAIL,BOOTSTRAP_SUPERUSER_PASSWORD" \
+  sudo -E -H env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_CONFIG \
   docker exec \
   -e PYTHONPATH=/app/src \
   -e BOOTSTRAP_SUPERUSER_EMAIL \

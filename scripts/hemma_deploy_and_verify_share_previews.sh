@@ -9,11 +9,41 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-COMPOSE=(sudo docker compose -f compose.prod.yaml)
-COMPOSE_SECRETS=(
-  sudo -E -H env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_CONFIG
-  docker compose -f compose.prod.yaml -f compose.secrets.prod.yaml
-)
+# Run only with HOME, PATH and the named exported variables so caller
+# variables such as COMPOSE_PROJECT_NAME or DOCKER_TLS_VERIFY never reach a
+# production sudo command. Secret values stay in the environment and are never
+# passed as arguments.
+run_sanitized() {
+  local allowed="$1"
+  shift
+  (
+    local name
+    for name in $(compgen -e); do
+      case "$name" in
+        HOME|PATH) ;;
+        *)
+          if [[ ",${allowed}," != *",${name},"* ]]; then
+            unset "$name"
+          fi
+          ;;
+      esac
+    done
+    exec "$@"
+  )
+}
+
+compose_base() {
+  run_sanitized "" sudo docker compose -f compose.prod.yaml "$@"
+}
+
+compose_with_secrets() {
+  run_sanitized "${AGENT_SECRETS_VARIABLES:-}" \
+    sudo -E -H env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_CONFIG \
+    DOCKER_BUILDKIT=1 \
+    COMPOSE_DOCKER_CLI_BUILD=1 \
+    "HULEEDU_INTERNAL_IDENTITY_PUBLIC_KEY_HOST_DIR=${HULEEDU_INTERNAL_IDENTITY_PUBLIC_KEY_HOST_DIR}" \
+    docker compose -f compose.prod.yaml -f compose.secrets.prod.yaml "$@"
+}
 RUN_STAMP="$(date +%Y%m%d-%H%M%S)"
 ARTIFACT_DIR="${ROOT_DIR}/.artifacts/pr-0277-share-previews-cutover-${RUN_STAMP}"
 
@@ -66,17 +96,17 @@ mkdir -p "$ARTIFACT_DIR"
 echo "==> Writing PR-0277 share-preview artifacts to ${ARTIFACT_DIR}"
 
 echo "==> Deploying Skriptoteket web + worker"
-"${COMPOSE_SECRETS[@]}" up -d --build web worker
+compose_with_secrets up -d --build web worker
 
 echo "==> Applying database migrations"
-"${COMPOSE[@]}" exec -T -e PYTHONPATH=/app/src web pdm run db-upgrade
+compose_base exec -T -e PYTHONPATH=/app/src web pdm run db-upgrade
 
 echo "==> Running classroom share preview backfill"
-"${COMPOSE[@]}" exec -T -e PYTHONPATH=/app/src web pdm run backfill-classroom-share-previews --fail-fast \
+compose_base exec -T -e PYTHONPATH=/app/src web pdm run backfill-classroom-share-previews --fail-fast \
   | tee "${ARTIFACT_DIR}/backfill-result.txt"
 
 echo "==> Running Playwright PNG smoke inside web image"
-sudo docker exec -i \
+run_sanitized "" sudo docker exec -i \
   -e PYTHONPATH=/app/src \
   skriptoteket-web \
   pdm run python - <<'PY' \
@@ -112,7 +142,7 @@ print(f"container-playwright-smoke: ok size=1200x630 bytes={len(png)}")
 PY
 
 echo "==> Checking web health inside production container"
-"${COMPOSE[@]}" exec -T web pdm run python - <<'PY'
+compose_base exec -T web pdm run python - <<'PY'
 import json
 import urllib.request
 

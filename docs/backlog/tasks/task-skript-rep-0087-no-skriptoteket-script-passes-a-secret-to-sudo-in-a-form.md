@@ -13,7 +13,7 @@ closeout_review:
   status: not_started
 task_kind: repository
 acceptance_criteria:
-  - 'No script, pyproject command, compose file comment or runbook passes a secret to sudo in a form that sudo logs: each --preserve-env=<names> call becomes sudo [-n] -E -H env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_CONFIG <command>, and one test fails when a script or a pyproject command uses --preserve-env= again.'
+  - 'No script, pyproject command, compose file comment or runbook passes a secret to sudo in a form that sudo logs: each --preserve-env=<names> call starts agent-secrets with env -i HOME="$HOME" PATH="$PATH" and becomes sudo [-n] -E -H env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_CONFIG <command>, the sudo command inherits only HOME, PATH and the intended variables, and one test fails when a script or a pyproject command uses --preserve-env= again.'
 backlog_document_profile: contract-derived
 ---
 
@@ -21,7 +21,7 @@ backlog_document_profile: contract-derived
 
 Cause: sudo 1.9.15p5 on Hemma writes the value of each variable named in `--preserve-env=<names>` to its log. For this reason the secret set of `skriptoteket-prod` is in `/var/log/auth.log`. The form comes from EPIC-SKILL-18 D8 and D18. Olof approved the work on 22 Dec 2026. HuleEdu makes the same change in TASK-HULE-REP-0366.
 
-Each such call becomes `sudo [-n] -E -H env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_CONFIG <command>`.
+Each such call starts `agent-secrets` with `env -i HOME="$HOME" PATH="$PATH"` and becomes `sudo [-n] -E -H env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_CONFIG <command>`. The sudo command inherits only HOME, PATH and the intended variables: the names in `AGENT_SECRETS_VARIABLES` for compose paths, and `BOOTSTRAP_SUPERUSER_EMAIL` and `BOOTSTRAP_SUPERUSER_PASSWORD` for the docker exec paths. Variables a command needs today stay as explicit assignments.
 
 Files owned by this task:
 
@@ -58,9 +58,9 @@ Core vertical: an operator runs a deploy script or `pdm run hemma-seed-script-ba
 
 ## Decided Contract Terms
 
-| ID  | Decided contract term                                                                                                         |
-| --- | ----------------------------------------------------------------------------------------------------------------------------- |
-| D01 | Each `--preserve-env=<names>` call becomes `sudo [-n] -E -H env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_CONFIG <command>`. |
-| D02 | HOME stays `/root` and each command reaches only the production Docker daemon.                                                |
-| D03 | One test fails when a script or a pyproject command uses `--preserve-env=` again.                                             |
-| D04 | The secrets keep their values.                                                                                                |
+| ID  | Decided contract term                                                                                                                                                                                                                                                                                                                                                                                             |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D01 | Each `--preserve-env=<names>` call starts `agent-secrets` with `env -i HOME="$HOME" PATH="$PATH"` and becomes `sudo [-n] -E -H env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_CONFIG <command>`. The sudo command inherits only HOME, PATH and the intended variables: `AGENT_SECRETS_VARIABLES` for compose paths, and `BOOTSTRAP_SUPERUSER_EMAIL` and `BOOTSTRAP_SUPERUSER_PASSWORD` for the docker exec paths. |
+| D02 | HOME stays `/root` and each command reaches only the production Docker daemon.                                                                                                                                                                                                                                                                                                                                    |
+| D03 | One test fails when a script or a pyproject command uses `--preserve-env=` again.                                                                                                                                                                                                                                                                                                                                 |
+| D04 | The secrets keep their values.                                                                                                                                                                                                                                                                                                                                                                                    |
