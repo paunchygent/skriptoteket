@@ -9,29 +9,8 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-# Run only with HOME, PATH and the named exported variables so caller
-# variables such as COMPOSE_PROJECT_NAME or DOCKER_TLS_VERIFY never reach a
-# production sudo command. Secret values stay in the environment and are never
-# passed as arguments.
-run_sanitized() {
-  local allowed="$1"
-  shift
-  (
-    local name
-    for name in $(compgen -e); do
-      case "$name" in
-        HOME|PATH) ;;
-        *)
-          if [[ ",${allowed}," != *",${name},"* ]]; then
-            unset "$name"
-          fi
-          ;;
-      esac
-    done
-    exec "$@"
-  )
-}
-
+# shellcheck source=scripts/hemma_deploy_sanitized_env.sh
+source "${ROOT_DIR}/scripts/hemma_deploy_sanitized_env.sh"
 compose_base() {
   run_sanitized "" sudo docker compose -f compose.prod.yaml "$@"
 }

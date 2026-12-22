@@ -53,10 +53,6 @@ change browser credentials directly in this repo.
 
 Run this only once when setting up a fresh database.
 
-```bash
-ssh hemma "cd ~/apps/skriptoteket && sudo docker compose -f compose.prod.yaml exec -T -e PYTHONPATH=/app/src web pdm run python -m skriptoteket.cli bootstrap-superuser --email 'admin@example.com' --password 'SECURE_PASSWORD'"
-```
-
 **Interactive mode** (prompts for password):
 
 ```bash
@@ -70,10 +66,6 @@ sudo docker compose -f compose.prod.yaml exec -e PYTHONPATH=/app/src web pdm run
 Use an existing admin/superuser account to create local app users only when an operational repair
 or bootstrap workflow explicitly requires it. Normal browser onboarding should use the HuleEdu
 `app=skriptoteket` ceremony and the realm-aware projection flow.
-
-```bash
-ssh hemma "cd ~/apps/skriptoteket && sudo docker compose -f compose.prod.yaml exec -T -e PYTHONPATH=/app/src web pdm run python -m skriptoteket.cli provision-user --actor-email 'admin@example.com' --actor-password 'ADMIN_PASSWORD' --email 'newuser@example.com' --password 'USER_PASSWORD' --role user"
-```
 
 **Available roles:** `user`, `contributor`, `admin`, `superuser`
 

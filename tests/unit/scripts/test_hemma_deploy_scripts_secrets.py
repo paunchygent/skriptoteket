@@ -65,10 +65,11 @@ def _prepare_sandbox(tmp_path: Path, script_name: str) -> tuple[Path, Path, Path
     scripts_dir.mkdir()
     script = scripts_dir / script_name
     script.write_text((REPOSITORY_ROOT / "scripts" / script_name).read_text(encoding="utf-8"))
-    helper = "hemma_deploy_config.py"
-    (scripts_dir / helper).write_text(
-        (REPOSITORY_ROOT / "scripts" / helper).read_text(encoding="utf-8"), encoding="utf-8"
-    )
+    for helper in ("hemma_deploy_config.py", "hemma_deploy_sanitized_env.sh"):
+        (scripts_dir / helper).write_text(
+            (REPOSITORY_ROOT / "scripts" / helper).read_text(encoding="utf-8"),
+            encoding="utf-8",
+        )
 
     keys_dir = tmp_path / "keys"
     keys_dir.mkdir()
@@ -82,6 +83,7 @@ def _prepare_sandbox(tmp_path: Path, script_name: str) -> tuple[Path, Path, Path
         "\n".join(
             [
                 "BOOTSTRAP_SUPERUSER_EMAIL=admin@example.com",
+                "SIR_CONVERT_A_LOT_V2_BASE_URL=https://convert.checkout.test",
                 f'HULEEDU_INTERNAL_IDENTITY_PUBLIC_KEY_HOST_DIR="{keys_dir}" # shared config',
                 "SECRET_KEY=dotenv-secret-key",
                 "BOOTSTRAP_SUPERUSER_PASSWORD=dotenv-password",
@@ -220,6 +222,7 @@ def _run_script(
     env_log: Path,
     extra_env: dict[str, str] | None = None,
     argv: list[str] | None = None,
+    clean_entry: bool = False,
 ) -> subprocess.CompletedProcess[str]:
     """Run the worker as the launcher does, under the stub production set."""
     env = {key: value for key, value in os.environ.items() if key != "AGENT_SECRETS_VARIABLES"}
@@ -238,6 +241,16 @@ def _run_script(
         "bash",
         str(script),
     ]
+    if clean_entry and argv is None:
+        home = tmp_path / "home"
+        home.mkdir(exist_ok=True)
+        command = [
+            "env",
+            "-i",
+            f"HOME={home}",
+            f"PATH={env['PATH']}",
+            *command,
+        ]
     return subprocess.run(
         command,
         check=False,
@@ -457,6 +470,39 @@ def test_seating_export_smoke_passes_bootstrap_password_by_name(tmp_path: Path) 
     assert not any("dotenv" in part for call in calls for part in call)
 
 
+@pytest.mark.parametrize("script_name", SCRIPTS)
+def test_deploy_start_clean_entry_uses_checkout_converter_url_and_key_dir(
+    tmp_path: Path, script_name: str
+) -> None:
+    script, calls_log, env_log = _prepare_sandbox(tmp_path, script_name)
+
+    result = _run_script(
+        script,
+        tmp_path,
+        calls_log,
+        env_log,
+        extra_env={
+            "SIR_CONVERT_A_LOT_V2_BASE_URL": "https://caller.example",
+            "HULEEDU_INTERNAL_IDENTITY_PUBLIC_KEY_HOST_DIR": "/caller/keys",
+        },
+        clean_entry=True,
+    )
+
+    assert result.returncode == 0, result.stderr
+    calls = _calls(calls_log)
+    compose_secret_calls = [
+        call[1:] for call in calls if call[0] == "sudo" and "compose.secrets.prod.yaml" in call
+    ]
+    assert compose_secret_calls
+    checkout_keys_dir = tmp_path / "keys"
+    for call in compose_secret_calls:
+        if script_name == "hemma_deploy_and_verify_seating_export.sh":
+            assert "SIR_CONVERT_A_LOT_V2_BASE_URL=https://convert.checkout.test" in call
+        assert f"HULEEDU_INTERNAL_IDENTITY_PUBLIC_KEY_HOST_DIR={checkout_keys_dir}" in call
+        assert not any("caller.example" in part for part in call)
+        assert not any("/caller/keys" in part for part in call)
+
+
 def test_no_script_or_pyproject_command_uses_preserve_env() -> None:
     offenders: list[str] = []
     for path in sorted((REPOSITORY_ROOT / "scripts").rglob("*")):
@@ -472,16 +518,7 @@ def test_no_script_or_pyproject_command_uses_preserve_env() -> None:
     scripts = tomllib.loads((REPOSITORY_ROOT / "pyproject.toml").read_text(encoding="utf-8"))[
         "tool"
     ]["pdm"]["scripts"]
-    for name, entry in scripts.items():
-        commands: list[str] = []
-        if isinstance(entry, str):
-            commands = [entry]
-        elif isinstance(entry, dict):
-            if "cmd" in entry:
-                commands = [str(entry["cmd"])]
-            elif "composite" in entry:
-                commands = [str(step) for step in entry["composite"]]
-        if any("--preserve-env=" in command for command in commands):
-            offenders.append(f"pyproject.toml:{name}")
+    if "--preserve-env=" in repr(scripts):
+        offenders.append("pyproject.toml:tool.pdm.scripts")
 
     assert offenders == []

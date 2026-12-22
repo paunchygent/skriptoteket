@@ -26,12 +26,16 @@ Each such call starts `agent-secrets` with `env -i HOME="$HOME" PATH="$PATH"` an
 Files owned by this task:
 
 - `pyproject.toml:528` (`hemma-seed-script-bank`).
+- `scripts/hemma_deploy_start.sh` (starts the production worker through `env -i HOME="$HOME" PATH="$PATH"` before `agent-secrets`).
+- `scripts/hemma_deploy_sanitized_env.sh` (single owner of `run_sanitized`).
 - `scripts/hemma_deploy_and_verify_seating_export.sh:14` and `:87`.
 - `scripts/hemma_deploy_and_verify_share_previews.sh:14`.
 - `compose.observability.yaml:9` and `compose.secrets.observability.yaml:11` (usage comments).
 - `docs/runbooks/run-skript-runbook-observability-overview.md:46`.
 - `docs/runbooks/run-skript-runbook-home-server-operations-part-03.md:41`.
+- `docs/runbooks/run-skript-runbook-user-and-local-role-management.md` (remove the password-in-argv examples).
 - `tests/unit/scripts/test_operator_script_secrets.py` and `tests/unit/scripts/test_hemma_deploy_scripts_secrets.py`.
+- `tests/unit/scripts/test_hemma_deploy_start_launcher.py`.
 
 TASK-SKRIPT-REP-0072, 0073 and 0074 state the old form as a rule. This task supersedes that rule. Those task documents do not change.
 
